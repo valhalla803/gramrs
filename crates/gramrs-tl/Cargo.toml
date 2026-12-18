@@ -1,0 +1,9 @@
+[package]
+name = "gramrs-tl"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[build-dependencies]
+gramrs-tl-gen = { path = "../gramrs-tl-gen" }

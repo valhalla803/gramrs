@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/gramrs-crypto",
+    "crates/gramrs-tl-gen",
+    "crates/gramrs-tl",
+    "crates/gramrs-mtproto",
+    "crates/gramrs-py",
+]
+default-members = [
+    "crates/gramrs-crypto",
+    "crates/gramrs-tl-gen",
+    "crates/gramrs-tl",
+    "crates/gramrs-mtproto",
+]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
