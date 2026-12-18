@@ -1,6 +1,6 @@
 [package]
 name = "gramrs-py"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 
 [lib]
@@ -10,6 +10,6 @@ crate-type = ["cdylib"]
 [dependencies]
 gramrs-crypto = { path = "../gramrs-crypto" }
 gramrs-mtproto = { path = "../gramrs-mtproto" }
-pyo3 = { version = "0.29", features = ["abi3-py310"] }
+pyo3 = "0.29"
 pyo3-async-runtimes = { version = "0.29", features = ["tokio-runtime"] }
 tokio = { version = "1", features = ["rt-multi-thread", "sync"] }

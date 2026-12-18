@@ -10,6 +10,39 @@ import signal
 from pathlib import Path
 from typing import Any, AsyncIterator, Awaitable
 
+def _preload_libpython_on_android() -> None:
+    """Expose libpython symbols globally on Android/Termux before loading the .so extension."""
+    import ctypes
+    import os
+    import sys
+    import sysconfig
+
+    is_termux = bool(os.environ.get("TERMUX_VERSION")) or "com.termux" in os.environ.get("PREFIX", "")
+    is_android = sys.platform == "android" or is_termux or hasattr(sys, "getandroidapilevel")
+    if not is_android:
+        return
+
+    candidates: list[str] = []
+    ldlibrary = sysconfig.get_config_var("LDLIBRARY")
+    libdir = sysconfig.get_config_var("LIBDIR")
+    prefix = os.environ.get("PREFIX", "")
+    if ldlibrary:
+        if libdir:
+            candidates.append(os.path.join(libdir, ldlibrary))
+        if prefix:
+            candidates.append(os.path.join(prefix, "lib", ldlibrary))
+        candidates.append(ldlibrary)
+
+    for path in candidates:
+        try:
+            ctypes.CDLL(path, mode=ctypes.RTLD_GLOBAL)
+            return
+        except OSError:
+            continue
+
+
+_preload_libpython_on_android()
+
 from . import enums, errors, filters, handlers, types
 from .gramrs import (
     BotCommand,

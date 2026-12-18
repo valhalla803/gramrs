@@ -690,7 +690,7 @@ fn decode_boxed(r: &mut TlReader<'_>) -> Result<TlVal, String> {
 // ─── PyO3 Exposed Classes ────────────────────────────────────────────────────
 
 /// High-level Rust-backed Telegram TL object with attribute and dict access.
-#[pyclass(name = "TlObject")]
+#[pyclass(name = "TlObject", from_py_object)]
 #[derive(Clone, Debug)]
 pub struct TlObject {
     pub ctor: String,
