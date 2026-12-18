@@ -148,9 +148,11 @@ jobs:
         env:
           ANDROID_API_LEVEL: 24
           PYO3_CROSS_PYTHON_VERSION: "3.10"
-          RUSTFLAGS: "-C link-arg=-Wl,--allow-shlib-undefined"
+          RUSTFLAGS: "-L /tmp/android_py -C link-arg=-Wl,--allow-shlib-undefined"
         run: |
           NDK_BIN="${ANDROID_NDK_LATEST_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          mkdir -p /tmp/android_py
+          "${NDK_BIN}/aarch64-linux-android24-clang" -shared -Wl,-soname,libpython3.so -o /tmp/android_py/libpython3.so -x c /dev/null
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="${NDK_BIN}/aarch64-linux-android24-clang"
           export CC_aarch64_linux_android="${NDK_BIN}/aarch64-linux-android24-clang"
           export AR_aarch64_linux_android="${NDK_BIN}/llvm-ar"
