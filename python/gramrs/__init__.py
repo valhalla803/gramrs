@@ -10,9 +10,8 @@ import signal
 from pathlib import Path
 from typing import Any, AsyncIterator, Awaitable
 
-def _preload_libpython_on_android() -> None:
-    """Expose libpython symbols globally on Android/Termux before loading the .so extension."""
-    import ctypes
+def _ensure_android_libpython() -> None:
+    """Ensure Android/Termux dynamic linker finds `libpython3.so` beside `gramrs.abi3.so`."""
     import os
     import sys
     import sysconfig
@@ -22,26 +21,39 @@ def _preload_libpython_on_android() -> None:
     if not is_android:
         return
 
-    candidates: list[str] = []
     ldlibrary = sysconfig.get_config_var("LDLIBRARY")
     libdir = sysconfig.get_config_var("LIBDIR")
     prefix = os.environ.get("PREFIX", "")
+
+    candidates: list[str] = []
     if ldlibrary:
         if libdir:
             candidates.append(os.path.join(libdir, ldlibrary))
         if prefix:
             candidates.append(os.path.join(prefix, "lib", ldlibrary))
-        candidates.append(ldlibrary)
+    ver = f"libpython{sys.version_info.major}.{sys.version_info.minor}.so"
+    if prefix:
+        candidates.append(os.path.join(prefix, "lib", ver))
+    if libdir:
+        candidates.append(os.path.join(libdir, ver))
 
-    for path in candidates:
-        try:
-            ctypes.CDLL(path, mode=ctypes.RTLD_GLOBAL)
-            return
-        except OSError:
-            continue
+    target = next((p for p in candidates if os.path.isfile(p)), None)
+    if not target:
+        return
+
+    pkg_link = os.path.join(os.path.dirname(os.path.abspath(__file__)), "libpython3.so")
+    try:
+        if os.path.islink(pkg_link):
+            if os.readlink(pkg_link) != target:
+                os.unlink(pkg_link)
+                os.symlink(target, pkg_link)
+        elif not os.path.exists(pkg_link):
+            os.symlink(target, pkg_link)
+    except OSError:
+        pass
 
 
-_preload_libpython_on_android()
+_ensure_android_libpython()
 
 from . import db, enums, errors, filters, handlers, types
 from .gramrs import (
