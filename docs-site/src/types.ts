@@ -113,6 +113,7 @@ export interface ApiDocsData {
       tl_functions: number;
       tl_constructors: number;
       db: number;
+      http: number;
     };
   };
   categories: string[];
@@ -124,6 +125,7 @@ export interface ApiDocsData {
   enums: EnumDoc[];
   errors: ErrorDoc[];
   db: DbSectionDoc;
+  http: DbSectionDoc;
 }
 
 export interface TlParam {

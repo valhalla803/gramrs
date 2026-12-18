@@ -55,7 +55,7 @@ def _ensure_android_libpython() -> None:
 
 _ensure_android_libpython()
 
-from . import db, enums, errors, filters, handlers, types
+from . import db, enums, errors, filters, handlers, http, types
 from .gramrs import (
     BotCommand,
     Button,
@@ -473,7 +473,7 @@ class Client(_RustClient):
 
 
 async def compose(clients: list[Client], sequential: bool = False) -> None:
-    """Pyrogram/Kurigram-compatible multi-client runner.
+    """Pyrogram-compatible multi-client runner.
 
     Starts all clients, runs their update dispatch loops concurrently until
     interrupted (SIGINT/SIGTERM), and disconnects them cleanly.
@@ -535,6 +535,7 @@ __all__ = [
     "errors",
     "filters",
     "handlers",
+    "http",
     "idle",
     "compose",
     "ChatBoost",

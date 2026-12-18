@@ -56,6 +56,7 @@ type ViewState =
   | { kind: 'errors' }
   | { kind: 'functions' }
   | { kind: 'db' }
+  | { kind: 'http' }
   | { kind: 'tl-functions'; ns: string }
   | { kind: 'tl-constructors'; ns: string; filterType?: string }
   | { kind: 'tl-detail'; section: 'fn' | 'type'; name: string }
@@ -80,6 +81,7 @@ function parseHash(): ViewState {
   if (section === 'errors') return { kind: 'errors' };
   if (section === 'functions') return { kind: 'functions' };
   if (section === 'db') return { kind: 'db' };
+  if (section === 'http') return { kind: 'http' };
   if (section === 'tl-functions') return { kind: 'tl-functions', ns: param || 'All' };
   if (section === 'tl-constructors') return { kind: 'tl-constructors', ns: param || 'All' };
   if (section === 'tl-boxed' && param) {
@@ -388,6 +390,42 @@ export default function App() {
           subtitle: m.doc || m.signature,
           searchBlob: `db redb ${cls.name} ${m.name} ${m.signature} ${m.doc}`.toLowerCase(),
           target: { kind: 'db' },
+        });
+      }
+    }
+
+
+    for (const fn of docs.http?.functions ?? []) {
+      list.push({
+        scope: 'method',
+        badge: 'HTTP Function',
+        badgeClass: 'async',
+        title: `gramrs.http.${fn.name}`,
+        subtitle: fn.doc || fn.signature,
+        searchBlob: `http reqwest rustls ${fn.name} ${fn.signature} ${fn.doc}`.toLowerCase(),
+        target: { kind: 'http' },
+      });
+    }
+
+    for (const cls of docs.http?.classes ?? []) {
+      list.push({
+        scope: 'type',
+        badge: 'HTTP Class',
+        badgeClass: 'tl-type',
+        title: `http.${cls.name}`,
+        subtitle: cls.doc || `${cls.methods.length} methods`,
+        searchBlob: `http reqwest rustls ${cls.name} ${cls.doc}`.toLowerCase(),
+        target: { kind: 'http' },
+      });
+      for (const m of cls.methods) {
+        list.push({
+          scope: 'method',
+          badge: `http.${cls.name}`,
+          badgeClass: 'async',
+          title: `${cls.name}.${m.name}`,
+          subtitle: m.doc || m.signature,
+          searchBlob: `http reqwest rustls ${cls.name} ${m.name} ${m.signature} ${m.doc}`.toLowerCase(),
+          target: { kind: 'http' },
         });
       }
     }
@@ -801,6 +839,14 @@ export default function App() {
                   >
                     <span>Database (redb)</span>
                     <span className="nav-count">{docs.db?.classes.length ?? 0}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`nav-item${view.kind === 'http' ? ' active' : ''}`}
+                    onClick={() => navigate({ kind: 'http' })}
+                  >
+                    <span>HTTP Client (rustls)</span>
+                    <span className="nav-count">{(docs.http?.classes.length ?? 0) + (docs.http?.functions.length ?? 0)}</span>
                   </button>
                   <button
                     type="button"
@@ -1708,6 +1754,111 @@ app.run()`}
                     ))}
                   </tbody>
                 </table>
+              </>
+            )}
+
+            {view.kind === 'db' && (
+              <>
+                <header className="page-header">
+                  <h1>Database (redb)</h1>
+                  <p>
+                    Pure-Rust embedded ACID key-value store exposed as <code>from gramrs import db</code>.
+                  </p>
+                </header>
+                {(docs.db?.functions ?? []).length > 0 && (
+                  <section className="detail-section">
+                    <h2>Module Functions</h2>
+                    {docs.db.functions.map((fn) => (
+                      <div key={fn.name} style={{ marginBottom: '1rem' }}>
+                        <p className="guide-p"><strong>{fn.name}</strong>{fn.doc ? ` — ${fn.doc}` : ''}</p>
+                        <CodeCard code={fn.signature} lang="python" title={`db.${fn.name}`} />
+                      </div>
+                    ))}
+                  </section>
+                )}
+                {(docs.db?.classes ?? []).map((cls) => (
+                  <section key={cls.name} className="detail-section">
+                    <h2>{cls.name}{cls.base ? `(${cls.base})` : ''}</h2>
+                    {cls.doc && <p className="guide-p">{cls.doc}</p>}
+                    {cls.properties.length > 0 && (
+                      <table className="ref-table">
+                        <thead>
+                          <tr>
+                            <th>Property</th>
+                            <th>Type</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {cls.properties.map((pr) => (
+                            <tr key={pr.name}>
+                              <td className="mono">{pr.name}</td>
+                              <td className="type-plain">{pr.type}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                    {cls.methods.map((m) => (
+                      <div key={m.name} style={{ marginTop: '0.85rem' }}>
+                        {m.doc && <p className="guide-p">{m.doc}</p>}
+                        <CodeCard code={m.signature} lang="python" title={`${cls.name}.${m.name}`} />
+                      </div>
+                    ))}
+                  </section>
+                ))}
+              </>
+            )}
+
+            {view.kind === 'http' && (
+              <>
+                <header className="page-header">
+                  <h1>HTTP Client (reqwest + rustls)</h1>
+                  <p>
+                    Pure-Rust async HTTP/2 client with zero OpenSSL dependencies, exposed as{' '}
+                    <code>from gramrs import http</code>.
+                  </p>
+                </header>
+                {(docs.http?.functions ?? []).length > 0 && (
+                  <section className="detail-section">
+                    <h2>Module Functions</h2>
+                    {docs.http.functions.map((fn) => (
+                      <div key={fn.name} style={{ marginBottom: '1rem' }}>
+                        <p className="guide-p"><strong>{fn.name}</strong>{fn.doc ? ` — ${fn.doc}` : ''}</p>
+                        <CodeCard code={fn.signature} lang="python" title={`http.${fn.name}`} />
+                      </div>
+                    ))}
+                  </section>
+                )}
+                {(docs.http?.classes ?? []).map((cls) => (
+                  <section key={cls.name} className="detail-section">
+                    <h2>{cls.name}{cls.base ? `(${cls.base})` : ''}</h2>
+                    {cls.doc && <p className="guide-p">{cls.doc}</p>}
+                    {cls.properties.length > 0 && (
+                      <table className="ref-table">
+                        <thead>
+                          <tr>
+                            <th>Property</th>
+                            <th>Type</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {cls.properties.map((pr) => (
+                            <tr key={pr.name}>
+                              <td className="mono">{pr.name}</td>
+                              <td className="type-plain">{pr.type}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                    {cls.methods.map((m) => (
+                      <div key={m.name} style={{ marginTop: '0.85rem' }}>
+                        {m.doc && <p className="guide-p">{m.doc}</p>}
+                        <CodeCard code={m.signature} lang="python" title={`${cls.name}.${m.name}`} />
+                      </div>
+                    ))}
+                  </section>
+                ))}
               </>
             )}
 

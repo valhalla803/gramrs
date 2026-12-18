@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "GramRs",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "layer": 222,
     "repo": "https://github.com/valhalla803/gramrs",
     "pypi": "https://pypi.org/project/gramrs/",
@@ -15,7 +15,8 @@
       "functions": 8,
       "tl_functions": 754,
       "tl_constructors": 1541,
-      "db": 114
+      "db": 114,
+      "http": 39
     }
   },
   "categories": [
@@ -13879,6 +13880,261 @@
         "signature": "def open_read_only(path: str, *, cache_size: int | None=None) -> Database",
         "params": [],
         "returns": "Database",
+        "doc": ""
+      }
+    ]
+  },
+  "http": {
+    "classes": [
+      {
+        "name": "DownloadResult",
+        "base": "TypedDict",
+        "doc": "",
+        "properties": [],
+        "methods": []
+      },
+      {
+        "name": "HttpError",
+        "base": "RuntimeError",
+        "doc": "Raised when an HTTP request, TLS handshake, timeout, or status check fails.",
+        "properties": [],
+        "methods": []
+      },
+      {
+        "name": "Response",
+        "base": "",
+        "doc": "HTTP response returned by `gramrs.http`.",
+        "properties": [
+          {
+            "name": "status",
+            "type": "int"
+          },
+          {
+            "name": "status_code",
+            "type": "int"
+          },
+          {
+            "name": "ok",
+            "type": "bool"
+          },
+          {
+            "name": "url",
+            "type": "str"
+          },
+          {
+            "name": "version",
+            "type": "str"
+          },
+          {
+            "name": "headers",
+            "type": "dict[str, str]"
+          },
+          {
+            "name": "content",
+            "type": "bytes"
+          },
+          {
+            "name": "text",
+            "type": "str"
+          },
+          {
+            "name": "elapsed",
+            "type": "float"
+          },
+          {
+            "name": "content_length",
+            "type": "int"
+          }
+        ],
+        "methods": [
+          {
+            "name": "header",
+            "signature": "def header(self, name: str, default: str | None=None) -> str | None",
+            "returns": "str | None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "json",
+            "signature": "def json(self) -> Any",
+            "returns": "Any",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "raise_for_status",
+            "signature": "def raise_for_status(self) -> Response",
+            "returns": "Response",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Session",
+        "base": "",
+        "doc": "Reusable async HTTP client with connection pooling, cookies, base URL, and proxy support.",
+        "properties": [
+          {
+            "name": "base_url",
+            "type": "str | None"
+          },
+          {
+            "name": "is_closed",
+            "type": "bool"
+          }
+        ],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, *, base_url: str | None=None, headers: HeadersLike | None=None, timeout: float | None=30.0, cookies: bool=True, proxy: str | None=None, user_agent: str | None=None, verify: bool=True, follow_redirects: bool=True, max_redirects: int=10, pool_max_idle_per_host: int=32) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "close",
+            "signature": "def close(self) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "request",
+            "signature": "def request(self, method: str, url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, files: FilesLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+            "returns": "Awaitable[Response]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "get",
+            "signature": "def get(self, url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+            "returns": "Awaitable[Response]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "post",
+            "signature": "def post(self, url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, files: FilesLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+            "returns": "Awaitable[Response]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "put",
+            "signature": "def put(self, url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, files: FilesLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+            "returns": "Awaitable[Response]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "patch",
+            "signature": "def patch(self, url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, files: FilesLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+            "returns": "Awaitable[Response]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete",
+            "signature": "def delete(self, url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+            "returns": "Awaitable[Response]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "head",
+            "signature": "def head(self, url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+            "returns": "Awaitable[Response]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "download",
+            "signature": "def download(self, url: str, path: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[DownloadResult]",
+            "returns": "Awaitable[DownloadResult]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__aenter__",
+            "signature": "def __aenter__(self) -> Awaitable[Session]",
+            "returns": "Awaitable[Session]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__aexit__",
+            "signature": "def __aexit__(self, exc_type: Any=None, exc_val: Any=None, exc_tb: Any=None) -> Awaitable[bool]",
+            "returns": "Awaitable[bool]",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "request",
+        "is_async": true,
+        "signature": "def request(method: str, url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, files: FilesLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+        "params": [],
+        "returns": "Awaitable[Response]",
+        "doc": ""
+      },
+      {
+        "name": "get",
+        "is_async": true,
+        "signature": "def get(url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+        "params": [],
+        "returns": "Awaitable[Response]",
+        "doc": ""
+      },
+      {
+        "name": "post",
+        "is_async": true,
+        "signature": "def post(url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, files: FilesLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+        "params": [],
+        "returns": "Awaitable[Response]",
+        "doc": ""
+      },
+      {
+        "name": "put",
+        "is_async": true,
+        "signature": "def put(url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, files: FilesLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+        "params": [],
+        "returns": "Awaitable[Response]",
+        "doc": ""
+      },
+      {
+        "name": "patch",
+        "is_async": true,
+        "signature": "def patch(url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, files: FilesLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+        "params": [],
+        "returns": "Awaitable[Response]",
+        "doc": ""
+      },
+      {
+        "name": "delete",
+        "is_async": true,
+        "signature": "def delete(url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, json: Any=None, data: bytes | str | ParamsLike | None=None, body: bytes | str | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+        "params": [],
+        "returns": "Awaitable[Response]",
+        "doc": ""
+      },
+      {
+        "name": "head",
+        "is_async": true,
+        "signature": "def head(url: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[Response]",
+        "params": [],
+        "returns": "Awaitable[Response]",
+        "doc": ""
+      },
+      {
+        "name": "download",
+        "is_async": true,
+        "signature": "def download(url: str, path: str, *, params: ParamsLike | None=None, headers: HeadersLike | None=None, auth: tuple[str, str] | None=None, bearer: str | None=None, timeout: float | None=None) -> Awaitable[DownloadResult]",
+        "params": [],
+        "returns": "Awaitable[DownloadResult]",
         "doc": ""
       }
     ]

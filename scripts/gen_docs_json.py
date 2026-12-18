@@ -541,7 +541,8 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
         key=lambda m: (category_order.index(m["category"]) if m["category"] in category_order else 99, m["name"]),
     )
 
-    db_data = parse_db_pyi()
+    db_data = parse_submodule_pyi("db.pyi")
+    http_data = parse_submodule_pyi("http.pyi")
     return {
         "meta": {
             "name": "GramRs",
@@ -560,6 +561,7 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
                 "tl_functions": len(tl_data["functions"]),
                 "tl_constructors": len(tl_data["constructors"]),
                 "db": sum(len(c["methods"]) + len(c["properties"]) + 1 for c in db_data["classes"]) + len(db_data["functions"]),
+                "http": sum(len(c["methods"]) + len(c["properties"]) + 1 for c in http_data["classes"]) + len(http_data["functions"]),
             },
         },
         "categories": category_order,
@@ -571,15 +573,16 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
         "enums": enums_list,
         "errors": errors_list,
         "db": db_data,
+        "http": http_data,
     }
 
 
 
-def parse_db_pyi() -> dict:
-    db_pyi = ROOT / "python" / "gramrs" / "db.pyi"
-    if not db_pyi.exists():
+def parse_submodule_pyi(filename: str) -> dict:
+    pyi_path = ROOT / "python" / "gramrs" / filename
+    if not pyi_path.exists():
         return {"classes": [], "functions": []}
-    tree = ast.parse(db_pyi.read_text(encoding="utf-8"))
+    tree = ast.parse(pyi_path.read_text(encoding="utf-8"))
     classes = []
     functions = []
 
@@ -625,7 +628,7 @@ def parse_db_pyi() -> dict:
             ret = ast.unparse(node.returns) if node.returns else "Any"
             functions.append({
                 "name": node.name,
-                "is_async": False,
+                "is_async": ret.startswith("Awaitable["),
                 "signature": f"def {node.name}({args_str}) -> {ret}",
                 "params": [],
                 "returns": ret,

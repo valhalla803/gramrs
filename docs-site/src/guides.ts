@@ -362,4 +362,73 @@ with db.open("bot_data.redb") as store:
       },
     ],
   },
+  {
+    id: 'http-client',
+    title: 'HTTP Client (reqwest + rustls)',
+    summary: 'Built-in pure-Rust async HTTP/2 client with zero OpenSSL dependencies',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'GramRs bundles a high-speed async HTTP client exposed as gramrs.http, powered by reqwest + rustls-tls (zero OpenSSL, 100% compatible with Linux, macOS, Windows, musllinux, and Android/Termux). It provides connection pooling (Keep-Alive), HTTP/2 multiplexing, automatic gzip/brotli/deflate decompression, cookies, HTTP/SOCKS5 proxies, multipart uploads, streaming downloads directly to disk in Rust, and a built-in pure-Rust JSON codec.',
+      },
+      {
+        type: 'heading',
+        text: 'Bot Example: Calling External APIs',
+      },
+      {
+        type: 'code',
+        title: 'bot_api.py',
+        lang: 'python',
+        code: `from gramrs import Client, filters, http
+
+app = Client("api_bot", api_id=123456, api_hash="...", bot_token="...")
+
+# Reuse a pooled HTTP/2 Session for maximum speed across bot requests
+api = http.Session(
+    base_url="https://api.coingecko.com/api/v3",
+    headers={"Accept": "application/json"},
+    timeout=15.0,
+)
+
+@app.on_message(filters.command("price"))
+async def price_cmd(client, message):
+    coin = message.text.split(maxsplit=1)[1] if len(message.text.split()) > 1 else "toncoin"
+    r = await api.get("/simple/price", params={"ids": coin, "vs_currencies": "usd"})
+    r.raise_for_status()
+    price = r.json().get(coin, {}).get("usd")
+    await message.reply(f"{coin.upper()}: \${price}" if price else "Coin not found.")
+
+app.run()`,
+      },
+      {
+        type: 'heading',
+        text: 'Streaming Remote Files Directly to Disk',
+      },
+      {
+        type: 'code',
+        title: 'bot_download.py',
+        lang: 'python',
+        code: `import os, tempfile
+from gramrs import http
+
+@app.on_message(filters.command("fetch"))
+async def fetch_file(client, message):
+    url = message.text.split(maxsplit=1)[1].strip()
+    out = os.path.join(tempfile.gettempdir(), "remote_file.bin")
+    info = await http.download(url, out, timeout=120.0)
+    await client.send_document(
+        message.chat.id,
+        out,
+        caption=f"Downloaded {info['bytes']:,} bytes in {info['elapsed']:.2f}s",
+    )
+    os.remove(out)`,
+      },
+      {
+        type: 'callout',
+        tone: 'tip',
+        title: 'Automated CI Verification & Benchmarks',
+        text: 'Every push to GitHub runs tests/test_db_and_http.py against the freshly built release wheel — verifying gramrs.db, gramrs.http (GET/POST/JSON/multipart/cookies/streaming download), and publishing live benchmark tables directly in the GitHub Actions Step Summary.',
+      },
+    ],
+  },
 ];
