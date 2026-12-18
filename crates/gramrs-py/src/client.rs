@@ -388,6 +388,14 @@ impl Client {
         })
     }
 
+    /// Full Layer 222 high-level Rust API namespace (`await app.api.<namespace>.<method>(**kwargs)`).
+    #[getter]
+    pub fn api(&self) -> crate::tl_api::ApiRoot {
+        crate::tl_api::ApiRoot {
+            client: Arc::clone(&self.inner),
+        }
+    }
+
     pub fn invoke_raw<'py>(
         &self,
         py: Python<'py>,
@@ -4681,7 +4689,7 @@ impl Client {
     }
 
     // =========================================================================
-    // GramRs v4 Zero-Gaps Complete Methods (Pyrogram + Kurigram + Layer 222)
+    // GramRs v4 Zero-Gaps Complete Methods (Pyrogram + Pyrogram + Layer 222)
     // =========================================================================
 
     /// Edits the caption of an existing media message.
@@ -5615,9 +5623,9 @@ impl Client {
         })
     }
 
-    // ─── Kurigram / Pyrogram Drop-In Aliases ─────────────────────────────
+    // ─── Pyrogram / Pyrogram Drop-In Aliases ─────────────────────────────
 
-    /// Alias for `set_session_ttl` (Kurigram naming).
+    /// Alias for `set_session_ttl` (Pyrogram naming).
     pub fn set_inactive_session_ttl<'py>(
         &self,
         py: Python<'py>,
@@ -5629,7 +5637,7 @@ impl Client {
         })
     }
 
-    /// Alias for `update_personal_channel` (Kurigram naming).
+    /// Alias for `update_personal_channel` (Pyrogram naming).
     #[pyo3(signature = (chat_id=None))]
     pub fn set_personal_channel<'py>(
         &self,
@@ -5648,7 +5656,7 @@ impl Client {
         })
     }
 
-    /// Alias for `get_faved_stickers` (Pyrogram/Kurigram naming).
+    /// Alias for `get_faved_stickers` (Pyrogram naming).
     pub fn get_favorite_stickers<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
         let c = Arc::clone(&self.inner);
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
@@ -5657,7 +5665,7 @@ impl Client {
         })
     }
 
-    /// Alias for `delete_channel` (Pyrogram/Kurigram naming).
+    /// Alias for `delete_channel` (Pyrogram naming).
     pub fn delete_supergroup<'py>(
         &self,
         py: Python<'py>,

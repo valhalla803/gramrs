@@ -3,6 +3,7 @@ pub mod dispatcher;
 pub mod errors;
 pub mod filters;
 pub mod keyboards;
+pub mod tl_api;
 pub mod types;
 pub mod v3_types;
 
@@ -65,7 +66,7 @@ fn parse_markdown(text: &str) -> (String, usize) {
 }
 
 
-/// Converts a Pyrogram / Kurigram session string into a native GramRs session string.
+/// Converts a Pyrogram session string into a native GramRs session string.
 #[pyfunction]
 fn import_pyrogram_session(session_string: &str) -> PyResult<String> {
     let sess = gramrs_mtproto::SessionData::from_pyrogram_session(session_string)
@@ -182,6 +183,14 @@ fn gramrs(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Session migration utilities
     m.add_function(wrap_pyfunction!(import_pyrogram_session, m)?)?;
     m.add_function(wrap_pyfunction!(import_telethon_session, m)?)?;
+
+    // Full Layer 222 Rust-native high-level API engine (`app.api.<ns>.<method>`)
+    m.add_class::<tl_api::ApiRoot>()?;
+    m.add_class::<tl_api::ApiNamespace>()?;
+    m.add_class::<tl_api::ApiMethod>()?;
+    m.add_class::<tl_api::TlTypes>()?;
+    m.add_class::<tl_api::TlConstructor>()?;
+    m.add_class::<tl_api::TlObject>()?;
 
     Ok(())
 }

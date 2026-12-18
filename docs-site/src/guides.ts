@@ -1,0 +1,309 @@
+export interface GuideSection {
+  id: string;
+  title: string;
+  summary: string;
+  blocks: Array<
+    | { type: 'paragraph'; text: string }
+    | { type: 'heading'; text: string }
+    | { type: 'code'; lang: string; title?: string; code: string }
+    | { type: 'callout'; tone: 'info' | 'tip' | 'warn'; title: string; text: string }
+    | { type: 'list'; items: string[] }
+  >;
+}
+
+export const GUIDES: GuideSection[] = [
+  {
+    id: 'quick-start',
+    title: 'Quick Start',
+    summary: 'Install GramRs from PyPI and send your first MTProto request in under a minute.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'GramRs ships prebuilt abi3 wheels for Linux (x86_64, ARM64, musllinux), macOS (Apple Silicon & Intel), Windows (x64 & ARM64), and Android ARM64. No Rust toolchain is needed to install.',
+      },
+      {
+        type: 'code',
+        lang: 'bash',
+        title: 'Install from PyPI',
+        code: 'pip install gramrs',
+      },
+      {
+        type: 'heading',
+        text: 'Bot or Userbot in 15 Lines',
+      },
+      {
+        type: 'paragraph',
+        text: 'Create a Client with your Telegram api_id and api_hash from my.telegram.org. GramRs uses Pyrogram-compatible async decorators and context managers backed by a multi-threaded Tokio MTProto 2.0 core.',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'bot.py',
+        code: `import asyncio
+from gramrs import Client, filters
+
+app = Client(
+    "my_session",
+    api_id=123456,
+    api_hash="your_api_hash",
+    bot_token="123456:ABC-DEF",  # omit for userbot login
+)
+
+@app.on_message(filters.command("start") & filters.private)
+async def start_handler(client, message):
+    await message.reply("Hello from GramRs (Rust + MTProto Layer 222)!")
+
+@app.on_message(filters.text & filters.private)
+async def echo(client, message):
+    await client.send_message(message.chat.id, f"Echo: {message.text}")
+
+app.run()`,
+      },
+      {
+        type: 'heading',
+        text: 'Resolving Chats and Inspecting Attributes',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'get_chat.py',
+        code: `import asyncio
+from gramrs import Client
+
+async def main():
+    async with Client("my_session", api_id=123456, api_hash="your_api_hash") as app:
+        chat = await app.get_chat("telegram")
+        print(chat.id, chat.title, chat.type)
+
+asyncio.run(main())`,
+      },
+      {
+        type: 'callout',
+        tone: 'tip',
+        title: 'Chat.type vs Chat.kind',
+        text: 'On Python Chat objects, the chat kind is exposed as chat.type (for example "private", "group", "supergroup", or "channel"), matching Pyrogram conventions.',
+      },
+    ],
+  },
+  {
+    id: 'lifecycle',
+    title: 'Lifecycle & Handlers',
+    summary: 'Manage single or multiple clients with start/stop, idle(), compose(), and handler priority groups.',
+    blocks: [
+      {
+        type: 'heading',
+        text: 'Single Client with app.run() or async with',
+      },
+      {
+        type: 'paragraph',
+        text: 'For bots that listen for updates indefinitely, call app.run() at the top level. For scripts that execute a sequence of RPC calls and exit cleanly, use async with Client(...):.',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Running Multiple Clients Together',
+        code: `import asyncio
+from gramrs import Client, compose
+
+bot_a = Client("bot_a", api_id=123456, api_hash="hash", bot_token="TOKEN_A")
+bot_b = Client("bot_b", api_id=123456, api_hash="hash", bot_token="TOKEN_B")
+
+async def main():
+    await compose([bot_a, bot_b])
+
+asyncio.run(main())`,
+      },
+      {
+        type: 'heading',
+        text: 'Handler Groups & Propagation Control',
+      },
+      {
+        type: 'paragraph',
+        text: 'Handlers are dispatched by integer group order (lower numbers run first, default is 0). Raise StopPropagation to prevent handlers in higher-numbered groups from firing, or ContinuePropagation to allow another handler in the same group to run.',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Priority Groups',
+        code: `from gramrs import filters
+from gramrs.errors import StopPropagation
+
+@app.on_message(filters.private, group=-1)
+async def audit_logger(client, message):
+    print(f"[AUDIT] {message.from_user.id}: {message.text}")
+    # Do not raise StopPropagation so group 0 still runs
+
+@app.on_message(filters.command("admin"), group=0)
+async def admin_guard(client, message):
+    if message.from_user.id not in ADMIN_IDS:
+        await message.reply("Unauthorized.")
+        raise StopPropagation`,
+      },
+    ],
+  },
+  {
+    id: 'media',
+    title: 'Media & Transfers',
+    summary: 'Stream uploads and downloads at native Rust speed with progress callbacks and StopTransmission.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Media encryption (AES-256-IGE with hardware AES-NI / ARMv8 Crypto extensions) and chunked DC transfers run completely inside the Rust Tokio runtime without holding the Python GIL.',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Downloading with Progress and Cancellation',
+        code: `from gramrs.errors import StopTransmission
+
+async def on_progress(current: int, total: int):
+    pct = (current / total) * 100 if total else 0
+    print(f"Downloaded {pct:.1f}% ({current}/{total} bytes)")
+    if current > 50 * 1024 * 1024:
+        # Abort transfers larger than 50 MB cleanly
+        raise StopTransmission()
+
+path = await app.download_media(message, file_name="downloads/", progress=on_progress)`,
+      },
+      {
+        type: 'heading',
+        text: 'Streaming Media Chunks',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Async Chunk Iterator',
+        code: `async for chunk in app.stream_media(message):
+    # Process raw bytes as they arrive from Telegram DC
+    hasher.update(chunk)`,
+      },
+    ],
+  },
+  {
+    id: 'conversations',
+    title: 'Conversations & Filters',
+    summary: 'Compose bitwise filters and build interactive multi-step prompts with ask() and wait_for_message().',
+    blocks: [
+      {
+        type: 'heading',
+        text: 'Composable Filters',
+      },
+      {
+        type: 'paragraph',
+        text: 'Combine built-in filters using & (AND), | (OR), and ~ (NOT), or wrap custom async predicates with filters.create().',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Custom & Bitwise Filters',
+        code: `from gramrs import filters
+
+is_vip = filters.create(lambda _, __, m: m.from_user and m.from_user.id in VIP_IDS)
+
+@app.on_message(filters.private & (filters.text | filters.photo) & ~filters.bot & is_vip)
+async def vip_handler(client, message):
+    await message.reply("VIP message received.")`,
+      },
+      {
+        type: 'heading',
+        text: 'Interactive Prompts',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Multi-Step Conversation',
+        code: `@app.on_message(filters.command("register") & filters.private)
+async def register(client, message):
+    reply = await client.ask(
+        message.chat.id,
+        "Send your display name (30s timeout):",
+        timeout=30,
+    )
+    await message.reply(f"Registered as {reply.text}!")`,
+      },
+    ],
+  },
+  {
+    id: 'sessions',
+    title: 'Sessions, Migration & Proxies',
+    summary: 'SQLite WAL sessions, string sessions, automatic Pyrogram/Telethon session import, and SOCKS5/MTProxy support.',
+    blocks: [
+      {
+        type: 'heading',
+        text: 'Exporting and Using String Sessions',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Stateless String Session',
+        code: `async with Client("my_session", api_id=123456, api_hash="hash") as app:
+    session_str = await app.export_session_string()
+
+# Later, run without a local .session file:
+stateless = Client(
+    "memory_client",
+    api_id=123456,
+    api_hash="hash",
+    session_string=session_str,
+    in_memory=True,
+)`,
+      },
+      {
+        type: 'heading',
+        text: 'Proxy Configuration',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'SOCKS5 / HTTP / MTProxy',
+        code: `app = Client(
+    "proxied_session",
+    api_id=123456,
+    api_hash="hash",
+    proxy={
+        "scheme": "socks5",
+        "hostname": "127.0.0.1",
+        "port": 1080,
+        "username": "optional",
+        "password": "optional",
+    },
+)`,
+      },
+      {
+        type: 'callout',
+        tone: 'info',
+        title: 'Zero Unsafe Memory & WAL Locking',
+        text: 'GramRs stores sessions in SQLite with WAL mode enabled and raises SessionLockedError immediately if two processes open the same session file concurrently.',
+      },
+    ],
+  },
+  {
+    id: 'errors-guide',
+    title: 'Error Handling',
+    summary: 'Catch typed Rust-native MTProto exceptions including FloodWait, BadRequest, and Forbidden.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Every Telegram RPC error is mapped in Rust to a typed Python exception under gramrs.errors. FloodWait errors below your configured sleep_threshold are waited out automatically by the runtime.',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Handling FloodWait and Permissions',
+        code: `import asyncio
+from gramrs.errors import FloodWait, ChatWriteForbidden, RPCError
+
+try:
+    await app.send_message(chat_id, "Broadcast update")
+except FloodWait as e:
+    wait_seconds = getattr(e, "value", 10)
+    await asyncio.sleep(wait_seconds)
+    await app.send_message(chat_id, "Broadcast update")
+except ChatWriteForbidden:
+    print("Missing permission to post in this chat.")
+except RPCError as e:
+    print(f"Telegram RPC error: {e}")`,
+      },
+    ],
+  },
+];
