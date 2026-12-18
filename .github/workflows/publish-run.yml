@@ -1,0 +1,45 @@
+name: Publish Existing Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Workflow run ID with built artifacts"
+        required: true
+        default: "50277460943"
+      tag:
+        description: "Release tag"
+        required: true
+        default: "v0.1.0"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download artifacts from run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          gh run download "${{ inputs.run_id }}" --repo "${GITHUB_REPOSITORY}" -D dist
+          ls -lh dist/*/*
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ inputs.tag }}" dist/*/* --repo "${GITHUB_REPOSITORY}" --clobber \
+            || gh release create "${{ inputs.tag }}" dist/*/* \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "GramRs ${{ inputs.tag }}" \
+              --generate-notes
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+      - name: Publish to PyPI
+        env:
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          shopt -s nullglob
+          uv publish dist/*/*.tar.gz dist/*/*manylinux*.whl dist/*/*musllinux*.whl dist/*/*win*.whl dist/*/*macosx*.whl dist/*/*android*.whl
