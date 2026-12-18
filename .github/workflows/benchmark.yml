@@ -1,0 +1,28 @@
+name: Benchmark (PyPI Release)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "GramRs version on PyPI (leave empty for latest)"
+        required: false
+        default: ""
+
+jobs:
+  benchmark:
+    name: Test & Benchmark (db + http + FastAPI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install PyPI release & benchmark deps
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            pip install --no-cache-dir "gramrs==${{ inputs.version }}" fastapi uvicorn httpx
+          else
+            pip install --no-cache-dir --upgrade gramrs fastapi uvicorn httpx
+          fi
+      - name: Run tests & live benchmarks
+        run: python tests/test_db_and_http.py
