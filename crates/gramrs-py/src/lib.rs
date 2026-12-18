@@ -1,4 +1,5 @@
 pub mod client;
+pub mod db;
 pub mod dispatcher;
 pub mod errors;
 pub mod filters;
@@ -87,6 +88,7 @@ fn gramrs(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Submodules
     errors::register_errors_submodule(py, m)?;
     filters::register_filters_submodule(py, m)?;
+    db::register_db_submodule(py, m)?;
 
     // Core client & decorator
     m.add_class::<client::Client>()?;

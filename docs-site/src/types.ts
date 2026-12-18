@@ -73,6 +73,28 @@ export interface ErrorDoc {
   doc: string;
 }
 
+
+export interface DbMethodDoc {
+  name: string;
+  signature: string;
+  returns: string;
+  doc: string;
+  is_static: boolean;
+}
+
+export interface DbClassDoc {
+  name: string;
+  base: string;
+  doc: string;
+  properties: TypeFieldDoc[];
+  methods: DbMethodDoc[];
+}
+
+export interface DbSectionDoc {
+  classes: DbClassDoc[];
+  functions: FunctionDoc[];
+}
+
 export interface ApiDocsData {
   meta: {
     name: string;
@@ -90,6 +112,7 @@ export interface ApiDocsData {
       functions: number;
       tl_functions: number;
       tl_constructors: number;
+      db: number;
     };
   };
   categories: string[];
@@ -100,6 +123,7 @@ export interface ApiDocsData {
   filters: FilterDoc[];
   enums: EnumDoc[];
   errors: ErrorDoc[];
+  db: DbSectionDoc;
 }
 
 export interface TlParam {

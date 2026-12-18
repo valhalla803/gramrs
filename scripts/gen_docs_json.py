@@ -541,10 +541,11 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
         key=lambda m: (category_order.index(m["category"]) if m["category"] in category_order else 99, m["name"]),
     )
 
+    db_data = parse_db_pyi()
     return {
         "meta": {
             "name": "GramRs",
-            "version": "0.1.0",
+            "version": read_crate_version(),
             "layer": tl_data["layer"],
             "repo": "https://github.com/valhalla803/gramrs",
             "pypi": "https://pypi.org/project/gramrs/",
@@ -558,6 +559,7 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
                 "functions": len(top_functions),
                 "tl_functions": len(tl_data["functions"]),
                 "tl_constructors": len(tl_data["constructors"]),
+                "db": sum(len(c["methods"]) + len(c["properties"]) + 1 for c in db_data["classes"]) + len(db_data["functions"]),
             },
         },
         "categories": category_order,
@@ -568,7 +570,77 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
         "filters": filters_list,
         "enums": enums_list,
         "errors": errors_list,
+        "db": db_data,
     }
+
+
+
+def parse_db_pyi() -> dict:
+    db_pyi = ROOT / "python" / "gramrs" / "db.pyi"
+    if not db_pyi.exists():
+        return {"classes": [], "functions": []}
+    tree = ast.parse(db_pyi.read_text(encoding="utf-8"))
+    classes = []
+    functions = []
+
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef):
+            base = ast.unparse(node.bases[0]) if node.bases else ""
+            doc = clean_doc(ast.get_docstring(node) or "")
+            props = []
+            methods = []
+            for item in node.body:
+                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    is_prop = any(
+                        isinstance(d, ast.Name) and d.id == "property"
+                        for d in item.decorator_list
+                    )
+                    is_static = any(
+                        isinstance(d, ast.Name) and d.id == "staticmethod"
+                        for d in item.decorator_list
+                    )
+                    ret = ast.unparse(item.returns) if item.returns else "Any"
+                    if is_prop:
+                        props.append({"name": item.name, "type": ret})
+                    else:
+                        args_str = ast.unparse(item.args)
+                        prefix = "@staticmethod " if is_static else ""
+                        sig = f"{prefix}def {item.name}({args_str}) -> {ret}"
+                        methods.append({
+                            "name": item.name,
+                            "signature": sig,
+                            "returns": ret,
+                            "doc": clean_doc(ast.get_docstring(item) or ""),
+                            "is_static": is_static,
+                        })
+            classes.append({
+                "name": node.name,
+                "base": base,
+                "doc": doc,
+                "properties": props,
+                "methods": methods,
+            })
+        elif isinstance(node, ast.FunctionDef):
+            args_str = ast.unparse(node.args)
+            ret = ast.unparse(node.returns) if node.returns else "Any"
+            functions.append({
+                "name": node.name,
+                "is_async": False,
+                "signature": f"def {node.name}({args_str}) -> {ret}",
+                "params": [],
+                "returns": ret,
+                "doc": clean_doc(ast.get_docstring(node) or ""),
+            })
+    return {"classes": classes, "functions": functions}
+
+
+def read_crate_version() -> str:
+    cargo = ROOT / "crates" / "gramrs-py" / "Cargo.toml"
+    if cargo.exists():
+        m = re.search(r'^version\s*=\s*"([^"]+)"', cargo.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1)
+    return "0.3.0"
 
 
 def main() -> None:

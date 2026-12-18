@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "GramRs",
-    "version": "0.1.0",
+    "version": "0.3.0",
     "layer": 222,
     "repo": "https://github.com/valhalla803/gramrs",
     "pypi": "https://pypi.org/project/gramrs/",
@@ -14,7 +14,8 @@
       "errors": 34,
       "functions": 8,
       "tl_functions": 754,
-      "tl_constructors": 1541
+      "tl_constructors": 1541,
+      "db": 114
     }
   },
   "categories": [
@@ -8624,9 +8625,9 @@
       "name": "api",
       "category": "Utilities & Misc",
       "is_async": false,
-      "signature": "def api() -> Any",
+      "signature": "def api() -> ApiRoot",
       "params": [],
-      "returns": "Any",
+      "returns": "ApiRoot",
       "doc": "Full Layer 222 high-level Rust API namespace (`await app.api.<namespace>.<method>(**kwargs)`).",
       "example": "result = app.api()",
       "source": "rust"
@@ -11042,7 +11043,7 @@
           "name": "delete",
           "is_async": true,
           "signature": "async def delete(revoke: bool = True) -> Any",
-          "doc": ""
+          "doc": "Deletes a key and returns its previous value (or None if absent)."
         },
         {
           "name": "forward",
@@ -12176,7 +12177,7 @@
           "name": "create",
           "is_async": false,
           "signature": "def create(func: Callable[..., Any], name: str | None = None) -> Filter",
-          "doc": ""
+          "doc": "Creates a new database file or opens an existing one."
         }
       ]
     }
@@ -13087,5 +13088,799 @@
       "base": "BadRequest",
       "doc": "No Telegram user, group, or channel owns the requested username."
     }
-  ]
+  ],
+  "db": {
+    "classes": [
+      {
+        "name": "DatabaseError",
+        "base": "RuntimeError",
+        "doc": "Raised when an underlying `redb` storage or transaction error occurs.",
+        "properties": [],
+        "methods": []
+      },
+      {
+        "name": "Database",
+        "base": "",
+        "doc": "Pure-Rust `redb` ACID embedded key-value database.",
+        "properties": [
+          {
+            "name": "path",
+            "type": "str"
+          },
+          {
+            "name": "is_open",
+            "type": "bool"
+          },
+          {
+            "name": "is_read_only",
+            "type": "bool"
+          }
+        ],
+        "methods": [
+          {
+            "name": "create",
+            "signature": "@staticmethod def create(path: str, *, cache_size: int | None=None) -> Database",
+            "returns": "Database",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "open",
+            "signature": "@staticmethod def open(path: str, *, create: bool=True, cache_size: int | None=None, read_only: bool=False) -> Database",
+            "returns": "Database",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "open_read_only",
+            "signature": "@staticmethod def open_read_only(path: str, *, cache_size: int | None=None) -> Database",
+            "returns": "Database",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "close",
+            "signature": "def close(self) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "compact",
+            "signature": "def compact(self) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "check_integrity",
+            "signature": "def check_integrity(self) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "stats",
+            "signature": "def stats(self) -> dict[str, Any]",
+            "returns": "dict[str, Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "table",
+            "signature": "def table(self, name: str, *, raw: bool=False) -> Table",
+            "returns": "Table",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "multimap",
+            "signature": "def multimap(self, name: str, *, raw: bool=False) -> MultimapTable",
+            "returns": "MultimapTable",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "tables",
+            "signature": "def tables(self) -> list[str]",
+            "returns": "list[str]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "multimap_tables",
+            "signature": "def multimap_tables(self) -> list[str]",
+            "returns": "list[str]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete_table",
+            "signature": "def delete_table(self, name: str) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete_multimap_table",
+            "signature": "def delete_multimap_table(self, name: str) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "read",
+            "signature": "def read(self) -> ReadTransaction",
+            "returns": "ReadTransaction",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "write",
+            "signature": "def write(self, *, durability: Durability='immediate') -> WriteTransaction",
+            "returns": "WriteTransaction",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "savepoint",
+            "signature": "def savepoint(self) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "restore_savepoint",
+            "signature": "def restore_savepoint(self, savepoint_id: int) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete_savepoint",
+            "signature": "def delete_savepoint(self, savepoint_id: int) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "list_savepoints",
+            "signature": "def list_savepoints(self) -> list[int]",
+            "returns": "list[int]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__getitem__",
+            "signature": "def __getitem__(self, name: str) -> Table",
+            "returns": "Table",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__enter__",
+            "signature": "def __enter__(self) -> Database",
+            "returns": "Database",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__exit__",
+            "signature": "def __exit__(self, exc_type: Any=None, exc_val: Any=None, exc_tb: Any=None) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Table",
+        "base": "",
+        "doc": "Ergonomic Rust-backed key-value table handle with B+Tree range queries.",
+        "properties": [
+          {
+            "name": "name",
+            "type": "str"
+          },
+          {
+            "name": "raw",
+            "type": "bool"
+          }
+        ],
+        "methods": [
+          {
+            "name": "get",
+            "signature": "def get(self, key: DbKey, default: Any=None) -> Any",
+            "returns": "Any",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "get_many",
+            "signature": "def get_many(self, keys: Iterable[DbKey]) -> dict[DbKey, Any]",
+            "returns": "dict[DbKey, Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "set",
+            "signature": "def set(self, key: DbKey, value: Any) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "set_many",
+            "signature": "def set_many(self, items: Mapping[DbKey, Any] | Iterable[tuple[DbKey, Any]]) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "update",
+            "signature": "def update(self, items: Mapping[DbKey, Any] | Iterable[tuple[DbKey, Any]]) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete",
+            "signature": "def delete(self, key: DbKey) -> Any",
+            "returns": "Any",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "pop",
+            "signature": "def pop(self, key: DbKey, default: Any=None) -> Any",
+            "returns": "Any",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete_many",
+            "signature": "def delete_many(self, keys: Iterable[DbKey]) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "incr",
+            "signature": "def incr(self, key: DbKey, delta: int=1) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "contains",
+            "signature": "def contains(self, key: DbKey) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "len",
+            "signature": "def len(self) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "is_empty",
+            "signature": "def is_empty(self) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "clear",
+            "signature": "def clear(self) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "keys",
+            "signature": "def keys(self, *, prefix: DbKey | None=None, limit: int | None=None) -> list[DbKey]",
+            "returns": "list[DbKey]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "values",
+            "signature": "def values(self, *, prefix: DbKey | None=None, limit: int | None=None) -> list[Any]",
+            "returns": "list[Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "items",
+            "signature": "def items(self, *, prefix: DbKey | None=None, limit: int | None=None) -> list[tuple[DbKey, Any]]",
+            "returns": "list[tuple[DbKey, Any]]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "range",
+            "signature": "def range(self, start: DbKey | None=None, end: DbKey | None=None, *, inclusive_end: bool=False, reverse: bool=False, limit: int | None=None) -> list[tuple[DbKey, Any]]",
+            "returns": "list[tuple[DbKey, Any]]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "first",
+            "signature": "def first(self) -> tuple[DbKey, Any] | None",
+            "returns": "tuple[DbKey, Any] | None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "last",
+            "signature": "def last(self) -> tuple[DbKey, Any] | None",
+            "returns": "tuple[DbKey, Any] | None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__getitem__",
+            "signature": "def __getitem__(self, key: DbKey) -> Any",
+            "returns": "Any",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__setitem__",
+            "signature": "def __setitem__(self, key: DbKey, value: Any) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__delitem__",
+            "signature": "def __delitem__(self, key: DbKey) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__contains__",
+            "signature": "def __contains__(self, key: DbKey) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__len__",
+            "signature": "def __len__(self) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "MultimapTable",
+        "base": "",
+        "doc": "Rust-backed 1-to-many multimap table.",
+        "properties": [
+          {
+            "name": "name",
+            "type": "str"
+          },
+          {
+            "name": "raw",
+            "type": "bool"
+          }
+        ],
+        "methods": [
+          {
+            "name": "insert",
+            "signature": "def insert(self, key: DbKey, value: Any) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "insert_many",
+            "signature": "def insert_many(self, pairs: Mapping[DbKey, Any] | Iterable[tuple[DbKey, Any]]) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "get",
+            "signature": "def get(self, key: DbKey) -> list[Any]",
+            "returns": "list[Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "remove",
+            "signature": "def remove(self, key: DbKey, value: Any) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "remove_all",
+            "signature": "def remove_all(self, key: DbKey) -> list[Any]",
+            "returns": "list[Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "contains",
+            "signature": "def contains(self, key: DbKey) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "len",
+            "signature": "def len(self) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "is_empty",
+            "signature": "def is_empty(self) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "keys",
+            "signature": "def keys(self, *, limit: int | None=None) -> list[DbKey]",
+            "returns": "list[DbKey]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "items",
+            "signature": "def items(self, *, limit: int | None=None) -> list[tuple[DbKey, list[Any]]]",
+            "returns": "list[tuple[DbKey, list[Any]]]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "clear",
+            "signature": "def clear(self) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__contains__",
+            "signature": "def __contains__(self, key: DbKey) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__len__",
+            "signature": "def __len__(self) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "ReadTransaction",
+        "base": "",
+        "doc": "MVCC snapshot-isolated read transaction.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "get",
+            "signature": "def get(self, table: str, key: DbKey, default: Any=None, *, raw: bool=False) -> Any",
+            "returns": "Any",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "get_many",
+            "signature": "def get_many(self, table: str, keys: Iterable[DbKey], *, raw: bool=False) -> dict[DbKey, Any]",
+            "returns": "dict[DbKey, Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "contains",
+            "signature": "def contains(self, table: str, key: DbKey, *, raw: bool=False) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "len",
+            "signature": "def len(self, table: str) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "keys",
+            "signature": "def keys(self, table: str, *, prefix: DbKey | None=None, limit: int | None=None, raw: bool=False) -> list[DbKey]",
+            "returns": "list[DbKey]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "values",
+            "signature": "def values(self, table: str, *, prefix: DbKey | None=None, limit: int | None=None, raw: bool=False) -> list[Any]",
+            "returns": "list[Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "items",
+            "signature": "def items(self, table: str, *, prefix: DbKey | None=None, limit: int | None=None, raw: bool=False) -> list[tuple[DbKey, Any]]",
+            "returns": "list[tuple[DbKey, Any]]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "range",
+            "signature": "def range(self, table: str, start: DbKey | None=None, end: DbKey | None=None, *, inclusive_end: bool=False, reverse: bool=False, limit: int | None=None, raw: bool=False) -> list[tuple[DbKey, Any]]",
+            "returns": "list[tuple[DbKey, Any]]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "first",
+            "signature": "def first(self, table: str, *, raw: bool=False) -> tuple[DbKey, Any] | None",
+            "returns": "tuple[DbKey, Any] | None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "last",
+            "signature": "def last(self, table: str, *, raw: bool=False) -> tuple[DbKey, Any] | None",
+            "returns": "tuple[DbKey, Any] | None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "mm_get",
+            "signature": "def mm_get(self, table: str, key: DbKey, *, raw: bool=False) -> list[Any]",
+            "returns": "list[Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "tables",
+            "signature": "def tables(self) -> list[str]",
+            "returns": "list[str]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "multimap_tables",
+            "signature": "def multimap_tables(self) -> list[str]",
+            "returns": "list[str]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "close",
+            "signature": "def close(self) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__enter__",
+            "signature": "def __enter__(self) -> ReadTransaction",
+            "returns": "ReadTransaction",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__exit__",
+            "signature": "def __exit__(self, exc_type: Any=None, exc_val: Any=None, exc_tb: Any=None) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "WriteTransaction",
+        "base": "",
+        "doc": "ACID atomic write transaction.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "get",
+            "signature": "def get(self, table: str, key: DbKey, default: Any=None, *, raw: bool=False) -> Any",
+            "returns": "Any",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "set",
+            "signature": "def set(self, table: str, key: DbKey, value: Any, *, raw: bool=False) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "set_many",
+            "signature": "def set_many(self, table: str, items: Mapping[DbKey, Any] | Iterable[tuple[DbKey, Any]], *, raw: bool=False) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete",
+            "signature": "def delete(self, table: str, key: DbKey, *, raw: bool=False) -> Any",
+            "returns": "Any",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "contains",
+            "signature": "def contains(self, table: str, key: DbKey, *, raw: bool=False) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "len",
+            "signature": "def len(self, table: str) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "incr",
+            "signature": "def incr(self, table: str, key: DbKey, delta: int=1) -> int",
+            "returns": "int",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "keys",
+            "signature": "def keys(self, table: str, *, prefix: DbKey | None=None, limit: int | None=None, raw: bool=False) -> list[DbKey]",
+            "returns": "list[DbKey]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "items",
+            "signature": "def items(self, table: str, *, prefix: DbKey | None=None, limit: int | None=None, raw: bool=False) -> list[tuple[DbKey, Any]]",
+            "returns": "list[tuple[DbKey, Any]]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "range",
+            "signature": "def range(self, table: str, start: DbKey | None=None, end: DbKey | None=None, *, inclusive_end: bool=False, reverse: bool=False, limit: int | None=None, raw: bool=False) -> list[tuple[DbKey, Any]]",
+            "returns": "list[tuple[DbKey, Any]]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "mm_insert",
+            "signature": "def mm_insert(self, table: str, key: DbKey, value: Any, *, raw: bool=False) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "mm_get",
+            "signature": "def mm_get(self, table: str, key: DbKey, *, raw: bool=False) -> list[Any]",
+            "returns": "list[Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "mm_remove",
+            "signature": "def mm_remove(self, table: str, key: DbKey, value: Any, *, raw: bool=False) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "mm_remove_all",
+            "signature": "def mm_remove_all(self, table: str, key: DbKey, *, raw: bool=False) -> list[Any]",
+            "returns": "list[Any]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete_table",
+            "signature": "def delete_table(self, table: str) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "delete_multimap_table",
+            "signature": "def delete_multimap_table(self, table: str) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "tables",
+            "signature": "def tables(self) -> list[str]",
+            "returns": "list[str]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "multimap_tables",
+            "signature": "def multimap_tables(self) -> list[str]",
+            "returns": "list[str]",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "set_durability",
+            "signature": "def set_durability(self, durability: Durability) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "commit",
+            "signature": "def commit(self) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "abort",
+            "signature": "def abort(self) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__enter__",
+            "signature": "def __enter__(self) -> WriteTransaction",
+            "returns": "WriteTransaction",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__exit__",
+            "signature": "def __exit__(self, exc_type: Any=None, exc_val: Any=None, exc_tb: Any=None) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "open",
+        "is_async": false,
+        "signature": "def open(path: str, *, create: bool=True, cache_size: int | None=None, read_only: bool=False) -> Database",
+        "params": [],
+        "returns": "Database",
+        "doc": ""
+      },
+      {
+        "name": "create",
+        "is_async": false,
+        "signature": "def create(path: str, *, cache_size: int | None=None) -> Database",
+        "params": [],
+        "returns": "Database",
+        "doc": ""
+      },
+      {
+        "name": "open_read_only",
+        "is_async": false,
+        "signature": "def open_read_only(path: str, *, cache_size: int | None=None) -> Database",
+        "params": [],
+        "returns": "Database",
+        "doc": ""
+      }
+    ]
+  }
 }

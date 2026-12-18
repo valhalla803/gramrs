@@ -55,6 +55,7 @@ type ViewState =
   | { kind: 'enums' }
   | { kind: 'errors' }
   | { kind: 'functions' }
+  | { kind: 'db' }
   | { kind: 'tl-functions'; ns: string }
   | { kind: 'tl-constructors'; ns: string; filterType?: string }
   | { kind: 'tl-detail'; section: 'fn' | 'type'; name: string }
@@ -78,6 +79,7 @@ function parseHash(): ViewState {
   if (section === 'enums') return { kind: 'enums' };
   if (section === 'errors') return { kind: 'errors' };
   if (section === 'functions') return { kind: 'functions' };
+  if (section === 'db') return { kind: 'db' };
   if (section === 'tl-functions') return { kind: 'tl-functions', ns: param || 'All' };
   if (section === 'tl-constructors') return { kind: 'tl-constructors', ns: param || 'All' };
   if (section === 'tl-boxed' && param) {
@@ -352,6 +354,42 @@ export default function App() {
         searchBlob: `${f.name} ${f.doc}`.toLowerCase(),
         target: { kind: 'functions' },
       });
+    }
+
+
+    for (const fn of docs.db?.functions ?? []) {
+      list.push({
+        scope: 'method',
+        badge: 'DB Function',
+        badgeClass: 'sync',
+        title: `gramrs.db.${fn.name}`,
+        subtitle: fn.doc || fn.signature,
+        searchBlob: `db redb ${fn.name} ${fn.signature} ${fn.doc}`.toLowerCase(),
+        target: { kind: 'db' },
+      });
+    }
+
+    for (const cls of docs.db?.classes ?? []) {
+      list.push({
+        scope: 'type',
+        badge: 'DB Class',
+        badgeClass: 'tl-type',
+        title: `db.${cls.name}`,
+        subtitle: cls.doc || `${cls.methods.length} methods`,
+        searchBlob: `db redb ${cls.name} ${cls.doc}`.toLowerCase(),
+        target: { kind: 'db' },
+      });
+      for (const m of cls.methods) {
+        list.push({
+          scope: 'method',
+          badge: `db.${cls.name}`,
+          badgeClass: 'sync',
+          title: `${cls.name}.${m.name}`,
+          subtitle: m.doc || m.signature,
+          searchBlob: `db redb ${cls.name} ${m.name} ${m.signature} ${m.doc}`.toLowerCase(),
+          target: { kind: 'db' },
+        });
+      }
     }
 
     for (const h of docs.handlers) {
@@ -755,6 +793,14 @@ export default function App() {
                   >
                     <span>Errors</span>
                     <span className="nav-count">{docs.meta.counts.errors}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`nav-item${view.kind === 'db' ? ' active' : ''}`}
+                    onClick={() => navigate({ kind: 'db' })}
+                  >
+                    <span>Database (redb)</span>
+                    <span className="nav-count">{docs.db?.classes.length ?? 0}</span>
                   </button>
                   <button
                     type="button"

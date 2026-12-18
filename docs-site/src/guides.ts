@@ -306,4 +306,60 @@ except RPCError as e:
       },
     ],
   },
+  {
+    id: 'database',
+    title: 'Embedded Database (redb)',
+    summary: 'Pure-Rust ACID key-value & multimap storage built directly into GramRs via `from gramrs import db`.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'GramRs ships with a complete pure-Rust wrapper around redb: copy-on-write B+Trees, MVCC concurrent readers, crash-safe ACID transactions, native Rust binary serialization for Python objects, and persistent savepoints — with zero external server or C dependencies.',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'Quick Start: Tables, Prefix Scans & Atomic Counters',
+        code: `from gramrs import db
+
+with db.open("bot_data.redb") as store:
+    users = store["users"]
+    users[1001] = {"name": "Alice", "role": "admin", "score": 99.5}
+    users.set_many({"cfg:lang": "en", "cfg:theme": "dark"})
+
+    print(users[1001])                     # {'name': 'Alice', ...}
+    print(users.items(prefix="cfg:"))      # [('cfg:lang', 'en'), ('cfg:theme', 'dark')]
+    print(users.incr("visits", delta=1))   # atomic counter`,
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'ACID Transactions, Multimap & Savepoints',
+        code: `from gramrs import db
+
+with db.open("bot_data.redb") as store:
+    # Multi-table atomic write transaction (auto-commits or rolls back on error)
+    with store.write() as tx:
+        tx.set("balances", 1001, 500)
+        tx.set("balances", 1002, 250)
+        tx.incr("stats", "transfers")
+
+    # 1-to-many multimap table (e.g. tags, chat roles, secondary indexes)
+    tags = store.multimap("tags")
+    tags.insert("post:1", "rust")
+    tags.insert("post:1", "telegram")
+    print(tags.get("post:1"))  # ['rust', 'telegram']
+
+    # Persistent snapshot & rollback
+    sp = store.savepoint()
+    store["balances"][1001] = 0
+    store.restore_savepoint(sp)`,
+      },
+      {
+        type: 'callout',
+        tone: 'tip',
+        title: 'Maximum Throughput Mode',
+        text: 'For bulk ingestion or raw binary caches, pass cache_size=256*1024*1024, raw=True, and store.write(durability="none") to reach >1.5M ops/sec scans and >250K ops/sec writes directly from Python.',
+      },
+    ],
+  },
 ];

@@ -43,7 +43,7 @@ def _preload_libpython_on_android() -> None:
 
 _preload_libpython_on_android()
 
-from . import enums, errors, filters, handlers, types
+from . import db, enums, errors, filters, handlers, types
 from .gramrs import (
     BotCommand,
     Button,
@@ -518,6 +518,7 @@ __all__ = [
     "User",
     "aes_ige_decrypt",
     "aes_ige_encrypt",
+    "db",
     "enums",
     "errors",
     "filters",
