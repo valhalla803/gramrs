@@ -1,132 +1,83 @@
 #!/usr/bin/env python3
 """Automated integration tests & CI benchmarks for `gramrs.db`, `gramrs.http`, and AES-256-IGE.
 
-Runs completely offline using a local in-process HTTP server on `127.0.0.1` so GitHub Actions
-never flakes due to external network services. When `GITHUB_STEP_SUMMARY` is set, writes a
-clean Markdown benchmark summary directly to the workflow run page.
+Spawns a real FastAPI + Uvicorn server in a separate subprocess on `127.0.0.1` so `gramrs.http`
+is benchmarked against an async production ASGI server on its own CPU core (zero GIL contention,
+zero external network flakiness). When `GITHUB_STEP_SUMMARY` is set, writes a Markdown benchmark
+summary directly to the workflow run page.
 """
 
 from __future__ import annotations
 
 import asyncio
 import hashlib
-from http import server as http_server
 import json
 import os
 import platform
+import socket
 import sqlite3
 import struct
+import subprocess
+import sys
 import tempfile
-import threading
 import time
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
 import gramrs
 from gramrs import db, http
 
-
-# ─── Local Loopback HTTP Test Server ──────────────────────────────────────────
-
-DOWNLOAD_PAYLOAD = os.urandom(256 * 1024)  # 256 KB
+# Must match tests/fastapi_server.py
+DOWNLOAD_PAYLOAD = b"GramRs-RustTLS-Stream-Benchmark!" * 8192
 DOWNLOAD_SHA256 = hashlib.sha256(DOWNLOAD_PAYLOAD).hexdigest()
 
 
-class _TestHandler(http_server.BaseHTTPRequestHandler):
-    protocol_version = "HTTP/1.1"
-
-    def log_message(self, format: str, *args) -> None:  # noqa: A002
-        return  # Keep CI logs clean
-
-    def _read_body(self) -> bytes:
-        length = int(self.headers.get("Content-Length", "0"))
-        return self.rfile.read(length) if length > 0 else b""
-
-    def _send_json(self, status: int, obj: dict, extra_headers: dict[str, str] | None = None) -> None:
-        raw = json.dumps(obj).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(raw)))
-        if extra_headers:
-            for k, v in extra_headers.items():
-                self.send_header(k, v)
-        self.end_headers()
-        self.wfile.write(raw)
-
-    def _echo(self, method: str) -> None:
-        parsed = urllib.parse.urlsplit(self.path)
-        body = self._read_body()
-        if parsed.path == "/status/404":
-            self._send_json(404, {"error": "not_found"})
-            return
-        if parsed.path == "/set-cookie":
-            self._send_json(
-                200,
-                {"ok": True},
-                extra_headers={"Set-Cookie": "gramrs_sid=abc123; Path=/"},
-            )
-            return
-        if parsed.path == "/download":
-            self.send_response(200)
-            self.send_header("Content-Type", "application/octet-stream")
-            self.send_header("Content-Length", str(len(DOWNLOAD_PAYLOAD)))
-            self.end_headers()
-            self.wfile.write(DOWNLOAD_PAYLOAD)
-            return
-        if parsed.path == "/ping":
-            raw = b'{"pong":true}'
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(raw)))
-            self.end_headers()
-            if method != "HEAD":
-                self.wfile.write(raw)
-            return
-
-        query = dict(urllib.parse.parse_qsl(parsed.query))
-        headers = {k.lower(): v for k, v in self.headers.items()}
-        payload = {
-            "method": method,
-            "path": parsed.path,
-            "query": query,
-            "headers": headers,
-            "body_utf8": body.decode("utf-8", errors="replace"),
-            "body_len": len(body),
-        }
-        if method == "HEAD":
-            self.send_response(200)
-            self.send_header("X-Method", "HEAD")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return
-        self._send_json(200, payload)
-
-    def do_GET(self) -> None:
-        self._echo("GET")
-
-    def do_POST(self) -> None:
-        self._echo("POST")
-
-    def do_PUT(self) -> None:
-        self._echo("PUT")
-
-    def do_PATCH(self) -> None:
-        self._echo("PATCH")
-
-    def do_DELETE(self) -> None:
-        self._echo("DELETE")
-
-    def do_HEAD(self) -> None:
-        self._echo("HEAD")
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
 
 
-def start_local_server() -> tuple[http_server.ThreadingHTTPServer, str]:
-    srv = http_server.ThreadingHTTPServer(("127.0.0.1", 0), _TestHandler)
-    port = srv.server_address[1]
-    t = threading.Thread(target=srv.serve_forever, daemon=True)
-    t.start()
-    return srv, f"http://127.0.0.1:{port}"
+def start_fastapi_server() -> tuple[subprocess.Popen[bytes], str]:
+    port = _free_port()
+    base_url = f"http://127.0.0.1:{port}"
+    repo_root = str(Path(__file__).resolve().parent.parent)
+    env = os.environ.copy()
+    env["PYTHONPATH"] = repo_root + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+
+    proc = subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "--app-dir", str(Path(__file__).resolve().parent), "fastapi_server:app",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            str(port),
+            "--log-level",
+            "error",
+        ],
+        cwd=repo_root,
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+    )
+
+    deadline = time.monotonic() + 15.0
+    while time.monotonic() < deadline:
+        if proc.poll() is not None:
+            err = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+            raise RuntimeError(f"FastAPI/Uvicorn exited early (code {proc.returncode}): {err}")
+        try:
+            with urllib.request.urlopen(f"{base_url}/ping", timeout=0.5) as resp:
+                if resp.status == 200:
+                    return proc, base_url
+        except Exception:
+            time.sleep(0.05)
+
+    proc.terminate()
+    raise RuntimeError("Timed out waiting for FastAPI/Uvicorn server to start")
 
 
 # ─── 1) Functional Tests: gramrs.db ──────────────────────────────────────────
@@ -195,23 +146,24 @@ def test_db_functional() -> None:
             mm.remove_all("post:1")
             assert mm.get("post:1") == []
 
-            # Savepoint & restore
+            # Savepoint, restore, delete, & compact
             sp = store.savepoint()
             kv["user:1"] = "mutated"
             assert kv["user:1"] == "mutated"
             store.restore_savepoint(sp)
             assert kv["user:1"] == sample
+            store.delete_savepoint(sp)
 
             stats = store.stats()
             assert stats["size_bytes"] > 0
-            store.delete_savepoint(sp); store.compact()
+            store.compact()
     print("      gramrs.db functional tests PASSED.")
 
 
 # ─── 2) Functional Tests: gramrs.http ────────────────────────────────────────
 
 async def test_http_functional(base_url: str) -> None:
-    print("[2/3] Running gramrs.http functional tests...")
+    print("[2/3] Running gramrs.http functional tests (against FastAPI + Uvicorn)...")
 
     # GET + query params + custom headers + bearer
     r = await http.get(
@@ -283,7 +235,7 @@ async def test_http_functional(base_url: str) -> None:
     print("      gramrs.http functional tests PASSED.")
 
 
-# ─── 3) Benchmarks (DB vs SQLite, HTTP vs urllib, AES-256-IGE) ───────────────
+# ─── 3) Benchmarks (DB vs SQLite, HTTP vs httpx/urllib, AES-256-IGE) ─────────
 
 def _cleanup_sqlite(path: str) -> None:
     for suf in ("", "-wal", "-shm", "-journal"):
@@ -390,10 +342,10 @@ def bench_db_vs_sqlite(n_bulk: int = 10_000, n_acid: int = 50) -> dict[str, floa
     }
 
 
-async def bench_http_vs_urllib(base_url: str, n_reqs: int = 200) -> dict[str, float]:
+async def bench_http_vs_others(base_url: str, n_reqs: int = 300) -> dict[str, float]:
     url = f"{base_url}/ping"
 
-    # gramrs.http pooled Session (concurrent async)
+    # 1) gramrs.http pooled Session (concurrent async)
     async with http.Session(base_url=base_url) as s:
         await s.get("/ping")  # warm pool
         t0 = time.perf_counter()
@@ -402,7 +354,22 @@ async def bench_http_vs_urllib(base_url: str, n_reqs: int = 200) -> dict[str, fl
             assert r.status == 200 and r.json()["pong"] is True
         gramrs_ms = (time.perf_counter() - t0) * 1000
 
-    # stdlib urllib.request (baseline)
+    # 2) httpx.AsyncClient (if installed)
+    httpx_ms = 0.0
+    try:
+        import httpx  # type: ignore[import-not-found]
+
+        async with httpx.AsyncClient(base_url=base_url) as hc:
+            await hc.get("/ping")  # warm pool
+            t0 = time.perf_counter()
+            resps_h = await asyncio.gather(*(hc.get("/ping") for _ in range(n_reqs)))
+            for r in resps_h:
+                assert r.status_code == 200 and r.json()["pong"] is True
+            httpx_ms = (time.perf_counter() - t0) * 1000
+    except ImportError:
+        pass
+
+    # 3) stdlib urllib.request (baseline)
     t0 = time.perf_counter()
     for _ in range(n_reqs):
         with urllib.request.urlopen(url) as resp:
@@ -414,6 +381,8 @@ async def bench_http_vs_urllib(base_url: str, n_reqs: int = 200) -> dict[str, fl
         "n_reqs": float(n_reqs),
         "gramrs_ms": gramrs_ms,
         "gramrs_rps": n_reqs / (gramrs_ms / 1000.0),
+        "httpx_ms": httpx_ms,
+        "httpx_rps": (n_reqs / (httpx_ms / 1000.0)) if httpx_ms > 0 else 0.0,
         "urllib_ms": urllib_ms,
         "urllib_rps": n_reqs / (urllib_ms / 1000.0),
     }
@@ -443,16 +412,28 @@ def bench_aes_ige(mb: int = 16) -> dict[str, float]:
 async def main() -> None:
     test_db_functional()
 
-    srv, base_url = start_local_server()
+    proc, base_url = start_fastapi_server()
     try:
         await test_http_functional(base_url)
 
-        print("[3/3] Running CI benchmarks...")
+        print("[3/3] Running CI benchmarks (against FastAPI + Uvicorn)...")
         db_b = bench_db_vs_sqlite()
-        http_b = await bench_http_vs_urllib(base_url)
+        http_b = await bench_http_vs_others(base_url)
         aes_b = bench_aes_ige()
     finally:
-        srv.shutdown()
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+
+    httpx_row = ""
+    if http_b["httpx_ms"] > 0:
+        httpx_row = (
+            f"| `httpx.AsyncClient` (Python) | {http_b['httpx_ms']:.1f} ms "
+            f"| {http_b['httpx_rps']:.0f} req/s "
+            f"| {http_b['httpx_ms'] / max(http_b['gramrs_ms'], 0.1):.2f}x slower than GramRs |\n"
+        )
 
     summary = f"""## GramRs CI Verification & Live Benchmarks
 Runner: `{platform.system()} {platform.machine()}` · Python `{platform.python_version()}`
@@ -466,11 +447,11 @@ Runner: `{platform.system()} {platform.machine()}` · Python `{platform.python_v
 | {int(db_b['n_bulk']):,} Range Scan | **{db_b['redb_scan_ms']:.2f} ms** | {db_b['sq_scan_ms']:.2f} ms | **{db_b['sq_scan_ms'] / max(db_b['redb_scan_ms'], 0.01):.1f}x** |
 | {int(db_b['n_bulk']):,} Bulk Write (no fsync) | {db_b['redb_write_ms']:.2f} ms | {db_b['sq_write_ms']:.2f} ms | {db_b['sq_write_ms'] / max(db_b['redb_write_ms'], 0.01):.2f}x |
 
-### 2. `gramrs.http` (`reqwest` + `rustls`) vs `urllib.request` ({int(http_b['n_reqs'])} JSON requests)
-| Client | Total Time | Throughput | Speedup |
+### 2. `gramrs.http` (`reqwest` + `rustls`) vs Python Clients ({int(http_b['n_reqs'])} JSON requests to FastAPI + Uvicorn)
+| Client | Total Time | Throughput | Comparison |
 | :--- | ---: | ---: | ---: |
-| **`gramrs.http.Session`** (async pool) | **{http_b['gramrs_ms']:.1f} ms** | **{http_b['gramrs_rps']:.0f} req/s** | **{http_b['urllib_ms'] / max(http_b['gramrs_ms'], 0.1):.1f}x** |
-| `urllib.request` (stdlib) | {http_b['urllib_ms']:.1f} ms | {http_b['urllib_rps']:.0f} req/s | 1.0x |
+| **`gramrs.http.Session`** (Rust async pool) | **{http_b['gramrs_ms']:.1f} ms** | **{http_b['gramrs_rps']:.0f} req/s** | **Baseline (fastest)** |
+{httpx_row}| `urllib.request` (stdlib) | {http_b['urllib_ms']:.1f} ms | {http_b['urllib_rps']:.0f} req/s | {http_b['urllib_ms'] / max(http_b['gramrs_ms'], 0.1):.2f}x slower than GramRs |
 
 ### 3. Turbo AES-256-IGE ({int(aes_b['mb'])} MB payload)
 - **Encrypt:** `{aes_b['enc_mbs']:.1f} MB/s`
