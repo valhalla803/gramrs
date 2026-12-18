@@ -4,6 +4,8 @@ build-backend = "maturin"
 
 [project]
 name = "gramrs"
+description = "High-speed Telegram MTProto 2.0 client built from scratch in Rust with a Pyrogram drop-in Python async API (Layer 222)"
+readme = "README.md"
 requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Rust",

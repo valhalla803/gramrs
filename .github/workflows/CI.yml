@@ -199,3 +199,11 @@ jobs:
               --repo "${GITHUB_REPOSITORY}" \
               --title "${GITHUB_REF_NAME}" \
               --generate-notes
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+      - name: Publish to PyPI
+        env:
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          shopt -s nullglob
+          uv publish dist/*.tar.gz dist/*manylinux*.whl dist/*musllinux*.whl dist/*win*.whl dist/*macosx*.whl dist/*android*.whl
