@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="GramRs" width="112" height="112" />
+<img src="https://raw.githubusercontent.com/valhalla803/gramrs/main/assets/logo.png" alt="GramRs" width="112" height="112" />
 
 # GramRs
 
