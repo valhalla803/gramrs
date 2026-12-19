@@ -192,16 +192,16 @@ pub fn message_from_tl(msg: &types::Message, peers: &HashMap<i64, PeerEntry>) ->
         h.from_id.as_ref().map(peer_raw_user_id)
     });
 
-    let (has_rich_message, text) = match &msg.rich_message {
+    let (has_rich_message, rich_message, text) = match &msg.rich_message {
         Some(enums::RichMessage::RichMessage(rm)) => {
             let txt = if msg.message.is_empty() {
                 flatten_rich_message_text(rm)
             } else {
                 msg.message.clone()
             };
-            (true, txt)
+            (true, Some(parse_rich_message_data(rm)), txt)
         }
-        None => (false, msg.message.clone()),
+        None => (false, None, msg.message.clone()),
     };
 
     IncomingMessage {
@@ -222,6 +222,7 @@ pub fn message_from_tl(msg: &types::Message, peers: &HashMap<i64, PeerEntry>) ->
         views: msg.views,
         has_spoiler,
         has_rich_message,
+        rich_message,
         is_service: false,
         service_action: None,
         poll,
@@ -263,6 +264,7 @@ pub fn service_message_from_tl(
         views: None,
         has_spoiler: false,
         has_rich_message: false,
+                    rich_message: None,
         is_service: true,
         service_action: Some(format!("{:?}", msg.action)),
         poll: None,
@@ -607,6 +609,17 @@ pub fn extract_single_update(
                 },
             }));
         }
+        enums::Update::UpdateUserTyping(ut) => {
+            if let enums::SendMessageAction::SendMessageStopDraftAction(stop) = &ut.action {
+                res.events.push(IncomingEvent::StoppedMessageGeneration(
+                    crate::types::StoppedMessageGenerationUpdate {
+                        user_id: ut.user_id,
+                        draft_id: stop.random_id,
+                        top_msg_id: ut.top_msg_id,
+                    },
+                ));
+            }
+        }
         enums::Update::UpdateChannelTooLong(c) => {
             if let Some(pts) = c.pts {
                 state.advance_channel_pts(c.channel_id, pts);
@@ -659,6 +672,7 @@ pub fn extract_incoming_events(
                     views: None,
                     has_spoiler: false,
                     has_rich_message: false,
+                    rich_message: None,
                     is_service: false,
                     service_action: None,
                     poll: None,
@@ -700,6 +714,7 @@ pub fn extract_incoming_events(
                     views: None,
                     has_spoiler: false,
                     has_rich_message: false,
+                    rich_message: None,
                     is_service: false,
                     service_action: None,
                     poll: None,
@@ -841,4 +856,160 @@ fn flatten_rich_message_text(rm: &types::RichMessage) -> String {
     let mut lines = Vec::new();
     flatten_page_blocks(&rm.blocks, &mut lines);
     lines.join("\n")
+}
+
+
+fn rich_text_to_string(rt: &enums::RichText) -> String {
+    let mut s = String::new();
+    flatten_rich_text(rt, &mut s);
+    s
+}
+
+fn parse_page_block_data(block: &enums::PageBlock) -> crate::types::RichBlockData {
+    use crate::types::{RichBlockData, RichListItemData};
+    let mut d = RichBlockData::default();
+    match block {
+        enums::PageBlock::PageBlockHeading1(b) => { d.kind = "heading1".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockHeading2(b) => { d.kind = "heading2".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockHeading3(b) => { d.kind = "heading3".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockHeading4(b) => { d.kind = "heading4".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockHeading5(b) => { d.kind = "heading5".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockHeading6(b) => { d.kind = "heading6".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockTitle(b) => { d.kind = "title".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockSubtitle(b) => { d.kind = "subtitle".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockHeader(b) => { d.kind = "header".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockSubheader(b) => { d.kind = "subheader".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockKicker(b) => { d.kind = "kicker".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockParagraph(b) => { d.kind = "paragraph".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockPreformatted(b) => {
+            d.kind = "code".into();
+            d.text = Some(rich_text_to_string(&b.text));
+            if !b.language.is_empty() {
+                d.language = Some(b.language.clone());
+            }
+        }
+        enums::PageBlock::PageBlockMath(b) => { d.kind = "math".into(); d.text = Some(b.source.clone()); }
+        enums::PageBlock::PageBlockThinking(b) => { d.kind = "thinking".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockFooter(b) => { d.kind = "footer".into(); d.text = Some(rich_text_to_string(&b.text)); }
+        enums::PageBlock::PageBlockDivider => { d.kind = "divider".into(); }
+        enums::PageBlock::PageBlockBlockquote(b) => {
+            d.kind = "blockquote".into();
+            d.collapsed = b.collapsed;
+            d.text = Some(rich_text_to_string(&b.text));
+            let cap = rich_text_to_string(&b.caption);
+            if !cap.is_empty() { d.title = Some(cap); }
+        }
+        enums::PageBlock::PageBlockBlockquoteBlocks(b) => {
+            d.kind = "blockquote".into();
+            d.collapsed = b.collapsed;
+            d.blocks = b.blocks.iter().map(parse_page_block_data).collect();
+            let cap = rich_text_to_string(&b.caption);
+            if !cap.is_empty() { d.title = Some(cap); }
+        }
+        enums::PageBlock::PageBlockPullquote(b) => {
+            d.kind = "pullquote".into();
+            d.text = Some(rich_text_to_string(&b.text));
+            let cap = rich_text_to_string(&b.caption);
+            if !cap.is_empty() { d.title = Some(cap); }
+        }
+        enums::PageBlock::PageBlockDetails(b) => {
+            d.kind = "details".into();
+            d.open = b.open;
+            d.title = Some(rich_text_to_string(&b.title));
+            d.blocks = b.blocks.iter().map(parse_page_block_data).collect();
+        }
+        enums::PageBlock::PageBlockList(b) => {
+            d.kind = "list".into();
+            for item in &b.items {
+                match item {
+                    enums::PageListItem::PageListItemText(it) => {
+                        d.items.push(RichListItemData {
+                            text: rich_text_to_string(&it.text),
+                            checkbox: it.checkbox,
+                            checked: it.checked,
+                        });
+                    }
+                    enums::PageListItem::PageListItemBlocks(it) => {
+                        let mut lines = Vec::new();
+                        flatten_page_blocks(&it.blocks, &mut lines);
+                        d.items.push(RichListItemData {
+                            text: lines.join("\n"),
+                            checkbox: it.checkbox,
+                            checked: it.checked,
+                        });
+                    }
+                }
+            }
+        }
+        enums::PageBlock::PageBlockOrderedList(b) => {
+            d.kind = "ordered_list".into();
+            for item in &b.items {
+                match item {
+                    enums::PageListOrderedItem::PageListOrderedItemText(it) => {
+                        d.items.push(RichListItemData {
+                            text: rich_text_to_string(&it.text),
+                            checkbox: it.checkbox,
+                            checked: it.checked,
+                        });
+                    }
+                    enums::PageListOrderedItem::PageListOrderedItemBlocks(it) => {
+                        let mut lines = Vec::new();
+                        flatten_page_blocks(&it.blocks, &mut lines);
+                        d.items.push(RichListItemData {
+                            text: lines.join("\n"),
+                            checkbox: it.checkbox,
+                            checked: it.checked,
+                        });
+                    }
+                }
+            }
+        }
+        enums::PageBlock::PageBlockTable(b) => {
+            d.kind = "table".into();
+            d.bordered = b.bordered;
+            d.striped = b.striped;
+            d.compact = b.compact;
+            let title = rich_text_to_string(&b.title);
+            if !title.is_empty() { d.title = Some(title); }
+            for row in &b.rows {
+                let enums::PageTableRow::PageTableRow(r) = row;
+                let mut cells = Vec::with_capacity(r.cells.len());
+                for cell in &r.cells {
+                    let enums::PageTableCell::PageTableCell(c) = cell;
+                    cells.push(c.text.as_ref().map(rich_text_to_string).unwrap_or_default());
+                }
+                d.rows.push(cells);
+            }
+        }
+        enums::PageBlock::PageBlockPhoto(b) => { d.kind = "photo".into(); d.photo_id = Some(b.photo_id); }
+        enums::PageBlock::PageBlockVideo(b) => { d.kind = "video".into(); d.video_id = Some(b.video_id); }
+        enums::PageBlock::PageBlockAudio(b) => { d.kind = "audio".into(); d.audio_id = Some(b.audio_id); }
+        enums::PageBlock::PageBlockDocument(b) => { d.kind = "document".into(); d.document_id = Some(b.document_id); }
+        enums::PageBlock::PageBlockCollage(b) => {
+            d.kind = "collage".into();
+            d.blocks = b.items.iter().map(parse_page_block_data).collect();
+        }
+        enums::PageBlock::PageBlockSlideshow(b) => {
+            d.kind = "slideshow".into();
+            d.blocks = b.items.iter().map(parse_page_block_data).collect();
+        }
+        enums::PageBlock::PageBlockMap(b) => {
+            d.kind = "map".into();
+            d.zoom = Some(b.zoom);
+            if let enums::GeoPoint::GeoPoint(g) = &b.geo {
+                d.lat = Some(g.lat);
+                d.long = Some(g.long);
+            }
+        }
+        _ => { d.kind = "unsupported".into(); }
+    }
+    d
+}
+
+fn parse_rich_message_data(r: &types::RichMessage) -> crate::types::RichMessageData {
+    crate::types::RichMessageData {
+        rtl: r.rtl,
+        part: r.part,
+        blocks: r.blocks.iter().map(parse_page_block_data).collect(),
+    }
 }

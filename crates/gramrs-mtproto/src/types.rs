@@ -658,6 +658,84 @@ pub struct BotCommandInfo {
     pub description: String,
 }
 
+/// Structured list item for programmatic Rich Messages (`blocks=[...]`).
+#[derive(Clone, Debug, Default)]
+pub struct RichListItemSpec {
+    pub text: String,
+    pub checkbox: bool,
+    pub checked: bool,
+}
+
+/// Programmatic block specification for `InputRichMessage` (`blocks=[...]`).
+#[derive(Clone, Debug, Default)]
+pub struct RichBlockSpec {
+    pub kind: String,
+    pub text: Option<String>,
+    pub language: Option<String>,
+    pub title: Option<String>,
+    pub collapsed: bool,
+    pub open: bool,
+    pub bordered: bool,
+    pub striped: bool,
+    pub compact: bool,
+    pub rows: Vec<Vec<String>>,
+    pub items: Vec<RichListItemSpec>,
+    pub blocks: Vec<RichBlockSpec>,
+    pub lat: Option<f64>,
+    pub long: Option<f64>,
+    pub zoom: Option<i32>,
+    pub w: Option<i32>,
+    pub h: Option<i32>,
+}
+
+/// Structured list item parsed from an incoming `RichMessage`.
+#[derive(Clone, Debug, Default)]
+pub struct RichListItemData {
+    pub text: String,
+    pub checkbox: bool,
+    pub checked: bool,
+}
+
+/// Structured block parsed from an incoming `RichMessage`.
+#[derive(Clone, Debug, Default)]
+pub struct RichBlockData {
+    pub kind: String,
+    pub text: Option<String>,
+    pub language: Option<String>,
+    pub title: Option<String>,
+    pub collapsed: bool,
+    pub open: bool,
+    pub bordered: bool,
+    pub striped: bool,
+    pub compact: bool,
+    pub rows: Vec<Vec<String>>,
+    pub items: Vec<RichListItemData>,
+    pub blocks: Vec<RichBlockData>,
+    pub photo_id: Option<i64>,
+    pub video_id: Option<i64>,
+    pub audio_id: Option<i64>,
+    pub document_id: Option<i64>,
+    pub lat: Option<f64>,
+    pub long: Option<f64>,
+    pub zoom: Option<i32>,
+}
+
+/// Structured incoming Telegram `RichMessage`.
+#[derive(Clone, Debug, Default)]
+pub struct RichMessageData {
+    pub rtl: bool,
+    pub part: bool,
+    pub blocks: Vec<RichBlockData>,
+}
+
+/// Emitted when a user clicks Stop on a `send_rich_message_draft(can_stop=True)` stream.
+#[derive(Clone, Debug)]
+pub struct StoppedMessageGenerationUpdate {
+    pub user_id: i64,
+    pub draft_id: i64,
+    pub top_msg_id: Option<i32>,
+}
+
 /// Inline query article result specification.
 #[derive(Clone, Debug)]
 pub struct InlineResultArticleSpec {
@@ -669,6 +747,7 @@ pub struct InlineResultArticleSpec {
     pub url: Option<String>,
     pub thumb_url: Option<String>,
     pub reply_markup: Option<ReplyMarkupInput>,
+    pub rich_message: Option<crate::messages::RichMessageInput>,
 }
 
 /// Single item in a media album (`send_media_group`).
@@ -944,6 +1023,7 @@ pub struct IncomingMessage {
     pub views: Option<i32>,
     pub has_spoiler: bool,
     pub has_rich_message: bool,
+    pub rich_message: Option<RichMessageData>,
     pub is_service: bool,
     pub service_action: Option<String>,
     pub poll: Option<PollInfo>,
@@ -1035,6 +1115,7 @@ pub enum IncomingEvent {
     CallbackQuery(IncomingCallbackQuery),
     InlineQuery(IncomingInlineQuery),
     ChosenInlineResult(IncomingChosenInlineResult),
+    StoppedMessageGeneration(StoppedMessageGenerationUpdate),
     ChatMemberUpdated(IncomingChatMemberUpdated),
     ChatJoinRequest(IncomingChatJoinRequest),
     MessageReaction(IncomingMessageReaction),

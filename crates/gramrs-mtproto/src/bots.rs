@@ -61,9 +61,6 @@ impl TelegramClient {
     ) -> GramResult<bool> {
         let mut tl_results = Vec::with_capacity(results.len());
         for r in results {
-            let mode = self.effective_parse_mode(r.parse_mode.as_deref());
-            let (plain, entities) =
-                parse_text(&r.message_text, mode.as_deref()).map_err(GramError::InvalidArgument)?;
             let thumb = r.thumb_url.map(|u| {
                 enums::InputWebDocument::InputWebDocument(Box::new(types::InputWebDocument {
                     url: u,
@@ -72,6 +69,30 @@ impl TelegramClient {
                     attributes: Vec::new(),
                 }))
             });
+            let send_message = if let Some(rich) = r.rich_message {
+                let tl_rich = self
+                    .resolve_rich_message_tl(&enums::InputPeer::InputPeerSelf, &rich)
+                    .await?;
+                enums::InputBotInlineMessage::InputBotInlineMessageRichMessage(Box::new(
+                    types::InputBotInlineMessageRichMessage {
+                        reply_markup: r.reply_markup.map(|m| m.into_tl()),
+                        rich_message: tl_rich,
+                    },
+                ))
+            } else {
+                let mode = self.effective_parse_mode(r.parse_mode.as_deref());
+                let (plain, entities) = parse_text(&r.message_text, mode.as_deref())
+                    .map_err(GramError::InvalidArgument)?;
+                enums::InputBotInlineMessage::InputBotInlineMessageText(Box::new(
+                    types::InputBotInlineMessageText {
+                        no_webpage: false,
+                        invert_media: false,
+                        message: plain,
+                        entities,
+                        reply_markup: r.reply_markup.map(|m| m.into_tl()),
+                    },
+                ))
+            };
             tl_results.push(enums::InputBotInlineResult::InputBotInlineResult(Box::new(
                 types::InputBotInlineResult {
                     id: r.id,
@@ -81,15 +102,7 @@ impl TelegramClient {
                     url: r.url,
                     thumb,
                     content: None,
-                    send_message: enums::InputBotInlineMessage::InputBotInlineMessageText(
-                        Box::new(types::InputBotInlineMessageText {
-                            no_webpage: false,
-                            invert_media: false,
-                            message: plain,
-                            entities,
-                            reply_markup: r.reply_markup.map(|m| m.into_tl()),
-                        }),
-                    ),
+                    send_message,
                 },
             )));
         }

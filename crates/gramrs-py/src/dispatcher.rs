@@ -8,7 +8,7 @@ use crate::errors::{ContinuePropagation, StopPropagation};
 use crate::filters::eval_custom_filter;
 use crate::types::{
     CallbackQuery, ChatJoinRequest, ChatMemberUpdated, DeletedMessages, InlineQuery, Message,
-    MessageReaction, Poll,
+    MessageReaction, Poll, StoppedMessageGeneration,
 };
 use crate::v3_types::{
     BusinessConnection, ChatBoost, ChosenInlineResult, DeletedBusinessMessages, PreCheckoutQuery,
@@ -37,6 +37,7 @@ pub enum EventKind {
     Story,
     ChatBoost,
     ChosenInlineResult,
+    StoppedMessageGeneration,
     MessageReactionCount,
     Connect,
     Disconnect,
@@ -137,6 +138,7 @@ impl Dispatcher {
             IncomingEvent::Story(_) => EventKind::Story,
             IncomingEvent::ChatBoost(_) => EventKind::ChatBoost,
             IncomingEvent::ChosenInlineResult(_) => EventKind::ChosenInlineResult,
+            IncomingEvent::StoppedMessageGeneration(_) => EventKind::StoppedMessageGeneration,
             _ => return Ok(Vec::new()),
         };
 
@@ -351,6 +353,20 @@ impl Dispatcher {
                         let py_c =
                             Py::new(py, ChosenInlineResult::from_core(c.clone()))?.into_any();
                         matched.push((cb, py_c, takes_client));
+                        break;
+                    }
+                    IncomingEvent::StoppedMessageGeneration(s) => {
+                        let py_stop = Py::new(
+                            py,
+                            StoppedMessageGeneration {
+                                user_id: s.user_id,
+                                chat_id: s.user_id,
+                                draft_id: s.draft_id,
+                                top_msg_id: s.top_msg_id,
+                            },
+                        )?
+                        .into_any();
+                        matched.push((cb, py_stop, takes_client));
                         break;
                     }
                     _ => {}

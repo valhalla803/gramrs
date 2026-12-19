@@ -654,6 +654,12 @@ impl Client {
         self.make_decorator(EventKind::Disconnect, None, group)
     }
 
+    /// Registers a handler called when a user clicks Stop on a streaming draft (`send_rich_message_draft(can_stop=True)`).
+    #[pyo3(signature = (group=0))]
+    pub fn on_stopped_message_generation(&self, group: i32) -> HandlerDecorator {
+        self.make_decorator(EventKind::StoppedMessageGeneration, None, group)
+    }
+
     #[pyo3(signature = (callback, group=0))]
     pub fn remove_handler(
         &self,
@@ -831,6 +837,7 @@ impl Client {
         markdown=None,
         html=None,
         *,
+        blocks=None,
         files=None,
         rtl=false,
         noautolink=false,
@@ -854,6 +861,7 @@ impl Client {
         chat_id: &Bound<'_, PyAny>,
         markdown: Option<String>,
         html: Option<String>,
+        blocks: Option<&Bound<'_, PyAny>>,
         files: Option<std::collections::HashMap<String, String>>,
         rtl: bool,
         noautolink: bool,
@@ -870,21 +878,7 @@ impl Client {
         schedule_date: Option<i32>,
         effect_id: Option<i64>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
-        let rich = match (markdown, html) {
-            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
-            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
-            (Some(_), Some(_)) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Provide either 'markdown' or 'html', not both",
-                ));
-            }
-            (None, None) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Either 'markdown' or 'html' is required for send_rich_message",
-                ));
-            }
-        };
+        let rich = crate::types::build_rich_input_py(markdown, html, blocks, files, rtl, noautolink, "send_rich_message")?;
         let preview = rich.raw_text().to_string();
         let peer = extract_peer_ref(chat_id)?;
         let cid = peer_ref_chat_id(&peer);
@@ -923,6 +917,7 @@ impl Client {
         markdown=None,
         html=None,
         *,
+        blocks=None,
         files=None,
         rtl=false,
         noautolink=false,
@@ -937,27 +932,14 @@ impl Client {
         message_id: i32,
         markdown: Option<String>,
         html: Option<String>,
+        blocks: Option<&Bound<'_, PyAny>>,
         files: Option<std::collections::HashMap<String, String>>,
         rtl: bool,
         noautolink: bool,
         reply_markup: Option<&Bound<'_, PyAny>>,
         buttons: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
-        let rich = match (markdown, html) {
-            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
-            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
-            (Some(_), Some(_)) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Provide either 'markdown' or 'html', not both",
-                ));
-            }
-            (None, None) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Either 'markdown' or 'html' is required for edit_rich_message",
-                ));
-            }
-        };
+        let rich = crate::types::build_rich_input_py(markdown, html, blocks, files, rtl, noautolink, "edit_rich_message")?;
         let preview = rich.raw_text().to_string();
         let peer = extract_peer_ref(chat_id)?;
         let cid = peer_ref_chat_id(&peer);
@@ -979,6 +961,7 @@ impl Client {
         markdown=None,
         html=None,
         *,
+        blocks=None,
         files=None,
         rtl=false,
         noautolink=false,
@@ -994,6 +977,7 @@ impl Client {
         random_id: i64,
         markdown: Option<String>,
         html: Option<String>,
+        blocks: Option<&Bound<'_, PyAny>>,
         files: Option<std::collections::HashMap<String, String>>,
         rtl: bool,
         noautolink: bool,
@@ -1001,21 +985,7 @@ impl Client {
         keep_on_stop: bool,
         message_thread_id: Option<i32>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
-        let rich = match (markdown, html) {
-            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
-            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
-            (Some(_), Some(_)) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Provide either 'markdown' or 'html', not both",
-                ));
-            }
-            (None, None) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Either 'markdown' or 'html' is required for send_rich_message_draft",
-                ));
-            }
-        };
+        let rich = crate::types::build_rich_input_py(markdown, html, blocks, files, rtl, noautolink, "send_rich_message_draft")?;
         let peer = extract_peer_ref(chat_id)?;
         let c = Arc::clone(&self.inner);
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
@@ -1033,6 +1003,7 @@ impl Client {
         *,
         markdown=None,
         html=None,
+        blocks=None,
         files=None,
         rtl=false,
         noautolink=false,
@@ -1052,6 +1023,7 @@ impl Client {
         text: Option<String>,
         markdown: Option<String>,
         html: Option<String>,
+        blocks: Option<&Bound<'_, PyAny>>,
         files: Option<std::collections::HashMap<String, String>>,
         rtl: bool,
         noautolink: bool,
@@ -1062,20 +1034,16 @@ impl Client {
         protect_content: bool,
         invert_media: bool,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
-        let rich = match (markdown, html) {
-            (Some(md), None) => Some(RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs }),
-            (None, Some(h)) => Some(RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs }),
-            (Some(_), Some(_)) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Provide either 'markdown' or 'html', not both",
-                ));
-            }
-            (None, None) => None,
+        let rich = if markdown.is_some() || html.is_some() || blocks.is_some() {
+            Some(crate::types::build_rich_input_py(
+                markdown, html, blocks, files, rtl, noautolink, "send_ephemeral_message",
+            )?)
+        } else {
+            None
         };
         if rich.is_none() && text.is_none() {
             return Err(pyo3::exceptions::PyValueError::new_err(
-                "Provide 'text', 'markdown', or 'html' for send_ephemeral_message",
+                "Provide 'text', 'markdown', 'html', or 'blocks' for send_ephemeral_message",
             ));
         }
         let preview = rich
@@ -1116,6 +1084,7 @@ impl Client {
         *,
         markdown=None,
         html=None,
+        blocks=None,
         files=None,
         rtl=false,
         noautolink=false,
@@ -1133,6 +1102,7 @@ impl Client {
         text: Option<String>,
         markdown: Option<String>,
         html: Option<String>,
+        blocks: Option<&Bound<'_, PyAny>>,
         files: Option<std::collections::HashMap<String, String>>,
         rtl: bool,
         noautolink: bool,
@@ -1140,16 +1110,12 @@ impl Client {
         reply_markup: Option<&Bound<'_, PyAny>>,
         buttons: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
-        let rich = match (markdown, html) {
-            (Some(md), None) => Some(RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs }),
-            (None, Some(h)) => Some(RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs }),
-            (Some(_), Some(_)) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Provide either 'markdown' or 'html', not both",
-                ));
-            }
-            (None, None) => None,
+        let rich = if markdown.is_some() || html.is_some() || blocks.is_some() {
+            Some(crate::types::build_rich_input_py(
+                markdown, html, blocks, files, rtl, noautolink, "edit_ephemeral_message",
+            )?)
+        } else {
+            None
         };
         let preview = rich
             .as_ref()
@@ -1184,6 +1150,7 @@ impl Client {
         markdown=None,
         html=None,
         *,
+        blocks=None,
         files=None,
         rtl=false,
         noautolink=false,
@@ -1197,27 +1164,14 @@ impl Client {
         inline_message_id: Vec<u8>,
         markdown: Option<String>,
         html: Option<String>,
+        blocks: Option<&Bound<'_, PyAny>>,
         files: Option<std::collections::HashMap<String, String>>,
         rtl: bool,
         noautolink: bool,
         reply_markup: Option<&Bound<'_, PyAny>>,
         buttons: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
-        let rich = match (markdown, html) {
-            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
-            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
-            (Some(_), Some(_)) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Provide either 'markdown' or 'html', not both",
-                ));
-            }
-            (None, None) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Either 'markdown' or 'html' is required for edit_inline_rich_message",
-                ));
-            }
-        };
+        let rich = crate::types::build_rich_input_py(markdown, html, blocks, files, rtl, noautolink, "edit_inline_rich_message")?;
         let markup = extract_reply_markup(reply_markup, buttons)?;
         let c = Arc::clone(&self.inner);
         pyo3_async_runtimes::tokio::future_into_py(py, async move {

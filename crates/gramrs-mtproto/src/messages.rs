@@ -32,12 +32,222 @@ pub enum RichMessageInput {
         /// Optional `(rich_id, file_id)` pairs referenced as `tg://photo?id=<rich_id>` or `tg://document?id=<rich_id>`.
         files: Vec<(String, String)>,
     },
+    Blocks {
+        blocks: Vec<crate::types::RichBlockSpec>,
+        rtl: bool,
+        noautolink: bool,
+    },
+}
+
+fn plain_rich_text(s: &str) -> enums::RichText {
+    if s.is_empty() {
+        enums::RichText::TextEmpty
+    } else {
+        enums::RichText::TextPlain(Box::new(types::TextPlain {
+            text: s.to_string(),
+        }))
+    }
+}
+
+fn empty_page_caption() -> enums::PageCaption {
+    enums::PageCaption::PageCaption(Box::new(types::PageCaption {
+        text: enums::RichText::TextEmpty,
+        credit: enums::RichText::TextEmpty,
+    }))
+}
+
+fn rich_block_spec_to_tl(spec: &crate::types::RichBlockSpec) -> enums::PageBlock {
+    let txt = spec.text.as_deref().unwrap_or("");
+    match spec.kind.to_ascii_lowercase().as_str() {
+        "heading1" | "h1" => enums::PageBlock::PageBlockHeading1(Box::new(types::PageBlockHeading1 {
+            text: plain_rich_text(txt),
+        })),
+        "heading2" | "h2" => enums::PageBlock::PageBlockHeading2(Box::new(types::PageBlockHeading2 {
+            text: plain_rich_text(txt),
+        })),
+        "heading3" | "h3" => enums::PageBlock::PageBlockHeading3(Box::new(types::PageBlockHeading3 {
+            text: plain_rich_text(txt),
+        })),
+        "heading4" | "h4" => enums::PageBlock::PageBlockHeading4(Box::new(types::PageBlockHeading4 {
+            text: plain_rich_text(txt),
+        })),
+        "heading5" | "h5" => enums::PageBlock::PageBlockHeading5(Box::new(types::PageBlockHeading5 {
+            text: plain_rich_text(txt),
+        })),
+        "heading6" | "h6" => enums::PageBlock::PageBlockHeading6(Box::new(types::PageBlockHeading6 {
+            text: plain_rich_text(txt),
+        })),
+        "title" => enums::PageBlock::PageBlockTitle(Box::new(types::PageBlockTitle {
+            text: plain_rich_text(txt),
+        })),
+        "subtitle" => enums::PageBlock::PageBlockSubtitle(Box::new(types::PageBlockSubtitle {
+            text: plain_rich_text(txt),
+        })),
+        "header" => enums::PageBlock::PageBlockHeader(Box::new(types::PageBlockHeader {
+            text: plain_rich_text(txt),
+        })),
+        "subheader" => enums::PageBlock::PageBlockSubheader(Box::new(types::PageBlockSubheader {
+            text: plain_rich_text(txt),
+        })),
+        "kicker" => enums::PageBlock::PageBlockKicker(Box::new(types::PageBlockKicker {
+            text: plain_rich_text(txt),
+        })),
+        "code" | "preformatted" => enums::PageBlock::PageBlockPreformatted(Box::new(
+            types::PageBlockPreformatted {
+                text: plain_rich_text(txt),
+                language: spec.language.clone().unwrap_or_default(),
+            },
+        )),
+        "math" => enums::PageBlock::PageBlockMath(Box::new(types::PageBlockMath {
+            source: txt.to_string(),
+        })),
+        "thinking" => enums::PageBlock::PageBlockThinking(Box::new(types::PageBlockThinking {
+            text: plain_rich_text(txt),
+        })),
+        "blockquote" | "quote" => {
+            if !spec.blocks.is_empty() {
+                enums::PageBlock::PageBlockBlockquoteBlocks(Box::new(
+                    types::PageBlockBlockquoteBlocks {
+                        collapsed: spec.collapsed,
+                        blocks: spec.blocks.iter().map(rich_block_spec_to_tl).collect(),
+                        caption: plain_rich_text(spec.title.as_deref().unwrap_or("")),
+                    },
+                ))
+            } else {
+                enums::PageBlock::PageBlockBlockquote(Box::new(types::PageBlockBlockquote {
+                    collapsed: spec.collapsed,
+                    text: plain_rich_text(txt),
+                    caption: plain_rich_text(spec.title.as_deref().unwrap_or("")),
+                }))
+            }
+        }
+        "pullquote" => enums::PageBlock::PageBlockPullquote(Box::new(types::PageBlockPullquote {
+            text: plain_rich_text(txt),
+            caption: plain_rich_text(spec.title.as_deref().unwrap_or("")),
+        })),
+        "footer" => enums::PageBlock::PageBlockFooter(Box::new(types::PageBlockFooter {
+            text: plain_rich_text(txt),
+        })),
+        "divider" | "hr" => enums::PageBlock::PageBlockDivider,
+        "details" => enums::PageBlock::PageBlockDetails(Box::new(types::PageBlockDetails {
+            open: spec.open,
+            title: plain_rich_text(spec.title.as_deref().unwrap_or(txt)),
+            blocks: spec.blocks.iter().map(rich_block_spec_to_tl).collect(),
+        })),
+        "list" | "task_list" | "checklist" => {
+            let is_task = spec.kind.eq_ignore_ascii_case("task_list")
+                || spec.kind.eq_ignore_ascii_case("checklist");
+            let items = spec
+                .items
+                .iter()
+                .map(|it| {
+                    enums::PageListItem::PageListItemText(Box::new(types::PageListItemText {
+                        checkbox: it.checkbox || is_task,
+                        checked: it.checked,
+                        text: plain_rich_text(&it.text),
+                    }))
+                })
+                .collect();
+            enums::PageBlock::PageBlockList(Box::new(types::PageBlockList { items }))
+        }
+        "ordered_list" | "ol" => {
+            let items = spec
+                .items
+                .iter()
+                .enumerate()
+                .map(|(idx, it)| {
+                    enums::PageListOrderedItem::PageListOrderedItemText(Box::new(
+                        types::PageListOrderedItemText {
+                            checkbox: it.checkbox,
+                            checked: it.checked,
+                            num: Some(format!("{}.", idx + 1)),
+                            text: plain_rich_text(&it.text),
+                            value: Some((idx + 1) as i32),
+                            r#type: None,
+                        },
+                    ))
+                })
+                .collect();
+            enums::PageBlock::PageBlockOrderedList(Box::new(types::PageBlockOrderedList {
+                reversed: false,
+                items,
+                start: Some(1),
+                r#type: None,
+            }))
+        }
+        "table" => {
+            let rows = spec
+                .rows
+                .iter()
+                .enumerate()
+                .map(|(row_idx, row)| {
+                    let cells = row
+                        .iter()
+                        .map(|cell| {
+                            enums::PageTableCell::PageTableCell(Box::new(types::PageTableCell {
+                                header: row_idx == 0,
+                                align_center: false,
+                                align_right: false,
+                                valign_middle: false,
+                                valign_bottom: false,
+                                text: Some(plain_rich_text(cell)),
+                                colspan: None,
+                                rowspan: None,
+                            }))
+                        })
+                        .collect();
+                    enums::PageTableRow::PageTableRow(Box::new(types::PageTableRow { cells }))
+                })
+                .collect();
+            enums::PageBlock::PageBlockTable(Box::new(types::PageBlockTable {
+                bordered: spec.bordered,
+                striped: spec.striped,
+                compact: spec.compact,
+                title: plain_rich_text(spec.title.as_deref().unwrap_or("")),
+                rows,
+            }))
+        }
+        "map" => enums::PageBlock::InputPageBlockMap(Box::new(types::InputPageBlockMap {
+            geo: enums::InputGeoPoint::InputGeoPoint(Box::new(types::InputGeoPoint {
+                lat: spec.lat.unwrap_or(0.0),
+                long: spec.long.unwrap_or(0.0),
+                accuracy_radius: None,
+            })),
+            zoom: spec.zoom.unwrap_or(13),
+            w: spec.w.unwrap_or(600),
+            h: spec.h.unwrap_or(400),
+            caption: if let Some(cap) = spec.title.as_deref() {
+                enums::PageCaption::PageCaption(Box::new(types::PageCaption {
+                    text: plain_rich_text(cap),
+                    credit: enums::RichText::TextEmpty,
+                }))
+            } else {
+                empty_page_caption()
+            },
+        })),
+        _ => enums::PageBlock::PageBlockParagraph(Box::new(types::PageBlockParagraph {
+            text: plain_rich_text(txt),
+        })),
+    }
 }
 
 impl RichMessageInput {
     pub fn into_tl(&self) -> GramResult<enums::InputRichMessage> {
+        if let Self::Blocks { blocks, rtl, noautolink } = self {
+            return Ok(enums::InputRichMessage::InputRichMessage(Box::new(
+                types::InputRichMessage {
+                    rtl: *rtl,
+                    noautolink: *noautolink,
+                    blocks: blocks.iter().map(rich_block_spec_to_tl).collect(),
+                    photos: None,
+                    documents: None,
+                    users: None,
+                },
+            )));
+        }
         let raw_files = match self {
             Self::Markdown { files, .. } | Self::Html { files, .. } => files,
+            Self::Blocks { .. } => unreachable!(),
         };
         let tl_files: Option<Vec<enums::InputRichFile>> = if raw_files.is_empty() {
             None
@@ -101,12 +311,14 @@ impl RichMessageInput {
                     files: tl_files,
                 },
             )),
+            Self::Blocks { .. } => unreachable!(),
         })
     }
 
     pub fn raw_text(&self) -> &str {
         match self {
             Self::Markdown { text, .. } | Self::Html { text, .. } => text.as_str(),
+            Self::Blocks { .. } => "",
         }
     }
 }
@@ -430,14 +642,27 @@ impl TelegramClient {
 
     /// Resolves `(rich_id, file_id_or_local_path)` entries into TL `InputRichFile` items.
     /// Local files on disk are automatically uploaded via `messages.uploadMedia`.
-    async fn resolve_rich_message_tl(
+    pub(crate) async fn resolve_rich_message_tl(
         &self,
         peer: &enums::InputPeer,
         rich: &RichMessageInput,
     ) -> GramResult<enums::InputRichMessage> {
+        if let RichMessageInput::Blocks { blocks, rtl, noautolink } = rich {
+            return Ok(enums::InputRichMessage::InputRichMessage(Box::new(
+                types::InputRichMessage {
+                    rtl: *rtl,
+                    noautolink: *noautolink,
+                    blocks: blocks.iter().map(rich_block_spec_to_tl).collect(),
+                    photos: None,
+                    documents: None,
+                    users: None,
+                },
+            )));
+        }
         let (raw_files, is_md, text, rtl, noautolink) = match rich {
             RichMessageInput::Markdown { text, rtl, noautolink, files } => (files, true, text, *rtl, *noautolink),
             RichMessageInput::Html { text, rtl, noautolink, files } => (files, false, text, *rtl, *noautolink),
+            RichMessageInput::Blocks { .. } => unreachable!(),
         };
         let tl_files = if raw_files.is_empty() {
             None

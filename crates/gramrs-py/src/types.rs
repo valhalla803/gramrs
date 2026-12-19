@@ -1064,6 +1064,7 @@ pub struct Message {
     pub views: Option<i32>,
     pub has_spoiler: bool,
     pub has_rich_message: bool,
+    rich_message_data: Option<gramrs_mtproto::RichMessageData>,
     pub is_service: bool,
     pub service_action: Option<String>,
     pub poll: Option<Poll>,
@@ -1095,6 +1096,7 @@ impl Message {
             views: m.views,
             has_spoiler: m.has_spoiler,
             has_rich_message: m.has_rich_message,
+            rich_message_data: m.rich_message,
             is_service: m.is_service,
             service_action: m.service_action,
             poll: m.poll.map(Poll::from_core),
@@ -1137,6 +1139,7 @@ impl Message {
             views: None,
             has_spoiler: false,
             has_rich_message: false,
+            rich_message_data: None,
             is_service: false,
             service_action: None,
             poll: None,
@@ -1198,6 +1201,13 @@ impl Message {
     pub fn has_spoiler(&self) -> bool { self.has_spoiler }
     #[getter]
     pub fn has_rich_message(&self) -> bool { self.has_rich_message }
+    #[getter]
+    pub fn rich_message(&self, py: Python<'_>) -> PyResult<Option<Py<PyAny>>> {
+        match &self.rich_message_data {
+            Some(rm) => Ok(Some(rich_message_data_to_py(py, rm)?)),
+            None => Ok(None),
+        }
+    }
     #[getter]
     pub fn is_service(&self) -> bool { self.is_service }
     #[getter]
@@ -1439,14 +1449,15 @@ impl Message {
         })
     }
 
-    /// Replies to this message with a Telegram Rich Message (Markdown or HTML).
-    #[pyo3(signature = (markdown=None, html=None, *, files=None, rtl=false, noautolink=false, reply_markup=None, buttons=None, disable_notification=false, silent=false, protect_content=false, quote=true))]
+    /// Replies to this message with a Telegram Rich Message (Markdown, HTML, or programmatic `blocks`).
+    #[pyo3(signature = (markdown=None, html=None, *, blocks=None, files=None, rtl=false, noautolink=false, reply_markup=None, buttons=None, disable_notification=false, silent=false, protect_content=false, quote=true))]
     #[allow(clippy::too_many_arguments)]
     pub fn reply_rich<'py>(
         &self,
         py: Python<'py>,
         markdown: Option<String>,
         html: Option<String>,
+        blocks: Option<&Bound<'_, PyAny>>,
         files: Option<std::collections::HashMap<String, String>>,
         rtl: bool,
         noautolink: bool,
@@ -1457,21 +1468,7 @@ impl Message {
         protect_content: bool,
         quote: bool,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
-        let rich = match (markdown, html) {
-            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
-            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
-            (Some(_), Some(_)) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Provide either 'markdown' or 'html', not both",
-                ));
-            }
-            (None, None) => {
-                return Err(pyo3::exceptions::PyValueError::new_err(
-                    "Either 'markdown' or 'html' is required for reply_rich",
-                ));
-            }
-        };
+        let rich = build_rich_input_py(markdown, html, blocks, files, rtl, noautolink, "reply_rich")?;
         let preview = rich.raw_text().to_string();
         let markup = extract_reply_markup(reply_markup, buttons)?;
         let c = Arc::clone(&self.client);
@@ -2655,5 +2652,216 @@ pub fn event_to_py(
             Ok(Py::new(py, crate::v3_types::ChosenInlineResult::from_core(c))?.into_any())
         }
         _ => Ok(py.None()),
+    }
+}
+
+
+/// Emitted when a user presses the Stop button on a streaming draft (`send_rich_message_draft(can_stop=True)`).
+#[pyclass(get_all, from_py_object, name = "StoppedMessageGeneration")]
+#[derive(Clone, Debug)]
+pub struct StoppedMessageGeneration {
+    pub user_id: i64,
+    pub chat_id: i64,
+    pub draft_id: i64,
+    pub top_msg_id: Option<i32>,
+}
+
+#[pymethods]
+impl StoppedMessageGeneration {
+    fn __repr__(&self) -> String {
+        format!(
+            "StoppedMessageGeneration(user_id={}, draft_id={}, top_msg_id={:?})",
+            self.user_id, self.draft_id, self.top_msg_id
+        )
+    }
+}
+
+fn rich_block_data_to_py(py: Python<'_>, b: &gramrs_mtproto::RichBlockData) -> PyResult<Py<PyAny>> {
+    let d = pyo3::types::PyDict::new(py);
+    d.set_item("type", &b.kind)?;
+    if let Some(ref text) = b.text {
+        d.set_item("text", text)?;
+    }
+    if let Some(ref lang) = b.language {
+        d.set_item("language", lang)?;
+    }
+    if let Some(ref title) = b.title {
+        d.set_item("title", title)?;
+    }
+    if b.collapsed {
+        d.set_item("collapsed", true)?;
+    }
+    if b.open {
+        d.set_item("open", true)?;
+    }
+    if b.kind == "table" {
+        d.set_item("bordered", b.bordered)?;
+        d.set_item("striped", b.striped)?;
+        d.set_item("compact", b.compact)?;
+        d.set_item("rows", &b.rows)?;
+    }
+    if !b.items.is_empty() {
+        let items = pyo3::types::PyList::empty(py);
+        for it in &b.items {
+            let idict = pyo3::types::PyDict::new(py);
+            idict.set_item("text", &it.text)?;
+            if it.checkbox {
+                idict.set_item("checkbox", true)?;
+                idict.set_item("checked", it.checked)?;
+            }
+            items.append(idict)?;
+        }
+        d.set_item("items", items)?;
+    }
+    if !b.blocks.is_empty() {
+        let sub = pyo3::types::PyList::empty(py);
+        for sb in &b.blocks {
+            sub.append(rich_block_data_to_py(py, sb)?)?;
+        }
+        d.set_item("blocks", sub)?;
+    }
+    if let Some(id) = b.photo_id { d.set_item("photo_id", id)?; }
+    if let Some(id) = b.video_id { d.set_item("video_id", id)?; }
+    if let Some(id) = b.audio_id { d.set_item("audio_id", id)?; }
+    if let Some(id) = b.document_id { d.set_item("document_id", id)?; }
+    if let Some(lat) = b.lat { d.set_item("lat", lat)?; }
+    if let Some(long) = b.long { d.set_item("long", long)?; }
+    if let Some(zoom) = b.zoom { d.set_item("zoom", zoom)?; }
+    Ok(d.into_any().unbind())
+}
+
+pub fn rich_message_data_to_py(
+    py: Python<'_>,
+    rm: &gramrs_mtproto::RichMessageData,
+) -> PyResult<Py<PyAny>> {
+    let d = pyo3::types::PyDict::new(py);
+    d.set_item("rtl", rm.rtl)?;
+    d.set_item("part", rm.part)?;
+    let blocks = pyo3::types::PyList::empty(py);
+    for b in &rm.blocks {
+        blocks.append(rich_block_data_to_py(py, b)?)?;
+    }
+    d.set_item("blocks", blocks)?;
+    Ok(d.into_any().unbind())
+}
+
+pub fn parse_rich_blocks_py(obj: &Bound<'_, PyAny>) -> PyResult<Vec<gramrs_mtproto::RichBlockSpec>> {
+    let seq = obj.try_iter()?;
+    let mut out = Vec::new();
+    for item in seq {
+        let item = item?;
+        let d = item.cast::<pyo3::types::PyDict>().map_err(|_| {
+            pyo3::exceptions::PyTypeError::new_err("Each rich block must be a dict")
+        })?;
+        let kind: String = d
+            .get_item("type")?
+            .ok_or_else(|| pyo3::exceptions::PyValueError::new_err("Rich block dict missing 'type'"))?
+            .extract()?;
+        let mut spec = gramrs_mtproto::RichBlockSpec {
+            kind,
+            ..Default::default()
+        };
+        if let Some(v) = d.get_item("text")? {
+            if !v.is_none() { spec.text = Some(v.extract()?); }
+        }
+        if let Some(v) = d.get_item("source")? {
+            if !v.is_none() { spec.text = Some(v.extract()?); }
+        }
+        if let Some(v) = d.get_item("language")? {
+            if !v.is_none() { spec.language = Some(v.extract()?); }
+        }
+        if let Some(v) = d.get_item("title")? {
+            if !v.is_none() { spec.title = Some(v.extract()?); }
+        }
+        if let Some(v) = d.get_item("caption")? {
+            if !v.is_none() && spec.title.is_none() { spec.title = Some(v.extract()?); }
+        }
+        if let Some(v) = d.get_item("collapsed")? { spec.collapsed = v.extract()?; }
+        if let Some(v) = d.get_item("open")? { spec.open = v.extract()?; }
+        if let Some(v) = d.get_item("bordered")? { spec.bordered = v.extract()?; }
+        if let Some(v) = d.get_item("striped")? { spec.striped = v.extract()?; }
+        if let Some(v) = d.get_item("compact")? { spec.compact = v.extract()?; }
+        if let Some(v) = d.get_item("rows")? {
+            if !v.is_none() { spec.rows = v.extract()?; }
+        }
+        if let Some(v) = d.get_item("items")? {
+            if !v.is_none() {
+                for li in v.try_iter()? {
+                    let li = li?;
+                    if let Ok(s) = li.extract::<String>() {
+                        spec.items.push(gramrs_mtproto::RichListItemSpec {
+                            text: s,
+                            checkbox: false,
+                            checked: false,
+                        });
+                    } else if let Ok(ld) = li.cast::<pyo3::types::PyDict>() {
+                        let text: String = ld
+                            .get_item("text")?
+                            .map(|x| x.extract())
+                            .transpose()?
+                            .unwrap_or_default();
+                        let checked: bool = ld
+                            .get_item("checked")?
+                            .map(|x| x.extract())
+                            .transpose()?
+                            .unwrap_or(false);
+                        let checkbox: bool = ld
+                            .get_item("checkbox")?
+                            .map(|x| x.extract())
+                            .transpose()?
+                            .unwrap_or(checked);
+                        spec.items.push(gramrs_mtproto::RichListItemSpec {
+                            text,
+                            checkbox,
+                            checked,
+                        });
+                    }
+                }
+            }
+        }
+        if let Some(v) = d.get_item("blocks")? {
+            if !v.is_none() {
+                spec.blocks = parse_rich_blocks_py(&v)?;
+            }
+        }
+        if let Some(v) = d.get_item("lat")? { if !v.is_none() { spec.lat = Some(v.extract()?); } }
+        if let Some(v) = d.get_item("long")? { if !v.is_none() { spec.long = Some(v.extract()?); } }
+        if let Some(v) = d.get_item("zoom")? { if !v.is_none() { spec.zoom = Some(v.extract()?); } }
+        if let Some(v) = d.get_item("w")? { if !v.is_none() { spec.w = Some(v.extract()?); } }
+        if let Some(v) = d.get_item("h")? { if !v.is_none() { spec.h = Some(v.extract()?); } }
+        out.push(spec);
+    }
+    Ok(out)
+}
+
+pub fn build_rich_input_py(
+    markdown: Option<String>,
+    html: Option<String>,
+    blocks: Option<&Bound<'_, PyAny>>,
+    files: Option<std::collections::HashMap<String, String>>,
+    rtl: bool,
+    noautolink: bool,
+    fn_name: &str,
+) -> PyResult<gramrs_mtproto::RichMessageInput> {
+    let provided = usize::from(markdown.is_some())
+        + usize::from(html.is_some())
+        + usize::from(blocks.is_some());
+    if provided > 1 {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "Provide only one of 'markdown', 'html', or 'blocks'",
+        ));
+    }
+    let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
+    if let Some(md) = markdown {
+        Ok(gramrs_mtproto::RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs })
+    } else if let Some(h) = html {
+        Ok(gramrs_mtproto::RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs })
+    } else if let Some(b) = blocks {
+        let parsed = parse_rich_blocks_py(b)?;
+        Ok(gramrs_mtproto::RichMessageInput::Blocks { blocks: parsed, rtl, noautolink })
+    } else {
+        Err(pyo3::exceptions::PyValueError::new_err(format!(
+            "One of 'markdown', 'html', or 'blocks' is required for {fn_name}"
+        )))
     }
 }

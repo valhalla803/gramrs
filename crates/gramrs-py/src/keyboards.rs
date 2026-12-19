@@ -251,32 +251,32 @@ impl Button {
     #[staticmethod]
     pub fn inline(text: String, data: Option<String>) -> InlineKeyboardButton {
         let cb = data.unwrap_or_else(|| text.clone());
-        InlineKeyboardButton::new(text, Some(cb), None, None, None, None, None, None, None)
+        InlineKeyboardButton::new(text, Some(cb), None, None, None, None, None)
     }
 
     #[staticmethod]
     pub fn url(text: String, url: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, Some(url), None, None, None, None, None, None)
+        InlineKeyboardButton::new(text, None, Some(url), None, None, None, None)
     }
 
     #[staticmethod]
     #[pyo3(signature = (text, query="".to_string(), same_peer=false))]
     pub fn switch_inline(text: String, query: String, same_peer: bool) -> InlineKeyboardButton {
         if same_peer {
-            InlineKeyboardButton::new(text, None, None, None, Some(query), None, None, None, None)
+            InlineKeyboardButton::new(text, None, None, None, Some(query), None, None)
         } else {
-            InlineKeyboardButton::new(text, None, None, Some(query), None, None, None, None, None)
+            InlineKeyboardButton::new(text, None, None, Some(query), None, None, None)
         }
     }
 
     #[staticmethod]
     pub fn web_app(text: String, url: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, None, None, None, Some(url), None, None, None)
+        InlineKeyboardButton::new(text, None, None, None, None, Some(url), None)
     }
 
     #[staticmethod]
     pub fn copy(text: String, copy_text: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, None, None, None, None, Some(copy_text), None, None)
+        InlineKeyboardButton::new(text, None, None, None, None, None, Some(copy_text))
     }
 
     #[staticmethod]
@@ -335,8 +335,6 @@ impl InlineKeyboard {
                     None,
                     None,
                     None,
-                    None,
-                    None,
                 ));
             } else {
                 return Err(PyTypeError::new_err(
@@ -350,7 +348,7 @@ impl InlineKeyboard {
 
     pub fn url(mut slf: PyRefMut<'_, Self>, text: String, url: String) -> PyRefMut<'_, Self> {
         slf.rows
-            .push(vec![InlineKeyboardButton::new(text, None, Some(url), None, None, None, None, None, None)]);
+            .push(vec![InlineKeyboardButton::new(text, None, Some(url), None, None, None, None)]);
         slf
     }
 
@@ -359,44 +357,88 @@ impl InlineKeyboard {
     }
 }
 
-#[pyclass(get_all, set_all, from_py_object)]
+#[pyclass(from_py_object)]
 #[derive(Clone, Debug)]
 pub struct InlineQueryResultArticle {
+    #[pyo3(get, set)]
     pub id: String,
+    #[pyo3(get, set)]
     pub title: String,
+    #[pyo3(get, set)]
     pub message_text: String,
+    #[pyo3(get, set)]
     pub parse_mode: Option<String>,
+    #[pyo3(get, set)]
     pub description: Option<String>,
+    #[pyo3(get, set)]
     pub url: Option<String>,
+    #[pyo3(get, set)]
     pub thumb_url: Option<String>,
+    #[pyo3(get, set)]
     pub reply_markup: Option<InlineKeyboardMarkup>,
+    pub rich_message: Option<gramrs_mtproto::RichMessageInput>,
 }
 
 #[pymethods]
 impl InlineQueryResultArticle {
     #[new]
-    #[pyo3(signature = (id, title, message_text, parse_mode=None, description=None, url=None, thumb_url=None, reply_markup=None))]
+    #[pyo3(signature = (
+        id,
+        title,
+        message_text="",
+        parse_mode=None,
+        description=None,
+        url=None,
+        thumb_url=None,
+        reply_markup=None,
+        rich_markdown=None,
+        rich_html=None,
+        rich_blocks=None,
+        files=None,
+        rtl=false,
+        noautolink=false
+    ))]
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         id: String,
         title: String,
-        message_text: String,
+        message_text: &str,
         parse_mode: Option<String>,
         description: Option<String>,
         url: Option<String>,
         thumb_url: Option<String>,
         reply_markup: Option<InlineKeyboardMarkup>,
-    ) -> Self {
-        Self {
+        rich_markdown: Option<String>,
+        rich_html: Option<String>,
+        rich_blocks: Option<&Bound<'_, PyAny>>,
+        files: Option<std::collections::HashMap<String, String>>,
+        rtl: bool,
+        noautolink: bool,
+    ) -> PyResult<Self> {
+        let rich_message = if rich_markdown.is_some() || rich_html.is_some() || rich_blocks.is_some() {
+            Some(crate::types::build_rich_input_py(
+                rich_markdown,
+                rich_html,
+                rich_blocks,
+                files,
+                rtl,
+                noautolink,
+                "InlineQueryResultArticle",
+            )?)
+        } else {
+            None
+        };
+        Ok(Self {
             id,
             title,
-            message_text,
+            message_text: message_text.to_string(),
             parse_mode,
             description,
             url,
             thumb_url,
             reply_markup,
-        }
+            rich_message,
+        })
     }
 }
 
@@ -411,6 +453,7 @@ impl InlineQueryResultArticle {
             url: self.url.clone(),
             thumb_url: self.thumb_url.clone(),
             reply_markup: self.reply_markup.as_ref().map(|m| m.to_input()),
+            rich_message: self.rich_message.clone(),
         }
     }
 }

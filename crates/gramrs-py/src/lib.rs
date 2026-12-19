@@ -120,6 +120,7 @@ fn gramrs(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<types::ChatJoinRequest>()?;
     m.add_class::<types::MessageReaction>()?;
     m.add_class::<types::DeletedMessages>()?;
+    m.add_class::<types::StoppedMessageGeneration>()?;
 
     // Keyboards & inline results
     m.add_class::<keyboards::InlineKeyboardButton>()?;
