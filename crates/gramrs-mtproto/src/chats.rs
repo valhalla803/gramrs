@@ -308,22 +308,23 @@ impl TelegramClient {
             .or_else(|| trimmed.strip_prefix('+'));
 
         if let Some(hash) = invite_hash {
-            let resp = self
+            let _resp = self
                 .invoke_typed(&functions::messages::ImportChatInvite {
                     hash: hash.trim_end_matches('/').to_string(),
                 })
                 .await?;
-            self.ingest_updates_entities(&resp).await;
             return Ok(true);
         }
 
         let channel = self
             .resolve_input_channel(&PeerRef::from_str_or_id(trimmed))
             .await?;
-        let resp = self
-            .invoke_typed(&functions::channels::JoinChannel { channel })
+        let _resp = self
+            .invoke_typed(&functions::channels::JoinChannel {
+                for_news: false,
+                channel,
+            })
             .await?;
-        self.ingest_updates_entities(&resp).await;
         Ok(true)
     }
 
@@ -704,7 +705,7 @@ impl TelegramClient {
                 admin_rights: enums::ChatAdminRights::ChatAdminRights(Box::new(
                     privileges.into_tl_admin_rights(),
                 )),
-                rank: title.to_string(),
+                rank: if title.is_empty() { None } else { Some(title.to_string()) },
             })
             .await?;
         Ok(true)
@@ -854,6 +855,7 @@ impl TelegramClient {
                 channel,
                 enabled,
                 tabs,
+                sidebar: false,
             })
             .await?;
         Ok(true)
@@ -949,8 +951,10 @@ impl TelegramClient {
         let peer = self.resolve_peer_ref(chat).await?;
         let resp = self
             .invoke_typed(&functions::messages::GetForumTopics {
+                closed: None,
                 peer,
                 q: query,
+                icon_emoji_id: None,
                 offset_date: 0,
                 offset_id: 0,
                 offset_topic: 0,

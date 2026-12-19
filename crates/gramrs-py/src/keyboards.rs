@@ -14,6 +14,8 @@ pub struct InlineKeyboardButton {
     pub switch_inline_query_current_chat: Option<String>,
     pub web_app_url: Option<String>,
     pub copy_text: Option<String>,
+    pub style: Option<String>,
+    pub icon_custom_emoji_id: Option<i64>,
 }
 
 #[pymethods]
@@ -26,8 +28,11 @@ impl InlineKeyboardButton {
         switch_inline_query=None,
         switch_inline_query_current_chat=None,
         web_app_url=None,
-        copy_text=None
+        copy_text=None,
+        style=None,
+        icon_custom_emoji_id=None
     ))]
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         text: String,
         callback_data: Option<String>,
@@ -36,6 +41,8 @@ impl InlineKeyboardButton {
         switch_inline_query_current_chat: Option<String>,
         web_app_url: Option<String>,
         copy_text: Option<String>,
+        style: Option<String>,
+        icon_custom_emoji_id: Option<i64>,
     ) -> Self {
         Self {
             text,
@@ -45,6 +52,8 @@ impl InlineKeyboardButton {
             switch_inline_query_current_chat,
             web_app_url,
             copy_text,
+            style,
+            icon_custom_emoji_id,
         }
     }
 
@@ -63,6 +72,8 @@ impl InlineKeyboardButton {
             switch_inline_query_current_chat: self.switch_inline_query_current_chat.clone(),
             web_app_url: self.web_app_url.clone(),
             copy_text: self.copy_text.clone(),
+            style: self.style.clone(),
+            icon_custom_emoji_id: self.icon_custom_emoji_id,
         }
     }
 }
@@ -240,32 +251,32 @@ impl Button {
     #[staticmethod]
     pub fn inline(text: String, data: Option<String>) -> InlineKeyboardButton {
         let cb = data.unwrap_or_else(|| text.clone());
-        InlineKeyboardButton::new(text, Some(cb), None, None, None, None, None)
+        InlineKeyboardButton::new(text, Some(cb), None, None, None, None, None, None, None)
     }
 
     #[staticmethod]
     pub fn url(text: String, url: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, Some(url), None, None, None, None)
+        InlineKeyboardButton::new(text, None, Some(url), None, None, None, None, None, None)
     }
 
     #[staticmethod]
     #[pyo3(signature = (text, query="".to_string(), same_peer=false))]
     pub fn switch_inline(text: String, query: String, same_peer: bool) -> InlineKeyboardButton {
         if same_peer {
-            InlineKeyboardButton::new(text, None, None, None, Some(query), None, None)
+            InlineKeyboardButton::new(text, None, None, None, Some(query), None, None, None, None)
         } else {
-            InlineKeyboardButton::new(text, None, None, Some(query), None, None, None)
+            InlineKeyboardButton::new(text, None, None, Some(query), None, None, None, None, None)
         }
     }
 
     #[staticmethod]
     pub fn web_app(text: String, url: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, None, None, None, Some(url), None)
+        InlineKeyboardButton::new(text, None, None, None, None, Some(url), None, None, None)
     }
 
     #[staticmethod]
     pub fn copy(text: String, copy_text: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, None, None, None, None, Some(copy_text))
+        InlineKeyboardButton::new(text, None, None, None, None, None, Some(copy_text), None, None)
     }
 
     #[staticmethod]
@@ -324,6 +335,8 @@ impl InlineKeyboard {
                     None,
                     None,
                     None,
+                    None,
+                    None,
                 ));
             } else {
                 return Err(PyTypeError::new_err(
@@ -337,7 +350,7 @@ impl InlineKeyboard {
 
     pub fn url(mut slf: PyRefMut<'_, Self>, text: String, url: String) -> PyRefMut<'_, Self> {
         slf.rows
-            .push(vec![InlineKeyboardButton::new(text, None, Some(url), None, None, None, None)]);
+            .push(vec![InlineKeyboardButton::new(text, None, Some(url), None, None, None, None, None, None)]);
         slf
     }
 

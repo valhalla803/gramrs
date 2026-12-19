@@ -15,6 +15,102 @@ use crate::types::{
 use crate::updates::{message_from_tl, service_message_from_tl};
 use crate::waiter::{WaiterKind, WaiterSpec};
 
+/// Rich message content (Telegram Layer 225+ / Bot API 10.1+ Rich Messages).
+#[derive(Clone, Debug)]
+pub enum RichMessageInput {
+    Markdown {
+        text: String,
+        rtl: bool,
+        noautolink: bool,
+        /// Optional `(rich_id, file_id)` pairs referenced as `tg://photo?id=<rich_id>` or `tg://document?id=<rich_id>`.
+        files: Vec<(String, String)>,
+    },
+    Html {
+        text: String,
+        rtl: bool,
+        noautolink: bool,
+        /// Optional `(rich_id, file_id)` pairs referenced as `tg://photo?id=<rich_id>` or `tg://document?id=<rich_id>`.
+        files: Vec<(String, String)>,
+    },
+}
+
+impl RichMessageInput {
+    pub fn into_tl(&self) -> GramResult<enums::InputRichMessage> {
+        let raw_files = match self {
+            Self::Markdown { files, .. } | Self::Html { files, .. } => files,
+        };
+        let tl_files: Option<Vec<enums::InputRichFile>> = if raw_files.is_empty() {
+            None
+        } else {
+            let mut out = Vec::with_capacity(raw_files.len());
+            for (rich_id, file_id) in raw_files {
+                let info = decode_file_id(file_id)?;
+                if info.kind == "photo" {
+                    out.push(enums::InputRichFile::InputRichFilePhoto(Box::new(
+                        types::InputRichFilePhoto {
+                            id: rich_id.clone(),
+                            photo: enums::InputPhoto::InputPhoto(Box::new(types::InputPhoto {
+                                id: info.id,
+                                access_hash: info.access_hash,
+                                file_reference: info.file_reference,
+                            })),
+                        },
+                    )));
+                } else {
+                    out.push(enums::InputRichFile::InputRichFileDocument(Box::new(
+                        types::InputRichFileDocument {
+                            id: rich_id.clone(),
+                            document: enums::InputDocument::InputDocument(Box::new(
+                                types::InputDocument {
+                                    id: info.id,
+                                    access_hash: info.access_hash,
+                                    file_reference: info.file_reference,
+                                },
+                            )),
+                        },
+                    )));
+                }
+            }
+            Some(out)
+        };
+
+        Ok(match self {
+            Self::Markdown {
+                text,
+                rtl,
+                noautolink,
+                ..
+            } => enums::InputRichMessage::InputRichMessageMarkdown(Box::new(
+                types::InputRichMessageMarkdown {
+                    rtl: *rtl,
+                    noautolink: *noautolink,
+                    markdown: text.clone(),
+                    files: tl_files,
+                },
+            )),
+            Self::Html {
+                text,
+                rtl,
+                noautolink,
+                ..
+            } => enums::InputRichMessage::InputRichMessageHTML(Box::new(
+                types::InputRichMessageHTML {
+                    rtl: *rtl,
+                    noautolink: *noautolink,
+                    html: text.clone(),
+                    files: tl_files,
+                },
+            )),
+        })
+    }
+
+    pub fn raw_text(&self) -> &str {
+        match self {
+            Self::Markdown { text, .. } | Self::Html { text, .. } => text.as_str(),
+        }
+    }
+}
+
 /// Options for sending a text message.
 #[derive(Clone, Debug, Default)]
 pub struct SendMessageOptions {
@@ -76,6 +172,8 @@ fn build_reply_to(
             quote_offset: None,
             monoforum_peer_id: None,
             todo_item_id: None,
+            poll_option: None,
+            quote_rich: None,
         },
     )))
 }
@@ -216,6 +314,7 @@ impl TelegramClient {
             effect: opts.effect_id,
             allow_paid_stars: None,
             suggested_post: None,
+            rich_message: None,
         };
 
         let resp = self.invoke_typed(&req).await?;
@@ -250,6 +349,7 @@ impl TelegramClient {
             schedule_date: None,
             schedule_repeat_period: None,
             quick_reply_shortcut_id: None,
+            rich_message: None,
         };
         let resp = self.invoke_typed(&req).await?;
         self.ingest_updates_entities(&resp).await;
@@ -276,10 +376,375 @@ impl TelegramClient {
             schedule_date: None,
             schedule_repeat_period: None,
             quick_reply_shortcut_id: None,
+            rich_message: None,
         };
         let resp = self.invoke_typed(&req).await?;
         self.ingest_updates_entities(&resp).await;
         Ok(message_id)
+    }
+
+    /// Sends a Telegram Rich Message (Markdown or HTML parsed server-side into structured blocks).
+    ///
+    /// Bots can send rich messages freely; user accounts require Telegram Premium.
+    pub async fn send_rich_message(
+        &self,
+        chat: &PeerRef,
+        rich: RichMessageInput,
+        opts: SendMessageOptions,
+    ) -> GramResult<i32> {
+        let peer = self.resolve_peer_ref(chat).await?;
+        let tl_rich = self.resolve_rich_message_tl(&peer, &rich).await?;
+        let req = functions::messages::SendMessage {
+            no_webpage: opts.disable_web_page_preview,
+            silent: opts.silent,
+            background: false,
+            clear_draft: false,
+            noforwards: opts.protect_content,
+            update_stickersets_order: false,
+            invert_media: opts.invert_media,
+            allow_paid_floodskip: false,
+            peer,
+            reply_to: build_reply_to(
+                opts.reply_to_message_id,
+                opts.message_thread_id,
+                opts.quote_text,
+            ),
+            message: String::new(),
+            random_id: Self::random_id(),
+            reply_markup: opts.reply_markup.map(|m| m.into_tl()),
+            entities: None,
+            schedule_date: opts.schedule_date,
+            schedule_repeat_period: None,
+            send_as: None,
+            quick_reply_shortcut: None,
+            effect: opts.effect_id,
+            allow_paid_stars: None,
+            suggested_post: None,
+            rich_message: Some(tl_rich),
+        };
+
+        let resp = self.invoke_typed(&req).await?;
+        self.ingest_updates_entities(&resp).await;
+        Ok(extract_sent_message_id(&resp))
+    }
+
+    /// Resolves `(rich_id, file_id_or_local_path)` entries into TL `InputRichFile` items.
+    /// Local files on disk are automatically uploaded via `messages.uploadMedia`.
+    async fn resolve_rich_message_tl(
+        &self,
+        peer: &enums::InputPeer,
+        rich: &RichMessageInput,
+    ) -> GramResult<enums::InputRichMessage> {
+        let (raw_files, is_md, text, rtl, noautolink) = match rich {
+            RichMessageInput::Markdown { text, rtl, noautolink, files } => (files, true, text, *rtl, *noautolink),
+            RichMessageInput::Html { text, rtl, noautolink, files } => (files, false, text, *rtl, *noautolink),
+        };
+        let tl_files = if raw_files.is_empty() {
+            None
+        } else {
+            let mut out = Vec::with_capacity(raw_files.len());
+            for (rich_id, source) in raw_files {
+                let p = Path::new(source);
+                if p.exists() {
+                    let uploaded = self.upload_via_pool(p, None, None, None).await?;
+                    let mime = media::guess_mime_type(&uploaded.file_name);
+                    let input_media = if mime.starts_with("image/") && mime != "image/webp" {
+                        enums::InputMedia::InputMediaUploadedPhoto(Box::new(
+                            types::InputMediaUploadedPhoto {
+                                spoiler: false,
+                                live_photo: false,
+                                file: uploaded.input_file,
+                                stickers: None,
+                                ttl_seconds: None,
+                                video: None,
+                            },
+                        ))
+                    } else {
+                        enums::InputMedia::InputMediaUploadedDocument(Box::new(
+                            types::InputMediaUploadedDocument {
+                                nosound_video: false,
+                                force_file: false,
+                                spoiler: false,
+                                file: uploaded.input_file,
+                                thumb: None,
+                                mime_type: mime.to_string(),
+                                attributes: vec![enums::DocumentAttribute::DocumentAttributeFilename(
+                                    Box::new(types::DocumentAttributeFilename {
+                                        file_name: uploaded.file_name,
+                                    }),
+                                )],
+                                stickers: None,
+                                video_cover: None,
+                                video_timestamp: None,
+                                ttl_seconds: None,
+                            },
+                        ))
+                    };
+                    let uploaded_media = self
+                        .invoke_typed(&functions::messages::UploadMedia {
+                            business_connection_id: None,
+                            peer: peer.clone(),
+                            media: input_media,
+                        })
+                        .await?;
+                    match uploaded_media {
+                        enums::MessageMedia::MessageMediaPhoto(mp) => {
+                            if let Some(enums::Photo::Photo(ph)) = mp.photo {
+                                out.push(enums::InputRichFile::InputRichFilePhoto(Box::new(
+                                    types::InputRichFilePhoto {
+                                        id: rich_id.clone(),
+                                        photo: enums::InputPhoto::InputPhoto(Box::new(
+                                            types::InputPhoto {
+                                                id: ph.id,
+                                                access_hash: ph.access_hash,
+                                                file_reference: ph.file_reference,
+                                            },
+                                        )),
+                                    },
+                                )));
+                            }
+                        }
+                        enums::MessageMedia::MessageMediaDocument(md) => {
+                            if let Some(enums::Document::Document(doc)) = md.document {
+                                out.push(enums::InputRichFile::InputRichFileDocument(Box::new(
+                                    types::InputRichFileDocument {
+                                        id: rich_id.clone(),
+                                        document: enums::InputDocument::InputDocument(Box::new(
+                                            types::InputDocument {
+                                                id: doc.id,
+                                                access_hash: doc.access_hash,
+                                                file_reference: doc.file_reference,
+                                            },
+                                        )),
+                                    },
+                                )));
+                            }
+                        }
+                        _ => {
+                            return Err(GramError::Protocol(format!(
+                                "Unexpected uploadMedia response for rich file '{rich_id}'"
+                            )));
+                        }
+                    }
+                } else {
+                    let info = decode_file_id(source)?;
+                    if info.kind == "photo" {
+                        out.push(enums::InputRichFile::InputRichFilePhoto(Box::new(
+                            types::InputRichFilePhoto {
+                                id: rich_id.clone(),
+                                photo: enums::InputPhoto::InputPhoto(Box::new(types::InputPhoto {
+                                    id: info.id,
+                                    access_hash: info.access_hash,
+                                    file_reference: info.file_reference,
+                                })),
+                            },
+                        )));
+                    } else {
+                        out.push(enums::InputRichFile::InputRichFileDocument(Box::new(
+                            types::InputRichFileDocument {
+                                id: rich_id.clone(),
+                                document: enums::InputDocument::InputDocument(Box::new(
+                                    types::InputDocument {
+                                        id: info.id,
+                                        access_hash: info.access_hash,
+                                        file_reference: info.file_reference,
+                                    },
+                                )),
+                            },
+                        )));
+                    }
+                }
+            }
+            Some(out)
+        };
+
+        Ok(if is_md {
+            enums::InputRichMessage::InputRichMessageMarkdown(Box::new(
+                types::InputRichMessageMarkdown {
+                    rtl,
+                    noautolink,
+                    markdown: text.clone(),
+                    files: tl_files,
+                },
+            ))
+        } else {
+            enums::InputRichMessage::InputRichMessageHTML(Box::new(
+                types::InputRichMessageHTML {
+                    rtl,
+                    noautolink,
+                    html: text.clone(),
+                    files: tl_files,
+                },
+            ))
+        })
+    }
+
+    /// Edits an existing message with new Rich Message content (Markdown or HTML).
+    pub async fn edit_rich_message(
+        &self,
+        chat: &PeerRef,
+        message_id: i32,
+        rich: RichMessageInput,
+        reply_markup: Option<ReplyMarkupInput>,
+    ) -> GramResult<i32> {
+        let peer = self.resolve_peer_ref(chat).await?;
+        let tl_rich = self.resolve_rich_message_tl(&peer, &rich).await?;
+        let req = functions::messages::EditMessage {
+            no_webpage: false,
+            invert_media: false,
+            peer,
+            id: message_id,
+            message: None,
+            media: None,
+            reply_markup: reply_markup.map(|m| m.into_tl()),
+            entities: None,
+            schedule_date: None,
+            schedule_repeat_period: None,
+            quick_reply_shortcut_id: None,
+            rich_message: Some(tl_rich),
+        };
+        let resp = self.invoke_typed(&req).await?;
+        self.ingest_updates_entities(&resp).await;
+        Ok(message_id)
+    }
+
+    /// Streams an incremental Rich Message draft (e.g. live AI response generation).
+    pub async fn send_rich_message_draft(
+        &self,
+        chat: &PeerRef,
+        random_id: i64,
+        rich: RichMessageInput,
+        can_stop: bool,
+        keep_on_stop: bool,
+        message_thread_id: Option<i32>,
+    ) -> GramResult<bool> {
+        let peer = self.resolve_peer_ref(chat).await?;
+        let tl_rich = self.resolve_rich_message_tl(&peer, &rich).await?;
+        let action = enums::SendMessageAction::InputSendMessageRichMessageDraftAction(Box::new(
+            types::InputSendMessageRichMessageDraftAction {
+                can_stop,
+                keep_on_stop,
+                random_id,
+                rich_message: tl_rich,
+            },
+        ));
+        self.invoke_typed(&functions::messages::SetTyping {
+            peer,
+            top_msg_id: message_thread_id,
+            action,
+        })
+        .await
+    }
+
+    /// Sends an ephemeral message visible only to `receiver` inside `chat` (supports plain text or Rich Messages).
+    #[allow(clippy::too_many_arguments)]
+    pub async fn send_ephemeral_message(
+        &self,
+        chat: &PeerRef,
+        receiver: &PeerRef,
+        text: Option<&str>,
+        parse_mode: Option<&str>,
+        rich: Option<RichMessageInput>,
+        reply_to_message_id: Option<i32>,
+        reply_markup: Option<ReplyMarkupInput>,
+        protect_content: bool,
+        invert_media: bool,
+    ) -> GramResult<i32> {
+        let peer = self.resolve_peer_ref(chat).await?;
+        let receiver_id = self.resolve_input_user(receiver).await?;
+        let (msg_text, entities, tl_rich) = if let Some(r) = rich {
+            (String::new(), None, Some(self.resolve_rich_message_tl(&peer, &r).await?))
+        } else {
+            let mode = self.effective_parse_mode(parse_mode);
+            let (plain, ents) =
+                parse_text(text.unwrap_or(""), mode.as_deref()).map_err(GramError::InvalidArgument)?;
+            (plain, ents, None)
+        };
+        let req = functions::ephemeral::SendMessage {
+            invert_media,
+            welcome: false,
+            anchor: false,
+            noforwards: protect_content,
+            peer: Some(peer),
+            receiver_id,
+            query_id: None,
+            message: msg_text,
+            entities,
+            media: None,
+            reply_markup: reply_markup.map(|m| m.into_tl()),
+            rich_message: tl_rich,
+            random_id: Self::random_id(),
+            reply_to: build_reply_to(reply_to_message_id, None, None),
+        };
+        let resp = self.invoke_typed(&req).await?;
+        self.ingest_updates_entities(&resp).await;
+        Ok(extract_sent_message_id(&resp))
+    }
+
+    /// Edits an ephemeral message visible only to `receiver` inside `chat` (supports plain text or Rich Messages).
+    #[allow(clippy::too_many_arguments)]
+    pub async fn edit_ephemeral_message(
+        &self,
+        chat: &PeerRef,
+        receiver: &PeerRef,
+        message_id: i32,
+        text: Option<&str>,
+        parse_mode: Option<&str>,
+        rich: Option<RichMessageInput>,
+        reply_markup: Option<ReplyMarkupInput>,
+    ) -> GramResult<i32> {
+        let peer = self.resolve_peer_ref(chat).await?;
+        let receiver_id = self.resolve_input_user(receiver).await?;
+        let (msg_text, entities, tl_rich) = if let Some(r) = rich {
+            (None, None, Some(self.resolve_rich_message_tl(&peer, &r).await?))
+        } else if let Some(t) = text {
+            let mode = self.effective_parse_mode(parse_mode);
+            let (plain, ents) =
+                parse_text(t, mode.as_deref()).map_err(GramError::InvalidArgument)?;
+            (Some(plain), ents, None)
+        } else {
+            (None, None, None)
+        };
+        let req = functions::ephemeral::EditMessage {
+            invert_media: false,
+            welcome: false,
+            peer: Some(peer),
+            receiver_id,
+            id: message_id,
+            message: msg_text,
+            media: None,
+            entities,
+            reply_markup: reply_markup.map(|m| m.into_tl()),
+            rich_message: tl_rich,
+        };
+        let resp = self.invoke_typed(&req).await?;
+        self.ingest_updates_entities(&resp).await;
+        Ok(message_id)
+    }
+
+    /// Edits an inline bot message with Rich Message content (Markdown or HTML).
+    pub async fn edit_inline_rich_message(
+        &self,
+        inline_message_id: &[u8],
+        rich: RichMessageInput,
+        reply_markup: Option<ReplyMarkupInput>,
+    ) -> GramResult<bool> {
+        let id = <enums::InputBotInlineMessageID as gramrs_tl::Deserializable>::from_bytes(inline_message_id)
+            .map_err(|e| GramError::InvalidArgument(format!("invalid inline_message_id: {e}")))?;
+        let tl_rich = self
+            .resolve_rich_message_tl(&enums::InputPeer::InputPeerSelf, &rich)
+            .await?;
+        self.invoke_typed(&functions::messages::EditInlineBotMessage {
+            no_webpage: false,
+            invert_media: false,
+            id,
+            message: None,
+            media: None,
+            reply_markup: reply_markup.map(|m| m.into_tl()),
+            entities: None,
+            rich_message: Some(tl_rich),
+        })
+        .await
     }
 
     /// Deletes one or more messages in a private chat, group, supergroup, or channel.
@@ -346,6 +811,7 @@ impl TelegramClient {
             drop_media_captions,
             noforwards: protect_content,
             allow_paid_floodskip: false,
+            from_ephemeral: false,
             from_peer,
             id: message_ids,
             random_id,
@@ -497,6 +963,7 @@ impl TelegramClient {
             groups_only: false,
             users_only: false,
             folder_id: None,
+            community: None,
             q: query.to_string(),
             filter: enums::MessagesFilter::InputMessagesFilterEmpty,
             min_date: 0,
@@ -683,6 +1150,9 @@ impl TelegramClient {
                         },
                     )),
                     option: vec![i as u8],
+                    media: None,
+                    added_by: None,
+                    date: None,
                 }))
             })
             .collect();
@@ -693,6 +1163,12 @@ impl TelegramClient {
             public_voters: !is_anonymous,
             multiple_choice: allows_multiple_answers,
             quiz: is_quiz,
+            open_answers: false,
+            revoting_disabled: false,
+            shuffle_answers: false,
+            hide_results_until_close: false,
+            creator: false,
+            subscribers_only: false,
             question: enums::TextWithEntities::TextWithEntities(Box::new(
                 types::TextWithEntities {
                     text: question.to_string(),
@@ -702,14 +1178,18 @@ impl TelegramClient {
             answers,
             close_period,
             close_date: None,
+            countries_iso2: None,
+            hash: 0,
         }));
 
-        let correct_answers = correct_option_id.map(|i| vec![vec![i as u8]]);
+        let correct_answers = correct_option_id.map(|i| vec![i as i32]);
         let media = enums::InputMedia::InputMediaPoll(Box::new(types::InputMediaPoll {
             poll,
             correct_answers,
+            attached_media: None,
             solution: explanation,
             solution_entities: None,
+            solution_media: None,
         }));
 
         self.send_tl_media(
@@ -899,9 +1379,11 @@ impl TelegramClient {
                 .await?;
             enums::InputMedia::InputMediaUploadedPhoto(Box::new(types::InputMediaUploadedPhoto {
                 spoiler: opts.spoiler,
+                live_photo: false,
                 file: uploaded.input_file,
                 stickers: None,
                 ttl_seconds: None,
+                video: None,
             }))
         } else {
             decode_file_id(source)?.to_input_media(opts.spoiler)
@@ -1214,9 +1696,11 @@ impl TelegramClient {
                     enums::InputMedia::InputMediaUploadedPhoto(Box::new(
                         types::InputMediaUploadedPhoto {
                             spoiler: false,
+                            live_photo: false,
                             file: uploaded.input_file,
                             stickers: None,
                             ttl_seconds: None,
+                            video: None,
                         },
                     ))
                 } else {

@@ -69,11 +69,12 @@ pub struct SentCodePaymentRequired {
     pub phone_code_hash: String,
     pub support_email_address: String,
     pub support_email_subject: String,
+    pub premium_days: i32,
     pub currency: String,
     pub amount: i64,
 }
 impl crate::Identifiable for SentCodePaymentRequired {
-    const CONSTRUCTOR_ID: u32 = 0xe0955a3c;
+    const CONSTRUCTOR_ID: u32 = 0xf8827ebf;
 }
 impl crate::Serializable for SentCodePaymentRequired {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -83,6 +84,7 @@ impl crate::Serializable for SentCodePaymentRequired {
         self.phone_code_hash.serialize(buf);
         self.support_email_address.serialize(buf);
         self.support_email_subject.serialize(buf);
+        self.premium_days.serialize(buf);
         self.currency.serialize(buf);
         self.amount.serialize(buf);
     }
@@ -94,6 +96,7 @@ impl crate::Deserializable for SentCodePaymentRequired {
         let phone_code_hash = <String>::deserialize(buf)?;
         let support_email_address = <String>::deserialize(buf)?;
         let support_email_subject = <String>::deserialize(buf)?;
+        let premium_days = <i32>::deserialize(buf)?;
         let currency = <String>::deserialize(buf)?;
         let amount = <i64>::deserialize(buf)?;
         Ok(Self {
@@ -101,6 +104,7 @@ impl crate::Deserializable for SentCodePaymentRequired {
             phone_code_hash,
             support_email_address,
             support_email_subject,
+            premium_days,
             currency,
             amount,
         })
@@ -791,6 +795,34 @@ impl crate::Deserializable for PasskeyLoginOptions {
         let options = <crate::enums::DataJSON>::deserialize(buf)?;
         Ok(Self {
             options,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FirebasePnvIntent {
+    pub nonce: String,
+    pub digital_credential_payload: String,
+}
+impl crate::Identifiable for FirebasePnvIntent {
+    const CONSTRUCTOR_ID: u32 = 0xdf5ac00c;
+}
+impl crate::Serializable for FirebasePnvIntent {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.nonce.serialize(buf);
+        self.digital_credential_payload.serialize(buf);
+    }
+}
+impl crate::Deserializable for FirebasePnvIntent {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let nonce = <String>::deserialize(buf)?;
+        let digital_credential_payload = <String>::deserialize(buf)?;
+        Ok(Self {
+            nonce,
+            digital_credential_payload,
         })
     }
 }

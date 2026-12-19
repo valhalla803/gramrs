@@ -74,6 +74,31 @@ impl From<crate::types::stats::MessageStats> for MessageStats {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum PollStats {
+    PollStats(Box<crate::types::stats::PollStats>),
+}
+impl crate::Serializable for PollStats {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::PollStats(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for PollStats {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x2999beed => Ok(Self::PollStats(Box::new(<crate::types::stats::PollStats>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::stats::PollStats> for PollStats {
+    fn from(v: crate::types::stats::PollStats) -> Self { Self::PollStats(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum PublicForwards {
     PublicForwards(Box<crate::types::stats::PublicForwards>),
 }

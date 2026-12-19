@@ -292,6 +292,31 @@ impl From<crate::types::messages::BotResults> for BotResults {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum BotWidgetQueryAnswer {
+    BotWidgetQueryAnswer(Box<crate::types::messages::BotWidgetQueryAnswer>),
+}
+impl crate::Serializable for BotWidgetQueryAnswer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::BotWidgetQueryAnswer(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for BotWidgetQueryAnswer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x95b73023 => Ok(Self::BotWidgetQueryAnswer(Box::new(<crate::types::messages::BotWidgetQueryAnswer>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::messages::BotWidgetQueryAnswer> for BotWidgetQueryAnswer {
+    fn from(v: crate::types::messages::BotWidgetQueryAnswer) -> Self { Self::BotWidgetQueryAnswer(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum ChatAdminsWithInvites {
     ChatAdminsWithInvites(Box<crate::types::messages::ChatAdminsWithInvites>),
 }
@@ -367,6 +392,37 @@ impl From<crate::types::messages::ChatInviteImporters> for ChatInviteImporters {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum ChatInviteJoinResult {
+    ChatInviteJoinResultOk(Box<crate::types::messages::ChatInviteJoinResultOk>),
+    ChatInviteJoinResultWebView(Box<crate::types::messages::ChatInviteJoinResultWebView>),
+}
+impl crate::Serializable for ChatInviteJoinResult {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::ChatInviteJoinResultOk(v) => v.serialize(buf),
+            Self::ChatInviteJoinResultWebView(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for ChatInviteJoinResult {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x445663a7 => Ok(Self::ChatInviteJoinResultOk(Box::new(<crate::types::messages::ChatInviteJoinResultOk>::deserialize(buf)?))),
+            0x61ca29d3 => Ok(Self::ChatInviteJoinResultWebView(Box::new(<crate::types::messages::ChatInviteJoinResultWebView>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::messages::ChatInviteJoinResultOk> for ChatInviteJoinResult {
+    fn from(v: crate::types::messages::ChatInviteJoinResultOk) -> Self { Self::ChatInviteJoinResultOk(Box::new(v)) }
+}
+impl From<crate::types::messages::ChatInviteJoinResultWebView> for ChatInviteJoinResult {
+    fn from(v: crate::types::messages::ChatInviteJoinResultWebView) -> Self { Self::ChatInviteJoinResultWebView(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum Chats {
     Chats(Box<crate::types::messages::Chats>),
     ChatsSlice(Box<crate::types::messages::ChatsSlice>),
@@ -420,6 +476,56 @@ impl crate::Deserializable for CheckedHistoryImportPeer {
 }
 impl From<crate::types::messages::CheckedHistoryImportPeer> for CheckedHistoryImportPeer {
     fn from(v: crate::types::messages::CheckedHistoryImportPeer) -> Self { Self::CheckedHistoryImportPeer(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum ComposedMessageWithAI {
+    ComposedMessageWithAI(Box<crate::types::messages::ComposedMessageWithAI>),
+}
+impl crate::Serializable for ComposedMessageWithAI {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::ComposedMessageWithAI(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for ComposedMessageWithAI {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x90d7adfa => Ok(Self::ComposedMessageWithAI(Box::new(<crate::types::messages::ComposedMessageWithAI>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::messages::ComposedMessageWithAI> for ComposedMessageWithAI {
+    fn from(v: crate::types::messages::ComposedMessageWithAI) -> Self { Self::ComposedMessageWithAI(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum ComposedRichMessageWithAI {
+    ComposedRichMessageWithAI(Box<crate::types::messages::ComposedRichMessageWithAI>),
+}
+impl crate::Serializable for ComposedRichMessageWithAI {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::ComposedRichMessageWithAI(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for ComposedRichMessageWithAI {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x4c4537c8 => Ok(Self::ComposedRichMessageWithAI(Box::new(<crate::types::messages::ComposedRichMessageWithAI>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::messages::ComposedRichMessageWithAI> for ComposedRichMessageWithAI {
+    fn from(v: crate::types::messages::ComposedRichMessageWithAI) -> Self { Self::ComposedRichMessageWithAI(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -498,8 +604,8 @@ impl crate::Deserializable for Dialogs {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x15ba6c40 => Ok(Self::Dialogs(Box::new(<crate::types::messages::Dialogs>::deserialize(buf)?))),
-            0x71e094f3 => Ok(Self::DialogsSlice(Box::new(<crate::types::messages::DialogsSlice>::deserialize(buf)?))),
+            0x2dfdd993 => Ok(Self::Dialogs(Box::new(<crate::types::messages::Dialogs>::deserialize(buf)?))),
+            0xd1747044 => Ok(Self::DialogsSlice(Box::new(<crate::types::messages::DialogsSlice>::deserialize(buf)?))),
             0xf0e3e596 => Ok(Self::DialogsNotModified(Box::new(<crate::types::messages::DialogsNotModified>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
@@ -761,7 +867,7 @@ impl crate::Deserializable for ForumTopics {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x367617d3 => Ok(Self::ForumTopics(Box::new(<crate::types::messages::ForumTopics>::deserialize(buf)?))),
+            0xa9ce6e95 => Ok(Self::ForumTopics(Box::new(<crate::types::messages::ForumTopics>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -1116,7 +1222,7 @@ impl crate::Deserializable for PeerDialogs {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x3371c354 => Ok(Self::PeerDialogs(Box::new(<crate::types::messages::PeerDialogs>::deserialize(buf)?))),
+            0xa749f3e5 => Ok(Self::PeerDialogs(Box::new(<crate::types::messages::PeerDialogs>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -1491,7 +1597,7 @@ impl crate::Deserializable for SponsoredMessages {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xffda656d => Ok(Self::SponsoredMessages(Box::new(<crate::types::messages::SponsoredMessages>::deserialize(buf)?))),
+            0x9aa4ce9f => Ok(Self::SponsoredMessages(Box::new(<crate::types::messages::SponsoredMessages>::deserialize(buf)?))),
             0x1839490f => Ok(Self::SponsoredMessagesEmpty),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
@@ -1623,6 +1729,31 @@ impl From<crate::types::messages::TranscribedAudio> for TranscribedAudio {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum TranslatedRichMessage {
+    TranslatedRichMessage(Box<crate::types::messages::TranslatedRichMessage>),
+}
+impl crate::Serializable for TranslatedRichMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::TranslatedRichMessage(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for TranslatedRichMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x4203998f => Ok(Self::TranslatedRichMessage(Box::new(<crate::types::messages::TranslatedRichMessage>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::messages::TranslatedRichMessage> for TranslatedRichMessage {
+    fn from(v: crate::types::messages::TranslatedRichMessage) -> Self { Self::TranslatedRichMessage(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum TranslatedText {
     TranslateResult(Box<crate::types::messages::TranslateResult>),
 }
@@ -1720,5 +1851,36 @@ impl crate::Deserializable for WebPagePreview {
 }
 impl From<crate::types::messages::WebPagePreview> for WebPagePreview {
     fn from(v: crate::types::messages::WebPagePreview) -> Self { Self::WebPagePreview(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WidgetPublicData {
+    WidgetPublicDataNotModified(Box<crate::types::messages::WidgetPublicDataNotModified>),
+    WidgetPublicData(Box<crate::types::messages::WidgetPublicData>),
+}
+impl crate::Serializable for WidgetPublicData {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WidgetPublicDataNotModified(v) => v.serialize(buf),
+            Self::WidgetPublicData(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WidgetPublicData {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xb9196e57 => Ok(Self::WidgetPublicDataNotModified(Box::new(<crate::types::messages::WidgetPublicDataNotModified>::deserialize(buf)?))),
+            0x04493bff => Ok(Self::WidgetPublicData(Box::new(<crate::types::messages::WidgetPublicData>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::messages::WidgetPublicDataNotModified> for WidgetPublicData {
+    fn from(v: crate::types::messages::WidgetPublicDataNotModified) -> Self { Self::WidgetPublicDataNotModified(Box::new(v)) }
+}
+impl From<crate::types::messages::WidgetPublicData> for WidgetPublicData {
+    fn from(v: crate::types::messages::WidgetPublicData) -> Self { Self::WidgetPublicData(Box::new(v)) }
 }
 

@@ -610,6 +610,7 @@ impl TelegramClient {
                     },
                 ))]),
                 to_lang: to_lang.to_string(),
+                tone: None,
             })
             .await?;
         let enums::messages::TranslatedText::TranslateResult(tr) = res;
@@ -638,6 +639,7 @@ impl TelegramClient {
                 id: Some(vec![msg_id]),
                 text: None,
                 to_lang: to_lang.to_string(),
+                tone: None,
             })
             .await?;
         let enums::messages::TranslatedText::TranslateResult(tr) = res;
@@ -694,6 +696,8 @@ impl TelegramClient {
                 quote_offset: None,
                 monoforum_peer_id: None,
                 todo_item_id: None,
+                poll_option: None,
+                quote_rich: None,
             }))
         });
         self.invoke_typed(&functions::messages::SaveDraft {
@@ -706,6 +710,7 @@ impl TelegramClient {
             media: None,
             effect: None,
             suggested_post: None,
+            rich_message: None,
         })
         .await
     }
@@ -962,6 +967,8 @@ impl TelegramClient {
                         quote_offset: None,
                         monoforum_peer_id: None,
                         todo_item_id: None,
+                        poll_option: None,
+                        quote_rich: None,
                     },
                 )),
                 random_id,
@@ -1118,7 +1125,11 @@ impl TelegramClient {
     ) -> GramResult<bool> {
         let peer = self.resolve_peer_ref(chat).await?;
         let updates = self
-            .invoke_typed(&functions::messages::ToggleNoForwards { peer, enabled })
+            .invoke_typed(&functions::messages::ToggleNoForwards {
+                peer,
+                enabled,
+                request_msg_id: None,
+            })
             .await?;
         self.ingest_updates_entities(&updates).await;
         Ok(true)
@@ -1357,6 +1368,8 @@ impl TelegramClient {
                 quote_offset: None,
                 monoforum_peer_id: None,
                 todo_item_id: None,
+                poll_option: None,
+                quote_rich: None,
             }))
         });
         let updates = self
@@ -1384,6 +1397,8 @@ impl TelegramClient {
     pub async fn search_contacts(&self, query: &str, limit: i32) -> GramResult<FoundContactsInfo> {
         let res = self
             .invoke_typed(&functions::contacts::Search {
+                bots: false,
+                broadcasts: false,
                 q: query.to_string(),
                 limit: limit.clamp(1, 100),
             })

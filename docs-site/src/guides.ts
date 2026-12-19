@@ -51,7 +51,7 @@ app = Client(
 
 @app.on_message(filters.command("start") & filters.private)
 async def start_handler(client, message):
-    await message.reply("Hello from GramRs (Rust + MTProto Layer 222)!")
+    await message.reply("Hello from GramRs (Rust + MTProto Layer 237)!")
 
 @app.on_message(filters.text & filters.private)
 async def echo(client, message):
@@ -82,6 +82,246 @@ asyncio.run(main())`,
         tone: 'tip',
         title: 'Chat.type vs Chat.kind',
         text: 'On Python Chat objects, the chat kind is exposed as chat.type (for example "private", "group", "supergroup", or "channel"), matching Pyrogram conventions.',
+      },
+    ],
+  },
+  {
+    id: 'rich-messages',
+    title: 'Rich Messages (Layer 237)',
+    summary: 'Send structured rich documents up to 32,768 chars with tables, math, maps, media slideshows, AI streaming drafts, ephemeral messages, and styled buttons.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'GramRs supports Telegram MTProto Layer 237 Rich Messages natively in Rust. A single Rich Message can hold up to 32,768 characters and render native tables, collapsible details sections, LaTeX math equations, interactive maps, task checklists, localized timestamps, embedded photo/document slideshows and collages, live AI streaming drafts, and colored inline buttons.',
+      },
+      {
+        type: 'callout',
+        tone: 'info',
+        title: 'Bot vs. User Account Availability',
+        text: 'Telegram allows bots to send Rich Messages for free in private chats, groups, and channels. User accounts (userbots) require an active Telegram Premium subscription (otherwise Telegram returns 400 RICH_MESSAGE_UNSUPPORTED).',
+      },
+      {
+        type: 'heading',
+        text: 'Sending & Replying with Markdown or HTML',
+      },
+      {
+        type: 'paragraph',
+        text: 'Use client.send_rich_message(...), message.reply_rich(...), or client.edit_rich_message(...) with either markdown= or html=. Set rtl=True for Arabic/Hebrew right-to-left layout and noautolink=True to disable automatic link/entity detection.',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'rich_showcase.py',
+        code: `import time
+from gramrs import Client, InlineKeyboardButton, InlineKeyboardMarkup, filters
+
+@app.on_message(filters.command("rich"))
+async def rich_showcase(client, message):
+    now_unix = int(time.time())
+    md = f'''# 🚀 Rich Messages Showcase
+
+Regular text with ==yellow highlight==, ||spoiler||, 2<sup>10</sup>, H<sub>2</sub>O,
+and localized time: <tg-time unix="{now_unix}" format="wDT">now</tg-time>.
+
+## Math (LaTeX)
+$$E = mc^2 \\quad \\sum_{{i=1}}^{{n}} i = \\frac{{n(n+1)}}{{2}}$$
+
+## Checklist
+- [x] MTProto Layer 237
+- [x] Rich Messages & Styled Buttons
+- [ ] Deploy v0.6.0
+
+<table bordered striped compact>
+  <caption>Performance Comparison</caption>
+  <tr><th>Feature</th><th>Standard</th><th>Rich Messages</th></tr>
+  <tr><td>Max Length</td><td>4,096 chars</td><td><b>32,768 chars</b></td></tr>
+  <tr><td>Tables & Maps</td><td>No</td><td>Native</td></tr>
+</table>
+
+<details>
+<summary>Expandable Details Section</summary>
+
+Supports full **Markdown** and fenced code blocks inside collapsible panels.
+</details>
+
+<blockquote expandable>Long expandable blockquote for logs or transcripts.</blockquote>
+
+<tg-map lat="30.5085" long="47.7804" zoom="13"/>
+
+---
+<footer>Sent via GramRs • Pure Rust MTProto Layer 237</footer>
+'''
+    kb = InlineKeyboardMarkup([[
+        InlineKeyboardButton("Confirm", callback_data="ok", style="success"),
+        InlineKeyboardButton("Copy ID", copy_text=str(message.chat.id), style="primary"),
+        InlineKeyboardButton("Delete", callback_data="del", style="danger"),
+    ]])
+    await message.reply_rich(markdown=md, rtl=False, buttons=kb)`,
+      },
+      {
+        type: 'heading',
+        text: 'Embedding Photos & Files (Slideshow, Collage, Figure)',
+      },
+      {
+        type: 'paragraph',
+        text: 'Pass a files={key: source} dictionary to attach Telegram media directly inside <tg-slideshow>, <tg-collage>, or <figure> tags. Each source value can be either an existing Telegram file_id OR a local file path on disk (GramRs automatically uploads local photos and documents via messages.uploadMedia).',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'rich_media_gallery.py',
+        code: `@app.on_message(filters.command("id"))
+async def profile_card(client, message):
+    photos = await client.get_chat_photos(message.from_user.id, limit=6)
+    files = {}
+    imgs = []
+    for i, p in enumerate(photos):
+        if p.file_id:
+            files[f"p{i}"] = p.file_id
+            imgs.append(f'<img src="tg://photo?id=p{i}"/>')
+
+    # Local files on disk also work seamlessly:
+    # files["local0"] = "chart.png"
+    html = f'''
+<h2>Profile Card</h2>
+<tg-slideshow>{''.join(imgs)}<figcaption>Account Photos</figcaption></tg-slideshow>
+<footer>User ID: {message.from_user.id}</footer>
+'''
+    await message.reply_rich(html=html, files=files or None)`,
+      },
+      {
+        type: 'heading',
+        text: 'Live AI Streaming Drafts & Stop Handling',
+      },
+      {
+        type: 'paragraph',
+        text: 'In private chats, stream incremental AI responses with send_rich_message_draft(...) using the same random_id across updates. Wrap reasoning text in <tg-thinking>...</tg-thinking> (supported in drafts only), enable can_stop=True to show Telegram\'s Stop button, and listen for @app.on_stopped_message_generation() to abort generation immediately. Always finalize with send_rich_message(...) so the completed reply persists.',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'ai_streaming_draft.py',
+        code: `import asyncio, random
+
+stopped_drafts = set()
+
+@app.on_stopped_message_generation()
+async def on_stop(client, ev):
+    # ev.user_id, ev.chat_id, ev.draft_id, ev.top_msg_id
+    stopped_drafts.add(ev.draft_id)
+
+@app.on_message(filters.command("ask") & filters.private)
+async def ask_ai(client, message):
+    draft_id = random.randint(1, 2**62)
+    await client.send_rich_message_draft(
+        message.chat.id,
+        draft_id,
+        html="<tg-thinking>Analyzing your request...</tg-thinking>",
+        can_stop=True,
+        keep_on_stop=True,
+    )
+
+    chunks = ["## Answer\\n", "Step 1: Connect via MTProto.\\n", "Step 2: Stream tokens live."]
+    acc = ""
+    for chunk in chunks:
+        await asyncio.sleep(0.6)
+        if draft_id in stopped_drafts:
+            stopped_drafts.discard(draft_id)
+            break
+        acc += chunk
+        await client.send_rich_message_draft(
+            message.chat.id, draft_id, markdown=acc, can_stop=True
+        )
+
+    await message.reply_rich(markdown=acc or "Generation stopped.")`,
+      },
+      {
+        type: 'heading',
+        text: 'Programmatic Blocks & Reading Incoming Rich Messages',
+      },
+      {
+        type: 'paragraph',
+        text: 'When generating structured reports dynamically without escaping HTML/Markdown, pass blocks=[...] directly. On incoming messages, message.has_rich_message indicates a Rich Message, message.text automatically contains a flattened plain-text representation, and message.rich_message returns the full parsed dictionary (rtl, part, blocks).',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'programmatic_blocks.py',
+        code: `await message.reply_rich(
+    blocks=[
+        {"type": "heading1", "text": "System Status"},
+        {
+            "type": "table",
+            "title": "Nodes",
+            "bordered": True,
+            "striped": True,
+            "compact": True,
+            "rows": [["Node", "Latency"], ["DC2", "18ms"], ["DC4", "22ms"]],
+        },
+        {
+            "type": "task_list",
+            "items": [
+                {"text": "MTProto Layer 237", "checked": True},
+                {"text": "Rich Blocks API", "checked": True},
+            ],
+        },
+        {"type": "divider"},
+        {"type": "footer", "text": "Generated programmatically"},
+    ]
+)
+
+# Inspect incoming Rich Messages:
+@app.on_message()
+async def inspect_rich(client, message):
+    if message.has_rich_message and message.rich_message:
+        for block in message.rich_message["blocks"]:
+            print(block["type"], block.get("text"))`,
+      },
+      {
+        type: 'heading',
+        text: 'Ephemeral Messages & Inline Query Rich Results',
+      },
+      {
+        type: 'paragraph',
+        text: 'Send group messages visible only to a single user with send_ephemeral_message(...) and edit_ephemeral_message(...) (supporting both plain text and Rich Messages). For inline bots (@bot query), pass rich_markdown, rich_html, or rich_blocks to InlineQueryResultArticle and update sent inline messages with edit_inline_rich_message(...).',
+      },
+      {
+        type: 'code',
+        lang: 'python',
+        title: 'ephemeral_and_inline_rich.py',
+        code: `from gramrs import InlineQueryResultArticle
+
+# Ephemeral Rich Message visible only to message.from_user.id inside a group
+await client.send_ephemeral_message(
+    chat_id=message.chat.id,
+    user_id=message.from_user.id,
+    markdown="**Private group hint:** Only you can see this message.",
+)
+
+# Return a Rich Message from an Inline Query
+@app.on_inline_query()
+async def inline_handler(client, iq):
+    await iq.answer([
+        InlineQueryResultArticle(
+            id="report_1",
+            title="Send Rich Report",
+            description="Native table + summary",
+            rich_markdown="## Live Report\\n| Metric | Value |\\n|---|---|\\n| Layer | 237 |",
+        )
+    ])`,
+      },
+      {
+        type: 'heading',
+        text: 'Supported HTML / Markdown Elements & Button Styles',
+      },
+      {
+        type: 'list',
+        items: [
+          'Media blocks: <tg-slideshow>, <tg-collage>, <figure><img src="tg://photo?id=..." tg-spoiler/><figcaption>...<cite>Credit</cite></figcaption></figure>.',
+          'Layout & tables: <table bordered striped compact> (up to 20 columns with <caption>), <details><summary>...</summary>...</details>, <blockquote expandable>, <footer>, and task lists (- [x] / - [ ]).',
+          'Rich inline syntax: ==highlight==, ||spoiler||, <sup> / <sub>, LaTeX math ($...$ and $$...$$), <tg-time unix="..." format="wDT">, <tg-map lat="..." long="..." zoom="13"/>, and <tg-thinking> (drafts only).',
+          'Styled buttons: InlineKeyboardButton(..., style="primary" | "danger" | "success", icon_custom_emoji_id=123456789).',
+        ],
       },
     ],
   },

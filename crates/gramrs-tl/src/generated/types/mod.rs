@@ -1,9 +1,13 @@
 pub mod account;
+pub mod aicompose;
 pub mod auth;
 pub mod bots;
 pub mod channels;
 pub mod chatlists;
+pub mod communities;
 pub mod contacts;
+pub mod ephemeral;
+pub mod feed;
 pub mod fragment;
 pub mod help;
 pub mod messages;
@@ -16,9 +20,11 @@ pub mod stats;
 pub mod stickers;
 pub mod storage;
 pub mod stories;
+pub mod toncenter;
 pub mod updates;
 pub mod upload;
 pub mod users;
+pub mod wallet;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Error {
@@ -499,12 +505,14 @@ impl crate::Deserializable for InputMediaEmpty {
 #[derive(Clone, Debug, PartialEq)]
 pub struct InputMediaUploadedPhoto {
     pub spoiler: bool,
+    pub live_photo: bool,
     pub file: crate::enums::InputFile,
     pub stickers: Option<Vec<crate::enums::InputDocument>>,
     pub ttl_seconds: Option<i32>,
+    pub video: Option<crate::enums::InputDocument>,
 }
 impl crate::Identifiable for InputMediaUploadedPhoto {
-    const CONSTRUCTOR_ID: u32 = 0x1e287d04;
+    const CONSTRUCTOR_ID: u32 = 0x7d8375da;
 }
 impl crate::Serializable for InputMediaUploadedPhoto {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -512,12 +520,15 @@ impl crate::Serializable for InputMediaUploadedPhoto {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.spoiler { _flag_flags |= 1 << 2; }
+        if self.live_photo { _flag_flags |= 1 << 3; }
         if self.stickers.is_some() { _flag_flags |= 1 << 0; }
         if self.ttl_seconds.is_some() { _flag_flags |= 1 << 1; }
+        if self.video.is_some() { _flag_flags |= 1 << 3; }
         (_flag_flags as i32).serialize(buf);
         self.file.serialize(buf);
         if let Some(ref v) = self.stickers { v.serialize(buf); }
         if let Some(ref v) = self.ttl_seconds { v.serialize(buf); }
+        if let Some(ref v) = self.video { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for InputMediaUploadedPhoto {
@@ -525,14 +536,18 @@ impl crate::Deserializable for InputMediaUploadedPhoto {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
         let spoiler = (_flag_flags & (1 << 2)) != 0;
+        let live_photo = (_flag_flags & (1 << 3)) != 0;
         let file = <crate::enums::InputFile>::deserialize(buf)?;
         let stickers = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<crate::enums::InputDocument>>::deserialize(buf)?) } else { None };
         let ttl_seconds = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let video = if (_flag_flags & (1 << 3)) != 0 { Some(<crate::enums::InputDocument>::deserialize(buf)?) } else { None };
         Ok(Self {
             spoiler,
+            live_photo,
             file,
             stickers,
             ttl_seconds,
+            video,
         })
     }
 }
@@ -540,11 +555,13 @@ impl crate::Deserializable for InputMediaUploadedPhoto {
 #[derive(Clone, Debug, PartialEq)]
 pub struct InputMediaPhoto {
     pub spoiler: bool,
+    pub live_photo: bool,
     pub id: crate::enums::InputPhoto,
     pub ttl_seconds: Option<i32>,
+    pub video: Option<crate::enums::InputDocument>,
 }
 impl crate::Identifiable for InputMediaPhoto {
-    const CONSTRUCTOR_ID: u32 = 0xb3ba0635;
+    const CONSTRUCTOR_ID: u32 = 0xe3af4434;
 }
 impl crate::Serializable for InputMediaPhoto {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -552,10 +569,13 @@ impl crate::Serializable for InputMediaPhoto {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.spoiler { _flag_flags |= 1 << 1; }
+        if self.live_photo { _flag_flags |= 1 << 2; }
         if self.ttl_seconds.is_some() { _flag_flags |= 1 << 0; }
+        if self.video.is_some() { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.id.serialize(buf);
         if let Some(ref v) = self.ttl_seconds { v.serialize(buf); }
+        if let Some(ref v) = self.video { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for InputMediaPhoto {
@@ -563,12 +583,16 @@ impl crate::Deserializable for InputMediaPhoto {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
         let spoiler = (_flag_flags & (1 << 1)) != 0;
+        let live_photo = (_flag_flags & (1 << 2)) != 0;
         let id = <crate::enums::InputPhoto>::deserialize(buf)?;
         let ttl_seconds = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let video = if (_flag_flags & (1 << 2)) != 0 { Some(<crate::enums::InputDocument>::deserialize(buf)?) } else { None };
         Ok(Self {
             spoiler,
+            live_photo,
             id,
             ttl_seconds,
+            video,
         })
     }
 }
@@ -1018,12 +1042,14 @@ impl crate::Deserializable for InputMediaGeoLive {
 #[derive(Clone, Debug, PartialEq)]
 pub struct InputMediaPoll {
     pub poll: crate::enums::Poll,
-    pub correct_answers: Option<Vec<Vec<u8>>>,
+    pub correct_answers: Option<Vec<i32>>,
+    pub attached_media: Option<crate::enums::InputMedia>,
     pub solution: Option<String>,
     pub solution_entities: Option<Vec<crate::enums::MessageEntity>>,
+    pub solution_media: Option<crate::enums::InputMedia>,
 }
 impl crate::Identifiable for InputMediaPoll {
-    const CONSTRUCTOR_ID: u32 = 0x0f94e5f1;
+    const CONSTRUCTOR_ID: u32 = 0x883a4108;
 }
 impl crate::Serializable for InputMediaPoll {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -1031,13 +1057,17 @@ impl crate::Serializable for InputMediaPoll {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.correct_answers.is_some() { _flag_flags |= 1 << 0; }
+        if self.attached_media.is_some() { _flag_flags |= 1 << 3; }
         if self.solution.is_some() { _flag_flags |= 1 << 1; }
         if self.solution_entities.is_some() { _flag_flags |= 1 << 1; }
+        if self.solution_media.is_some() { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.poll.serialize(buf);
         if let Some(ref v) = self.correct_answers { v.serialize(buf); }
+        if let Some(ref v) = self.attached_media { v.serialize(buf); }
         if let Some(ref v) = self.solution { v.serialize(buf); }
         if let Some(ref v) = self.solution_entities { v.serialize(buf); }
+        if let Some(ref v) = self.solution_media { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for InputMediaPoll {
@@ -1045,14 +1075,18 @@ impl crate::Deserializable for InputMediaPoll {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
         let poll = <crate::enums::Poll>::deserialize(buf)?;
-        let correct_answers = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<Vec<u8>>>::deserialize(buf)?) } else { None };
+        let correct_answers = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<i32>>::deserialize(buf)?) } else { None };
+        let attached_media = if (_flag_flags & (1 << 3)) != 0 { Some(<crate::enums::InputMedia>::deserialize(buf)?) } else { None };
         let solution = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let solution_entities = if (_flag_flags & (1 << 1)) != 0 { Some(<Vec<crate::enums::MessageEntity>>::deserialize(buf)?) } else { None };
+        let solution_media = if (_flag_flags & (1 << 2)) != 0 { Some(<crate::enums::InputMedia>::deserialize(buf)?) } else { None };
         Ok(Self {
             poll,
             correct_answers,
+            attached_media,
             solution,
             solution_entities,
+            solution_media,
         })
     }
 }
@@ -1236,6 +1270,91 @@ impl crate::Deserializable for InputMediaStakeDice {
             game_hash,
             ton_amount,
             client_seed,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputMediaWidget {
+    pub allow_queries: bool,
+    pub shared_widget: bool,
+    pub width: i32,
+    pub height: i32,
+    pub html: String,
+    pub public_data: Option<String>,
+    pub chat_data: Option<String>,
+}
+impl crate::Identifiable for InputMediaWidget {
+    const CONSTRUCTOR_ID: u32 = 0x44f6c04e;
+}
+impl crate::Serializable for InputMediaWidget {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.allow_queries { _flag_flags |= 1 << 0; }
+        if self.shared_widget { _flag_flags |= 1 << 1; }
+        if self.public_data.is_some() { _flag_flags |= 1 << 2; }
+        if self.chat_data.is_some() { _flag_flags |= 1 << 3; }
+        (_flag_flags as i32).serialize(buf);
+        self.width.serialize(buf);
+        self.height.serialize(buf);
+        self.html.serialize(buf);
+        if let Some(ref v) = self.public_data { v.serialize(buf); }
+        if let Some(ref v) = self.chat_data { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputMediaWidget {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let allow_queries = (_flag_flags & (1 << 0)) != 0;
+        let shared_widget = (_flag_flags & (1 << 1)) != 0;
+        let width = <i32>::deserialize(buf)?;
+        let height = <i32>::deserialize(buf)?;
+        let html = <String>::deserialize(buf)?;
+        let public_data = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let chat_data = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            allow_queries,
+            shared_widget,
+            width,
+            height,
+            html,
+            public_data,
+            chat_data,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputMediaWidgetId {
+    pub widget_id: i64,
+    pub chat_data: Option<String>,
+}
+impl crate::Identifiable for InputMediaWidgetId {
+    const CONSTRUCTOR_ID: u32 = 0x7c855cb5;
+}
+impl crate::Serializable for InputMediaWidgetId {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.chat_data.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.widget_id.serialize(buf);
+        if let Some(ref v) = self.chat_data { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputMediaWidgetId {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let widget_id = <i64>::deserialize(buf)?;
+        let chat_data = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            widget_id,
+            chat_data,
         })
     }
 }
@@ -1888,6 +2007,10 @@ pub struct User {
     pub bot_has_main_app: bool,
     pub bot_forum_view: bool,
     pub bot_forum_can_manage_topics: bool,
+    pub bot_can_manage_bots: bool,
+    pub bot_guestchat: bool,
+    pub bot_guard: bool,
+    pub bot_forum_sidebar: bool,
     pub id: i64,
     pub access_hash: Option<i64>,
     pub first_name: Option<String>,
@@ -1908,9 +2031,10 @@ pub struct User {
     pub bot_active_users: Option<i32>,
     pub bot_verification_icon: Option<i64>,
     pub send_paid_messages_stars: Option<i64>,
+    pub linked_community_id: Option<i64>,
 }
 impl crate::Identifiable for User {
-    const CONSTRUCTOR_ID: u32 = 0x31774388;
+    const CONSTRUCTOR_ID: u32 = 0xb1b8cc83;
 }
 impl crate::Serializable for User {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -1958,6 +2082,10 @@ impl crate::Serializable for User {
         if self.bot_has_main_app { _flag_flags2 |= 1 << 13; }
         if self.bot_forum_view { _flag_flags2 |= 1 << 16; }
         if self.bot_forum_can_manage_topics { _flag_flags2 |= 1 << 17; }
+        if self.bot_can_manage_bots { _flag_flags2 |= 1 << 18; }
+        if self.bot_guestchat { _flag_flags2 |= 1 << 19; }
+        if self.bot_guard { _flag_flags2 |= 1 << 20; }
+        if self.bot_forum_sidebar { _flag_flags2 |= 1 << 22; }
         if self.usernames.is_some() { _flag_flags2 |= 1 << 0; }
         if self.stories_max_id.is_some() { _flag_flags2 |= 1 << 5; }
         if self.color.is_some() { _flag_flags2 |= 1 << 8; }
@@ -1965,6 +2093,7 @@ impl crate::Serializable for User {
         if self.bot_active_users.is_some() { _flag_flags2 |= 1 << 12; }
         if self.bot_verification_icon.is_some() { _flag_flags2 |= 1 << 14; }
         if self.send_paid_messages_stars.is_some() { _flag_flags2 |= 1 << 15; }
+        if self.linked_community_id.is_some() { _flag_flags2 |= 1 << 21; }
         (_flag_flags2 as i32).serialize(buf);
         self.id.serialize(buf);
         if let Some(ref v) = self.access_hash { v.serialize(buf); }
@@ -1986,6 +2115,7 @@ impl crate::Serializable for User {
         if let Some(ref v) = self.bot_active_users { v.serialize(buf); }
         if let Some(ref v) = self.bot_verification_icon { v.serialize(buf); }
         if let Some(ref v) = self.send_paid_messages_stars { v.serialize(buf); }
+        if let Some(ref v) = self.linked_community_id { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for User {
@@ -2020,6 +2150,10 @@ impl crate::Deserializable for User {
         let bot_has_main_app = (_flag_flags2 & (1 << 13)) != 0;
         let bot_forum_view = (_flag_flags2 & (1 << 16)) != 0;
         let bot_forum_can_manage_topics = (_flag_flags2 & (1 << 17)) != 0;
+        let bot_can_manage_bots = (_flag_flags2 & (1 << 18)) != 0;
+        let bot_guestchat = (_flag_flags2 & (1 << 19)) != 0;
+        let bot_guard = (_flag_flags2 & (1 << 20)) != 0;
+        let bot_forum_sidebar = (_flag_flags2 & (1 << 22)) != 0;
         let id = <i64>::deserialize(buf)?;
         let access_hash = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let first_name = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
@@ -2040,6 +2174,7 @@ impl crate::Deserializable for User {
         let bot_active_users = if (_flag_flags2 & (1 << 12)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let bot_verification_icon = if (_flag_flags2 & (1 << 14)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let send_paid_messages_stars = if (_flag_flags2 & (1 << 15)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let linked_community_id = if (_flag_flags2 & (1 << 21)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         Ok(Self {
             is_self,
             contact,
@@ -2068,6 +2203,10 @@ impl crate::Deserializable for User {
             bot_has_main_app,
             bot_forum_view,
             bot_forum_can_manage_topics,
+            bot_can_manage_bots,
+            bot_guestchat,
+            bot_guard,
+            bot_forum_sidebar,
             id,
             access_hash,
             first_name,
@@ -2088,6 +2227,7 @@ impl crate::Deserializable for User {
             bot_active_users,
             bot_verification_icon,
             send_paid_messages_stars,
+            linked_community_id,
         })
     }
 }
@@ -2469,6 +2609,8 @@ pub struct Channel {
     pub broadcast_messages_allowed: bool,
     pub monoforum: bool,
     pub forum_tabs: bool,
+    pub in_news: bool,
+    pub forum_sidebar: bool,
     pub id: i64,
     pub access_hash: Option<i64>,
     pub title: String,
@@ -2490,9 +2632,11 @@ pub struct Channel {
     pub bot_verification_icon: Option<i64>,
     pub send_paid_messages_stars: Option<i64>,
     pub linked_monoforum_id: Option<i64>,
+    pub linked_community_id: Option<i64>,
+    pub pinned_msg_id: Option<i32>,
 }
 impl crate::Identifiable for Channel {
-    const CONSTRUCTOR_ID: u32 = 0x1c32b11c;
+    const CONSTRUCTOR_ID: u32 = 0x7ad15240;
 }
 impl crate::Serializable for Channel {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -2536,6 +2680,8 @@ impl crate::Serializable for Channel {
         if self.broadcast_messages_allowed { _flag_flags2 |= 1 << 16; }
         if self.monoforum { _flag_flags2 |= 1 << 17; }
         if self.forum_tabs { _flag_flags2 |= 1 << 19; }
+        if self.in_news { _flag_flags2 |= 1 << 21; }
+        if self.forum_sidebar { _flag_flags2 |= 1 << 23; }
         if self.usernames.is_some() { _flag_flags2 |= 1 << 0; }
         if self.stories_max_id.is_some() { _flag_flags2 |= 1 << 4; }
         if self.color.is_some() { _flag_flags2 |= 1 << 7; }
@@ -2546,6 +2692,8 @@ impl crate::Serializable for Channel {
         if self.bot_verification_icon.is_some() { _flag_flags2 |= 1 << 13; }
         if self.send_paid_messages_stars.is_some() { _flag_flags2 |= 1 << 14; }
         if self.linked_monoforum_id.is_some() { _flag_flags2 |= 1 << 18; }
+        if self.linked_community_id.is_some() { _flag_flags2 |= 1 << 20; }
+        if self.pinned_msg_id.is_some() { _flag_flags2 |= 1 << 22; }
         (_flag_flags2 as i32).serialize(buf);
         self.id.serialize(buf);
         if let Some(ref v) = self.access_hash { v.serialize(buf); }
@@ -2568,6 +2716,8 @@ impl crate::Serializable for Channel {
         if let Some(ref v) = self.bot_verification_icon { v.serialize(buf); }
         if let Some(ref v) = self.send_paid_messages_stars { v.serialize(buf); }
         if let Some(ref v) = self.linked_monoforum_id { v.serialize(buf); }
+        if let Some(ref v) = self.linked_community_id { v.serialize(buf); }
+        if let Some(ref v) = self.pinned_msg_id { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for Channel {
@@ -2603,6 +2753,8 @@ impl crate::Deserializable for Channel {
         let broadcast_messages_allowed = (_flag_flags2 & (1 << 16)) != 0;
         let monoforum = (_flag_flags2 & (1 << 17)) != 0;
         let forum_tabs = (_flag_flags2 & (1 << 19)) != 0;
+        let in_news = (_flag_flags2 & (1 << 21)) != 0;
+        let forum_sidebar = (_flag_flags2 & (1 << 23)) != 0;
         let id = <i64>::deserialize(buf)?;
         let access_hash = if (_flag_flags & (1 << 13)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let title = <String>::deserialize(buf)?;
@@ -2624,6 +2776,8 @@ impl crate::Deserializable for Channel {
         let bot_verification_icon = if (_flag_flags2 & (1 << 13)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let send_paid_messages_stars = if (_flag_flags2 & (1 << 14)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let linked_monoforum_id = if (_flag_flags2 & (1 << 18)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let linked_community_id = if (_flag_flags2 & (1 << 20)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let pinned_msg_id = if (_flag_flags2 & (1 << 22)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         Ok(Self {
             creator,
             left,
@@ -2653,6 +2807,8 @@ impl crate::Deserializable for Channel {
             broadcast_messages_allowed,
             monoforum,
             forum_tabs,
+            in_news,
+            forum_sidebar,
             id,
             access_hash,
             title,
@@ -2674,6 +2830,8 @@ impl crate::Deserializable for Channel {
             bot_verification_icon,
             send_paid_messages_stars,
             linked_monoforum_id,
+            linked_community_id,
+            pinned_msg_id,
         })
     }
 }
@@ -2731,10 +2889,120 @@ impl crate::Deserializable for ChannelForbidden {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct CommunityForbidden {
+    pub id: i64,
+    pub access_hash: Option<i64>,
+    pub title: String,
+}
+impl crate::Identifiable for CommunityForbidden {
+    const CONSTRUCTOR_ID: u32 = 0xfd3cdab8;
+}
+impl crate::Serializable for CommunityForbidden {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.access_hash.is_some() { _flag_flags |= 1 << 13; }
+        (_flag_flags as i32).serialize(buf);
+        self.id.serialize(buf);
+        if let Some(ref v) = self.access_hash { v.serialize(buf); }
+        self.title.serialize(buf);
+    }
+}
+impl crate::Deserializable for CommunityForbidden {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let id = <i64>::deserialize(buf)?;
+        let access_hash = if (_flag_flags & (1 << 13)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let title = <String>::deserialize(buf)?;
+        Ok(Self {
+            id,
+            access_hash,
+            title,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Community {
+    pub creator: bool,
+    pub left: bool,
+    pub min: bool,
+    pub collapsed_in_dialogs: bool,
+    pub id: i64,
+    pub access_hash: Option<i64>,
+    pub title: String,
+    pub photo: crate::enums::ChatPhoto,
+    pub date: i32,
+    pub admin_rights: Option<crate::enums::ChatAdminRights>,
+    pub default_banned_rights: Option<crate::enums::ChatBannedRights>,
+}
+impl crate::Identifiable for Community {
+    const CONSTRUCTOR_ID: u32 = 0x65efe954;
+}
+impl crate::Serializable for Community {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.creator { _flag_flags |= 1 << 0; }
+        if self.left { _flag_flags |= 1 << 2; }
+        if self.min { _flag_flags |= 1 << 12; }
+        if self.access_hash.is_some() { _flag_flags |= 1 << 13; }
+        if self.admin_rights.is_some() { _flag_flags |= 1 << 14; }
+        if self.default_banned_rights.is_some() { _flag_flags |= 1 << 18; }
+        (_flag_flags as i32).serialize(buf);
+        let mut _flag_flags2: u32 = 0;
+        if self.collapsed_in_dialogs { _flag_flags2 |= 1 << 20; }
+        (_flag_flags2 as i32).serialize(buf);
+        self.id.serialize(buf);
+        if let Some(ref v) = self.access_hash { v.serialize(buf); }
+        self.title.serialize(buf);
+        self.photo.serialize(buf);
+        self.date.serialize(buf);
+        if let Some(ref v) = self.admin_rights { v.serialize(buf); }
+        if let Some(ref v) = self.default_banned_rights { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for Community {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let creator = (_flag_flags & (1 << 0)) != 0;
+        let left = (_flag_flags & (1 << 2)) != 0;
+        let min = (_flag_flags & (1 << 12)) != 0;
+        let _flag_flags2 = i32::deserialize(buf)? as u32;
+        let collapsed_in_dialogs = (_flag_flags2 & (1 << 20)) != 0;
+        let id = <i64>::deserialize(buf)?;
+        let access_hash = if (_flag_flags & (1 << 13)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let title = <String>::deserialize(buf)?;
+        let photo = <crate::enums::ChatPhoto>::deserialize(buf)?;
+        let date = <i32>::deserialize(buf)?;
+        let admin_rights = if (_flag_flags & (1 << 14)) != 0 { Some(<crate::enums::ChatAdminRights>::deserialize(buf)?) } else { None };
+        let default_banned_rights = if (_flag_flags & (1 << 18)) != 0 { Some(<crate::enums::ChatBannedRights>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            creator,
+            left,
+            min,
+            collapsed_in_dialogs,
+            id,
+            access_hash,
+            title,
+            photo,
+            date,
+            admin_rights,
+            default_banned_rights,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct ChatFull {
     pub can_set_username: bool,
     pub has_scheduled: bool,
     pub translations_disabled: bool,
+    pub has_welcome_messages: bool,
     pub id: i64,
     pub about: String,
     pub participants: crate::enums::ChatParticipants,
@@ -2764,6 +3032,7 @@ impl crate::Serializable for ChatFull {
         if self.can_set_username { _flag_flags |= 1 << 7; }
         if self.has_scheduled { _flag_flags |= 1 << 8; }
         if self.translations_disabled { _flag_flags |= 1 << 19; }
+        if self.has_welcome_messages { _flag_flags |= 1 << 21; }
         if self.chat_photo.is_some() { _flag_flags |= 1 << 2; }
         if self.exported_invite.is_some() { _flag_flags |= 1 << 13; }
         if self.bot_info.is_some() { _flag_flags |= 1 << 3; }
@@ -2804,6 +3073,7 @@ impl crate::Deserializable for ChatFull {
         let can_set_username = (_flag_flags & (1 << 7)) != 0;
         let has_scheduled = (_flag_flags & (1 << 8)) != 0;
         let translations_disabled = (_flag_flags & (1 << 19)) != 0;
+        let has_welcome_messages = (_flag_flags & (1 << 21)) != 0;
         let id = <i64>::deserialize(buf)?;
         let about = <String>::deserialize(buf)?;
         let participants = <crate::enums::ChatParticipants>::deserialize(buf)?;
@@ -2825,6 +3095,7 @@ impl crate::Deserializable for ChatFull {
             can_set_username,
             has_scheduled,
             translations_disabled,
+            has_welcome_messages,
             id,
             about,
             participants,
@@ -2869,6 +3140,7 @@ pub struct ChannelFull {
     pub paid_reactions_available: bool,
     pub stargifts_available: bool,
     pub paid_messages_available: bool,
+    pub has_welcome_messages: bool,
     pub id: i64,
     pub about: String,
     pub participants_count: Option<i32>,
@@ -2914,9 +3186,11 @@ pub struct ChannelFull {
     pub stargifts_count: Option<i32>,
     pub send_paid_messages_stars: Option<i64>,
     pub main_tab: Option<crate::enums::ProfileTab>,
+    pub guard_bot_id: Option<i64>,
+    pub share_theme: Option<crate::enums::ShareTheme>,
 }
 impl crate::Identifiable for ChannelFull {
-    const CONSTRUCTOR_ID: u32 = 0xe4e0b29d;
+    const CONSTRUCTOR_ID: u32 = 0xc4c4dd40;
 }
 impl crate::Serializable for ChannelFull {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -2972,6 +3246,7 @@ impl crate::Serializable for ChannelFull {
         if self.paid_reactions_available { _flag_flags2 |= 1 << 16; }
         if self.stargifts_available { _flag_flags2 |= 1 << 19; }
         if self.paid_messages_available { _flag_flags2 |= 1 << 20; }
+        if self.has_welcome_messages { _flag_flags2 |= 1 << 24; }
         if self.reactions_limit.is_some() { _flag_flags2 |= 1 << 13; }
         if self.stories.is_some() { _flag_flags2 |= 1 << 4; }
         if self.wallpaper.is_some() { _flag_flags2 |= 1 << 7; }
@@ -2982,6 +3257,8 @@ impl crate::Serializable for ChannelFull {
         if self.stargifts_count.is_some() { _flag_flags2 |= 1 << 18; }
         if self.send_paid_messages_stars.is_some() { _flag_flags2 |= 1 << 21; }
         if self.main_tab.is_some() { _flag_flags2 |= 1 << 22; }
+        if self.guard_bot_id.is_some() { _flag_flags2 |= 1 << 23; }
+        if self.share_theme.is_some() { _flag_flags2 |= 1 << 25; }
         (_flag_flags2 as i32).serialize(buf);
         self.id.serialize(buf);
         self.about.serialize(buf);
@@ -3028,6 +3305,8 @@ impl crate::Serializable for ChannelFull {
         if let Some(ref v) = self.stargifts_count { v.serialize(buf); }
         if let Some(ref v) = self.send_paid_messages_stars { v.serialize(buf); }
         if let Some(ref v) = self.main_tab { v.serialize(buf); }
+        if let Some(ref v) = self.guard_bot_id { v.serialize(buf); }
+        if let Some(ref v) = self.share_theme { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for ChannelFull {
@@ -3056,6 +3335,7 @@ impl crate::Deserializable for ChannelFull {
         let paid_reactions_available = (_flag_flags2 & (1 << 16)) != 0;
         let stargifts_available = (_flag_flags2 & (1 << 19)) != 0;
         let paid_messages_available = (_flag_flags2 & (1 << 20)) != 0;
+        let has_welcome_messages = (_flag_flags2 & (1 << 24)) != 0;
         let id = <i64>::deserialize(buf)?;
         let about = <String>::deserialize(buf)?;
         let participants_count = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
@@ -3101,6 +3381,8 @@ impl crate::Deserializable for ChannelFull {
         let stargifts_count = if (_flag_flags2 & (1 << 18)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let send_paid_messages_stars = if (_flag_flags2 & (1 << 21)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let main_tab = if (_flag_flags2 & (1 << 22)) != 0 { Some(<crate::enums::ProfileTab>::deserialize(buf)?) } else { None };
+        let guard_bot_id = if (_flag_flags2 & (1 << 23)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let share_theme = if (_flag_flags2 & (1 << 25)) != 0 { Some(<crate::enums::ShareTheme>::deserialize(buf)?) } else { None };
         Ok(Self {
             can_view_participants,
             can_set_username,
@@ -3123,6 +3405,7 @@ impl crate::Deserializable for ChannelFull {
             paid_reactions_available,
             stargifts_available,
             paid_messages_available,
+            has_welcome_messages,
             id,
             about,
             participants_count,
@@ -3168,6 +3451,67 @@ impl crate::Deserializable for ChannelFull {
             stargifts_count,
             send_paid_messages_stars,
             main_tab,
+            guard_bot_id,
+            share_theme,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CommunityFull {
+    pub id: i64,
+    pub about: String,
+    pub chat_photo: crate::enums::Photo,
+    pub linked_peers: Vec<crate::enums::CommunityPeer>,
+    pub notify_settings: Option<crate::enums::PeerNotifySettings>,
+    pub admins_count: Option<i32>,
+    pub kicked_count: Option<i32>,
+    pub peer_link_requests_pending: Option<i32>,
+}
+impl crate::Identifiable for CommunityFull {
+    const CONSTRUCTOR_ID: u32 = 0x706702fb;
+}
+impl crate::Serializable for CommunityFull {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.notify_settings.is_some() { _flag_flags |= 1 << 3; }
+        if self.admins_count.is_some() { _flag_flags |= 1 << 1; }
+        if self.kicked_count.is_some() { _flag_flags |= 1 << 2; }
+        if self.peer_link_requests_pending.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.id.serialize(buf);
+        self.about.serialize(buf);
+        self.chat_photo.serialize(buf);
+        self.linked_peers.serialize(buf);
+        if let Some(ref v) = self.notify_settings { v.serialize(buf); }
+        if let Some(ref v) = self.admins_count { v.serialize(buf); }
+        if let Some(ref v) = self.kicked_count { v.serialize(buf); }
+        if let Some(ref v) = self.peer_link_requests_pending { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for CommunityFull {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let id = <i64>::deserialize(buf)?;
+        let about = <String>::deserialize(buf)?;
+        let chat_photo = <crate::enums::Photo>::deserialize(buf)?;
+        let linked_peers = <Vec<crate::enums::CommunityPeer>>::deserialize(buf)?;
+        let notify_settings = if (_flag_flags & (1 << 3)) != 0 { Some(<crate::enums::PeerNotifySettings>::deserialize(buf)?) } else { None };
+        let admins_count = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let kicked_count = if (_flag_flags & (1 << 2)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let peer_link_requests_pending = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            id,
+            about,
+            chat_photo,
+            linked_peers,
+            notify_settings,
+            admins_count,
+            kicked_count,
+            peer_link_requests_pending,
         })
     }
 }
@@ -3177,29 +3521,37 @@ pub struct ChatParticipant {
     pub user_id: i64,
     pub inviter_id: i64,
     pub date: i32,
+    pub rank: Option<String>,
 }
 impl crate::Identifiable for ChatParticipant {
-    const CONSTRUCTOR_ID: u32 = 0xc02d4007;
+    const CONSTRUCTOR_ID: u32 = 0x38e79fde;
 }
 impl crate::Serializable for ChatParticipant {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.rank.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.user_id.serialize(buf);
         self.inviter_id.serialize(buf);
         self.date.serialize(buf);
+        if let Some(ref v) = self.rank { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for ChatParticipant {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
         let user_id = <i64>::deserialize(buf)?;
         let inviter_id = <i64>::deserialize(buf)?;
         let date = <i32>::deserialize(buf)?;
+        let rank = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
             user_id,
             inviter_id,
             date,
+            rank,
         })
     }
 }
@@ -3207,23 +3559,31 @@ impl crate::Deserializable for ChatParticipant {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ChatParticipantCreator {
     pub user_id: i64,
+    pub rank: Option<String>,
 }
 impl crate::Identifiable for ChatParticipantCreator {
-    const CONSTRUCTOR_ID: u32 = 0xe46bcee4;
+    const CONSTRUCTOR_ID: u32 = 0xe1f867b8;
 }
 impl crate::Serializable for ChatParticipantCreator {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.rank.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.user_id.serialize(buf);
+        if let Some(ref v) = self.rank { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for ChatParticipantCreator {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
         let user_id = <i64>::deserialize(buf)?;
+        let rank = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
             user_id,
+            rank,
         })
     }
 }
@@ -3233,29 +3593,37 @@ pub struct ChatParticipantAdmin {
     pub user_id: i64,
     pub inviter_id: i64,
     pub date: i32,
+    pub rank: Option<String>,
 }
 impl crate::Identifiable for ChatParticipantAdmin {
-    const CONSTRUCTOR_ID: u32 = 0xa0933f5b;
+    const CONSTRUCTOR_ID: u32 = 0x0360d5d2;
 }
 impl crate::Serializable for ChatParticipantAdmin {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.rank.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.user_id.serialize(buf);
         self.inviter_id.serialize(buf);
         self.date.serialize(buf);
+        if let Some(ref v) = self.rank { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for ChatParticipantAdmin {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
         let user_id = <i64>::deserialize(buf)?;
         let inviter_id = <i64>::deserialize(buf)?;
         let date = <i32>::deserialize(buf)?;
+        let rank = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
             user_id,
             inviter_id,
             date,
+            rank,
         })
     }
 }
@@ -3434,11 +3802,13 @@ pub struct Message {
     pub id: i32,
     pub from_id: Option<crate::enums::Peer>,
     pub from_boosts_applied: Option<i32>,
+    pub from_rank: Option<String>,
     pub peer_id: crate::enums::Peer,
     pub saved_peer_id: Option<crate::enums::Peer>,
     pub fwd_from: Option<crate::enums::MessageFwdHeader>,
     pub via_bot_id: Option<i64>,
     pub via_business_bot_id: Option<i64>,
+    pub guestchat_via_from: Option<crate::enums::Peer>,
     pub reply_to: Option<crate::enums::MessageReplyHeader>,
     pub date: i32,
     pub message: String,
@@ -3462,9 +3832,10 @@ pub struct Message {
     pub suggested_post: Option<crate::enums::SuggestedPost>,
     pub schedule_repeat_period: Option<i32>,
     pub summary_from_language: Option<String>,
+    pub rich_message: Option<crate::enums::RichMessage>,
 }
 impl crate::Identifiable for Message {
-    const CONSTRUCTOR_ID: u32 = 0x9cb490e9;
+    const CONSTRUCTOR_ID: u32 = 0x7600b9d3;
 }
 impl crate::Serializable for Message {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -3507,7 +3878,9 @@ impl crate::Serializable for Message {
         if self.video_processing_pending { _flag_flags2 |= 1 << 4; }
         if self.paid_suggested_post_stars { _flag_flags2 |= 1 << 8; }
         if self.paid_suggested_post_ton { _flag_flags2 |= 1 << 9; }
+        if self.from_rank.is_some() { _flag_flags2 |= 1 << 12; }
         if self.via_business_bot_id.is_some() { _flag_flags2 |= 1 << 0; }
+        if self.guestchat_via_from.is_some() { _flag_flags2 |= 1 << 19; }
         if self.effect.is_some() { _flag_flags2 |= 1 << 2; }
         if self.factcheck.is_some() { _flag_flags2 |= 1 << 3; }
         if self.report_delivery_until_date.is_some() { _flag_flags2 |= 1 << 5; }
@@ -3515,15 +3888,18 @@ impl crate::Serializable for Message {
         if self.suggested_post.is_some() { _flag_flags2 |= 1 << 7; }
         if self.schedule_repeat_period.is_some() { _flag_flags2 |= 1 << 10; }
         if self.summary_from_language.is_some() { _flag_flags2 |= 1 << 11; }
+        if self.rich_message.is_some() { _flag_flags2 |= 1 << 13; }
         (_flag_flags2 as i32).serialize(buf);
         self.id.serialize(buf);
         if let Some(ref v) = self.from_id { v.serialize(buf); }
         if let Some(ref v) = self.from_boosts_applied { v.serialize(buf); }
+        if let Some(ref v) = self.from_rank { v.serialize(buf); }
         self.peer_id.serialize(buf);
         if let Some(ref v) = self.saved_peer_id { v.serialize(buf); }
         if let Some(ref v) = self.fwd_from { v.serialize(buf); }
         if let Some(ref v) = self.via_bot_id { v.serialize(buf); }
         if let Some(ref v) = self.via_business_bot_id { v.serialize(buf); }
+        if let Some(ref v) = self.guestchat_via_from { v.serialize(buf); }
         if let Some(ref v) = self.reply_to { v.serialize(buf); }
         self.date.serialize(buf);
         self.message.serialize(buf);
@@ -3547,6 +3923,7 @@ impl crate::Serializable for Message {
         if let Some(ref v) = self.suggested_post { v.serialize(buf); }
         if let Some(ref v) = self.schedule_repeat_period { v.serialize(buf); }
         if let Some(ref v) = self.summary_from_language { v.serialize(buf); }
+        if let Some(ref v) = self.rich_message { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for Message {
@@ -3572,11 +3949,13 @@ impl crate::Deserializable for Message {
         let id = <i32>::deserialize(buf)?;
         let from_id = if (_flag_flags & (1 << 8)) != 0 { Some(<crate::enums::Peer>::deserialize(buf)?) } else { None };
         let from_boosts_applied = if (_flag_flags & (1 << 29)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let from_rank = if (_flag_flags2 & (1 << 12)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let peer_id = <crate::enums::Peer>::deserialize(buf)?;
         let saved_peer_id = if (_flag_flags & (1 << 28)) != 0 { Some(<crate::enums::Peer>::deserialize(buf)?) } else { None };
         let fwd_from = if (_flag_flags & (1 << 2)) != 0 { Some(<crate::enums::MessageFwdHeader>::deserialize(buf)?) } else { None };
         let via_bot_id = if (_flag_flags & (1 << 11)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let via_business_bot_id = if (_flag_flags2 & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let guestchat_via_from = if (_flag_flags2 & (1 << 19)) != 0 { Some(<crate::enums::Peer>::deserialize(buf)?) } else { None };
         let reply_to = if (_flag_flags & (1 << 3)) != 0 { Some(<crate::enums::MessageReplyHeader>::deserialize(buf)?) } else { None };
         let date = <i32>::deserialize(buf)?;
         let message = <String>::deserialize(buf)?;
@@ -3600,6 +3979,7 @@ impl crate::Deserializable for Message {
         let suggested_post = if (_flag_flags2 & (1 << 7)) != 0 { Some(<crate::enums::SuggestedPost>::deserialize(buf)?) } else { None };
         let schedule_repeat_period = if (_flag_flags2 & (1 << 10)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let summary_from_language = if (_flag_flags2 & (1 << 11)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let rich_message = if (_flag_flags2 & (1 << 13)) != 0 { Some(<crate::enums::RichMessage>::deserialize(buf)?) } else { None };
         Ok(Self {
             out,
             mentioned,
@@ -3619,11 +3999,13 @@ impl crate::Deserializable for Message {
             id,
             from_id,
             from_boosts_applied,
+            from_rank,
             peer_id,
             saved_peer_id,
             fwd_from,
             via_bot_id,
             via_business_bot_id,
+            guestchat_via_from,
             reply_to,
             date,
             message,
@@ -3647,6 +4029,7 @@ impl crate::Deserializable for Message {
             suggested_post,
             schedule_repeat_period,
             summary_from_language,
+            rich_message,
         })
     }
 }
@@ -3764,11 +4147,13 @@ impl crate::Deserializable for MessageMediaEmpty {
 #[derive(Clone, Debug, PartialEq)]
 pub struct MessageMediaPhoto {
     pub spoiler: bool,
+    pub live_photo: bool,
     pub photo: Option<crate::enums::Photo>,
     pub ttl_seconds: Option<i32>,
+    pub video: Option<crate::enums::Document>,
 }
 impl crate::Identifiable for MessageMediaPhoto {
-    const CONSTRUCTOR_ID: u32 = 0x695150d7;
+    const CONSTRUCTOR_ID: u32 = 0xe216eb63;
 }
 impl crate::Serializable for MessageMediaPhoto {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -3776,11 +4161,14 @@ impl crate::Serializable for MessageMediaPhoto {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.spoiler { _flag_flags |= 1 << 3; }
+        if self.live_photo { _flag_flags |= 1 << 4; }
         if self.photo.is_some() { _flag_flags |= 1 << 0; }
         if self.ttl_seconds.is_some() { _flag_flags |= 1 << 2; }
+        if self.video.is_some() { _flag_flags |= 1 << 4; }
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.photo { v.serialize(buf); }
         if let Some(ref v) = self.ttl_seconds { v.serialize(buf); }
+        if let Some(ref v) = self.video { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for MessageMediaPhoto {
@@ -3788,12 +4176,16 @@ impl crate::Deserializable for MessageMediaPhoto {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
         let spoiler = (_flag_flags & (1 << 3)) != 0;
+        let live_photo = (_flag_flags & (1 << 4)) != 0;
         let photo = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::Photo>::deserialize(buf)?) } else { None };
         let ttl_seconds = if (_flag_flags & (1 << 2)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let video = if (_flag_flags & (1 << 4)) != 0 { Some(<crate::enums::Document>::deserialize(buf)?) } else { None };
         Ok(Self {
             spoiler,
+            live_photo,
             photo,
             ttl_seconds,
+            video,
         })
     }
 }
@@ -4170,26 +4562,34 @@ impl crate::Deserializable for MessageMediaGeoLive {
 pub struct MessageMediaPoll {
     pub poll: crate::enums::Poll,
     pub results: crate::enums::PollResults,
+    pub attached_media: Option<crate::enums::MessageMedia>,
 }
 impl crate::Identifiable for MessageMediaPoll {
-    const CONSTRUCTOR_ID: u32 = 0x4bd6e798;
+    const CONSTRUCTOR_ID: u32 = 0x773f4e66;
 }
 impl crate::Serializable for MessageMediaPoll {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.attached_media.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.poll.serialize(buf);
         self.results.serialize(buf);
+        if let Some(ref v) = self.attached_media { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for MessageMediaPoll {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
         let poll = <crate::enums::Poll>::deserialize(buf)?;
         let results = <crate::enums::PollResults>::deserialize(buf)?;
+        let attached_media = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::MessageMedia>::deserialize(buf)?) } else { None };
         Ok(Self {
             poll,
             results,
+            attached_media,
         })
     }
 }
@@ -4495,6 +4895,73 @@ impl crate::Deserializable for MessageMediaVideoStream {
         Ok(Self {
             rtmp_stream,
             call,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageMediaWidget {
+    pub is_copy: bool,
+    pub can_query: bool,
+    pub background_query: bool,
+    pub width: i32,
+    pub height: i32,
+    pub payload: Vec<u8>,
+    pub public_data: Option<String>,
+    pub public_data_hash: Option<i64>,
+    pub chat_data: Option<String>,
+    pub widget_id: Option<i64>,
+}
+impl crate::Identifiable for MessageMediaWidget {
+    const CONSTRUCTOR_ID: u32 = 0x2238f214;
+}
+impl crate::Serializable for MessageMediaWidget {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.is_copy { _flag_flags |= 1 << 0; }
+        if self.can_query { _flag_flags |= 1 << 1; }
+        if self.background_query { _flag_flags |= 1 << 2; }
+        if self.public_data.is_some() { _flag_flags |= 1 << 3; }
+        if self.public_data_hash.is_some() { _flag_flags |= 1 << 3; }
+        if self.chat_data.is_some() { _flag_flags |= 1 << 4; }
+        if self.widget_id.is_some() { _flag_flags |= 1 << 5; }
+        (_flag_flags as i32).serialize(buf);
+        self.width.serialize(buf);
+        self.height.serialize(buf);
+        self.payload.serialize(buf);
+        if let Some(ref v) = self.public_data { v.serialize(buf); }
+        if let Some(ref v) = self.public_data_hash { v.serialize(buf); }
+        if let Some(ref v) = self.chat_data { v.serialize(buf); }
+        if let Some(ref v) = self.widget_id { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for MessageMediaWidget {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let is_copy = (_flag_flags & (1 << 0)) != 0;
+        let can_query = (_flag_flags & (1 << 1)) != 0;
+        let background_query = (_flag_flags & (1 << 2)) != 0;
+        let width = <i32>::deserialize(buf)?;
+        let height = <i32>::deserialize(buf)?;
+        let payload = <Vec<u8>>::deserialize(buf)?;
+        let public_data = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let public_data_hash = if (_flag_flags & (1 << 3)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let chat_data = if (_flag_flags & (1 << 4)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let widget_id = if (_flag_flags & (1 << 5)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            is_copy,
+            can_query,
+            background_query,
+            width,
+            height,
+            payload,
+            public_data,
+            public_data_hash,
+            chat_data,
+            widget_id,
         })
     }
 }
@@ -6043,6 +6510,7 @@ pub struct MessageActionStarGiftUnique {
     pub assigned: bool,
     pub from_offer: bool,
     pub craft: bool,
+    pub name_hidden: bool,
     pub gift: crate::enums::StarGift,
     pub can_export_at: Option<i32>,
     pub transfer_stars: Option<i64>,
@@ -6054,9 +6522,10 @@ pub struct MessageActionStarGiftUnique {
     pub can_resell_at: Option<i32>,
     pub drop_original_details_stars: Option<i64>,
     pub can_craft_at: Option<i32>,
+    pub message: Option<crate::enums::TextWithEntities>,
 }
 impl crate::Identifiable for MessageActionStarGiftUnique {
-    const CONSTRUCTOR_ID: u32 = 0xe6c31522;
+    const CONSTRUCTOR_ID: u32 = 0x7e1c1187;
 }
 impl crate::Serializable for MessageActionStarGiftUnique {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -6071,6 +6540,7 @@ impl crate::Serializable for MessageActionStarGiftUnique {
         if self.assigned { _flag_flags |= 1 << 13; }
         if self.from_offer { _flag_flags |= 1 << 14; }
         if self.craft { _flag_flags |= 1 << 16; }
+        if self.name_hidden { _flag_flags |= 1 << 17; }
         if self.can_export_at.is_some() { _flag_flags |= 1 << 3; }
         if self.transfer_stars.is_some() { _flag_flags |= 1 << 4; }
         if self.from_id.is_some() { _flag_flags |= 1 << 6; }
@@ -6081,6 +6551,7 @@ impl crate::Serializable for MessageActionStarGiftUnique {
         if self.can_resell_at.is_some() { _flag_flags |= 1 << 10; }
         if self.drop_original_details_stars.is_some() { _flag_flags |= 1 << 12; }
         if self.can_craft_at.is_some() { _flag_flags |= 1 << 15; }
+        if self.message.is_some() { _flag_flags |= 1 << 18; }
         (_flag_flags as i32).serialize(buf);
         self.gift.serialize(buf);
         if let Some(ref v) = self.can_export_at { v.serialize(buf); }
@@ -6093,6 +6564,7 @@ impl crate::Serializable for MessageActionStarGiftUnique {
         if let Some(ref v) = self.can_resell_at { v.serialize(buf); }
         if let Some(ref v) = self.drop_original_details_stars { v.serialize(buf); }
         if let Some(ref v) = self.can_craft_at { v.serialize(buf); }
+        if let Some(ref v) = self.message { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for MessageActionStarGiftUnique {
@@ -6107,6 +6579,7 @@ impl crate::Deserializable for MessageActionStarGiftUnique {
         let assigned = (_flag_flags & (1 << 13)) != 0;
         let from_offer = (_flag_flags & (1 << 14)) != 0;
         let craft = (_flag_flags & (1 << 16)) != 0;
+        let name_hidden = (_flag_flags & (1 << 17)) != 0;
         let gift = <crate::enums::StarGift>::deserialize(buf)?;
         let can_export_at = if (_flag_flags & (1 << 3)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let transfer_stars = if (_flag_flags & (1 << 4)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
@@ -6118,6 +6591,7 @@ impl crate::Deserializable for MessageActionStarGiftUnique {
         let can_resell_at = if (_flag_flags & (1 << 10)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let drop_original_details_stars = if (_flag_flags & (1 << 12)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let can_craft_at = if (_flag_flags & (1 << 15)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let message = if (_flag_flags & (1 << 18)) != 0 { Some(<crate::enums::TextWithEntities>::deserialize(buf)?) } else { None };
         Ok(Self {
             upgrade,
             transferred,
@@ -6127,6 +6601,7 @@ impl crate::Deserializable for MessageActionStarGiftUnique {
             assigned,
             from_offer,
             craft,
+            name_hidden,
             gift,
             can_export_at,
             transfer_stars,
@@ -6138,6 +6613,7 @@ impl crate::Deserializable for MessageActionStarGiftUnique {
             can_resell_at,
             drop_original_details_stars,
             can_craft_at,
+            message,
         })
     }
 }
@@ -6594,10 +7070,428 @@ impl crate::Deserializable for MessageActionChangeCreator {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionNoForwardsToggle {
+    pub prev_value: bool,
+    pub new_value: bool,
+}
+impl crate::Identifiable for MessageActionNoForwardsToggle {
+    const CONSTRUCTOR_ID: u32 = 0xbf7d6572;
+}
+impl crate::Serializable for MessageActionNoForwardsToggle {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.prev_value.serialize(buf);
+        self.new_value.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageActionNoForwardsToggle {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let prev_value = <bool>::deserialize(buf)?;
+        let new_value = <bool>::deserialize(buf)?;
+        Ok(Self {
+            prev_value,
+            new_value,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionNoForwardsRequest {
+    pub expired: bool,
+    pub prev_value: bool,
+    pub new_value: bool,
+}
+impl crate::Identifiable for MessageActionNoForwardsRequest {
+    const CONSTRUCTOR_ID: u32 = 0x3e2793ba;
+}
+impl crate::Serializable for MessageActionNoForwardsRequest {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.expired { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.prev_value.serialize(buf);
+        self.new_value.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageActionNoForwardsRequest {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let expired = (_flag_flags & (1 << 0)) != 0;
+        let prev_value = <bool>::deserialize(buf)?;
+        let new_value = <bool>::deserialize(buf)?;
+        Ok(Self {
+            expired,
+            prev_value,
+            new_value,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionPollAppendAnswer {
+    pub answer: crate::enums::PollAnswer,
+}
+impl crate::Identifiable for MessageActionPollAppendAnswer {
+    const CONSTRUCTOR_ID: u32 = 0x9da1cd6c;
+}
+impl crate::Serializable for MessageActionPollAppendAnswer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.answer.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageActionPollAppendAnswer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let answer = <crate::enums::PollAnswer>::deserialize(buf)?;
+        Ok(Self {
+            answer,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionPollDeleteAnswer {
+    pub answer: crate::enums::PollAnswer,
+}
+impl crate::Identifiable for MessageActionPollDeleteAnswer {
+    const CONSTRUCTOR_ID: u32 = 0x399674dc;
+}
+impl crate::Serializable for MessageActionPollDeleteAnswer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.answer.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageActionPollDeleteAnswer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let answer = <crate::enums::PollAnswer>::deserialize(buf)?;
+        Ok(Self {
+            answer,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionManagedBotCreated {
+    pub bot_id: i64,
+}
+impl crate::Identifiable for MessageActionManagedBotCreated {
+    const CONSTRUCTOR_ID: u32 = 0x16605e3e;
+}
+impl crate::Serializable for MessageActionManagedBotCreated {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.bot_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageActionManagedBotCreated {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let bot_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            bot_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionChangeCommunity {
+    pub community_id: Option<i64>,
+}
+impl crate::Identifiable for MessageActionChangeCommunity {
+    const CONSTRUCTOR_ID: u32 = 0x5d20bae8;
+}
+impl crate::Serializable for MessageActionChangeCommunity {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.community_id.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.community_id { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for MessageActionChangeCommunity {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let community_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            community_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionChatJoinedViaCommunity {
+    pub community_id: i64,
+}
+impl crate::Identifiable for MessageActionChatJoinedViaCommunity {
+    const CONSTRUCTOR_ID: u32 = 0x4a8bfe80;
+}
+impl crate::Serializable for MessageActionChatJoinedViaCommunity {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.community_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageActionChatJoinedViaCommunity {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let community_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            community_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionGramTransfer {
+    pub comment_encrypted: bool,
+    pub amount: i64,
+    pub peer_address: String,
+    pub transaction_id: String,
+    pub comment: Option<String>,
+    pub onramp_provider_name: Option<String>,
+}
+impl crate::Identifiable for MessageActionGramTransfer {
+    const CONSTRUCTOR_ID: u32 = 0x34f87469;
+}
+impl crate::Serializable for MessageActionGramTransfer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.comment_encrypted { _flag_flags |= 1 << 1; }
+        if self.comment.is_some() { _flag_flags |= 1 << 0; }
+        if self.onramp_provider_name.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.amount.serialize(buf);
+        self.peer_address.serialize(buf);
+        self.transaction_id.serialize(buf);
+        if let Some(ref v) = self.comment { v.serialize(buf); }
+        if let Some(ref v) = self.onramp_provider_name { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for MessageActionGramTransfer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let comment_encrypted = (_flag_flags & (1 << 1)) != 0;
+        let amount = <i64>::deserialize(buf)?;
+        let peer_address = <String>::deserialize(buf)?;
+        let transaction_id = <String>::deserialize(buf)?;
+        let comment = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let onramp_provider_name = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            comment_encrypted,
+            amount,
+            peer_address,
+            transaction_id,
+            comment,
+            onramp_provider_name,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionWalletTonConnectRequest {
+    pub accepted: bool,
+    pub declined: bool,
+    pub session_id: i64,
+    pub expires: i32,
+    pub topic: Option<String>,
+    pub trace_id: Option<String>,
+    pub dapp_name: Option<String>,
+}
+impl crate::Identifiable for MessageActionWalletTonConnectRequest {
+    const CONSTRUCTOR_ID: u32 = 0x69b8c4bf;
+}
+impl crate::Serializable for MessageActionWalletTonConnectRequest {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.accepted { _flag_flags |= 1 << 2; }
+        if self.declined { _flag_flags |= 1 << 3; }
+        if self.topic.is_some() { _flag_flags |= 1 << 0; }
+        if self.trace_id.is_some() { _flag_flags |= 1 << 1; }
+        if self.dapp_name.is_some() { _flag_flags |= 1 << 4; }
+        (_flag_flags as i32).serialize(buf);
+        self.session_id.serialize(buf);
+        self.expires.serialize(buf);
+        if let Some(ref v) = self.topic { v.serialize(buf); }
+        if let Some(ref v) = self.trace_id { v.serialize(buf); }
+        if let Some(ref v) = self.dapp_name { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for MessageActionWalletTonConnectRequest {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let accepted = (_flag_flags & (1 << 2)) != 0;
+        let declined = (_flag_flags & (1 << 3)) != 0;
+        let session_id = <i64>::deserialize(buf)?;
+        let expires = <i32>::deserialize(buf)?;
+        let topic = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let trace_id = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let dapp_name = if (_flag_flags & (1 << 4)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            accepted,
+            declined,
+            session_id,
+            expires,
+            topic,
+            trace_id,
+            dapp_name,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionNoPaidMessagesTokenUsed {}
+impl crate::Identifiable for MessageActionNoPaidMessagesTokenUsed {
+    const CONSTRUCTOR_ID: u32 = 0xc1d2f1c6;
+}
+impl crate::Serializable for MessageActionNoPaidMessagesTokenUsed {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageActionNoPaidMessagesTokenUsed {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionStarGiftOnchainOffer {
+    pub accepted: bool,
+    pub declined: bool,
+    pub cancelled: bool,
+    pub expired: bool,
+    pub settled: bool,
+    pub buyer: bool,
+    pub cancelling: bool,
+    pub offer_id: i64,
+    pub gift: crate::enums::StarGift,
+    pub amount: i64,
+    pub fee_bps: i32,
+    pub expires_at: i32,
+    pub offer_address: String,
+    pub buyer_refund: Option<i64>,
+    pub fine: Option<i64>,
+}
+impl crate::Identifiable for MessageActionStarGiftOnchainOffer {
+    const CONSTRUCTOR_ID: u32 = 0x444a6568;
+}
+impl crate::Serializable for MessageActionStarGiftOnchainOffer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.accepted { _flag_flags |= 1 << 0; }
+        if self.declined { _flag_flags |= 1 << 1; }
+        if self.cancelled { _flag_flags |= 1 << 2; }
+        if self.expired { _flag_flags |= 1 << 3; }
+        if self.settled { _flag_flags |= 1 << 6; }
+        if self.buyer { _flag_flags |= 1 << 7; }
+        if self.cancelling { _flag_flags |= 1 << 8; }
+        if self.buyer_refund.is_some() { _flag_flags |= 1 << 4; }
+        if self.fine.is_some() { _flag_flags |= 1 << 5; }
+        (_flag_flags as i32).serialize(buf);
+        self.offer_id.serialize(buf);
+        self.gift.serialize(buf);
+        self.amount.serialize(buf);
+        self.fee_bps.serialize(buf);
+        self.expires_at.serialize(buf);
+        self.offer_address.serialize(buf);
+        if let Some(ref v) = self.buyer_refund { v.serialize(buf); }
+        if let Some(ref v) = self.fine { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for MessageActionStarGiftOnchainOffer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let accepted = (_flag_flags & (1 << 0)) != 0;
+        let declined = (_flag_flags & (1 << 1)) != 0;
+        let cancelled = (_flag_flags & (1 << 2)) != 0;
+        let expired = (_flag_flags & (1 << 3)) != 0;
+        let settled = (_flag_flags & (1 << 6)) != 0;
+        let buyer = (_flag_flags & (1 << 7)) != 0;
+        let cancelling = (_flag_flags & (1 << 8)) != 0;
+        let offer_id = <i64>::deserialize(buf)?;
+        let gift = <crate::enums::StarGift>::deserialize(buf)?;
+        let amount = <i64>::deserialize(buf)?;
+        let fee_bps = <i32>::deserialize(buf)?;
+        let expires_at = <i32>::deserialize(buf)?;
+        let offer_address = <String>::deserialize(buf)?;
+        let buyer_refund = if (_flag_flags & (1 << 4)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let fine = if (_flag_flags & (1 << 5)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            accepted,
+            declined,
+            cancelled,
+            expired,
+            settled,
+            buyer,
+            cancelling,
+            offer_id,
+            gift,
+            amount,
+            fee_bps,
+            expires_at,
+            offer_address,
+            buyer_refund,
+            fine,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageActionBotInvite {
+    pub inviter_id: i64,
+}
+impl crate::Identifiable for MessageActionBotInvite {
+    const CONSTRUCTOR_ID: u32 = 0xe509b17b;
+}
+impl crate::Serializable for MessageActionBotInvite {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.inviter_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageActionBotInvite {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let inviter_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            inviter_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct Dialog {
     pub pinned: bool,
     pub unread_mark: bool,
     pub view_forum_as_messages: bool,
+    pub spam: bool,
     pub peer: crate::enums::Peer,
     pub top_message: i32,
     pub read_inbox_max_id: i32,
@@ -6605,6 +7499,7 @@ pub struct Dialog {
     pub unread_count: i32,
     pub unread_mentions_count: i32,
     pub unread_reactions_count: i32,
+    pub unread_poll_votes_count: i32,
     pub notify_settings: crate::enums::PeerNotifySettings,
     pub pts: Option<i32>,
     pub draft: Option<crate::enums::DraftMessage>,
@@ -6612,7 +7507,7 @@ pub struct Dialog {
     pub ttl_period: Option<i32>,
 }
 impl crate::Identifiable for Dialog {
-    const CONSTRUCTOR_ID: u32 = 0xd58a08c6;
+    const CONSTRUCTOR_ID: u32 = 0xfc89f7f3;
 }
 impl crate::Serializable for Dialog {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -6622,6 +7517,7 @@ impl crate::Serializable for Dialog {
         if self.pinned { _flag_flags |= 1 << 2; }
         if self.unread_mark { _flag_flags |= 1 << 3; }
         if self.view_forum_as_messages { _flag_flags |= 1 << 6; }
+        if self.spam { _flag_flags |= 1 << 7; }
         if self.pts.is_some() { _flag_flags |= 1 << 0; }
         if self.draft.is_some() { _flag_flags |= 1 << 1; }
         if self.folder_id.is_some() { _flag_flags |= 1 << 4; }
@@ -6634,6 +7530,7 @@ impl crate::Serializable for Dialog {
         self.unread_count.serialize(buf);
         self.unread_mentions_count.serialize(buf);
         self.unread_reactions_count.serialize(buf);
+        self.unread_poll_votes_count.serialize(buf);
         self.notify_settings.serialize(buf);
         if let Some(ref v) = self.pts { v.serialize(buf); }
         if let Some(ref v) = self.draft { v.serialize(buf); }
@@ -6648,6 +7545,7 @@ impl crate::Deserializable for Dialog {
         let pinned = (_flag_flags & (1 << 2)) != 0;
         let unread_mark = (_flag_flags & (1 << 3)) != 0;
         let view_forum_as_messages = (_flag_flags & (1 << 6)) != 0;
+        let spam = (_flag_flags & (1 << 7)) != 0;
         let peer = <crate::enums::Peer>::deserialize(buf)?;
         let top_message = <i32>::deserialize(buf)?;
         let read_inbox_max_id = <i32>::deserialize(buf)?;
@@ -6655,6 +7553,7 @@ impl crate::Deserializable for Dialog {
         let unread_count = <i32>::deserialize(buf)?;
         let unread_mentions_count = <i32>::deserialize(buf)?;
         let unread_reactions_count = <i32>::deserialize(buf)?;
+        let unread_poll_votes_count = <i32>::deserialize(buf)?;
         let notify_settings = <crate::enums::PeerNotifySettings>::deserialize(buf)?;
         let pts = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let draft = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::DraftMessage>::deserialize(buf)?) } else { None };
@@ -6664,6 +7563,7 @@ impl crate::Deserializable for Dialog {
             pinned,
             unread_mark,
             view_forum_as_messages,
+            spam,
             peer,
             top_message,
             read_inbox_max_id,
@@ -6671,6 +7571,7 @@ impl crate::Deserializable for Dialog {
             unread_count,
             unread_mentions_count,
             unread_reactions_count,
+            unread_poll_votes_count,
             notify_settings,
             pts,
             draft,
@@ -6731,6 +7632,41 @@ impl crate::Deserializable for DialogFolder {
             unread_unmuted_peers_count,
             unread_muted_messages_count,
             unread_unmuted_messages_count,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct DialogCommunity {
+    pub pinned: bool,
+    pub community_id: i64,
+    pub notify_settings: crate::enums::PeerNotifySettings,
+}
+impl crate::Identifiable for DialogCommunity {
+    const CONSTRUCTOR_ID: u32 = 0xf78a0973;
+}
+impl crate::Serializable for DialogCommunity {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.pinned { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.community_id.serialize(buf);
+        self.notify_settings.serialize(buf);
+    }
+}
+impl crate::Deserializable for DialogCommunity {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let pinned = (_flag_flags & (1 << 2)) != 0;
+        let community_id = <i64>::deserialize(buf)?;
+        let notify_settings = <crate::enums::PeerNotifySettings>::deserialize(buf)?;
+        Ok(Self {
+            pinned,
+            community_id,
+            notify_settings,
         })
     }
 }
@@ -7168,6 +8104,30 @@ impl crate::Deserializable for InputNotifyForumTopic {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct InputNotifyCommunity {
+    pub community: crate::enums::InputChannel,
+}
+impl crate::Identifiable for InputNotifyCommunity {
+    const CONSTRUCTOR_ID: u32 = 0x27bb1adc;
+}
+impl crate::Serializable for InputNotifyCommunity {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.community.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputNotifyCommunity {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let community = <crate::enums::InputChannel>::deserialize(buf)?;
+        Ok(Self {
+            community,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct InputPeerNotifySettings {
     pub show_previews: Option<bool>,
     pub silent: Option<bool>,
@@ -7316,6 +8276,7 @@ pub struct PeerSettings {
     pub request_chat_broadcast: bool,
     pub business_bot_paused: bool,
     pub business_bot_can_reply: bool,
+    pub spam: bool,
     pub geo_distance: Option<i32>,
     pub request_chat_title: Option<String>,
     pub request_chat_date: Option<i32>,
@@ -7326,9 +8287,11 @@ pub struct PeerSettings {
     pub phone_country: Option<String>,
     pub name_change_date: Option<i32>,
     pub photo_change_date: Option<i32>,
+    pub bot_inviter_id: Option<i64>,
+    pub bot_owner_id: Option<i64>,
 }
 impl crate::Identifiable for PeerSettings {
-    const CONSTRUCTOR_ID: u32 = 0xf47741f7;
+    const CONSTRUCTOR_ID: u32 = 0x2441c84b;
 }
 impl crate::Serializable for PeerSettings {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -7346,6 +8309,7 @@ impl crate::Serializable for PeerSettings {
         if self.request_chat_broadcast { _flag_flags |= 1 << 10; }
         if self.business_bot_paused { _flag_flags |= 1 << 11; }
         if self.business_bot_can_reply { _flag_flags |= 1 << 12; }
+        if self.spam { _flag_flags |= 1 << 21; }
         if self.geo_distance.is_some() { _flag_flags |= 1 << 6; }
         if self.request_chat_title.is_some() { _flag_flags |= 1 << 9; }
         if self.request_chat_date.is_some() { _flag_flags |= 1 << 9; }
@@ -7356,6 +8320,8 @@ impl crate::Serializable for PeerSettings {
         if self.phone_country.is_some() { _flag_flags |= 1 << 16; }
         if self.name_change_date.is_some() { _flag_flags |= 1 << 17; }
         if self.photo_change_date.is_some() { _flag_flags |= 1 << 18; }
+        if self.bot_inviter_id.is_some() { _flag_flags |= 1 << 19; }
+        if self.bot_owner_id.is_some() { _flag_flags |= 1 << 20; }
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.geo_distance { v.serialize(buf); }
         if let Some(ref v) = self.request_chat_title { v.serialize(buf); }
@@ -7367,6 +8333,8 @@ impl crate::Serializable for PeerSettings {
         if let Some(ref v) = self.phone_country { v.serialize(buf); }
         if let Some(ref v) = self.name_change_date { v.serialize(buf); }
         if let Some(ref v) = self.photo_change_date { v.serialize(buf); }
+        if let Some(ref v) = self.bot_inviter_id { v.serialize(buf); }
+        if let Some(ref v) = self.bot_owner_id { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for PeerSettings {
@@ -7384,6 +8352,7 @@ impl crate::Deserializable for PeerSettings {
         let request_chat_broadcast = (_flag_flags & (1 << 10)) != 0;
         let business_bot_paused = (_flag_flags & (1 << 11)) != 0;
         let business_bot_can_reply = (_flag_flags & (1 << 12)) != 0;
+        let spam = (_flag_flags & (1 << 21)) != 0;
         let geo_distance = if (_flag_flags & (1 << 6)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let request_chat_title = if (_flag_flags & (1 << 9)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let request_chat_date = if (_flag_flags & (1 << 9)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
@@ -7394,6 +8363,8 @@ impl crate::Deserializable for PeerSettings {
         let phone_country = if (_flag_flags & (1 << 16)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let name_change_date = if (_flag_flags & (1 << 17)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let photo_change_date = if (_flag_flags & (1 << 18)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let bot_inviter_id = if (_flag_flags & (1 << 19)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let bot_owner_id = if (_flag_flags & (1 << 20)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         Ok(Self {
             report_spam,
             add_contact,
@@ -7406,6 +8377,7 @@ impl crate::Deserializable for PeerSettings {
             request_chat_broadcast,
             business_bot_paused,
             business_bot_can_reply,
+            spam,
             geo_distance,
             request_chat_title,
             request_chat_date,
@@ -7416,6 +8388,8 @@ impl crate::Deserializable for PeerSettings {
             phone_country,
             name_change_date,
             photo_change_date,
+            bot_inviter_id,
+            bot_owner_id,
         })
     }
 }
@@ -7719,6 +8693,9 @@ pub struct UserFull {
     pub can_view_revenue: bool,
     pub bot_can_manage_emoji_status: bool,
     pub display_gifts_button: bool,
+    pub noforwards_my_enabled: bool,
+    pub noforwards_peer_enabled: bool,
+    pub unofficial_security_risk: bool,
     pub id: i64,
     pub about: Option<String>,
     pub settings: crate::enums::PeerSettings,
@@ -7756,9 +8733,13 @@ pub struct UserFull {
     pub main_tab: Option<crate::enums::ProfileTab>,
     pub saved_music: Option<crate::enums::Document>,
     pub note: Option<crate::enums::TextWithEntities>,
+    pub bot_manager_id: Option<i64>,
+    pub wallet_card: Option<crate::enums::wallet::Card>,
+    pub share_theme: Option<crate::enums::ShareTheme>,
+    pub bot_profile_widget: Option<crate::enums::BotProfileWidget>,
 }
 impl crate::Identifiable for UserFull {
-    const CONSTRUCTOR_ID: u32 = 0xa02bc13e;
+    const CONSTRUCTOR_ID: u32 = 0x12c774ad;
 }
 impl crate::Serializable for UserFull {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -7798,6 +8779,9 @@ impl crate::Serializable for UserFull {
         if self.can_view_revenue { _flag_flags2 |= 1 << 9; }
         if self.bot_can_manage_emoji_status { _flag_flags2 |= 1 << 10; }
         if self.display_gifts_button { _flag_flags2 |= 1 << 16; }
+        if self.noforwards_my_enabled { _flag_flags2 |= 1 << 23; }
+        if self.noforwards_peer_enabled { _flag_flags2 |= 1 << 24; }
+        if self.unofficial_security_risk { _flag_flags2 |= 1 << 26; }
         if self.business_work_hours.is_some() { _flag_flags2 |= 1 << 0; }
         if self.business_location.is_some() { _flag_flags2 |= 1 << 1; }
         if self.business_greeting_message.is_some() { _flag_flags2 |= 1 << 2; }
@@ -7817,6 +8801,10 @@ impl crate::Serializable for UserFull {
         if self.main_tab.is_some() { _flag_flags2 |= 1 << 20; }
         if self.saved_music.is_some() { _flag_flags2 |= 1 << 21; }
         if self.note.is_some() { _flag_flags2 |= 1 << 22; }
+        if self.bot_manager_id.is_some() { _flag_flags2 |= 1 << 25; }
+        if self.wallet_card.is_some() { _flag_flags2 |= 1 << 19; }
+        if self.share_theme.is_some() { _flag_flags2 |= 1 << 27; }
+        if self.bot_profile_widget.is_some() { _flag_flags2 |= 1 << 28; }
         (_flag_flags2 as i32).serialize(buf);
         self.id.serialize(buf);
         if let Some(ref v) = self.about { v.serialize(buf); }
@@ -7855,6 +8843,10 @@ impl crate::Serializable for UserFull {
         if let Some(ref v) = self.main_tab { v.serialize(buf); }
         if let Some(ref v) = self.saved_music { v.serialize(buf); }
         if let Some(ref v) = self.note { v.serialize(buf); }
+        if let Some(ref v) = self.bot_manager_id { v.serialize(buf); }
+        if let Some(ref v) = self.wallet_card { v.serialize(buf); }
+        if let Some(ref v) = self.share_theme { v.serialize(buf); }
+        if let Some(ref v) = self.bot_profile_widget { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for UserFull {
@@ -7879,6 +8871,9 @@ impl crate::Deserializable for UserFull {
         let can_view_revenue = (_flag_flags2 & (1 << 9)) != 0;
         let bot_can_manage_emoji_status = (_flag_flags2 & (1 << 10)) != 0;
         let display_gifts_button = (_flag_flags2 & (1 << 16)) != 0;
+        let noforwards_my_enabled = (_flag_flags2 & (1 << 23)) != 0;
+        let noforwards_peer_enabled = (_flag_flags2 & (1 << 24)) != 0;
+        let unofficial_security_risk = (_flag_flags2 & (1 << 26)) != 0;
         let id = <i64>::deserialize(buf)?;
         let about = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let settings = <crate::enums::PeerSettings>::deserialize(buf)?;
@@ -7916,6 +8911,10 @@ impl crate::Deserializable for UserFull {
         let main_tab = if (_flag_flags2 & (1 << 20)) != 0 { Some(<crate::enums::ProfileTab>::deserialize(buf)?) } else { None };
         let saved_music = if (_flag_flags2 & (1 << 21)) != 0 { Some(<crate::enums::Document>::deserialize(buf)?) } else { None };
         let note = if (_flag_flags2 & (1 << 22)) != 0 { Some(<crate::enums::TextWithEntities>::deserialize(buf)?) } else { None };
+        let bot_manager_id = if (_flag_flags2 & (1 << 25)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let wallet_card = if (_flag_flags2 & (1 << 19)) != 0 { Some(<crate::enums::wallet::Card>::deserialize(buf)?) } else { None };
+        let share_theme = if (_flag_flags2 & (1 << 27)) != 0 { Some(<crate::enums::ShareTheme>::deserialize(buf)?) } else { None };
+        let bot_profile_widget = if (_flag_flags2 & (1 << 28)) != 0 { Some(<crate::enums::BotProfileWidget>::deserialize(buf)?) } else { None };
         Ok(Self {
             blocked,
             phone_calls_available,
@@ -7934,6 +8933,9 @@ impl crate::Deserializable for UserFull {
             can_view_revenue,
             bot_can_manage_emoji_status,
             display_gifts_button,
+            noforwards_my_enabled,
+            noforwards_peer_enabled,
+            unofficial_security_risk,
             id,
             about,
             settings,
@@ -7971,6 +8973,10 @@ impl crate::Deserializable for UserFull {
             main_tab,
             saved_music,
             note,
+            bot_manager_id,
+            wallet_card,
+            share_theme,
+            bot_profile_widget,
         })
     }
 }
@@ -8368,6 +9374,24 @@ impl crate::Serializable for InputMessagesFilterPinned {
     }
 }
 impl crate::Deserializable for InputMessagesFilterPinned {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputMessagesFilterPoll {}
+impl crate::Identifiable for InputMessagesFilterPoll {
+    const CONSTRUCTOR_ID: u32 = 0xfa2bc90a;
+}
+impl crate::Serializable for InputMessagesFilterPoll {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputMessagesFilterPoll {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         let _ = buf;
         Ok(Self {})
@@ -9177,9 +10201,11 @@ impl crate::Deserializable for UpdateReadMessagesContents {
 pub struct UpdateChannelTooLong {
     pub channel_id: i64,
     pub pts: Option<i32>,
+    pub last_msg_id: Option<i32>,
+    pub last_msg_date: Option<i32>,
 }
 impl crate::Identifiable for UpdateChannelTooLong {
-    const CONSTRUCTOR_ID: u32 = 0x108d941f;
+    const CONSTRUCTOR_ID: u32 = 0x0f4e4e5a;
 }
 impl crate::Serializable for UpdateChannelTooLong {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -9187,9 +10213,13 @@ impl crate::Serializable for UpdateChannelTooLong {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.pts.is_some() { _flag_flags |= 1 << 0; }
+        if self.last_msg_id.is_some() { _flag_flags |= 1 << 1; }
+        if self.last_msg_date.is_some() { _flag_flags |= 1 << 1; }
         (_flag_flags as i32).serialize(buf);
         self.channel_id.serialize(buf);
         if let Some(ref v) = self.pts { v.serialize(buf); }
+        if let Some(ref v) = self.last_msg_id { v.serialize(buf); }
+        if let Some(ref v) = self.last_msg_date { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for UpdateChannelTooLong {
@@ -9198,9 +10228,13 @@ impl crate::Deserializable for UpdateChannelTooLong {
         let _flag_flags = i32::deserialize(buf)? as u32;
         let channel_id = <i64>::deserialize(buf)?;
         let pts = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let last_msg_id = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let last_msg_date = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         Ok(Self {
             channel_id,
             pts,
+            last_msg_id,
+            last_msg_date,
         })
     }
 }
@@ -10383,20 +11417,29 @@ impl crate::Deserializable for UpdateDialogUnreadMark {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct UpdateMessagePoll {
+    pub peer: Option<crate::enums::Peer>,
+    pub msg_id: Option<i32>,
+    pub top_msg_id: Option<i32>,
     pub poll_id: i64,
     pub poll: Option<crate::enums::Poll>,
     pub results: crate::enums::PollResults,
 }
 impl crate::Identifiable for UpdateMessagePoll {
-    const CONSTRUCTOR_ID: u32 = 0xaca1657b;
+    const CONSTRUCTOR_ID: u32 = 0xd64c522b;
 }
 impl crate::Serializable for UpdateMessagePoll {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
+        if self.peer.is_some() { _flag_flags |= 1 << 1; }
+        if self.msg_id.is_some() { _flag_flags |= 1 << 1; }
+        if self.top_msg_id.is_some() { _flag_flags |= 1 << 2; }
         if self.poll.is_some() { _flag_flags |= 1 << 0; }
         (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.peer { v.serialize(buf); }
+        if let Some(ref v) = self.msg_id { v.serialize(buf); }
+        if let Some(ref v) = self.top_msg_id { v.serialize(buf); }
         self.poll_id.serialize(buf);
         if let Some(ref v) = self.poll { v.serialize(buf); }
         self.results.serialize(buf);
@@ -10406,10 +11449,16 @@ impl crate::Deserializable for UpdateMessagePoll {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
+        let peer = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::Peer>::deserialize(buf)?) } else { None };
+        let msg_id = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let top_msg_id = if (_flag_flags & (1 << 2)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let poll_id = <i64>::deserialize(buf)?;
         let poll = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::Poll>::deserialize(buf)?) } else { None };
         let results = <crate::enums::PollResults>::deserialize(buf)?;
         Ok(Self {
+            peer,
+            msg_id,
+            top_msg_id,
             poll_id,
             poll,
             results,
@@ -10668,10 +11717,11 @@ pub struct UpdateMessagePollVote {
     pub poll_id: i64,
     pub peer: crate::enums::Peer,
     pub options: Vec<Vec<u8>>,
+    pub positions: Vec<i32>,
     pub qts: i32,
 }
 impl crate::Identifiable for UpdateMessagePollVote {
-    const CONSTRUCTOR_ID: u32 = 0x24f40e77;
+    const CONSTRUCTOR_ID: u32 = 0x7699f014;
 }
 impl crate::Serializable for UpdateMessagePollVote {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -10680,6 +11730,7 @@ impl crate::Serializable for UpdateMessagePollVote {
         self.poll_id.serialize(buf);
         self.peer.serialize(buf);
         self.options.serialize(buf);
+        self.positions.serialize(buf);
         self.qts.serialize(buf);
     }
 }
@@ -10689,11 +11740,13 @@ impl crate::Deserializable for UpdateMessagePollVote {
         let poll_id = <i64>::deserialize(buf)?;
         let peer = <crate::enums::Peer>::deserialize(buf)?;
         let options = <Vec<Vec<u8>>>::deserialize(buf)?;
+        let positions = <Vec<i32>>::deserialize(buf)?;
         let qts = <i32>::deserialize(buf)?;
         Ok(Self {
             poll_id,
             peer,
             options,
+            positions,
             qts,
         })
     }
@@ -11454,31 +12507,38 @@ pub struct UpdateBotChatInviteRequester {
     pub about: String,
     pub invite: crate::enums::ExportedChatInvite,
     pub qts: i32,
+    pub query_id: Option<i64>,
 }
 impl crate::Identifiable for UpdateBotChatInviteRequester {
-    const CONSTRUCTOR_ID: u32 = 0x11dfa986;
+    const CONSTRUCTOR_ID: u32 = 0x7cb34d79;
 }
 impl crate::Serializable for UpdateBotChatInviteRequester {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.query_id.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.peer.serialize(buf);
         self.date.serialize(buf);
         self.user_id.serialize(buf);
         self.about.serialize(buf);
         self.invite.serialize(buf);
         self.qts.serialize(buf);
+        if let Some(ref v) = self.query_id { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for UpdateBotChatInviteRequester {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
         let peer = <crate::enums::Peer>::deserialize(buf)?;
         let date = <i32>::deserialize(buf)?;
         let user_id = <i64>::deserialize(buf)?;
         let about = <String>::deserialize(buf)?;
         let invite = <crate::enums::ExportedChatInvite>::deserialize(buf)?;
         let qts = <i32>::deserialize(buf)?;
+        let query_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         Ok(Self {
             peer,
             date,
@@ -11486,6 +12546,7 @@ impl crate::Deserializable for UpdateBotChatInviteRequester {
             about,
             invite,
             qts,
+            query_id,
         })
     }
 }
@@ -13156,6 +14217,1111 @@ impl crate::Deserializable for UpdateStarGiftCraftFail {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct UpdateChatParticipantRank {
+    pub chat_id: i64,
+    pub user_id: i64,
+    pub rank: String,
+    pub version: i32,
+}
+impl crate::Identifiable for UpdateChatParticipantRank {
+    const CONSTRUCTOR_ID: u32 = 0xbd8367b9;
+}
+impl crate::Serializable for UpdateChatParticipantRank {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.chat_id.serialize(buf);
+        self.user_id.serialize(buf);
+        self.rank.serialize(buf);
+        self.version.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateChatParticipantRank {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let chat_id = <i64>::deserialize(buf)?;
+        let user_id = <i64>::deserialize(buf)?;
+        let rank = <String>::deserialize(buf)?;
+        let version = <i32>::deserialize(buf)?;
+        Ok(Self {
+            chat_id,
+            user_id,
+            rank,
+            version,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateManagedBot {
+    pub user_id: i64,
+    pub bot_id: i64,
+    pub qts: i32,
+}
+impl crate::Identifiable for UpdateManagedBot {
+    const CONSTRUCTOR_ID: u32 = 0x4880ed9a;
+}
+impl crate::Serializable for UpdateManagedBot {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.user_id.serialize(buf);
+        self.bot_id.serialize(buf);
+        self.qts.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateManagedBot {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let user_id = <i64>::deserialize(buf)?;
+        let bot_id = <i64>::deserialize(buf)?;
+        let qts = <i32>::deserialize(buf)?;
+        Ok(Self {
+            user_id,
+            bot_id,
+            qts,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateBotGuestChatQuery {
+    pub query_id: i64,
+    pub message: crate::enums::Message,
+    pub reference_messages: Option<Vec<crate::enums::Message>>,
+    pub qts: i32,
+}
+impl crate::Identifiable for UpdateBotGuestChatQuery {
+    const CONSTRUCTOR_ID: u32 = 0xcdd4093d;
+}
+impl crate::Serializable for UpdateBotGuestChatQuery {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.reference_messages.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.query_id.serialize(buf);
+        self.message.serialize(buf);
+        if let Some(ref v) = self.reference_messages { v.serialize(buf); }
+        self.qts.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateBotGuestChatQuery {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let query_id = <i64>::deserialize(buf)?;
+        let message = <crate::enums::Message>::deserialize(buf)?;
+        let reference_messages = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<crate::enums::Message>>::deserialize(buf)?) } else { None };
+        let qts = <i32>::deserialize(buf)?;
+        Ok(Self {
+            query_id,
+            message,
+            reference_messages,
+            qts,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateAiComposeTones {}
+impl crate::Identifiable for UpdateAiComposeTones {
+    const CONSTRUCTOR_ID: u32 = 0x8c0f91fb;
+}
+impl crate::Serializable for UpdateAiComposeTones {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateAiComposeTones {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateJoinChatWebViewDecision {
+    pub peer: crate::enums::Peer,
+    pub query_id: i64,
+    pub result: crate::enums::JoinChatBotResult,
+}
+impl crate::Identifiable for UpdateJoinChatWebViewDecision {
+    const CONSTRUCTOR_ID: u32 = 0xbdac7e70;
+}
+impl crate::Serializable for UpdateJoinChatWebViewDecision {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.peer.serialize(buf);
+        self.query_id.serialize(buf);
+        self.result.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateJoinChatWebViewDecision {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let peer = <crate::enums::Peer>::deserialize(buf)?;
+        let query_id = <i64>::deserialize(buf)?;
+        let result = <crate::enums::JoinChatBotResult>::deserialize(buf)?;
+        Ok(Self {
+            peer,
+            query_id,
+            result,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateNewBotConnection {
+    pub confirmed: bool,
+    pub bot_id: i64,
+    pub date: Option<i32>,
+    pub device: Option<String>,
+    pub location: Option<String>,
+}
+impl crate::Identifiable for UpdateNewBotConnection {
+    const CONSTRUCTOR_ID: u32 = 0xb22083a6;
+}
+impl crate::Serializable for UpdateNewBotConnection {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.confirmed { _flag_flags |= 1 << 0; }
+        if self.date.is_some() { _flag_flags |= 1 << 1; }
+        if self.device.is_some() { _flag_flags |= 1 << 1; }
+        if self.location.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.bot_id.serialize(buf);
+        if let Some(ref v) = self.date { v.serialize(buf); }
+        if let Some(ref v) = self.device { v.serialize(buf); }
+        if let Some(ref v) = self.location { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateNewBotConnection {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let confirmed = (_flag_flags & (1 << 0)) != 0;
+        let bot_id = <i64>::deserialize(buf)?;
+        let date = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let device = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let location = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            confirmed,
+            bot_id,
+            date,
+            device,
+            location,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateWebBrowserSettings {
+    pub open_external_browser: bool,
+    pub display_close_button: bool,
+}
+impl crate::Identifiable for UpdateWebBrowserSettings {
+    const CONSTRUCTOR_ID: u32 = 0xc39a2ade;
+}
+impl crate::Serializable for UpdateWebBrowserSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.open_external_browser { _flag_flags |= 1 << 0; }
+        if self.display_close_button { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateWebBrowserSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let open_external_browser = (_flag_flags & (1 << 0)) != 0;
+        let display_close_button = (_flag_flags & (1 << 1)) != 0;
+        Ok(Self {
+            open_external_browser,
+            display_close_button,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateWebBrowserException {
+    pub delete: bool,
+    pub open_external_browser: Option<bool>,
+    pub exception: crate::enums::WebDomainException,
+}
+impl crate::Identifiable for UpdateWebBrowserException {
+    const CONSTRUCTOR_ID: u32 = 0x140502d1;
+}
+impl crate::Serializable for UpdateWebBrowserException {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.delete { _flag_flags |= 1 << 1; }
+        if self.open_external_browser.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.open_external_browser { v.serialize(buf); }
+        self.exception.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateWebBrowserException {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let delete = (_flag_flags & (1 << 1)) != 0;
+        let open_external_browser = if (_flag_flags & (1 << 0)) != 0 { Some(<bool>::deserialize(buf)?) } else { None };
+        let exception = <crate::enums::WebDomainException>::deserialize(buf)?;
+        Ok(Self {
+            delete,
+            open_external_browser,
+            exception,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateNewEphemeralMessage {
+    pub message: crate::enums::EphemeralMessage,
+}
+impl crate::Identifiable for UpdateNewEphemeralMessage {
+    const CONSTRUCTOR_ID: u32 = 0x20bcbba1;
+}
+impl crate::Serializable for UpdateNewEphemeralMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.message.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateNewEphemeralMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let message = <crate::enums::EphemeralMessage>::deserialize(buf)?;
+        Ok(Self {
+            message,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateDeleteEphemeralMessages {
+    pub peer: crate::enums::Peer,
+    pub ids: Vec<i32>,
+}
+impl crate::Identifiable for UpdateDeleteEphemeralMessages {
+    const CONSTRUCTOR_ID: u32 = 0x56dbfcf8;
+}
+impl crate::Serializable for UpdateDeleteEphemeralMessages {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.peer.serialize(buf);
+        self.ids.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateDeleteEphemeralMessages {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let peer = <crate::enums::Peer>::deserialize(buf)?;
+        let ids = <Vec<i32>>::deserialize(buf)?;
+        Ok(Self {
+            peer,
+            ids,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateEditEphemeralMessage {
+    pub message: crate::enums::EphemeralMessage,
+}
+impl crate::Identifiable for UpdateEditEphemeralMessage {
+    const CONSTRUCTOR_ID: u32 = 0x4bbb8f01;
+}
+impl crate::Serializable for UpdateEditEphemeralMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.message.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateEditEphemeralMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let message = <crate::enums::EphemeralMessage>::deserialize(buf)?;
+        Ok(Self {
+            message,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateEphemeralBotCallbackQuery {
+    pub query_id: i64,
+    pub user_id: i64,
+    pub peer: Option<crate::enums::Peer>,
+    pub msg_id: i32,
+    pub data: Vec<u8>,
+    pub chat_instance: Option<i64>,
+    pub message: crate::enums::EphemeralMessage,
+}
+impl crate::Identifiable for UpdateEphemeralBotCallbackQuery {
+    const CONSTRUCTOR_ID: u32 = 0x7c1079d6;
+}
+impl crate::Serializable for UpdateEphemeralBotCallbackQuery {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.peer.is_some() { _flag_flags |= 1 << 0; }
+        if self.chat_instance.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.query_id.serialize(buf);
+        self.user_id.serialize(buf);
+        if let Some(ref v) = self.peer { v.serialize(buf); }
+        self.msg_id.serialize(buf);
+        self.data.serialize(buf);
+        if let Some(ref v) = self.chat_instance { v.serialize(buf); }
+        self.message.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateEphemeralBotCallbackQuery {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let query_id = <i64>::deserialize(buf)?;
+        let user_id = <i64>::deserialize(buf)?;
+        let peer = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::Peer>::deserialize(buf)?) } else { None };
+        let msg_id = <i32>::deserialize(buf)?;
+        let data = <Vec<u8>>::deserialize(buf)?;
+        let chat_instance = if (_flag_flags & (1 << 1)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let message = <crate::enums::EphemeralMessage>::deserialize(buf)?;
+        Ok(Self {
+            query_id,
+            user_id,
+            peer,
+            msg_id,
+            data,
+            chat_instance,
+            message,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateBotStarsSubscription {
+    pub canceled: bool,
+    pub payment_failed: bool,
+    pub restored: bool,
+    pub user_id: i64,
+    pub payload: Vec<u8>,
+    pub qts: i32,
+}
+impl crate::Identifiable for UpdateBotStarsSubscription {
+    const CONSTRUCTOR_ID: u32 = 0x6c0d8e23;
+}
+impl crate::Serializable for UpdateBotStarsSubscription {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.canceled { _flag_flags |= 1 << 0; }
+        if self.payment_failed { _flag_flags |= 1 << 1; }
+        if self.restored { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.user_id.serialize(buf);
+        self.payload.serialize(buf);
+        self.qts.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateBotStarsSubscription {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let canceled = (_flag_flags & (1 << 0)) != 0;
+        let payment_failed = (_flag_flags & (1 << 1)) != 0;
+        let restored = (_flag_flags & (1 << 2)) != 0;
+        let user_id = <i64>::deserialize(buf)?;
+        let payload = <Vec<u8>>::deserialize(buf)?;
+        let qts = <i32>::deserialize(buf)?;
+        Ok(Self {
+            canceled,
+            payment_failed,
+            restored,
+            user_id,
+            payload,
+            qts,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateWalletState {
+    pub state: crate::enums::WalletState,
+}
+impl crate::Identifiable for UpdateWalletState {
+    const CONSTRUCTOR_ID: u32 = 0x6ac3f2aa;
+}
+impl crate::Serializable for UpdateWalletState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.state.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateWalletState {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let state = <crate::enums::WalletState>::deserialize(buf)?;
+        Ok(Self {
+            state,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateSentWalletTransaction {
+    pub gasless: bool,
+    pub msg_hash: String,
+    pub transaction: Option<crate::enums::WalletTransaction>,
+}
+impl crate::Identifiable for UpdateSentWalletTransaction {
+    const CONSTRUCTOR_ID: u32 = 0xb1434d4a;
+}
+impl crate::Serializable for UpdateSentWalletTransaction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.gasless { _flag_flags |= 1 << 0; }
+        if self.transaction.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.msg_hash.serialize(buf);
+        if let Some(ref v) = self.transaction { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateSentWalletTransaction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let gasless = (_flag_flags & (1 << 0)) != 0;
+        let msg_hash = <String>::deserialize(buf)?;
+        let transaction = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::WalletTransaction>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            gasless,
+            msg_hash,
+            transaction,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateWalletGaslessInfo {
+    pub available: bool,
+    pub left: i32,
+    pub reset_at: i32,
+    pub min_amount: i64,
+    pub relayer_address: String,
+}
+impl crate::Identifiable for UpdateWalletGaslessInfo {
+    const CONSTRUCTOR_ID: u32 = 0xa8ae1cac;
+}
+impl crate::Serializable for UpdateWalletGaslessInfo {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.available { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.left.serialize(buf);
+        self.reset_at.serialize(buf);
+        self.min_amount.serialize(buf);
+        self.relayer_address.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateWalletGaslessInfo {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let available = (_flag_flags & (1 << 0)) != 0;
+        let left = <i32>::deserialize(buf)?;
+        let reset_at = <i32>::deserialize(buf)?;
+        let min_amount = <i64>::deserialize(buf)?;
+        let relayer_address = <String>::deserialize(buf)?;
+        Ok(Self {
+            available,
+            left,
+            reset_at,
+            min_amount,
+            relayer_address,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateWalletTonConnectSession {
+    pub session: crate::enums::TonConnectSession,
+}
+impl crate::Identifiable for UpdateWalletTonConnectSession {
+    const CONSTRUCTOR_ID: u32 = 0x50a38e0e;
+}
+impl crate::Serializable for UpdateWalletTonConnectSession {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.session.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateWalletTonConnectSession {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let session = <crate::enums::TonConnectSession>::deserialize(buf)?;
+        Ok(Self {
+            session,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateWalletTonConnectPendingDisconnect {
+    pub session_ids: Vec<i64>,
+}
+impl crate::Identifiable for UpdateWalletTonConnectPendingDisconnect {
+    const CONSTRUCTOR_ID: u32 = 0xd1ee8199;
+}
+impl crate::Serializable for UpdateWalletTonConnectPendingDisconnect {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.session_ids.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateWalletTonConnectPendingDisconnect {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let session_ids = <Vec<i64>>::deserialize(buf)?;
+        Ok(Self {
+            session_ids,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateEditForumTopic {
+    pub peer: crate::enums::Peer,
+    pub topic_id: i32,
+    pub title: Option<String>,
+    pub icon_emoji_id: Option<i64>,
+    pub closed: Option<bool>,
+    pub hidden: Option<bool>,
+}
+impl crate::Identifiable for UpdateEditForumTopic {
+    const CONSTRUCTOR_ID: u32 = 0x2366665c;
+}
+impl crate::Serializable for UpdateEditForumTopic {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.title.is_some() { _flag_flags |= 1 << 0; }
+        if self.icon_emoji_id.is_some() { _flag_flags |= 1 << 1; }
+        if self.closed.is_some() { _flag_flags |= 1 << 2; }
+        if self.hidden.is_some() { _flag_flags |= 1 << 3; }
+        (_flag_flags as i32).serialize(buf);
+        self.peer.serialize(buf);
+        self.topic_id.serialize(buf);
+        if let Some(ref v) = self.title { v.serialize(buf); }
+        if let Some(ref v) = self.icon_emoji_id { v.serialize(buf); }
+        if let Some(ref v) = self.closed { v.serialize(buf); }
+        if let Some(ref v) = self.hidden { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateEditForumTopic {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let peer = <crate::enums::Peer>::deserialize(buf)?;
+        let topic_id = <i32>::deserialize(buf)?;
+        let title = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let icon_emoji_id = if (_flag_flags & (1 << 1)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let closed = if (_flag_flags & (1 << 2)) != 0 { Some(<bool>::deserialize(buf)?) } else { None };
+        let hidden = if (_flag_flags & (1 << 3)) != 0 { Some(<bool>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            peer,
+            topic_id,
+            title,
+            icon_emoji_id,
+            closed,
+            hidden,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateBotWidgetQuery {
+    pub query_id: i64,
+    pub query_type: crate::enums::WidgetQueryType,
+    pub user_id: i64,
+    pub peer: crate::enums::Peer,
+    pub msg_id: i32,
+    pub chat_instance: i64,
+    pub chat_type: String,
+    pub data: Vec<u8>,
+    pub widget_id: Option<i64>,
+    pub wallet_card: Option<crate::enums::wallet::Card>,
+}
+impl crate::Identifiable for UpdateBotWidgetQuery {
+    const CONSTRUCTOR_ID: u32 = 0xb373fe68;
+}
+impl crate::Serializable for UpdateBotWidgetQuery {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.widget_id.is_some() { _flag_flags |= 1 << 0; }
+        if self.wallet_card.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.query_id.serialize(buf);
+        self.query_type.serialize(buf);
+        self.user_id.serialize(buf);
+        self.peer.serialize(buf);
+        self.msg_id.serialize(buf);
+        self.chat_instance.serialize(buf);
+        self.chat_type.serialize(buf);
+        self.data.serialize(buf);
+        if let Some(ref v) = self.widget_id { v.serialize(buf); }
+        if let Some(ref v) = self.wallet_card { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateBotWidgetQuery {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let query_id = <i64>::deserialize(buf)?;
+        let query_type = <crate::enums::WidgetQueryType>::deserialize(buf)?;
+        let user_id = <i64>::deserialize(buf)?;
+        let peer = <crate::enums::Peer>::deserialize(buf)?;
+        let msg_id = <i32>::deserialize(buf)?;
+        let chat_instance = <i64>::deserialize(buf)?;
+        let chat_type = <String>::deserialize(buf)?;
+        let data = <Vec<u8>>::deserialize(buf)?;
+        let widget_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let wallet_card = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::wallet::Card>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            query_id,
+            query_type,
+            user_id,
+            peer,
+            msg_id,
+            chat_instance,
+            chat_type,
+            data,
+            widget_id,
+            wallet_card,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateInlineBotWidgetQuery {
+    pub query_id: i64,
+    pub query_type: crate::enums::WidgetQueryType,
+    pub user_id: i64,
+    pub inline_message_id: crate::enums::InputBotInlineMessageID,
+    pub chat_instance: i64,
+    pub chat_type: String,
+    pub data: Vec<u8>,
+    pub widget_id: Option<i64>,
+    pub wallet_card: Option<crate::enums::wallet::Card>,
+}
+impl crate::Identifiable for UpdateInlineBotWidgetQuery {
+    const CONSTRUCTOR_ID: u32 = 0xa5f07e08;
+}
+impl crate::Serializable for UpdateInlineBotWidgetQuery {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.widget_id.is_some() { _flag_flags |= 1 << 0; }
+        if self.wallet_card.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.query_id.serialize(buf);
+        self.query_type.serialize(buf);
+        self.user_id.serialize(buf);
+        self.inline_message_id.serialize(buf);
+        self.chat_instance.serialize(buf);
+        self.chat_type.serialize(buf);
+        self.data.serialize(buf);
+        if let Some(ref v) = self.widget_id { v.serialize(buf); }
+        if let Some(ref v) = self.wallet_card { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateInlineBotWidgetQuery {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let query_id = <i64>::deserialize(buf)?;
+        let query_type = <crate::enums::WidgetQueryType>::deserialize(buf)?;
+        let user_id = <i64>::deserialize(buf)?;
+        let inline_message_id = <crate::enums::InputBotInlineMessageID>::deserialize(buf)?;
+        let chat_instance = <i64>::deserialize(buf)?;
+        let chat_type = <String>::deserialize(buf)?;
+        let data = <Vec<u8>>::deserialize(buf)?;
+        let widget_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let wallet_card = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::wallet::Card>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            query_id,
+            query_type,
+            user_id,
+            inline_message_id,
+            chat_instance,
+            chat_type,
+            data,
+            widget_id,
+            wallet_card,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateBotWidgetCopyQuery {
+    pub query_id: i64,
+    pub query_type: crate::enums::WidgetQueryType,
+    pub user_id: i64,
+    pub data: Vec<u8>,
+    pub widget_id: i64,
+    pub wallet_card: Option<crate::enums::wallet::Card>,
+}
+impl crate::Identifiable for UpdateBotWidgetCopyQuery {
+    const CONSTRUCTOR_ID: u32 = 0xfa89bef7;
+}
+impl crate::Serializable for UpdateBotWidgetCopyQuery {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.wallet_card.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.query_id.serialize(buf);
+        self.query_type.serialize(buf);
+        self.user_id.serialize(buf);
+        self.data.serialize(buf);
+        self.widget_id.serialize(buf);
+        if let Some(ref v) = self.wallet_card { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateBotWidgetCopyQuery {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let query_id = <i64>::deserialize(buf)?;
+        let query_type = <crate::enums::WidgetQueryType>::deserialize(buf)?;
+        let user_id = <i64>::deserialize(buf)?;
+        let data = <Vec<u8>>::deserialize(buf)?;
+        let widget_id = <i64>::deserialize(buf)?;
+        let wallet_card = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::wallet::Card>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            query_id,
+            query_type,
+            user_id,
+            data,
+            widget_id,
+            wallet_card,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateMessageWidgetData {
+    pub peer: crate::enums::Peer,
+    pub msg_id: i32,
+    pub public_data: Option<String>,
+    pub public_data_hash: Option<i64>,
+    pub chat_data: Option<String>,
+    pub pts: i32,
+    pub pts_count: i32,
+}
+impl crate::Identifiable for UpdateMessageWidgetData {
+    const CONSTRUCTOR_ID: u32 = 0xbbb078dd;
+}
+impl crate::Serializable for UpdateMessageWidgetData {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.public_data.is_some() { _flag_flags |= 1 << 0; }
+        if self.public_data_hash.is_some() { _flag_flags |= 1 << 0; }
+        if self.chat_data.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.peer.serialize(buf);
+        self.msg_id.serialize(buf);
+        if let Some(ref v) = self.public_data { v.serialize(buf); }
+        if let Some(ref v) = self.public_data_hash { v.serialize(buf); }
+        if let Some(ref v) = self.chat_data { v.serialize(buf); }
+        self.pts.serialize(buf);
+        self.pts_count.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateMessageWidgetData {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let peer = <crate::enums::Peer>::deserialize(buf)?;
+        let msg_id = <i32>::deserialize(buf)?;
+        let public_data = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let public_data_hash = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let chat_data = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let pts = <i32>::deserialize(buf)?;
+        let pts_count = <i32>::deserialize(buf)?;
+        Ok(Self {
+            peer,
+            msg_id,
+            public_data,
+            public_data_hash,
+            chat_data,
+            pts,
+            pts_count,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateTranscribedAudioFile {
+    pub pending: bool,
+    pub transcription_id: i64,
+    pub text: String,
+}
+impl crate::Identifiable for UpdateTranscribedAudioFile {
+    const CONSTRUCTOR_ID: u32 = 0x734c2e7b;
+}
+impl crate::Serializable for UpdateTranscribedAudioFile {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.pending { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.transcription_id.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateTranscribedAudioFile {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let pending = (_flag_flags & (1 << 0)) != 0;
+        let transcription_id = <i64>::deserialize(buf)?;
+        let text = <String>::deserialize(buf)?;
+        Ok(Self {
+            pending,
+            transcription_id,
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateBotProfileWidgetQuery {
+    pub query_id: i64,
+    pub query_type: crate::enums::WidgetQueryType,
+    pub user_id: i64,
+    pub data: Vec<u8>,
+    pub wallet_card: Option<crate::enums::wallet::Card>,
+}
+impl crate::Identifiable for UpdateBotProfileWidgetQuery {
+    const CONSTRUCTOR_ID: u32 = 0xa9e0f526;
+}
+impl crate::Serializable for UpdateBotProfileWidgetQuery {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.wallet_card.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.query_id.serialize(buf);
+        self.query_type.serialize(buf);
+        self.user_id.serialize(buf);
+        self.data.serialize(buf);
+        if let Some(ref v) = self.wallet_card { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateBotProfileWidgetQuery {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let query_id = <i64>::deserialize(buf)?;
+        let query_type = <crate::enums::WidgetQueryType>::deserialize(buf)?;
+        let user_id = <i64>::deserialize(buf)?;
+        let data = <Vec<u8>>::deserialize(buf)?;
+        let wallet_card = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::wallet::Card>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            query_id,
+            query_type,
+            user_id,
+            data,
+            wallet_card,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateBotProfileWidgetData {
+    pub bot_id: i64,
+    pub chat_data: String,
+}
+impl crate::Identifiable for UpdateBotProfileWidgetData {
+    const CONSTRUCTOR_ID: u32 = 0xe8c61aa8;
+}
+impl crate::Serializable for UpdateBotProfileWidgetData {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.bot_id.serialize(buf);
+        self.chat_data.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateBotProfileWidgetData {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let bot_id = <i64>::deserialize(buf)?;
+        let chat_data = <String>::deserialize(buf)?;
+        Ok(Self {
+            bot_id,
+            chat_data,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateBotProfileWidget {
+    pub bot_id: i64,
+    pub widget: Option<crate::enums::BotProfileWidget>,
+}
+impl crate::Identifiable for UpdateBotProfileWidget {
+    const CONSTRUCTOR_ID: u32 = 0x8ecbfbed;
+}
+impl crate::Serializable for UpdateBotProfileWidget {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.widget.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.bot_id.serialize(buf);
+        if let Some(ref v) = self.widget { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateBotProfileWidget {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let bot_id = <i64>::deserialize(buf)?;
+        let widget = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::BotProfileWidget>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            bot_id,
+            widget,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateReadFeed {
+    pub filter_id: i32,
+    pub max_position: crate::enums::FeedPosition,
+    pub unread_count: Option<i32>,
+    pub unread_muted_count: Option<i32>,
+}
+impl crate::Identifiable for UpdateReadFeed {
+    const CONSTRUCTOR_ID: u32 = 0x74585fb1;
+}
+impl crate::Serializable for UpdateReadFeed {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.unread_count.is_some() { _flag_flags |= 1 << 0; }
+        if self.unread_muted_count.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.filter_id.serialize(buf);
+        self.max_position.serialize(buf);
+        if let Some(ref v) = self.unread_count { v.serialize(buf); }
+        if let Some(ref v) = self.unread_muted_count { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UpdateReadFeed {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let filter_id = <i32>::deserialize(buf)?;
+        let max_position = <crate::enums::FeedPosition>::deserialize(buf)?;
+        let unread_count = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let unread_muted_count = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            filter_id,
+            max_position,
+            unread_count,
+            unread_muted_count,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateSimBindState {
+    pub state: crate::enums::account::SimBindState,
+}
+impl crate::Identifiable for UpdateSimBindState {
+    const CONSTRUCTOR_ID: u32 = 0xc5adbac5;
+}
+impl crate::Serializable for UpdateSimBindState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.state.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateSimBindState {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let state = <crate::enums::account::SimBindState>::deserialize(buf)?;
+        Ok(Self {
+            state,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateForYouSettings {
+    pub settings: crate::enums::FeedSettings,
+}
+impl crate::Identifiable for UpdateForYouSettings {
+    const CONSTRUCTOR_ID: u32 = 0xb61725ae;
+}
+impl crate::Serializable for UpdateForYouSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.settings.serialize(buf);
+    }
+}
+impl crate::Deserializable for UpdateForYouSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let settings = <crate::enums::FeedSettings>::deserialize(buf)?;
+        Ok(Self {
+            settings,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct UpdatesTooLong {}
 impl crate::Identifiable for UpdatesTooLong {
     const CONSTRUCTOR_ID: u32 = 0xe317af7e;
@@ -13594,6 +15760,7 @@ pub struct Config {
     pub revoke_pm_inbox: bool,
     pub blocked_mode: bool,
     pub force_try_ipv6: bool,
+    pub fpnv_allowed: bool,
     pub date: i32,
     pub expires: i32,
     pub test_mode: bool,
@@ -13650,6 +15817,7 @@ impl crate::Serializable for Config {
         if self.revoke_pm_inbox { _flag_flags |= 1 << 6; }
         if self.blocked_mode { _flag_flags |= 1 << 8; }
         if self.force_try_ipv6 { _flag_flags |= 1 << 14; }
+        if self.fpnv_allowed { _flag_flags |= 1 << 17; }
         if self.tmp_sessions.is_some() { _flag_flags |= 1 << 0; }
         if self.autoupdate_url_prefix.is_some() { _flag_flags |= 1 << 7; }
         if self.gif_search_username.is_some() { _flag_flags |= 1 << 9; }
@@ -13715,6 +15883,7 @@ impl crate::Deserializable for Config {
         let revoke_pm_inbox = (_flag_flags & (1 << 6)) != 0;
         let blocked_mode = (_flag_flags & (1 << 8)) != 0;
         let force_try_ipv6 = (_flag_flags & (1 << 14)) != 0;
+        let fpnv_allowed = (_flag_flags & (1 << 17)) != 0;
         let date = <i32>::deserialize(buf)?;
         let expires = <i32>::deserialize(buf)?;
         let test_mode = <bool>::deserialize(buf)?;
@@ -13763,6 +15932,7 @@ impl crate::Deserializable for Config {
             revoke_pm_inbox,
             blocked_mode,
             force_try_ipv6,
+            fpnv_allowed,
             date,
             expires,
             test_mode,
@@ -14558,6 +16728,30 @@ impl crate::Deserializable for NotifyForumTopic {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct NotifyCommunity {
+    pub community_id: i64,
+}
+impl crate::Identifiable for NotifyCommunity {
+    const CONSTRUCTOR_ID: u32 = 0xbe376999;
+}
+impl crate::Serializable for NotifyCommunity {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.community_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for NotifyCommunity {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let community_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            community_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct SendMessageTypingAction {}
 impl crate::Identifiable for SendMessageTypingAction {
     const CONSTRUCTOR_ID: u32 = 0x16bf744e;
@@ -14939,16 +17133,22 @@ impl crate::Deserializable for SendMessageEmojiInteractionSeen {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct SendMessageTextDraftAction {
+    pub can_stop: bool,
+    pub keep_on_stop: bool,
     pub random_id: i64,
     pub text: crate::enums::TextWithEntities,
 }
 impl crate::Identifiable for SendMessageTextDraftAction {
-    const CONSTRUCTOR_ID: u32 = 0x376d975c;
+    const CONSTRUCTOR_ID: u32 = 0x3630b85a;
 }
 impl crate::Serializable for SendMessageTextDraftAction {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.can_stop { _flag_flags |= 1 << 0; }
+        if self.keep_on_stop { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
         self.random_id.serialize(buf);
         self.text.serialize(buf);
     }
@@ -14956,11 +17156,118 @@ impl crate::Serializable for SendMessageTextDraftAction {
 impl crate::Deserializable for SendMessageTextDraftAction {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let can_stop = (_flag_flags & (1 << 0)) != 0;
+        let keep_on_stop = (_flag_flags & (1 << 1)) != 0;
         let random_id = <i64>::deserialize(buf)?;
         let text = <crate::enums::TextWithEntities>::deserialize(buf)?;
         Ok(Self {
+            can_stop,
+            keep_on_stop,
             random_id,
             text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputSendMessageRichMessageDraftAction {
+    pub can_stop: bool,
+    pub keep_on_stop: bool,
+    pub random_id: i64,
+    pub rich_message: crate::enums::InputRichMessage,
+}
+impl crate::Identifiable for InputSendMessageRichMessageDraftAction {
+    const CONSTRUCTOR_ID: u32 = 0xa937c7be;
+}
+impl crate::Serializable for InputSendMessageRichMessageDraftAction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.can_stop { _flag_flags |= 1 << 0; }
+        if self.keep_on_stop { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.random_id.serialize(buf);
+        self.rich_message.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputSendMessageRichMessageDraftAction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let can_stop = (_flag_flags & (1 << 0)) != 0;
+        let keep_on_stop = (_flag_flags & (1 << 1)) != 0;
+        let random_id = <i64>::deserialize(buf)?;
+        let rich_message = <crate::enums::InputRichMessage>::deserialize(buf)?;
+        Ok(Self {
+            can_stop,
+            keep_on_stop,
+            random_id,
+            rich_message,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SendMessageRichMessageDraftAction {
+    pub can_stop: bool,
+    pub keep_on_stop: bool,
+    pub random_id: i64,
+    pub rich_message: crate::enums::RichMessage,
+}
+impl crate::Identifiable for SendMessageRichMessageDraftAction {
+    const CONSTRUCTOR_ID: u32 = 0x52564893;
+}
+impl crate::Serializable for SendMessageRichMessageDraftAction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.can_stop { _flag_flags |= 1 << 0; }
+        if self.keep_on_stop { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.random_id.serialize(buf);
+        self.rich_message.serialize(buf);
+    }
+}
+impl crate::Deserializable for SendMessageRichMessageDraftAction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let can_stop = (_flag_flags & (1 << 0)) != 0;
+        let keep_on_stop = (_flag_flags & (1 << 1)) != 0;
+        let random_id = <i64>::deserialize(buf)?;
+        let rich_message = <crate::enums::RichMessage>::deserialize(buf)?;
+        Ok(Self {
+            can_stop,
+            keep_on_stop,
+            random_id,
+            rich_message,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SendMessageStopDraftAction {
+    pub random_id: i64,
+}
+impl crate::Identifiable for SendMessageStopDraftAction {
+    const CONSTRUCTOR_ID: u32 = 0xfbf902b0;
+}
+impl crate::Serializable for SendMessageStopDraftAction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.random_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for SendMessageStopDraftAction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let random_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            random_id,
         })
     }
 }
@@ -16497,6 +18804,7 @@ pub struct Authorization {
     pub encrypted_requests_disabled: bool,
     pub call_requests_disabled: bool,
     pub unconfirmed: bool,
+    pub sim_bind_primary: bool,
     pub hash: i64,
     pub device_model: String,
     pub platform: String,
@@ -16524,6 +18832,7 @@ impl crate::Serializable for Authorization {
         if self.encrypted_requests_disabled { _flag_flags |= 1 << 3; }
         if self.call_requests_disabled { _flag_flags |= 1 << 4; }
         if self.unconfirmed { _flag_flags |= 1 << 5; }
+        if self.sim_bind_primary { _flag_flags |= 1 << 6; }
         (_flag_flags as i32).serialize(buf);
         self.hash.serialize(buf);
         self.device_model.serialize(buf);
@@ -16549,6 +18858,7 @@ impl crate::Deserializable for Authorization {
         let encrypted_requests_disabled = (_flag_flags & (1 << 3)) != 0;
         let call_requests_disabled = (_flag_flags & (1 << 4)) != 0;
         let unconfirmed = (_flag_flags & (1 << 5)) != 0;
+        let sim_bind_primary = (_flag_flags & (1 << 6)) != 0;
         let hash = <i64>::deserialize(buf)?;
         let device_model = <String>::deserialize(buf)?;
         let platform = <String>::deserialize(buf)?;
@@ -16568,6 +18878,7 @@ impl crate::Deserializable for Authorization {
             encrypted_requests_disabled,
             call_requests_disabled,
             unconfirmed,
+            sim_bind_primary,
             hash,
             device_model,
             platform,
@@ -17209,16 +19520,20 @@ impl crate::Deserializable for StickerSet {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct BotCommand {
+    pub ephemeral: bool,
     pub command: String,
     pub description: String,
 }
 impl crate::Identifiable for BotCommand {
-    const CONSTRUCTOR_ID: u32 = 0xc27ac8c7;
+    const CONSTRUCTOR_ID: u32 = 0x9852d6d2;
 }
 impl crate::Serializable for BotCommand {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.ephemeral { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.command.serialize(buf);
         self.description.serialize(buf);
     }
@@ -17226,9 +19541,12 @@ impl crate::Serializable for BotCommand {
 impl crate::Deserializable for BotCommand {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let ephemeral = (_flag_flags & (1 << 0)) != 0;
         let command = <String>::deserialize(buf)?;
         let description = <String>::deserialize(buf)?;
         Ok(Self {
+            ephemeral,
             command,
             description,
         })
@@ -17311,9 +19629,10 @@ impl crate::Deserializable for BotInfo {
 pub struct KeyboardButton {
     pub style: Option<crate::enums::KeyboardButtonStyle>,
     pub text: String,
+    pub r#type: crate::enums::ButtonType,
 }
 impl crate::Identifiable for KeyboardButton {
-    const CONSTRUCTOR_ID: u32 = 0x7d170cff;
+    const CONSTRUCTOR_ID: u32 = 0x2f67a72f;
 }
 impl crate::Serializable for KeyboardButton {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -17324,6 +19643,7 @@ impl crate::Serializable for KeyboardButton {
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.style { v.serialize(buf); }
         self.text.serialize(buf);
+        self.r#type.serialize(buf);
     }
 }
 impl crate::Deserializable for KeyboardButton {
@@ -17332,669 +19652,11 @@ impl crate::Deserializable for KeyboardButton {
         let _flag_flags = i32::deserialize(buf)? as u32;
         let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
         let text = <String>::deserialize(buf)?;
+        let r#type = <crate::enums::ButtonType>::deserialize(buf)?;
         Ok(Self {
             style,
             text,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonUrl {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub url: String,
-}
-impl crate::Identifiable for KeyboardButtonUrl {
-    const CONSTRUCTOR_ID: u32 = 0xd80c25ec;
-}
-impl crate::Serializable for KeyboardButtonUrl {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.url.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonUrl {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let url = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-            url,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonCallback {
-    pub requires_password: bool,
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub data: Vec<u8>,
-}
-impl crate::Identifiable for KeyboardButtonCallback {
-    const CONSTRUCTOR_ID: u32 = 0xe62bc960;
-}
-impl crate::Serializable for KeyboardButtonCallback {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.requires_password { _flag_flags |= 1 << 0; }
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.data.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonCallback {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let requires_password = (_flag_flags & (1 << 0)) != 0;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let data = <Vec<u8>>::deserialize(buf)?;
-        Ok(Self {
-            requires_password,
-            style,
-            text,
-            data,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonRequestPhone {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-}
-impl crate::Identifiable for KeyboardButtonRequestPhone {
-    const CONSTRUCTOR_ID: u32 = 0x417efd8f;
-}
-impl crate::Serializable for KeyboardButtonRequestPhone {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonRequestPhone {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonRequestGeoLocation {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-}
-impl crate::Identifiable for KeyboardButtonRequestGeoLocation {
-    const CONSTRUCTOR_ID: u32 = 0xaa40f94d;
-}
-impl crate::Serializable for KeyboardButtonRequestGeoLocation {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonRequestGeoLocation {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonSwitchInline {
-    pub same_peer: bool,
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub query: String,
-    pub peer_types: Option<Vec<crate::enums::InlineQueryPeerType>>,
-}
-impl crate::Identifiable for KeyboardButtonSwitchInline {
-    const CONSTRUCTOR_ID: u32 = 0x991399fc;
-}
-impl crate::Serializable for KeyboardButtonSwitchInline {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.same_peer { _flag_flags |= 1 << 0; }
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        if self.peer_types.is_some() { _flag_flags |= 1 << 1; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.query.serialize(buf);
-        if let Some(ref v) = self.peer_types { v.serialize(buf); }
-    }
-}
-impl crate::Deserializable for KeyboardButtonSwitchInline {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let same_peer = (_flag_flags & (1 << 0)) != 0;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let query = <String>::deserialize(buf)?;
-        let peer_types = if (_flag_flags & (1 << 1)) != 0 { Some(<Vec<crate::enums::InlineQueryPeerType>>::deserialize(buf)?) } else { None };
-        Ok(Self {
-            same_peer,
-            style,
-            text,
-            query,
-            peer_types,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonGame {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-}
-impl crate::Identifiable for KeyboardButtonGame {
-    const CONSTRUCTOR_ID: u32 = 0x89c590f9;
-}
-impl crate::Serializable for KeyboardButtonGame {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonGame {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonBuy {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-}
-impl crate::Identifiable for KeyboardButtonBuy {
-    const CONSTRUCTOR_ID: u32 = 0x3fa53905;
-}
-impl crate::Serializable for KeyboardButtonBuy {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonBuy {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonUrlAuth {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub fwd_text: Option<String>,
-    pub url: String,
-    pub button_id: i32,
-}
-impl crate::Identifiable for KeyboardButtonUrlAuth {
-    const CONSTRUCTOR_ID: u32 = 0xf51006f9;
-}
-impl crate::Serializable for KeyboardButtonUrlAuth {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        if self.fwd_text.is_some() { _flag_flags |= 1 << 0; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        if let Some(ref v) = self.fwd_text { v.serialize(buf); }
-        self.url.serialize(buf);
-        self.button_id.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonUrlAuth {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let fwd_text = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
-        let url = <String>::deserialize(buf)?;
-        let button_id = <i32>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-            fwd_text,
-            url,
-            button_id,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct InputKeyboardButtonUrlAuth {
-    pub request_write_access: bool,
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub fwd_text: Option<String>,
-    pub url: String,
-    pub bot: crate::enums::InputUser,
-}
-impl crate::Identifiable for InputKeyboardButtonUrlAuth {
-    const CONSTRUCTOR_ID: u32 = 0x68013e72;
-}
-impl crate::Serializable for InputKeyboardButtonUrlAuth {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.request_write_access { _flag_flags |= 1 << 0; }
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        if self.fwd_text.is_some() { _flag_flags |= 1 << 1; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        if let Some(ref v) = self.fwd_text { v.serialize(buf); }
-        self.url.serialize(buf);
-        self.bot.serialize(buf);
-    }
-}
-impl crate::Deserializable for InputKeyboardButtonUrlAuth {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let request_write_access = (_flag_flags & (1 << 0)) != 0;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let fwd_text = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
-        let url = <String>::deserialize(buf)?;
-        let bot = <crate::enums::InputUser>::deserialize(buf)?;
-        Ok(Self {
-            request_write_access,
-            style,
-            text,
-            fwd_text,
-            url,
-            bot,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonRequestPoll {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub quiz: Option<bool>,
-    pub text: String,
-}
-impl crate::Identifiable for KeyboardButtonRequestPoll {
-    const CONSTRUCTOR_ID: u32 = 0x7a11d782;
-}
-impl crate::Serializable for KeyboardButtonRequestPoll {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        if self.quiz.is_some() { _flag_flags |= 1 << 0; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        if let Some(ref v) = self.quiz { v.serialize(buf); }
-        self.text.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonRequestPoll {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let quiz = if (_flag_flags & (1 << 0)) != 0 { Some(<bool>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            quiz,
-            text,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct InputKeyboardButtonUserProfile {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub user_id: crate::enums::InputUser,
-}
-impl crate::Identifiable for InputKeyboardButtonUserProfile {
-    const CONSTRUCTOR_ID: u32 = 0x7d5e07c7;
-}
-impl crate::Serializable for InputKeyboardButtonUserProfile {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.user_id.serialize(buf);
-    }
-}
-impl crate::Deserializable for InputKeyboardButtonUserProfile {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let user_id = <crate::enums::InputUser>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-            user_id,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonUserProfile {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub user_id: i64,
-}
-impl crate::Identifiable for KeyboardButtonUserProfile {
-    const CONSTRUCTOR_ID: u32 = 0xc0fd5d09;
-}
-impl crate::Serializable for KeyboardButtonUserProfile {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.user_id.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonUserProfile {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let user_id = <i64>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-            user_id,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonWebView {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub url: String,
-}
-impl crate::Identifiable for KeyboardButtonWebView {
-    const CONSTRUCTOR_ID: u32 = 0xe846b1a0;
-}
-impl crate::Serializable for KeyboardButtonWebView {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.url.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonWebView {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let url = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-            url,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonSimpleWebView {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub url: String,
-}
-impl crate::Identifiable for KeyboardButtonSimpleWebView {
-    const CONSTRUCTOR_ID: u32 = 0xe15c4370;
-}
-impl crate::Serializable for KeyboardButtonSimpleWebView {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.url.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonSimpleWebView {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let url = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-            url,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonRequestPeer {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub button_id: i32,
-    pub peer_type: crate::enums::RequestPeerType,
-    pub max_quantity: i32,
-}
-impl crate::Identifiable for KeyboardButtonRequestPeer {
-    const CONSTRUCTOR_ID: u32 = 0x5b0f15f5;
-}
-impl crate::Serializable for KeyboardButtonRequestPeer {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.button_id.serialize(buf);
-        self.peer_type.serialize(buf);
-        self.max_quantity.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonRequestPeer {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let button_id = <i32>::deserialize(buf)?;
-        let peer_type = <crate::enums::RequestPeerType>::deserialize(buf)?;
-        let max_quantity = <i32>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-            button_id,
-            peer_type,
-            max_quantity,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct InputKeyboardButtonRequestPeer {
-    pub name_requested: bool,
-    pub username_requested: bool,
-    pub photo_requested: bool,
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub button_id: i32,
-    pub peer_type: crate::enums::RequestPeerType,
-    pub max_quantity: i32,
-}
-impl crate::Identifiable for InputKeyboardButtonRequestPeer {
-    const CONSTRUCTOR_ID: u32 = 0x02b78156;
-}
-impl crate::Serializable for InputKeyboardButtonRequestPeer {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.name_requested { _flag_flags |= 1 << 0; }
-        if self.username_requested { _flag_flags |= 1 << 1; }
-        if self.photo_requested { _flag_flags |= 1 << 2; }
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.button_id.serialize(buf);
-        self.peer_type.serialize(buf);
-        self.max_quantity.serialize(buf);
-    }
-}
-impl crate::Deserializable for InputKeyboardButtonRequestPeer {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let name_requested = (_flag_flags & (1 << 0)) != 0;
-        let username_requested = (_flag_flags & (1 << 1)) != 0;
-        let photo_requested = (_flag_flags & (1 << 2)) != 0;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let button_id = <i32>::deserialize(buf)?;
-        let peer_type = <crate::enums::RequestPeerType>::deserialize(buf)?;
-        let max_quantity = <i32>::deserialize(buf)?;
-        Ok(Self {
-            name_requested,
-            username_requested,
-            photo_requested,
-            style,
-            text,
-            button_id,
-            peer_type,
-            max_quantity,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct KeyboardButtonCopy {
-    pub style: Option<crate::enums::KeyboardButtonStyle>,
-    pub text: String,
-    pub copy_text: String,
-}
-impl crate::Identifiable for KeyboardButtonCopy {
-    const CONSTRUCTOR_ID: u32 = 0xbcc4af10;
-}
-impl crate::Serializable for KeyboardButtonCopy {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        let mut _flag_flags: u32 = 0;
-        if self.style.is_some() { _flag_flags |= 1 << 10; }
-        (_flag_flags as i32).serialize(buf);
-        if let Some(ref v) = self.style { v.serialize(buf); }
-        self.text.serialize(buf);
-        self.copy_text.serialize(buf);
-    }
-}
-impl crate::Deserializable for KeyboardButtonCopy {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let _flag_flags = i32::deserialize(buf)? as u32;
-        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
-        let text = <String>::deserialize(buf)?;
-        let copy_text = <String>::deserialize(buf)?;
-        Ok(Self {
-            style,
-            text,
-            copy_text,
+            r#type,
         })
     }
 }
@@ -18092,6 +19754,7 @@ pub struct ReplyKeyboardMarkup {
     pub single_use: bool,
     pub selective: bool,
     pub persistent: bool,
+    pub force_reply: bool,
     pub rows: Vec<crate::enums::KeyboardButtonRow>,
     pub placeholder: Option<String>,
 }
@@ -18107,6 +19770,7 @@ impl crate::Serializable for ReplyKeyboardMarkup {
         if self.single_use { _flag_flags |= 1 << 1; }
         if self.selective { _flag_flags |= 1 << 2; }
         if self.persistent { _flag_flags |= 1 << 4; }
+        if self.force_reply { _flag_flags |= 1 << 5; }
         if self.placeholder.is_some() { _flag_flags |= 1 << 3; }
         (_flag_flags as i32).serialize(buf);
         self.rows.serialize(buf);
@@ -18121,6 +19785,7 @@ impl crate::Deserializable for ReplyKeyboardMarkup {
         let single_use = (_flag_flags & (1 << 1)) != 0;
         let selective = (_flag_flags & (1 << 2)) != 0;
         let persistent = (_flag_flags & (1 << 4)) != 0;
+        let force_reply = (_flag_flags & (1 << 5)) != 0;
         let rows = <Vec<crate::enums::KeyboardButtonRow>>::deserialize(buf)?;
         let placeholder = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
@@ -18128,6 +19793,7 @@ impl crate::Deserializable for ReplyKeyboardMarkup {
             single_use,
             selective,
             persistent,
+            force_reply,
             rows,
             placeholder,
         })
@@ -18136,23 +19802,30 @@ impl crate::Deserializable for ReplyKeyboardMarkup {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ReplyInlineMarkup {
-    pub rows: Vec<crate::enums::KeyboardButtonRow>,
+    pub force_reply: bool,
+    pub rows: Vec<crate::enums::KeyboardInlineButtonRow>,
 }
 impl crate::Identifiable for ReplyInlineMarkup {
-    const CONSTRUCTOR_ID: u32 = 0x48a30254;
+    const CONSTRUCTOR_ID: u32 = 0xb2b15770;
 }
 impl crate::Serializable for ReplyInlineMarkup {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.force_reply { _flag_flags |= 1 << 5; }
+        (_flag_flags as i32).serialize(buf);
         self.rows.serialize(buf);
     }
 }
 impl crate::Deserializable for ReplyInlineMarkup {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
-        let rows = <Vec<crate::enums::KeyboardButtonRow>>::deserialize(buf)?;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let force_reply = (_flag_flags & (1 << 5)) != 0;
+        let rows = <Vec<crate::enums::KeyboardInlineButtonRow>>::deserialize(buf)?;
         Ok(Self {
+            force_reply,
             rows,
         })
     }
@@ -18774,6 +20447,181 @@ impl crate::Deserializable for MessageEntityBlockquote {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct MessageEntityFormattedDate {
+    pub relative: bool,
+    pub short_time: bool,
+    pub long_time: bool,
+    pub short_date: bool,
+    pub long_date: bool,
+    pub day_of_week: bool,
+    pub offset: i32,
+    pub length: i32,
+    pub date: i32,
+}
+impl crate::Identifiable for MessageEntityFormattedDate {
+    const CONSTRUCTOR_ID: u32 = 0x904ac7c7;
+}
+impl crate::Serializable for MessageEntityFormattedDate {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.relative { _flag_flags |= 1 << 0; }
+        if self.short_time { _flag_flags |= 1 << 1; }
+        if self.long_time { _flag_flags |= 1 << 2; }
+        if self.short_date { _flag_flags |= 1 << 3; }
+        if self.long_date { _flag_flags |= 1 << 4; }
+        if self.day_of_week { _flag_flags |= 1 << 5; }
+        (_flag_flags as i32).serialize(buf);
+        self.offset.serialize(buf);
+        self.length.serialize(buf);
+        self.date.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageEntityFormattedDate {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let relative = (_flag_flags & (1 << 0)) != 0;
+        let short_time = (_flag_flags & (1 << 1)) != 0;
+        let long_time = (_flag_flags & (1 << 2)) != 0;
+        let short_date = (_flag_flags & (1 << 3)) != 0;
+        let long_date = (_flag_flags & (1 << 4)) != 0;
+        let day_of_week = (_flag_flags & (1 << 5)) != 0;
+        let offset = <i32>::deserialize(buf)?;
+        let length = <i32>::deserialize(buf)?;
+        let date = <i32>::deserialize(buf)?;
+        Ok(Self {
+            relative,
+            short_time,
+            long_time,
+            short_date,
+            long_date,
+            day_of_week,
+            offset,
+            length,
+            date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageEntityDiffInsert {
+    pub offset: i32,
+    pub length: i32,
+}
+impl crate::Identifiable for MessageEntityDiffInsert {
+    const CONSTRUCTOR_ID: u32 = 0x71777116;
+}
+impl crate::Serializable for MessageEntityDiffInsert {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.offset.serialize(buf);
+        self.length.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageEntityDiffInsert {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let offset = <i32>::deserialize(buf)?;
+        let length = <i32>::deserialize(buf)?;
+        Ok(Self {
+            offset,
+            length,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageEntityDiffReplace {
+    pub offset: i32,
+    pub length: i32,
+    pub old_text: String,
+}
+impl crate::Identifiable for MessageEntityDiffReplace {
+    const CONSTRUCTOR_ID: u32 = 0xc6c1e5a7;
+}
+impl crate::Serializable for MessageEntityDiffReplace {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.offset.serialize(buf);
+        self.length.serialize(buf);
+        self.old_text.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageEntityDiffReplace {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let offset = <i32>::deserialize(buf)?;
+        let length = <i32>::deserialize(buf)?;
+        let old_text = <String>::deserialize(buf)?;
+        Ok(Self {
+            offset,
+            length,
+            old_text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageEntityDiffDelete {
+    pub offset: i32,
+    pub length: i32,
+}
+impl crate::Identifiable for MessageEntityDiffDelete {
+    const CONSTRUCTOR_ID: u32 = 0x0652c1c5;
+}
+impl crate::Serializable for MessageEntityDiffDelete {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.offset.serialize(buf);
+        self.length.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageEntityDiffDelete {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let offset = <i32>::deserialize(buf)?;
+        let length = <i32>::deserialize(buf)?;
+        Ok(Self {
+            offset,
+            length,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageEntityTonAddress {
+    pub offset: i32,
+    pub length: i32,
+}
+impl crate::Identifiable for MessageEntityTonAddress {
+    const CONSTRUCTOR_ID: u32 = 0xfdabbfcd;
+}
+impl crate::Serializable for MessageEntityTonAddress {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.offset.serialize(buf);
+        self.length.serialize(buf);
+    }
+}
+impl crate::Deserializable for MessageEntityTonAddress {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let offset = <i32>::deserialize(buf)?;
+        let length = <i32>::deserialize(buf)?;
+        Ok(Self {
+            offset,
+            length,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct InputChannelEmpty {}
 impl crate::Identifiable for InputChannelEmpty {
     const CONSTRUCTOR_ID: u32 = 0xee8c1e86;
@@ -18933,9 +20781,10 @@ pub struct ChannelParticipant {
     pub user_id: i64,
     pub date: i32,
     pub subscription_until_date: Option<i32>,
+    pub rank: Option<String>,
 }
 impl crate::Identifiable for ChannelParticipant {
-    const CONSTRUCTOR_ID: u32 = 0xcb397619;
+    const CONSTRUCTOR_ID: u32 = 0x1bd54456;
 }
 impl crate::Serializable for ChannelParticipant {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -18943,10 +20792,12 @@ impl crate::Serializable for ChannelParticipant {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.subscription_until_date.is_some() { _flag_flags |= 1 << 0; }
+        if self.rank.is_some() { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.user_id.serialize(buf);
         self.date.serialize(buf);
         if let Some(ref v) = self.subscription_until_date { v.serialize(buf); }
+        if let Some(ref v) = self.rank { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for ChannelParticipant {
@@ -18956,10 +20807,12 @@ impl crate::Deserializable for ChannelParticipant {
         let user_id = <i64>::deserialize(buf)?;
         let date = <i32>::deserialize(buf)?;
         let subscription_until_date = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let rank = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
             user_id,
             date,
             subscription_until_date,
+            rank,
         })
     }
 }
@@ -18971,9 +20824,10 @@ pub struct ChannelParticipantSelf {
     pub inviter_id: i64,
     pub date: i32,
     pub subscription_until_date: Option<i32>,
+    pub rank: Option<String>,
 }
 impl crate::Identifiable for ChannelParticipantSelf {
-    const CONSTRUCTOR_ID: u32 = 0x4f607bef;
+    const CONSTRUCTOR_ID: u32 = 0xa9478a1a;
 }
 impl crate::Serializable for ChannelParticipantSelf {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -18982,11 +20836,13 @@ impl crate::Serializable for ChannelParticipantSelf {
         let mut _flag_flags: u32 = 0;
         if self.via_request { _flag_flags |= 1 << 0; }
         if self.subscription_until_date.is_some() { _flag_flags |= 1 << 1; }
+        if self.rank.is_some() { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.user_id.serialize(buf);
         self.inviter_id.serialize(buf);
         self.date.serialize(buf);
         if let Some(ref v) = self.subscription_until_date { v.serialize(buf); }
+        if let Some(ref v) = self.rank { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for ChannelParticipantSelf {
@@ -18998,12 +20854,14 @@ impl crate::Deserializable for ChannelParticipantSelf {
         let inviter_id = <i64>::deserialize(buf)?;
         let date = <i32>::deserialize(buf)?;
         let subscription_until_date = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let rank = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
             via_request,
             user_id,
             inviter_id,
             date,
             subscription_until_date,
+            rank,
         })
     }
 }
@@ -19108,9 +20966,10 @@ pub struct ChannelParticipantBanned {
     pub kicked_by: i64,
     pub date: i32,
     pub banned_rights: crate::enums::ChatBannedRights,
+    pub rank: Option<String>,
 }
 impl crate::Identifiable for ChannelParticipantBanned {
-    const CONSTRUCTOR_ID: u32 = 0x6df8014e;
+    const CONSTRUCTOR_ID: u32 = 0xd5f0ad91;
 }
 impl crate::Serializable for ChannelParticipantBanned {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -19118,11 +20977,13 @@ impl crate::Serializable for ChannelParticipantBanned {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.left { _flag_flags |= 1 << 0; }
+        if self.rank.is_some() { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.peer.serialize(buf);
         self.kicked_by.serialize(buf);
         self.date.serialize(buf);
         self.banned_rights.serialize(buf);
+        if let Some(ref v) = self.rank { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for ChannelParticipantBanned {
@@ -19134,12 +20995,14 @@ impl crate::Deserializable for ChannelParticipantBanned {
         let kicked_by = <i64>::deserialize(buf)?;
         let date = <i32>::deserialize(buf)?;
         let banned_rights = <crate::enums::ChatBannedRights>::deserialize(buf)?;
+        let rank = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
             left,
             peer,
             kicked_by,
             date,
             banned_rights,
+            rank,
         })
     }
 }
@@ -19723,6 +21586,159 @@ impl crate::Deserializable for InputBotInlineMessageMediaWebPage {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct InputBotInlineMessageRichMessage {
+    pub reply_markup: Option<crate::enums::ReplyMarkup>,
+    pub rich_message: crate::enums::InputRichMessage,
+}
+impl crate::Identifiable for InputBotInlineMessageRichMessage {
+    const CONSTRUCTOR_ID: u32 = 0xb43df56c;
+}
+impl crate::Serializable for InputBotInlineMessageRichMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.reply_markup.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.reply_markup { v.serialize(buf); }
+        self.rich_message.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputBotInlineMessageRichMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let reply_markup = if (_flag_flags & (1 << 2)) != 0 { Some(<crate::enums::ReplyMarkup>::deserialize(buf)?) } else { None };
+        let rich_message = <crate::enums::InputRichMessage>::deserialize(buf)?;
+        Ok(Self {
+            reply_markup,
+            rich_message,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputBotInlineMessageWidget {
+    pub allow_queries: bool,
+    pub shared_widget: bool,
+    pub invert_media: bool,
+    pub width: i32,
+    pub height: i32,
+    pub html: String,
+    pub public_data: Option<String>,
+    pub chat_data: Option<String>,
+    pub reply_markup: Option<crate::enums::ReplyMarkup>,
+    pub message: String,
+    pub entities: Option<Vec<crate::enums::MessageEntity>>,
+}
+impl crate::Identifiable for InputBotInlineMessageWidget {
+    const CONSTRUCTOR_ID: u32 = 0xf597a3f0;
+}
+impl crate::Serializable for InputBotInlineMessageWidget {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.allow_queries { _flag_flags |= 1 << 0; }
+        if self.shared_widget { _flag_flags |= 1 << 1; }
+        if self.invert_media { _flag_flags |= 1 << 6; }
+        if self.public_data.is_some() { _flag_flags |= 1 << 2; }
+        if self.chat_data.is_some() { _flag_flags |= 1 << 3; }
+        if self.reply_markup.is_some() { _flag_flags |= 1 << 4; }
+        if self.entities.is_some() { _flag_flags |= 1 << 5; }
+        (_flag_flags as i32).serialize(buf);
+        self.width.serialize(buf);
+        self.height.serialize(buf);
+        self.html.serialize(buf);
+        if let Some(ref v) = self.public_data { v.serialize(buf); }
+        if let Some(ref v) = self.chat_data { v.serialize(buf); }
+        if let Some(ref v) = self.reply_markup { v.serialize(buf); }
+        self.message.serialize(buf);
+        if let Some(ref v) = self.entities { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputBotInlineMessageWidget {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let allow_queries = (_flag_flags & (1 << 0)) != 0;
+        let shared_widget = (_flag_flags & (1 << 1)) != 0;
+        let invert_media = (_flag_flags & (1 << 6)) != 0;
+        let width = <i32>::deserialize(buf)?;
+        let height = <i32>::deserialize(buf)?;
+        let html = <String>::deserialize(buf)?;
+        let public_data = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let chat_data = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let reply_markup = if (_flag_flags & (1 << 4)) != 0 { Some(<crate::enums::ReplyMarkup>::deserialize(buf)?) } else { None };
+        let message = <String>::deserialize(buf)?;
+        let entities = if (_flag_flags & (1 << 5)) != 0 { Some(<Vec<crate::enums::MessageEntity>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            allow_queries,
+            shared_widget,
+            invert_media,
+            width,
+            height,
+            html,
+            public_data,
+            chat_data,
+            reply_markup,
+            message,
+            entities,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputBotInlineMessageWidgetId {
+    pub invert_media: bool,
+    pub widget_id: i64,
+    pub chat_data: Option<String>,
+    pub reply_markup: Option<crate::enums::ReplyMarkup>,
+    pub message: String,
+    pub entities: Option<Vec<crate::enums::MessageEntity>>,
+}
+impl crate::Identifiable for InputBotInlineMessageWidgetId {
+    const CONSTRUCTOR_ID: u32 = 0xfe8b792b;
+}
+impl crate::Serializable for InputBotInlineMessageWidgetId {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.invert_media { _flag_flags |= 1 << 3; }
+        if self.chat_data.is_some() { _flag_flags |= 1 << 0; }
+        if self.reply_markup.is_some() { _flag_flags |= 1 << 1; }
+        if self.entities.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.widget_id.serialize(buf);
+        if let Some(ref v) = self.chat_data { v.serialize(buf); }
+        if let Some(ref v) = self.reply_markup { v.serialize(buf); }
+        self.message.serialize(buf);
+        if let Some(ref v) = self.entities { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputBotInlineMessageWidgetId {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let invert_media = (_flag_flags & (1 << 3)) != 0;
+        let widget_id = <i64>::deserialize(buf)?;
+        let chat_data = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let reply_markup = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::ReplyMarkup>::deserialize(buf)?) } else { None };
+        let message = <String>::deserialize(buf)?;
+        let entities = if (_flag_flags & (1 << 2)) != 0 { Some(<Vec<crate::enums::MessageEntity>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            invert_media,
+            widget_id,
+            chat_data,
+            reply_markup,
+            message,
+            entities,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct InputBotInlineResult {
     pub id: String,
     pub r#type: String,
@@ -20247,6 +22263,111 @@ impl crate::Deserializable for BotInlineMessageMediaWebPage {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct BotInlineMessageRichMessage {
+    pub reply_markup: Option<crate::enums::ReplyMarkup>,
+    pub rich_message: crate::enums::RichMessage,
+}
+impl crate::Identifiable for BotInlineMessageRichMessage {
+    const CONSTRUCTOR_ID: u32 = 0x0a617e7b;
+}
+impl crate::Serializable for BotInlineMessageRichMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.reply_markup.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.reply_markup { v.serialize(buf); }
+        self.rich_message.serialize(buf);
+    }
+}
+impl crate::Deserializable for BotInlineMessageRichMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let reply_markup = if (_flag_flags & (1 << 2)) != 0 { Some(<crate::enums::ReplyMarkup>::deserialize(buf)?) } else { None };
+        let rich_message = <crate::enums::RichMessage>::deserialize(buf)?;
+        Ok(Self {
+            reply_markup,
+            rich_message,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct BotInlineMessageWidget {
+    pub invert_media: bool,
+    pub width: i32,
+    pub height: i32,
+    pub payload: Vec<u8>,
+    pub public_data: Option<String>,
+    pub public_data_hash: Option<i64>,
+    pub chat_data: Option<String>,
+    pub reply_markup: Option<crate::enums::ReplyMarkup>,
+    pub widget_id: Option<i64>,
+    pub message: String,
+    pub entities: Option<Vec<crate::enums::MessageEntity>>,
+}
+impl crate::Identifiable for BotInlineMessageWidget {
+    const CONSTRUCTOR_ID: u32 = 0xbaa17834;
+}
+impl crate::Serializable for BotInlineMessageWidget {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.invert_media { _flag_flags |= 1 << 5; }
+        if self.public_data.is_some() { _flag_flags |= 1 << 0; }
+        if self.public_data_hash.is_some() { _flag_flags |= 1 << 0; }
+        if self.chat_data.is_some() { _flag_flags |= 1 << 1; }
+        if self.reply_markup.is_some() { _flag_flags |= 1 << 2; }
+        if self.widget_id.is_some() { _flag_flags |= 1 << 3; }
+        if self.entities.is_some() { _flag_flags |= 1 << 4; }
+        (_flag_flags as i32).serialize(buf);
+        self.width.serialize(buf);
+        self.height.serialize(buf);
+        self.payload.serialize(buf);
+        if let Some(ref v) = self.public_data { v.serialize(buf); }
+        if let Some(ref v) = self.public_data_hash { v.serialize(buf); }
+        if let Some(ref v) = self.chat_data { v.serialize(buf); }
+        if let Some(ref v) = self.reply_markup { v.serialize(buf); }
+        if let Some(ref v) = self.widget_id { v.serialize(buf); }
+        self.message.serialize(buf);
+        if let Some(ref v) = self.entities { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for BotInlineMessageWidget {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let invert_media = (_flag_flags & (1 << 5)) != 0;
+        let width = <i32>::deserialize(buf)?;
+        let height = <i32>::deserialize(buf)?;
+        let payload = <Vec<u8>>::deserialize(buf)?;
+        let public_data = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let public_data_hash = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let chat_data = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let reply_markup = if (_flag_flags & (1 << 2)) != 0 { Some(<crate::enums::ReplyMarkup>::deserialize(buf)?) } else { None };
+        let widget_id = if (_flag_flags & (1 << 3)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let message = <String>::deserialize(buf)?;
+        let entities = if (_flag_flags & (1 << 4)) != 0 { Some(<Vec<crate::enums::MessageEntity>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            invert_media,
+            width,
+            height,
+            payload,
+            public_data,
+            public_data_hash,
+            chat_data,
+            reply_markup,
+            widget_id,
+            message,
+            entities,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct BotInlineResult {
     pub id: String,
     pub r#type: String,
@@ -20761,6 +22882,24 @@ impl crate::Deserializable for TopPeerCategoryBotsApp {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct TopPeerCategoryBotsGuestChat {}
+impl crate::Identifiable for TopPeerCategoryBotsGuestChat {
+    const CONSTRUCTOR_ID: u32 = 0x6c24f3dd;
+}
+impl crate::Serializable for TopPeerCategoryBotsGuestChat {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for TopPeerCategoryBotsGuestChat {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct TopPeerCategoryPeers {
     pub category: crate::enums::TopPeerCategory,
     pub count: i32,
@@ -20795,9 +22934,10 @@ impl crate::Deserializable for TopPeerCategoryPeers {
 #[derive(Clone, Debug, PartialEq)]
 pub struct DraftMessageEmpty {
     pub date: Option<i32>,
+    pub ai_style: Option<crate::enums::InputAiComposeStyle>,
 }
 impl crate::Identifiable for DraftMessageEmpty {
-    const CONSTRUCTOR_ID: u32 = 0x1b0c841a;
+    const CONSTRUCTOR_ID: u32 = 0x22c44bc8;
 }
 impl crate::Serializable for DraftMessageEmpty {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -20805,8 +22945,10 @@ impl crate::Serializable for DraftMessageEmpty {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.date.is_some() { _flag_flags |= 1 << 0; }
+        if self.ai_style.is_some() { _flag_flags |= 1 << 1; }
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.date { v.serialize(buf); }
+        if let Some(ref v) = self.ai_style { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for DraftMessageEmpty {
@@ -20814,8 +22956,10 @@ impl crate::Deserializable for DraftMessageEmpty {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
         let date = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let ai_style = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::InputAiComposeStyle>::deserialize(buf)?) } else { None };
         Ok(Self {
             date,
+            ai_style,
         })
     }
 }
@@ -20831,9 +22975,11 @@ pub struct DraftMessage {
     pub date: i32,
     pub effect: Option<i64>,
     pub suggested_post: Option<crate::enums::SuggestedPost>,
+    pub rich_message: Option<crate::enums::RichMessage>,
+    pub ai_style: Option<crate::enums::InputAiComposeStyle>,
 }
 impl crate::Identifiable for DraftMessage {
-    const CONSTRUCTOR_ID: u32 = 0x96eaa5eb;
+    const CONSTRUCTOR_ID: u32 = 0x9cb1d4fa;
 }
 impl crate::Serializable for DraftMessage {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -20847,6 +22993,8 @@ impl crate::Serializable for DraftMessage {
         if self.media.is_some() { _flag_flags |= 1 << 5; }
         if self.effect.is_some() { _flag_flags |= 1 << 7; }
         if self.suggested_post.is_some() { _flag_flags |= 1 << 8; }
+        if self.rich_message.is_some() { _flag_flags |= 1 << 9; }
+        if self.ai_style.is_some() { _flag_flags |= 1 << 10; }
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.reply_to { v.serialize(buf); }
         self.message.serialize(buf);
@@ -20855,6 +23003,8 @@ impl crate::Serializable for DraftMessage {
         self.date.serialize(buf);
         if let Some(ref v) = self.effect { v.serialize(buf); }
         if let Some(ref v) = self.suggested_post { v.serialize(buf); }
+        if let Some(ref v) = self.rich_message { v.serialize(buf); }
+        if let Some(ref v) = self.ai_style { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for DraftMessage {
@@ -20870,6 +23020,8 @@ impl crate::Deserializable for DraftMessage {
         let date = <i32>::deserialize(buf)?;
         let effect = if (_flag_flags & (1 << 7)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let suggested_post = if (_flag_flags & (1 << 8)) != 0 { Some(<crate::enums::SuggestedPost>::deserialize(buf)?) } else { None };
+        let rich_message = if (_flag_flags & (1 << 9)) != 0 { Some(<crate::enums::RichMessage>::deserialize(buf)?) } else { None };
+        let ai_style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::InputAiComposeStyle>::deserialize(buf)?) } else { None };
         Ok(Self {
             no_webpage,
             invert_media,
@@ -20880,6 +23032,8 @@ impl crate::Deserializable for DraftMessage {
             date,
             effect,
             suggested_post,
+            rich_message,
+            ai_style,
         })
     }
 }
@@ -21631,6 +23785,445 @@ impl crate::Deserializable for TextAnchor {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct TextMath {
+    pub source: String,
+}
+impl crate::Identifiable for TextMath {
+    const CONSTRUCTOR_ID: u32 = 0x9d2eac97;
+}
+impl crate::Serializable for TextMath {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.source.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextMath {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let source = <String>::deserialize(buf)?;
+        Ok(Self {
+            source,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextCustomEmoji {
+    pub document_id: i64,
+    pub alt: String,
+}
+impl crate::Identifiable for TextCustomEmoji {
+    const CONSTRUCTOR_ID: u32 = 0xa26156c0;
+}
+impl crate::Serializable for TextCustomEmoji {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.document_id.serialize(buf);
+        self.alt.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextCustomEmoji {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let document_id = <i64>::deserialize(buf)?;
+        let alt = <String>::deserialize(buf)?;
+        Ok(Self {
+            document_id,
+            alt,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextSpoiler {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextSpoiler {
+    const CONSTRUCTOR_ID: u32 = 0x4c2a5d62;
+}
+impl crate::Serializable for TextSpoiler {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextSpoiler {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextMention {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextMention {
+    const CONSTRUCTOR_ID: u32 = 0xcd24cf44;
+}
+impl crate::Serializable for TextMention {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextMention {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextHashtag {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextHashtag {
+    const CONSTRUCTOR_ID: u32 = 0x519524ea;
+}
+impl crate::Serializable for TextHashtag {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextHashtag {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextBotCommand {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextBotCommand {
+    const CONSTRUCTOR_ID: u32 = 0x02ff29d3;
+}
+impl crate::Serializable for TextBotCommand {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextBotCommand {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextCashtag {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextCashtag {
+    const CONSTRUCTOR_ID: u32 = 0x7b9e1801;
+}
+impl crate::Serializable for TextCashtag {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextCashtag {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextAutoUrl {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextAutoUrl {
+    const CONSTRUCTOR_ID: u32 = 0xac6a83aa;
+}
+impl crate::Serializable for TextAutoUrl {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextAutoUrl {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextAutoEmail {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextAutoEmail {
+    const CONSTRUCTOR_ID: u32 = 0xc556a45d;
+}
+impl crate::Serializable for TextAutoEmail {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextAutoEmail {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextAutoPhone {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextAutoPhone {
+    const CONSTRUCTOR_ID: u32 = 0x24c26789;
+}
+impl crate::Serializable for TextAutoPhone {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextAutoPhone {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextBankCard {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextBankCard {
+    const CONSTRUCTOR_ID: u32 = 0xb956812d;
+}
+impl crate::Serializable for TextBankCard {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextBankCard {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextMentionName {
+    pub text: crate::enums::RichText,
+    pub user_id: i64,
+}
+impl crate::Identifiable for TextMentionName {
+    const CONSTRUCTOR_ID: u32 = 0x01a9fbfc;
+}
+impl crate::Serializable for TextMentionName {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+        self.user_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextMentionName {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        let user_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            text,
+            user_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextDate {
+    pub relative: bool,
+    pub short_time: bool,
+    pub long_time: bool,
+    pub short_date: bool,
+    pub long_date: bool,
+    pub day_of_week: bool,
+    pub text: crate::enums::RichText,
+    pub date: i32,
+}
+impl crate::Identifiable for TextDate {
+    const CONSTRUCTOR_ID: u32 = 0xa5b45e2b;
+}
+impl crate::Serializable for TextDate {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.relative { _flag_flags |= 1 << 0; }
+        if self.short_time { _flag_flags |= 1 << 1; }
+        if self.long_time { _flag_flags |= 1 << 2; }
+        if self.short_date { _flag_flags |= 1 << 3; }
+        if self.long_date { _flag_flags |= 1 << 4; }
+        if self.day_of_week { _flag_flags |= 1 << 5; }
+        (_flag_flags as i32).serialize(buf);
+        self.text.serialize(buf);
+        self.date.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextDate {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let relative = (_flag_flags & (1 << 0)) != 0;
+        let short_time = (_flag_flags & (1 << 1)) != 0;
+        let long_time = (_flag_flags & (1 << 2)) != 0;
+        let short_date = (_flag_flags & (1 << 3)) != 0;
+        let long_date = (_flag_flags & (1 << 4)) != 0;
+        let day_of_week = (_flag_flags & (1 << 5)) != 0;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        let date = <i32>::deserialize(buf)?;
+        Ok(Self {
+            relative,
+            short_time,
+            long_time,
+            short_date,
+            long_date,
+            day_of_week,
+            text,
+            date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextDiff {
+    pub text: crate::enums::RichText,
+    pub old_text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextDiff {
+    const CONSTRUCTOR_ID: u32 = 0x9686cb50;
+}
+impl crate::Serializable for TextDiff {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+        self.old_text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextDiff {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        let old_text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+            old_text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextButton {
+    pub text: crate::enums::RichText,
+    pub r#type: crate::enums::InlineButtonType,
+    pub style: Option<crate::enums::RichButtonStyle>,
+}
+impl crate::Identifiable for TextButton {
+    const CONSTRUCTOR_ID: u32 = 0xafc79cd6;
+}
+impl crate::Serializable for TextButton {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.style.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.text.serialize(buf);
+        self.r#type.serialize(buf);
+        if let Some(ref v) = self.style { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for TextButton {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        let r#type = <crate::enums::InlineButtonType>::deserialize(buf)?;
+        let style = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::RichButtonStyle>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            text,
+            r#type,
+            style,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TextTonAddress {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for TextTonAddress {
+    const CONSTRUCTOR_ID: u32 = 0x3cd2a36a;
+}
+impl crate::Serializable for TextTonAddress {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for TextTonAddress {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct PageBlockUnsupported {}
 impl crate::Identifiable for PageBlockUnsupported {
     const CONSTRUCTOR_ID: u32 = 0x13567e8a;
@@ -21916,16 +24509,20 @@ impl crate::Deserializable for PageBlockList {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PageBlockBlockquote {
+    pub collapsed: bool,
     pub text: crate::enums::RichText,
     pub caption: crate::enums::RichText,
 }
 impl crate::Identifiable for PageBlockBlockquote {
-    const CONSTRUCTOR_ID: u32 = 0x263d7c26;
+    const CONSTRUCTOR_ID: u32 = 0x66d1670b;
 }
 impl crate::Serializable for PageBlockBlockquote {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.collapsed { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.text.serialize(buf);
         self.caption.serialize(buf);
     }
@@ -21933,9 +24530,12 @@ impl crate::Serializable for PageBlockBlockquote {
 impl crate::Deserializable for PageBlockBlockquote {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let collapsed = (_flag_flags & (1 << 0)) != 0;
         let text = <crate::enums::RichText>::deserialize(buf)?;
         let caption = <crate::enums::RichText>::deserialize(buf)?;
         Ok(Self {
+            collapsed,
             text,
             caption,
         })
@@ -21972,6 +24572,7 @@ impl crate::Deserializable for PageBlockPullquote {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PageBlockPhoto {
+    pub spoiler: bool,
     pub photo_id: i64,
     pub caption: crate::enums::PageCaption,
     pub url: Option<String>,
@@ -21985,6 +24586,7 @@ impl crate::Serializable for PageBlockPhoto {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
+        if self.spoiler { _flag_flags |= 1 << 1; }
         if self.url.is_some() { _flag_flags |= 1 << 0; }
         if self.webpage_id.is_some() { _flag_flags |= 1 << 0; }
         (_flag_flags as i32).serialize(buf);
@@ -21998,11 +24600,13 @@ impl crate::Deserializable for PageBlockPhoto {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
+        let spoiler = (_flag_flags & (1 << 1)) != 0;
         let photo_id = <i64>::deserialize(buf)?;
         let caption = <crate::enums::PageCaption>::deserialize(buf)?;
         let url = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let webpage_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         Ok(Self {
+            spoiler,
             photo_id,
             caption,
             url,
@@ -22015,6 +24619,7 @@ impl crate::Deserializable for PageBlockPhoto {
 pub struct PageBlockVideo {
     pub autoplay: bool,
     pub r#loop: bool,
+    pub spoiler: bool,
     pub video_id: i64,
     pub caption: crate::enums::PageCaption,
 }
@@ -22028,6 +24633,7 @@ impl crate::Serializable for PageBlockVideo {
         let mut _flag_flags: u32 = 0;
         if self.autoplay { _flag_flags |= 1 << 0; }
         if self.r#loop { _flag_flags |= 1 << 1; }
+        if self.spoiler { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.video_id.serialize(buf);
         self.caption.serialize(buf);
@@ -22039,11 +24645,13 @@ impl crate::Deserializable for PageBlockVideo {
         let _flag_flags = i32::deserialize(buf)? as u32;
         let autoplay = (_flag_flags & (1 << 0)) != 0;
         let r#loop = (_flag_flags & (1 << 1)) != 0;
+        let spoiler = (_flag_flags & (1 << 2)) != 0;
         let video_id = <i64>::deserialize(buf)?;
         let caption = <crate::enums::PageCaption>::deserialize(buf)?;
         Ok(Self {
             autoplay,
             r#loop,
+            spoiler,
             video_id,
             caption,
         })
@@ -22318,6 +24926,7 @@ impl crate::Deserializable for PageBlockKicker {
 pub struct PageBlockTable {
     pub bordered: bool,
     pub striped: bool,
+    pub compact: bool,
     pub title: crate::enums::RichText,
     pub rows: Vec<crate::enums::PageTableRow>,
 }
@@ -22331,6 +24940,7 @@ impl crate::Serializable for PageBlockTable {
         let mut _flag_flags: u32 = 0;
         if self.bordered { _flag_flags |= 1 << 0; }
         if self.striped { _flag_flags |= 1 << 1; }
+        if self.compact { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.title.serialize(buf);
         self.rows.serialize(buf);
@@ -22342,11 +24952,13 @@ impl crate::Deserializable for PageBlockTable {
         let _flag_flags = i32::deserialize(buf)? as u32;
         let bordered = (_flag_flags & (1 << 0)) != 0;
         let striped = (_flag_flags & (1 << 1)) != 0;
+        let compact = (_flag_flags & (1 << 2)) != 0;
         let title = <crate::enums::RichText>::deserialize(buf)?;
         let rows = <Vec<crate::enums::PageTableRow>>::deserialize(buf)?;
         Ok(Self {
             bordered,
             striped,
+            compact,
             title,
             rows,
         })
@@ -22355,24 +24967,41 @@ impl crate::Deserializable for PageBlockTable {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PageBlockOrderedList {
+    pub reversed: bool,
     pub items: Vec<crate::enums::PageListOrderedItem>,
+    pub start: Option<i32>,
+    pub r#type: Option<String>,
 }
 impl crate::Identifiable for PageBlockOrderedList {
-    const CONSTRUCTOR_ID: u32 = 0x9a8ae1e1;
+    const CONSTRUCTOR_ID: u32 = 0x1fd6f6c1;
 }
 impl crate::Serializable for PageBlockOrderedList {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.reversed { _flag_flags |= 1 << 2; }
+        if self.start.is_some() { _flag_flags |= 1 << 0; }
+        if self.r#type.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
         self.items.serialize(buf);
+        if let Some(ref v) = self.start { v.serialize(buf); }
+        if let Some(ref v) = self.r#type { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for PageBlockOrderedList {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let reversed = (_flag_flags & (1 << 2)) != 0;
         let items = <Vec<crate::enums::PageListOrderedItem>>::deserialize(buf)?;
+        let start = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let r#type = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
+            reversed,
             items,
+            start,
+            r#type,
         })
     }
 }
@@ -22475,6 +25104,340 @@ impl crate::Deserializable for PageBlockMap {
             zoom,
             w,
             h,
+            caption,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockHeading1 {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for PageBlockHeading1 {
+    const CONSTRUCTOR_ID: u32 = 0xbaff072f;
+}
+impl crate::Serializable for PageBlockHeading1 {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockHeading1 {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockHeading2 {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for PageBlockHeading2 {
+    const CONSTRUCTOR_ID: u32 = 0x096b2aec;
+}
+impl crate::Serializable for PageBlockHeading2 {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockHeading2 {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockHeading3 {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for PageBlockHeading3 {
+    const CONSTRUCTOR_ID: u32 = 0x67e731ad;
+}
+impl crate::Serializable for PageBlockHeading3 {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockHeading3 {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockHeading4 {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for PageBlockHeading4 {
+    const CONSTRUCTOR_ID: u32 = 0xb532772b;
+}
+impl crate::Serializable for PageBlockHeading4 {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockHeading4 {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockHeading5 {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for PageBlockHeading5 {
+    const CONSTRUCTOR_ID: u32 = 0xdbbe6c6a;
+}
+impl crate::Serializable for PageBlockHeading5 {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockHeading5 {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockHeading6 {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for PageBlockHeading6 {
+    const CONSTRUCTOR_ID: u32 = 0x682a41a9;
+}
+impl crate::Serializable for PageBlockHeading6 {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockHeading6 {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockMath {
+    pub source: String,
+}
+impl crate::Identifiable for PageBlockMath {
+    const CONSTRUCTOR_ID: u32 = 0x59080c20;
+}
+impl crate::Serializable for PageBlockMath {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.source.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockMath {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let source = <String>::deserialize(buf)?;
+        Ok(Self {
+            source,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockThinking {
+    pub text: crate::enums::RichText,
+}
+impl crate::Identifiable for PageBlockThinking {
+    const CONSTRUCTOR_ID: u32 = 0x3c29a3e2;
+}
+impl crate::Serializable for PageBlockThinking {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockThinking {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputPageBlockMap {
+    pub geo: crate::enums::InputGeoPoint,
+    pub zoom: i32,
+    pub w: i32,
+    pub h: i32,
+    pub caption: crate::enums::PageCaption,
+}
+impl crate::Identifiable for InputPageBlockMap {
+    const CONSTRUCTOR_ID: u32 = 0x574b617f;
+}
+impl crate::Serializable for InputPageBlockMap {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.geo.serialize(buf);
+        self.zoom.serialize(buf);
+        self.w.serialize(buf);
+        self.h.serialize(buf);
+        self.caption.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputPageBlockMap {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let geo = <crate::enums::InputGeoPoint>::deserialize(buf)?;
+        let zoom = <i32>::deserialize(buf)?;
+        let w = <i32>::deserialize(buf)?;
+        let h = <i32>::deserialize(buf)?;
+        let caption = <crate::enums::PageCaption>::deserialize(buf)?;
+        Ok(Self {
+            geo,
+            zoom,
+            w,
+            h,
+            caption,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockBlockquoteBlocks {
+    pub collapsed: bool,
+    pub blocks: Vec<crate::enums::PageBlock>,
+    pub caption: crate::enums::RichText,
+}
+impl crate::Identifiable for PageBlockBlockquoteBlocks {
+    const CONSTRUCTOR_ID: u32 = 0x2613f896;
+}
+impl crate::Serializable for PageBlockBlockquoteBlocks {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.collapsed { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.blocks.serialize(buf);
+        self.caption.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockBlockquoteBlocks {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let collapsed = (_flag_flags & (1 << 0)) != 0;
+        let blocks = <Vec<crate::enums::PageBlock>>::deserialize(buf)?;
+        let caption = <crate::enums::RichText>::deserialize(buf)?;
+        Ok(Self {
+            collapsed,
+            blocks,
+            caption,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockButtonRow {
+    pub align_left: bool,
+    pub align_center: bool,
+    pub align_right: bool,
+    pub buttons: Vec<crate::enums::PageButton>,
+}
+impl crate::Identifiable for PageBlockButtonRow {
+    const CONSTRUCTOR_ID: u32 = 0x6d640318;
+}
+impl crate::Serializable for PageBlockButtonRow {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.align_left { _flag_flags |= 1 << 0; }
+        if self.align_center { _flag_flags |= 1 << 1; }
+        if self.align_right { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.buttons.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockButtonRow {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let align_left = (_flag_flags & (1 << 0)) != 0;
+        let align_center = (_flag_flags & (1 << 1)) != 0;
+        let align_right = (_flag_flags & (1 << 2)) != 0;
+        let buttons = <Vec<crate::enums::PageButton>>::deserialize(buf)?;
+        Ok(Self {
+            align_left,
+            align_center,
+            align_right,
+            buttons,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageBlockDocument {
+    pub document_id: i64,
+    pub caption: crate::enums::PageCaption,
+}
+impl crate::Identifiable for PageBlockDocument {
+    const CONSTRUCTOR_ID: u32 = 0x38fa3ba3;
+}
+impl crate::Serializable for PageBlockDocument {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.document_id.serialize(buf);
+        self.caption.serialize(buf);
+    }
+}
+impl crate::Deserializable for PageBlockDocument {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let document_id = <i64>::deserialize(buf)?;
+        let caption = <crate::enums::PageCaption>::deserialize(buf)?;
+        Ok(Self {
+            document_id,
             caption,
         })
     }
@@ -25345,6 +28308,38 @@ impl crate::Deserializable for ChannelAdminLogEventActionToggleAutotranslation {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct ChannelAdminLogEventActionParticipantEditRank {
+    pub user_id: i64,
+    pub prev_rank: String,
+    pub new_rank: String,
+}
+impl crate::Identifiable for ChannelAdminLogEventActionParticipantEditRank {
+    const CONSTRUCTOR_ID: u32 = 0x5806b4ec;
+}
+impl crate::Serializable for ChannelAdminLogEventActionParticipantEditRank {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.user_id.serialize(buf);
+        self.prev_rank.serialize(buf);
+        self.new_rank.serialize(buf);
+    }
+}
+impl crate::Deserializable for ChannelAdminLogEventActionParticipantEditRank {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let user_id = <i64>::deserialize(buf)?;
+        let prev_rank = <String>::deserialize(buf)?;
+        let new_rank = <String>::deserialize(buf)?;
+        Ok(Self {
+            user_id,
+            prev_rank,
+            new_rank,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct ChannelAdminLogEvent {
     pub id: i64,
     pub date: i32,
@@ -25401,6 +28396,7 @@ pub struct ChannelAdminLogEventsFilter {
     pub send: bool,
     pub forums: bool,
     pub sub_extend: bool,
+    pub edit_rank: bool,
 }
 impl crate::Identifiable for ChannelAdminLogEventsFilter {
     const CONSTRUCTOR_ID: u32 = 0xea107ae4;
@@ -25429,6 +28425,7 @@ impl crate::Serializable for ChannelAdminLogEventsFilter {
         if self.send { _flag_flags |= 1 << 16; }
         if self.forums { _flag_flags |= 1 << 17; }
         if self.sub_extend { _flag_flags |= 1 << 18; }
+        if self.edit_rank { _flag_flags |= 1 << 19; }
         (_flag_flags as i32).serialize(buf);
     }
 }
@@ -25455,6 +28452,7 @@ impl crate::Deserializable for ChannelAdminLogEventsFilter {
         let send = (_flag_flags & (1 << 16)) != 0;
         let forums = (_flag_flags & (1 << 17)) != 0;
         let sub_extend = (_flag_flags & (1 << 18)) != 0;
+        let edit_rank = (_flag_flags & (1 << 19)) != 0;
         Ok(Self {
             join,
             leave,
@@ -25475,6 +28473,7 @@ impl crate::Deserializable for ChannelAdminLogEventsFilter {
             send,
             forums,
             sub_extend,
+            edit_rank,
         })
     }
 }
@@ -25882,6 +28881,30 @@ impl crate::Deserializable for InputDialogPeerFolder {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct InputDialogPeerCommunity {
+    pub community: crate::enums::InputChannel,
+}
+impl crate::Identifiable for InputDialogPeerCommunity {
+    const CONSTRUCTOR_ID: u32 = 0x69ef72c4;
+}
+impl crate::Serializable for InputDialogPeerCommunity {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.community.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputDialogPeerCommunity {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let community = <crate::enums::InputChannel>::deserialize(buf)?;
+        Ok(Self {
+            community,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct DialogPeer {
     pub peer: crate::enums::Peer,
 }
@@ -25925,6 +28948,30 @@ impl crate::Deserializable for DialogPeerFolder {
         let folder_id = <i32>::deserialize(buf)?;
         Ok(Self {
             folder_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct DialogPeerCommunity {
+    pub community_id: i64,
+}
+impl crate::Identifiable for DialogPeerCommunity {
+    const CONSTRUCTOR_ID: u32 = 0x2f65c8e4;
+}
+impl crate::Serializable for DialogPeerCommunity {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.community_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for DialogPeerCommunity {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let community_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            community_id,
         })
     }
 }
@@ -27532,23 +30579,34 @@ impl crate::Deserializable for PageCaption {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PageListItemText {
+    pub checkbox: bool,
+    pub checked: bool,
     pub text: crate::enums::RichText,
 }
 impl crate::Identifiable for PageListItemText {
-    const CONSTRUCTOR_ID: u32 = 0xb92fb6cd;
+    const CONSTRUCTOR_ID: u32 = 0x2f58683c;
 }
 impl crate::Serializable for PageListItemText {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.checkbox { _flag_flags |= 1 << 0; }
+        if self.checked { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
         self.text.serialize(buf);
     }
 }
 impl crate::Deserializable for PageListItemText {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let checkbox = (_flag_flags & (1 << 0)) != 0;
+        let checked = (_flag_flags & (1 << 1)) != 0;
         let text = <crate::enums::RichText>::deserialize(buf)?;
         Ok(Self {
+            checkbox,
+            checked,
             text,
         })
     }
@@ -27556,23 +30614,34 @@ impl crate::Deserializable for PageListItemText {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PageListItemBlocks {
+    pub checkbox: bool,
+    pub checked: bool,
     pub blocks: Vec<crate::enums::PageBlock>,
 }
 impl crate::Identifiable for PageListItemBlocks {
-    const CONSTRUCTOR_ID: u32 = 0x25e073fc;
+    const CONSTRUCTOR_ID: u32 = 0x63ca67aa;
 }
 impl crate::Serializable for PageListItemBlocks {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.checkbox { _flag_flags |= 1 << 0; }
+        if self.checked { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
         self.blocks.serialize(buf);
     }
 }
 impl crate::Deserializable for PageListItemBlocks {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let checkbox = (_flag_flags & (1 << 0)) != 0;
+        let checked = (_flag_flags & (1 << 1)) != 0;
         let blocks = <Vec<crate::enums::PageBlock>>::deserialize(buf)?;
         Ok(Self {
+            checkbox,
+            checked,
             blocks,
         })
     }
@@ -27580,56 +30649,100 @@ impl crate::Deserializable for PageListItemBlocks {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PageListOrderedItemText {
-    pub num: String,
+    pub checkbox: bool,
+    pub checked: bool,
+    pub num: Option<String>,
     pub text: crate::enums::RichText,
+    pub value: Option<i32>,
+    pub r#type: Option<String>,
 }
 impl crate::Identifiable for PageListOrderedItemText {
-    const CONSTRUCTOR_ID: u32 = 0x5e068047;
+    const CONSTRUCTOR_ID: u32 = 0x15031189;
 }
 impl crate::Serializable for PageListOrderedItemText {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
-        self.num.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.checkbox { _flag_flags |= 1 << 0; }
+        if self.checked { _flag_flags |= 1 << 1; }
+        if self.num.is_some() { _flag_flags |= 1 << 2; }
+        if self.value.is_some() { _flag_flags |= 1 << 3; }
+        if self.r#type.is_some() { _flag_flags |= 1 << 4; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.num { v.serialize(buf); }
         self.text.serialize(buf);
+        if let Some(ref v) = self.value { v.serialize(buf); }
+        if let Some(ref v) = self.r#type { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for PageListOrderedItemText {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
-        let num = <String>::deserialize(buf)?;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let checkbox = (_flag_flags & (1 << 0)) != 0;
+        let checked = (_flag_flags & (1 << 1)) != 0;
+        let num = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let text = <crate::enums::RichText>::deserialize(buf)?;
+        let value = if (_flag_flags & (1 << 3)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let r#type = if (_flag_flags & (1 << 4)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
+            checkbox,
+            checked,
             num,
             text,
+            value,
+            r#type,
         })
     }
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PageListOrderedItemBlocks {
-    pub num: String,
+    pub checkbox: bool,
+    pub checked: bool,
+    pub num: Option<String>,
     pub blocks: Vec<crate::enums::PageBlock>,
+    pub value: Option<i32>,
+    pub r#type: Option<String>,
 }
 impl crate::Identifiable for PageListOrderedItemBlocks {
-    const CONSTRUCTOR_ID: u32 = 0x98dd8936;
+    const CONSTRUCTOR_ID: u32 = 0x8ff2d5f0;
 }
 impl crate::Serializable for PageListOrderedItemBlocks {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
-        self.num.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.checkbox { _flag_flags |= 1 << 0; }
+        if self.checked { _flag_flags |= 1 << 1; }
+        if self.num.is_some() { _flag_flags |= 1 << 2; }
+        if self.value.is_some() { _flag_flags |= 1 << 3; }
+        if self.r#type.is_some() { _flag_flags |= 1 << 4; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.num { v.serialize(buf); }
         self.blocks.serialize(buf);
+        if let Some(ref v) = self.value { v.serialize(buf); }
+        if let Some(ref v) = self.r#type { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for PageListOrderedItemBlocks {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
-        let num = <String>::deserialize(buf)?;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let checkbox = (_flag_flags & (1 << 0)) != 0;
+        let checked = (_flag_flags & (1 << 1)) != 0;
+        let num = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let blocks = <Vec<crate::enums::PageBlock>>::deserialize(buf)?;
+        let value = if (_flag_flags & (1 << 3)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let r#type = if (_flag_flags & (1 << 4)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
+            checkbox,
+            checked,
             num,
             blocks,
+            value,
+            r#type,
         })
     }
 }
@@ -27750,26 +30863,76 @@ impl crate::Deserializable for Page {
 pub struct PollAnswer {
     pub text: crate::enums::TextWithEntities,
     pub option: Vec<u8>,
+    pub media: Option<crate::enums::MessageMedia>,
+    pub added_by: Option<crate::enums::Peer>,
+    pub date: Option<i32>,
 }
 impl crate::Identifiable for PollAnswer {
-    const CONSTRUCTOR_ID: u32 = 0xff16e2ca;
+    const CONSTRUCTOR_ID: u32 = 0x4b7d786a;
 }
 impl crate::Serializable for PollAnswer {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.media.is_some() { _flag_flags |= 1 << 0; }
+        if self.added_by.is_some() { _flag_flags |= 1 << 1; }
+        if self.date.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
         self.text.serialize(buf);
         self.option.serialize(buf);
+        if let Some(ref v) = self.media { v.serialize(buf); }
+        if let Some(ref v) = self.added_by { v.serialize(buf); }
+        if let Some(ref v) = self.date { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for PollAnswer {
     fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
         use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
         let text = <crate::enums::TextWithEntities>::deserialize(buf)?;
         let option = <Vec<u8>>::deserialize(buf)?;
+        let media = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::MessageMedia>::deserialize(buf)?) } else { None };
+        let added_by = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::Peer>::deserialize(buf)?) } else { None };
+        let date = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         Ok(Self {
             text,
             option,
+            media,
+            added_by,
+            date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputPollAnswer {
+    pub text: crate::enums::TextWithEntities,
+    pub media: Option<crate::enums::InputMedia>,
+}
+impl crate::Identifiable for InputPollAnswer {
+    const CONSTRUCTOR_ID: u32 = 0x199fed96;
+}
+impl crate::Serializable for InputPollAnswer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.media.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.text.serialize(buf);
+        if let Some(ref v) = self.media { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputPollAnswer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let text = <crate::enums::TextWithEntities>::deserialize(buf)?;
+        let media = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::InputMedia>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            text,
+            media,
         })
     }
 }
@@ -27781,13 +30944,21 @@ pub struct Poll {
     pub public_voters: bool,
     pub multiple_choice: bool,
     pub quiz: bool,
+    pub open_answers: bool,
+    pub revoting_disabled: bool,
+    pub shuffle_answers: bool,
+    pub hide_results_until_close: bool,
+    pub creator: bool,
+    pub subscribers_only: bool,
     pub question: crate::enums::TextWithEntities,
     pub answers: Vec<crate::enums::PollAnswer>,
     pub close_period: Option<i32>,
     pub close_date: Option<i32>,
+    pub countries_iso2: Option<Vec<String>>,
+    pub hash: i64,
 }
 impl crate::Identifiable for Poll {
-    const CONSTRUCTOR_ID: u32 = 0x58747131;
+    const CONSTRUCTOR_ID: u32 = 0x966e2dbf;
 }
 impl crate::Serializable for Poll {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -27799,13 +30970,22 @@ impl crate::Serializable for Poll {
         if self.public_voters { _flag_flags |= 1 << 1; }
         if self.multiple_choice { _flag_flags |= 1 << 2; }
         if self.quiz { _flag_flags |= 1 << 3; }
+        if self.open_answers { _flag_flags |= 1 << 6; }
+        if self.revoting_disabled { _flag_flags |= 1 << 7; }
+        if self.shuffle_answers { _flag_flags |= 1 << 8; }
+        if self.hide_results_until_close { _flag_flags |= 1 << 9; }
+        if self.creator { _flag_flags |= 1 << 10; }
+        if self.subscribers_only { _flag_flags |= 1 << 11; }
         if self.close_period.is_some() { _flag_flags |= 1 << 4; }
         if self.close_date.is_some() { _flag_flags |= 1 << 5; }
+        if self.countries_iso2.is_some() { _flag_flags |= 1 << 12; }
         (_flag_flags as i32).serialize(buf);
         self.question.serialize(buf);
         self.answers.serialize(buf);
         if let Some(ref v) = self.close_period { v.serialize(buf); }
         if let Some(ref v) = self.close_date { v.serialize(buf); }
+        if let Some(ref v) = self.countries_iso2 { v.serialize(buf); }
+        self.hash.serialize(buf);
     }
 }
 impl crate::Deserializable for Poll {
@@ -27817,20 +30997,36 @@ impl crate::Deserializable for Poll {
         let public_voters = (_flag_flags & (1 << 1)) != 0;
         let multiple_choice = (_flag_flags & (1 << 2)) != 0;
         let quiz = (_flag_flags & (1 << 3)) != 0;
+        let open_answers = (_flag_flags & (1 << 6)) != 0;
+        let revoting_disabled = (_flag_flags & (1 << 7)) != 0;
+        let shuffle_answers = (_flag_flags & (1 << 8)) != 0;
+        let hide_results_until_close = (_flag_flags & (1 << 9)) != 0;
+        let creator = (_flag_flags & (1 << 10)) != 0;
+        let subscribers_only = (_flag_flags & (1 << 11)) != 0;
         let question = <crate::enums::TextWithEntities>::deserialize(buf)?;
         let answers = <Vec<crate::enums::PollAnswer>>::deserialize(buf)?;
         let close_period = if (_flag_flags & (1 << 4)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let close_date = if (_flag_flags & (1 << 5)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let countries_iso2 = if (_flag_flags & (1 << 12)) != 0 { Some(<Vec<String>>::deserialize(buf)?) } else { None };
+        let hash = <i64>::deserialize(buf)?;
         Ok(Self {
             id,
             closed,
             public_voters,
             multiple_choice,
             quiz,
+            open_answers,
+            revoting_disabled,
+            shuffle_answers,
+            hide_results_until_close,
+            creator,
+            subscribers_only,
             question,
             answers,
             close_period,
             close_date,
+            countries_iso2,
+            hash,
         })
     }
 }
@@ -27840,10 +31036,11 @@ pub struct PollAnswerVoters {
     pub chosen: bool,
     pub correct: bool,
     pub option: Vec<u8>,
-    pub voters: i32,
+    pub voters: Option<i32>,
+    pub recent_voters: Option<Vec<crate::enums::Peer>>,
 }
 impl crate::Identifiable for PollAnswerVoters {
-    const CONSTRUCTOR_ID: u32 = 0x3b6ddad2;
+    const CONSTRUCTOR_ID: u32 = 0x3645230a;
 }
 impl crate::Serializable for PollAnswerVoters {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -27852,9 +31049,12 @@ impl crate::Serializable for PollAnswerVoters {
         let mut _flag_flags: u32 = 0;
         if self.chosen { _flag_flags |= 1 << 0; }
         if self.correct { _flag_flags |= 1 << 1; }
+        if self.voters.is_some() { _flag_flags |= 1 << 2; }
+        if self.recent_voters.is_some() { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.option.serialize(buf);
-        self.voters.serialize(buf);
+        if let Some(ref v) = self.voters { v.serialize(buf); }
+        if let Some(ref v) = self.recent_voters { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for PollAnswerVoters {
@@ -27864,12 +31064,14 @@ impl crate::Deserializable for PollAnswerVoters {
         let chosen = (_flag_flags & (1 << 0)) != 0;
         let correct = (_flag_flags & (1 << 1)) != 0;
         let option = <Vec<u8>>::deserialize(buf)?;
-        let voters = <i32>::deserialize(buf)?;
+        let voters = if (_flag_flags & (1 << 2)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let recent_voters = if (_flag_flags & (1 << 2)) != 0 { Some(<Vec<crate::enums::Peer>>::deserialize(buf)?) } else { None };
         Ok(Self {
             chosen,
             correct,
             option,
             voters,
+            recent_voters,
         })
     }
 }
@@ -27877,14 +31079,17 @@ impl crate::Deserializable for PollAnswerVoters {
 #[derive(Clone, Debug, PartialEq)]
 pub struct PollResults {
     pub min: bool,
+    pub has_unread_votes: bool,
+    pub can_view_stats: bool,
     pub results: Option<Vec<crate::enums::PollAnswerVoters>>,
     pub total_voters: Option<i32>,
     pub recent_voters: Option<Vec<crate::enums::Peer>>,
     pub solution: Option<String>,
     pub solution_entities: Option<Vec<crate::enums::MessageEntity>>,
+    pub solution_media: Option<crate::enums::MessageMedia>,
 }
 impl crate::Identifiable for PollResults {
-    const CONSTRUCTOR_ID: u32 = 0x7adf2420;
+    const CONSTRUCTOR_ID: u32 = 0xba7bb15e;
 }
 impl crate::Serializable for PollResults {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -27892,17 +31097,21 @@ impl crate::Serializable for PollResults {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.min { _flag_flags |= 1 << 0; }
+        if self.has_unread_votes { _flag_flags |= 1 << 6; }
+        if self.can_view_stats { _flag_flags |= 1 << 7; }
         if self.results.is_some() { _flag_flags |= 1 << 1; }
         if self.total_voters.is_some() { _flag_flags |= 1 << 2; }
         if self.recent_voters.is_some() { _flag_flags |= 1 << 3; }
         if self.solution.is_some() { _flag_flags |= 1 << 4; }
         if self.solution_entities.is_some() { _flag_flags |= 1 << 4; }
+        if self.solution_media.is_some() { _flag_flags |= 1 << 5; }
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.results { v.serialize(buf); }
         if let Some(ref v) = self.total_voters { v.serialize(buf); }
         if let Some(ref v) = self.recent_voters { v.serialize(buf); }
         if let Some(ref v) = self.solution { v.serialize(buf); }
         if let Some(ref v) = self.solution_entities { v.serialize(buf); }
+        if let Some(ref v) = self.solution_media { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for PollResults {
@@ -27910,18 +31119,24 @@ impl crate::Deserializable for PollResults {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
         let min = (_flag_flags & (1 << 0)) != 0;
+        let has_unread_votes = (_flag_flags & (1 << 6)) != 0;
+        let can_view_stats = (_flag_flags & (1 << 7)) != 0;
         let results = if (_flag_flags & (1 << 1)) != 0 { Some(<Vec<crate::enums::PollAnswerVoters>>::deserialize(buf)?) } else { None };
         let total_voters = if (_flag_flags & (1 << 2)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let recent_voters = if (_flag_flags & (1 << 3)) != 0 { Some(<Vec<crate::enums::Peer>>::deserialize(buf)?) } else { None };
         let solution = if (_flag_flags & (1 << 4)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let solution_entities = if (_flag_flags & (1 << 4)) != 0 { Some(<Vec<crate::enums::MessageEntity>>::deserialize(buf)?) } else { None };
+        let solution_media = if (_flag_flags & (1 << 5)) != 0 { Some(<crate::enums::MessageMedia>::deserialize(buf)?) } else { None };
         Ok(Self {
             min,
+            has_unread_votes,
+            can_view_stats,
             results,
             total_voters,
             recent_voters,
             solution,
             solution_entities,
+            solution_media,
         })
     }
 }
@@ -27992,6 +31207,9 @@ pub struct ChatAdminRights {
     pub edit_stories: bool,
     pub delete_stories: bool,
     pub manage_direct_messages: bool,
+    pub manage_ranks: bool,
+    pub manage_linked_peers: bool,
+    pub manage_welcome_messages: bool,
 }
 impl crate::Identifiable for ChatAdminRights {
     const CONSTRUCTOR_ID: u32 = 0x5fb224d5;
@@ -28017,6 +31235,9 @@ impl crate::Serializable for ChatAdminRights {
         if self.edit_stories { _flag_flags |= 1 << 15; }
         if self.delete_stories { _flag_flags |= 1 << 16; }
         if self.manage_direct_messages { _flag_flags |= 1 << 17; }
+        if self.manage_ranks { _flag_flags |= 1 << 18; }
+        if self.manage_linked_peers { _flag_flags |= 1 << 19; }
+        if self.manage_welcome_messages { _flag_flags |= 1 << 20; }
         (_flag_flags as i32).serialize(buf);
     }
 }
@@ -28040,6 +31261,9 @@ impl crate::Deserializable for ChatAdminRights {
         let edit_stories = (_flag_flags & (1 << 15)) != 0;
         let delete_stories = (_flag_flags & (1 << 16)) != 0;
         let manage_direct_messages = (_flag_flags & (1 << 17)) != 0;
+        let manage_ranks = (_flag_flags & (1 << 18)) != 0;
+        let manage_linked_peers = (_flag_flags & (1 << 19)) != 0;
+        let manage_welcome_messages = (_flag_flags & (1 << 20)) != 0;
         Ok(Self {
             change_info,
             post_messages,
@@ -28057,6 +31281,9 @@ impl crate::Deserializable for ChatAdminRights {
             edit_stories,
             delete_stories,
             manage_direct_messages,
+            manage_ranks,
+            manage_linked_peers,
+            manage_welcome_messages,
         })
     }
 }
@@ -28083,6 +31310,9 @@ pub struct ChatBannedRights {
     pub send_voices: bool,
     pub send_docs: bool,
     pub send_plain: bool,
+    pub edit_rank: bool,
+    pub send_reactions: bool,
+    pub manage_linked_peers: bool,
     pub until_date: i32,
 }
 impl crate::Identifiable for ChatBannedRights {
@@ -28113,6 +31343,9 @@ impl crate::Serializable for ChatBannedRights {
         if self.send_voices { _flag_flags |= 1 << 23; }
         if self.send_docs { _flag_flags |= 1 << 24; }
         if self.send_plain { _flag_flags |= 1 << 25; }
+        if self.edit_rank { _flag_flags |= 1 << 26; }
+        if self.send_reactions { _flag_flags |= 1 << 27; }
+        if self.manage_linked_peers { _flag_flags |= 1 << 28; }
         (_flag_flags as i32).serialize(buf);
         self.until_date.serialize(buf);
     }
@@ -28141,6 +31374,9 @@ impl crate::Deserializable for ChatBannedRights {
         let send_voices = (_flag_flags & (1 << 23)) != 0;
         let send_docs = (_flag_flags & (1 << 24)) != 0;
         let send_plain = (_flag_flags & (1 << 25)) != 0;
+        let edit_rank = (_flag_flags & (1 << 26)) != 0;
+        let send_reactions = (_flag_flags & (1 << 27)) != 0;
+        let manage_linked_peers = (_flag_flags & (1 << 28)) != 0;
         let until_date = <i32>::deserialize(buf)?;
         Ok(Self {
             view_messages,
@@ -28163,6 +31399,9 @@ impl crate::Deserializable for ChatBannedRights {
             send_voices,
             send_docs,
             send_plain,
+            edit_rank,
+            send_reactions,
+            manage_linked_peers,
             until_date,
         })
     }
@@ -28687,15 +31926,23 @@ impl crate::Deserializable for FolderPeer {
 pub struct UrlAuthResultRequest {
     pub request_write_access: bool,
     pub request_phone_number: bool,
+    pub match_codes_first: bool,
+    pub is_app: bool,
+    pub request_wallet: bool,
     pub bot: crate::enums::User,
     pub domain: String,
     pub browser: Option<String>,
     pub platform: Option<String>,
     pub ip: Option<String>,
     pub region: Option<String>,
+    pub match_codes: Option<Vec<String>>,
+    pub user_id_hint: Option<i64>,
+    pub verified_app_name: Option<String>,
+    pub tc_session_id: Option<i64>,
+    pub tc_client_id: Option<String>,
 }
 impl crate::Identifiable for UrlAuthResultRequest {
-    const CONSTRUCTOR_ID: u32 = 0x32fabf1a;
+    const CONSTRUCTOR_ID: u32 = 0xbdca6167;
 }
 impl crate::Serializable for UrlAuthResultRequest {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -28704,10 +31951,18 @@ impl crate::Serializable for UrlAuthResultRequest {
         let mut _flag_flags: u32 = 0;
         if self.request_write_access { _flag_flags |= 1 << 0; }
         if self.request_phone_number { _flag_flags |= 1 << 1; }
+        if self.match_codes_first { _flag_flags |= 1 << 5; }
+        if self.is_app { _flag_flags |= 1 << 6; }
+        if self.request_wallet { _flag_flags |= 1 << 8; }
         if self.browser.is_some() { _flag_flags |= 1 << 2; }
         if self.platform.is_some() { _flag_flags |= 1 << 2; }
         if self.ip.is_some() { _flag_flags |= 1 << 2; }
         if self.region.is_some() { _flag_flags |= 1 << 2; }
+        if self.match_codes.is_some() { _flag_flags |= 1 << 3; }
+        if self.user_id_hint.is_some() { _flag_flags |= 1 << 4; }
+        if self.verified_app_name.is_some() { _flag_flags |= 1 << 7; }
+        if self.tc_session_id.is_some() { _flag_flags |= 1 << 9; }
+        if self.tc_client_id.is_some() { _flag_flags |= 1 << 10; }
         (_flag_flags as i32).serialize(buf);
         self.bot.serialize(buf);
         self.domain.serialize(buf);
@@ -28715,6 +31970,11 @@ impl crate::Serializable for UrlAuthResultRequest {
         if let Some(ref v) = self.platform { v.serialize(buf); }
         if let Some(ref v) = self.ip { v.serialize(buf); }
         if let Some(ref v) = self.region { v.serialize(buf); }
+        if let Some(ref v) = self.match_codes { v.serialize(buf); }
+        if let Some(ref v) = self.user_id_hint { v.serialize(buf); }
+        if let Some(ref v) = self.verified_app_name { v.serialize(buf); }
+        if let Some(ref v) = self.tc_session_id { v.serialize(buf); }
+        if let Some(ref v) = self.tc_client_id { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for UrlAuthResultRequest {
@@ -28723,21 +31983,37 @@ impl crate::Deserializable for UrlAuthResultRequest {
         let _flag_flags = i32::deserialize(buf)? as u32;
         let request_write_access = (_flag_flags & (1 << 0)) != 0;
         let request_phone_number = (_flag_flags & (1 << 1)) != 0;
+        let match_codes_first = (_flag_flags & (1 << 5)) != 0;
+        let is_app = (_flag_flags & (1 << 6)) != 0;
+        let request_wallet = (_flag_flags & (1 << 8)) != 0;
         let bot = <crate::enums::User>::deserialize(buf)?;
         let domain = <String>::deserialize(buf)?;
         let browser = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let platform = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let ip = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         let region = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let match_codes = if (_flag_flags & (1 << 3)) != 0 { Some(<Vec<String>>::deserialize(buf)?) } else { None };
+        let user_id_hint = if (_flag_flags & (1 << 4)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let verified_app_name = if (_flag_flags & (1 << 7)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let tc_session_id = if (_flag_flags & (1 << 9)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let tc_client_id = if (_flag_flags & (1 << 10)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
             request_write_access,
             request_phone_number,
+            match_codes_first,
+            is_app,
+            request_wallet,
             bot,
             domain,
             browser,
             platform,
             ip,
             region,
+            match_codes,
+            user_id_hint,
+            verified_app_name,
+            tc_session_id,
+            tc_client_id,
         })
     }
 }
@@ -29416,6 +32692,30 @@ impl crate::Deserializable for WebPageAttributeStarGiftAuction {
         Ok(Self {
             gift,
             end_date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WebPageAttributeAiComposeTone {
+    pub emoji_id: i64,
+}
+impl crate::Identifiable for WebPageAttributeAiComposeTone {
+    const CONSTRUCTOR_ID: u32 = 0x7781fe18;
+}
+impl crate::Serializable for WebPageAttributeAiComposeTone {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.emoji_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for WebPageAttributeAiComposeTone {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let emoji_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            emoji_id,
         })
     }
 }
@@ -30104,6 +33404,7 @@ pub struct MessageReplyHeader {
     pub reply_to_scheduled: bool,
     pub forum_topic: bool,
     pub quote: bool,
+    pub reply_to_ephemeral: bool,
     pub reply_to_msg_id: Option<i32>,
     pub reply_to_peer_id: Option<crate::enums::Peer>,
     pub reply_from: Option<crate::enums::MessageFwdHeader>,
@@ -30113,9 +33414,11 @@ pub struct MessageReplyHeader {
     pub quote_entities: Option<Vec<crate::enums::MessageEntity>>,
     pub quote_offset: Option<i32>,
     pub todo_item_id: Option<i32>,
+    pub poll_option: Option<Vec<u8>>,
+    pub quote_rich: Option<Vec<crate::enums::RichText>>,
 }
 impl crate::Identifiable for MessageReplyHeader {
-    const CONSTRUCTOR_ID: u32 = 0x6917560b;
+    const CONSTRUCTOR_ID: u32 = 0xddb5ab75;
 }
 impl crate::Serializable for MessageReplyHeader {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -30125,6 +33428,7 @@ impl crate::Serializable for MessageReplyHeader {
         if self.reply_to_scheduled { _flag_flags |= 1 << 2; }
         if self.forum_topic { _flag_flags |= 1 << 3; }
         if self.quote { _flag_flags |= 1 << 9; }
+        if self.reply_to_ephemeral { _flag_flags |= 1 << 13; }
         if self.reply_to_msg_id.is_some() { _flag_flags |= 1 << 4; }
         if self.reply_to_peer_id.is_some() { _flag_flags |= 1 << 0; }
         if self.reply_from.is_some() { _flag_flags |= 1 << 5; }
@@ -30134,6 +33438,8 @@ impl crate::Serializable for MessageReplyHeader {
         if self.quote_entities.is_some() { _flag_flags |= 1 << 7; }
         if self.quote_offset.is_some() { _flag_flags |= 1 << 10; }
         if self.todo_item_id.is_some() { _flag_flags |= 1 << 11; }
+        if self.poll_option.is_some() { _flag_flags |= 1 << 12; }
+        if self.quote_rich.is_some() { _flag_flags |= 1 << 14; }
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.reply_to_msg_id { v.serialize(buf); }
         if let Some(ref v) = self.reply_to_peer_id { v.serialize(buf); }
@@ -30144,6 +33450,8 @@ impl crate::Serializable for MessageReplyHeader {
         if let Some(ref v) = self.quote_entities { v.serialize(buf); }
         if let Some(ref v) = self.quote_offset { v.serialize(buf); }
         if let Some(ref v) = self.todo_item_id { v.serialize(buf); }
+        if let Some(ref v) = self.poll_option { v.serialize(buf); }
+        if let Some(ref v) = self.quote_rich { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for MessageReplyHeader {
@@ -30153,6 +33461,7 @@ impl crate::Deserializable for MessageReplyHeader {
         let reply_to_scheduled = (_flag_flags & (1 << 2)) != 0;
         let forum_topic = (_flag_flags & (1 << 3)) != 0;
         let quote = (_flag_flags & (1 << 9)) != 0;
+        let reply_to_ephemeral = (_flag_flags & (1 << 13)) != 0;
         let reply_to_msg_id = if (_flag_flags & (1 << 4)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let reply_to_peer_id = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::Peer>::deserialize(buf)?) } else { None };
         let reply_from = if (_flag_flags & (1 << 5)) != 0 { Some(<crate::enums::MessageFwdHeader>::deserialize(buf)?) } else { None };
@@ -30162,10 +33471,13 @@ impl crate::Deserializable for MessageReplyHeader {
         let quote_entities = if (_flag_flags & (1 << 7)) != 0 { Some(<Vec<crate::enums::MessageEntity>>::deserialize(buf)?) } else { None };
         let quote_offset = if (_flag_flags & (1 << 10)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let todo_item_id = if (_flag_flags & (1 << 11)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let poll_option = if (_flag_flags & (1 << 12)) != 0 { Some(<Vec<u8>>::deserialize(buf)?) } else { None };
+        let quote_rich = if (_flag_flags & (1 << 14)) != 0 { Some(<Vec<crate::enums::RichText>>::deserialize(buf)?) } else { None };
         Ok(Self {
             reply_to_scheduled,
             forum_topic,
             quote,
+            reply_to_ephemeral,
             reply_to_msg_id,
             reply_to_peer_id,
             reply_from,
@@ -30175,6 +33487,8 @@ impl crate::Deserializable for MessageReplyHeader {
             quote_entities,
             quote_offset,
             todo_item_id,
+            poll_option,
+            quote_rich,
         })
     }
 }
@@ -31702,6 +35016,7 @@ impl crate::Deserializable for AttachMenuBotsBot {
 pub struct WebViewResultUrl {
     pub fullsize: bool,
     pub fullscreen: bool,
+    pub same_origin: bool,
     pub query_id: Option<i64>,
     pub url: String,
 }
@@ -31715,6 +35030,7 @@ impl crate::Serializable for WebViewResultUrl {
         let mut _flag_flags: u32 = 0;
         if self.fullsize { _flag_flags |= 1 << 1; }
         if self.fullscreen { _flag_flags |= 1 << 2; }
+        if self.same_origin { _flag_flags |= 1 << 3; }
         if self.query_id.is_some() { _flag_flags |= 1 << 0; }
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.query_id { v.serialize(buf); }
@@ -31727,11 +35043,13 @@ impl crate::Deserializable for WebViewResultUrl {
         let _flag_flags = i32::deserialize(buf)? as u32;
         let fullsize = (_flag_flags & (1 << 1)) != 0;
         let fullscreen = (_flag_flags & (1 << 2)) != 0;
+        let same_origin = (_flag_flags & (1 << 3)) != 0;
         let query_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
         let url = <String>::deserialize(buf)?;
         Ok(Self {
             fullsize,
             fullscreen,
+            same_origin,
             query_id,
             url,
         })
@@ -32306,11 +35624,13 @@ impl crate::Deserializable for InputInvoiceBusinessBotTransferStars {
 #[derive(Clone, Debug, PartialEq)]
 pub struct InputInvoiceStarGiftResale {
     pub ton: bool,
+    pub show_name: bool,
     pub slug: String,
     pub to_id: crate::enums::InputPeer,
+    pub message: Option<crate::enums::TextWithEntities>,
 }
 impl crate::Identifiable for InputInvoiceStarGiftResale {
-    const CONSTRUCTOR_ID: u32 = 0xc39f5324;
+    const CONSTRUCTOR_ID: u32 = 0xe9b0c658;
 }
 impl crate::Serializable for InputInvoiceStarGiftResale {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -32318,9 +35638,12 @@ impl crate::Serializable for InputInvoiceStarGiftResale {
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
         if self.ton { _flag_flags |= 1 << 0; }
+        if self.show_name { _flag_flags |= 1 << 2; }
+        if self.message.is_some() { _flag_flags |= 1 << 1; }
         (_flag_flags as i32).serialize(buf);
         self.slug.serialize(buf);
         self.to_id.serialize(buf);
+        if let Some(ref v) = self.message { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for InputInvoiceStarGiftResale {
@@ -32328,12 +35651,16 @@ impl crate::Deserializable for InputInvoiceStarGiftResale {
         use crate::Deserializable;
         let _flag_flags = i32::deserialize(buf)? as u32;
         let ton = (_flag_flags & (1 << 0)) != 0;
+        let show_name = (_flag_flags & (1 << 2)) != 0;
         let slug = <String>::deserialize(buf)?;
         let to_id = <crate::enums::InputPeer>::deserialize(buf)?;
+        let message = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::TextWithEntities>::deserialize(buf)?) } else { None };
         Ok(Self {
             ton,
+            show_name,
             slug,
             to_id,
+            message,
         })
     }
 }
@@ -32792,11 +36119,12 @@ pub struct InputStorePaymentAuthCode {
     pub restore: bool,
     pub phone_number: String,
     pub phone_code_hash: String,
+    pub premium_days: i32,
     pub currency: String,
     pub amount: i64,
 }
 impl crate::Identifiable for InputStorePaymentAuthCode {
-    const CONSTRUCTOR_ID: u32 = 0x9bb2636d;
+    const CONSTRUCTOR_ID: u32 = 0x3fc18057;
 }
 impl crate::Serializable for InputStorePaymentAuthCode {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -32807,6 +36135,7 @@ impl crate::Serializable for InputStorePaymentAuthCode {
         (_flag_flags as i32).serialize(buf);
         self.phone_number.serialize(buf);
         self.phone_code_hash.serialize(buf);
+        self.premium_days.serialize(buf);
         self.currency.serialize(buf);
         self.amount.serialize(buf);
     }
@@ -32818,12 +36147,14 @@ impl crate::Deserializable for InputStorePaymentAuthCode {
         let restore = (_flag_flags & (1 << 0)) != 0;
         let phone_number = <String>::deserialize(buf)?;
         let phone_code_hash = <String>::deserialize(buf)?;
+        let premium_days = <i32>::deserialize(buf)?;
         let currency = <String>::deserialize(buf)?;
         let amount = <i64>::deserialize(buf)?;
         Ok(Self {
             restore,
             phone_number,
             phone_code_hash,
+            premium_days,
             currency,
             amount,
         })
@@ -33480,6 +36811,8 @@ impl crate::Deserializable for StickerKeyword {
 pub struct Username {
     pub editable: bool,
     pub active: bool,
+    pub deletable: bool,
+    pub expired: bool,
     pub username: String,
 }
 impl crate::Identifiable for Username {
@@ -33492,6 +36825,8 @@ impl crate::Serializable for Username {
         let mut _flag_flags: u32 = 0;
         if self.editable { _flag_flags |= 1 << 0; }
         if self.active { _flag_flags |= 1 << 1; }
+        if self.deletable { _flag_flags |= 1 << 2; }
+        if self.expired { _flag_flags |= 1 << 3; }
         (_flag_flags as i32).serialize(buf);
         self.username.serialize(buf);
     }
@@ -33502,10 +36837,14 @@ impl crate::Deserializable for Username {
         let _flag_flags = i32::deserialize(buf)? as u32;
         let editable = (_flag_flags & (1 << 0)) != 0;
         let active = (_flag_flags & (1 << 1)) != 0;
+        let deletable = (_flag_flags & (1 << 2)) != 0;
+        let expired = (_flag_flags & (1 << 3)) != 0;
         let username = <String>::deserialize(buf)?;
         Ok(Self {
             editable,
             active,
+            deletable,
+            expired,
             username,
         })
     }
@@ -33555,12 +36894,13 @@ pub struct ForumTopic {
     pub unread_count: i32,
     pub unread_mentions_count: i32,
     pub unread_reactions_count: i32,
+    pub unread_poll_votes_count: i32,
     pub from_id: crate::enums::Peer,
     pub notify_settings: crate::enums::PeerNotifySettings,
     pub draft: Option<crate::enums::DraftMessage>,
 }
 impl crate::Identifiable for ForumTopic {
-    const CONSTRUCTOR_ID: u32 = 0xcdff0eca;
+    const CONSTRUCTOR_ID: u32 = 0xfcdad815;
 }
 impl crate::Serializable for ForumTopic {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -33588,6 +36928,7 @@ impl crate::Serializable for ForumTopic {
         self.unread_count.serialize(buf);
         self.unread_mentions_count.serialize(buf);
         self.unread_reactions_count.serialize(buf);
+        self.unread_poll_votes_count.serialize(buf);
         self.from_id.serialize(buf);
         self.notify_settings.serialize(buf);
         if let Some(ref v) = self.draft { v.serialize(buf); }
@@ -33615,6 +36956,7 @@ impl crate::Deserializable for ForumTopic {
         let unread_count = <i32>::deserialize(buf)?;
         let unread_mentions_count = <i32>::deserialize(buf)?;
         let unread_reactions_count = <i32>::deserialize(buf)?;
+        let unread_poll_votes_count = <i32>::deserialize(buf)?;
         let from_id = <crate::enums::Peer>::deserialize(buf)?;
         let notify_settings = <crate::enums::PeerNotifySettings>::deserialize(buf)?;
         let draft = if (_flag_flags & (1 << 4)) != 0 { Some(<crate::enums::DraftMessage>::deserialize(buf)?) } else { None };
@@ -33637,6 +36979,7 @@ impl crate::Deserializable for ForumTopic {
             unread_count,
             unread_mentions_count,
             unread_reactions_count,
+            unread_poll_votes_count,
             from_id,
             notify_settings,
             draft,
@@ -33818,6 +37161,43 @@ impl crate::Deserializable for RequestPeerTypeBroadcast {
             has_username,
             user_admin_rights,
             bot_admin_rights,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RequestPeerTypeCreateBot {
+    pub bot_managed: bool,
+    pub suggested_name: Option<String>,
+    pub suggested_username: Option<String>,
+}
+impl crate::Identifiable for RequestPeerTypeCreateBot {
+    const CONSTRUCTOR_ID: u32 = 0x3e81e078;
+}
+impl crate::Serializable for RequestPeerTypeCreateBot {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.bot_managed { _flag_flags |= 1 << 0; }
+        if self.suggested_name.is_some() { _flag_flags |= 1 << 1; }
+        if self.suggested_username.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.suggested_name { v.serialize(buf); }
+        if let Some(ref v) = self.suggested_username { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for RequestPeerTypeCreateBot {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let bot_managed = (_flag_flags & (1 << 0)) != 0;
+        let suggested_name = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let suggested_username = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            bot_managed,
+            suggested_name,
+            suggested_username,
         })
     }
 }
@@ -34531,9 +37911,10 @@ pub struct StoryItem {
     pub views: Option<crate::enums::StoryViews>,
     pub sent_reaction: Option<crate::enums::Reaction>,
     pub albums: Option<Vec<i32>>,
+    pub music: Option<crate::enums::Document>,
 }
 impl crate::Identifiable for StoryItem {
-    const CONSTRUCTOR_ID: u32 = 0xedf164f1;
+    const CONSTRUCTOR_ID: u32 = 0x16a4b93c;
 }
 impl crate::Serializable for StoryItem {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -34558,6 +37939,7 @@ impl crate::Serializable for StoryItem {
         if self.views.is_some() { _flag_flags |= 1 << 3; }
         if self.sent_reaction.is_some() { _flag_flags |= 1 << 15; }
         if self.albums.is_some() { _flag_flags |= 1 << 19; }
+        if self.music.is_some() { _flag_flags |= 1 << 20; }
         (_flag_flags as i32).serialize(buf);
         self.id.serialize(buf);
         self.date.serialize(buf);
@@ -34572,6 +37954,7 @@ impl crate::Serializable for StoryItem {
         if let Some(ref v) = self.views { v.serialize(buf); }
         if let Some(ref v) = self.sent_reaction { v.serialize(buf); }
         if let Some(ref v) = self.albums { v.serialize(buf); }
+        if let Some(ref v) = self.music { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for StoryItem {
@@ -34600,6 +37983,7 @@ impl crate::Deserializable for StoryItem {
         let views = if (_flag_flags & (1 << 3)) != 0 { Some(<crate::enums::StoryViews>::deserialize(buf)?) } else { None };
         let sent_reaction = if (_flag_flags & (1 << 15)) != 0 { Some(<crate::enums::Reaction>::deserialize(buf)?) } else { None };
         let albums = if (_flag_flags & (1 << 19)) != 0 { Some(<Vec<i32>>::deserialize(buf)?) } else { None };
+        let music = if (_flag_flags & (1 << 20)) != 0 { Some(<crate::enums::Document>::deserialize(buf)?) } else { None };
         Ok(Self {
             pinned,
             public,
@@ -34623,6 +38007,7 @@ impl crate::Deserializable for StoryItem {
             views,
             sent_reaction,
             albums,
+            music,
         })
     }
 }
@@ -34755,9 +38140,11 @@ pub struct InputReplyToMessage {
     pub quote_offset: Option<i32>,
     pub monoforum_peer_id: Option<crate::enums::InputPeer>,
     pub todo_item_id: Option<i32>,
+    pub poll_option: Option<Vec<u8>>,
+    pub quote_rich: Option<Vec<crate::enums::RichText>>,
 }
 impl crate::Identifiable for InputReplyToMessage {
-    const CONSTRUCTOR_ID: u32 = 0x869fbe10;
+    const CONSTRUCTOR_ID: u32 = 0x75c1ad70;
 }
 impl crate::Serializable for InputReplyToMessage {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -34771,6 +38158,8 @@ impl crate::Serializable for InputReplyToMessage {
         if self.quote_offset.is_some() { _flag_flags |= 1 << 4; }
         if self.monoforum_peer_id.is_some() { _flag_flags |= 1 << 5; }
         if self.todo_item_id.is_some() { _flag_flags |= 1 << 6; }
+        if self.poll_option.is_some() { _flag_flags |= 1 << 7; }
+        if self.quote_rich.is_some() { _flag_flags |= 1 << 8; }
         (_flag_flags as i32).serialize(buf);
         self.reply_to_msg_id.serialize(buf);
         if let Some(ref v) = self.top_msg_id { v.serialize(buf); }
@@ -34780,6 +38169,8 @@ impl crate::Serializable for InputReplyToMessage {
         if let Some(ref v) = self.quote_offset { v.serialize(buf); }
         if let Some(ref v) = self.monoforum_peer_id { v.serialize(buf); }
         if let Some(ref v) = self.todo_item_id { v.serialize(buf); }
+        if let Some(ref v) = self.poll_option { v.serialize(buf); }
+        if let Some(ref v) = self.quote_rich { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for InputReplyToMessage {
@@ -34794,6 +38185,8 @@ impl crate::Deserializable for InputReplyToMessage {
         let quote_offset = if (_flag_flags & (1 << 4)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let monoforum_peer_id = if (_flag_flags & (1 << 5)) != 0 { Some(<crate::enums::InputPeer>::deserialize(buf)?) } else { None };
         let todo_item_id = if (_flag_flags & (1 << 6)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let poll_option = if (_flag_flags & (1 << 7)) != 0 { Some(<Vec<u8>>::deserialize(buf)?) } else { None };
+        let quote_rich = if (_flag_flags & (1 << 8)) != 0 { Some(<Vec<crate::enums::RichText>>::deserialize(buf)?) } else { None };
         Ok(Self {
             reply_to_msg_id,
             top_msg_id,
@@ -34803,6 +38196,8 @@ impl crate::Deserializable for InputReplyToMessage {
             quote_offset,
             monoforum_peer_id,
             todo_item_id,
+            poll_option,
+            quote_rich,
         })
     }
 }
@@ -34855,6 +38250,30 @@ impl crate::Deserializable for InputReplyToMonoForum {
         let monoforum_peer_id = <crate::enums::InputPeer>::deserialize(buf)?;
         Ok(Self {
             monoforum_peer_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputReplyToEphemeralMessage {
+    pub id: i32,
+}
+impl crate::Identifiable for InputReplyToEphemeralMessage {
+    const CONSTRUCTOR_ID: u32 = 0x4119b95e;
+}
+impl crate::Serializable for InputReplyToEphemeralMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.id.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputReplyToEphemeralMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = <i32>::deserialize(buf)?;
+        Ok(Self {
+            id,
         })
     }
 }
@@ -36618,19 +40037,28 @@ pub struct ConnectedBot {
     pub bot_id: i64,
     pub recipients: crate::enums::BusinessBotRecipients,
     pub rights: crate::enums::BusinessBotRights,
+    pub device: Option<String>,
+    pub date: Option<i32>,
+    pub location: Option<String>,
 }
 impl crate::Identifiable for ConnectedBot {
-    const CONSTRUCTOR_ID: u32 = 0xcd64636c;
+    const CONSTRUCTOR_ID: u32 = 0x033ed001;
 }
 impl crate::Serializable for ConnectedBot {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
         let mut _flag_flags: u32 = 0;
+        if self.device.is_some() { _flag_flags |= 1 << 0; }
+        if self.date.is_some() { _flag_flags |= 1 << 1; }
+        if self.location.is_some() { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         self.bot_id.serialize(buf);
         self.recipients.serialize(buf);
         self.rights.serialize(buf);
+        if let Some(ref v) = self.device { v.serialize(buf); }
+        if let Some(ref v) = self.date { v.serialize(buf); }
+        if let Some(ref v) = self.location { v.serialize(buf); }
     }
 }
 impl crate::Deserializable for ConnectedBot {
@@ -36640,10 +40068,16 @@ impl crate::Deserializable for ConnectedBot {
         let bot_id = <i64>::deserialize(buf)?;
         let recipients = <crate::enums::BusinessBotRecipients>::deserialize(buf)?;
         let rights = <crate::enums::BusinessBotRights>::deserialize(buf)?;
+        let device = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let date = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let location = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
         Ok(Self {
             bot_id,
             recipients,
             rights,
+            device,
+            date,
+            location,
         })
     }
 }
@@ -37297,11 +40731,12 @@ impl crate::Deserializable for ReactionNotificationsFromAll {
 pub struct ReactionsNotifySettings {
     pub messages_notify_from: Option<crate::enums::ReactionNotificationsFrom>,
     pub stories_notify_from: Option<crate::enums::ReactionNotificationsFrom>,
+    pub poll_votes_notify_from: Option<crate::enums::ReactionNotificationsFrom>,
     pub sound: crate::enums::NotificationSound,
     pub show_previews: bool,
 }
 impl crate::Identifiable for ReactionsNotifySettings {
-    const CONSTRUCTOR_ID: u32 = 0x56e34970;
+    const CONSTRUCTOR_ID: u32 = 0x71e4ea58;
 }
 impl crate::Serializable for ReactionsNotifySettings {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -37310,9 +40745,11 @@ impl crate::Serializable for ReactionsNotifySettings {
         let mut _flag_flags: u32 = 0;
         if self.messages_notify_from.is_some() { _flag_flags |= 1 << 0; }
         if self.stories_notify_from.is_some() { _flag_flags |= 1 << 1; }
+        if self.poll_votes_notify_from.is_some() { _flag_flags |= 1 << 2; }
         (_flag_flags as i32).serialize(buf);
         if let Some(ref v) = self.messages_notify_from { v.serialize(buf); }
         if let Some(ref v) = self.stories_notify_from { v.serialize(buf); }
+        if let Some(ref v) = self.poll_votes_notify_from { v.serialize(buf); }
         self.sound.serialize(buf);
         self.show_previews.serialize(buf);
     }
@@ -37323,11 +40760,13 @@ impl crate::Deserializable for ReactionsNotifySettings {
         let _flag_flags = i32::deserialize(buf)? as u32;
         let messages_notify_from = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::ReactionNotificationsFrom>::deserialize(buf)?) } else { None };
         let stories_notify_from = if (_flag_flags & (1 << 1)) != 0 { Some(<crate::enums::ReactionNotificationsFrom>::deserialize(buf)?) } else { None };
+        let poll_votes_notify_from = if (_flag_flags & (1 << 2)) != 0 { Some(<crate::enums::ReactionNotificationsFrom>::deserialize(buf)?) } else { None };
         let sound = <crate::enums::NotificationSound>::deserialize(buf)?;
         let show_previews = <bool>::deserialize(buf)?;
         Ok(Self {
             messages_notify_from,
             stories_notify_from,
+            poll_votes_notify_from,
             sound,
             show_previews,
         })
@@ -38272,6 +41711,7 @@ pub struct StarGift {
     pub limited_per_user: bool,
     pub peer_color_available: bool,
     pub auction: bool,
+    pub new: bool,
     pub id: i64,
     pub sticker: crate::enums::Document,
     pub stars: i64,
@@ -38309,6 +41749,7 @@ impl crate::Serializable for StarGift {
         if self.limited_per_user { _flag_flags |= 1 << 8; }
         if self.peer_color_available { _flag_flags |= 1 << 10; }
         if self.auction { _flag_flags |= 1 << 11; }
+        if self.new { _flag_flags |= 1 << 14; }
         if self.availability_remains.is_some() { _flag_flags |= 1 << 0; }
         if self.availability_total.is_some() { _flag_flags |= 1 << 0; }
         if self.availability_resale.is_some() { _flag_flags |= 1 << 4; }
@@ -38361,6 +41802,7 @@ impl crate::Deserializable for StarGift {
         let limited_per_user = (_flag_flags & (1 << 8)) != 0;
         let peer_color_available = (_flag_flags & (1 << 10)) != 0;
         let auction = (_flag_flags & (1 << 11)) != 0;
+        let new = (_flag_flags & (1 << 14)) != 0;
         let id = <i64>::deserialize(buf)?;
         let sticker = <crate::enums::Document>::deserialize(buf)?;
         let stars = <i64>::deserialize(buf)?;
@@ -38390,6 +41832,7 @@ impl crate::Deserializable for StarGift {
             limited_per_user,
             peer_color_available,
             auction,
+            new,
             id,
             sticker,
             stars,
@@ -38422,6 +41865,11 @@ pub struct StarGiftUnique {
     pub theme_available: bool,
     pub burned: bool,
     pub crafted: bool,
+    pub onchain_sale: bool,
+    pub fixed_sale: bool,
+    pub my_sale: bool,
+    pub offer_min_amount: Option<i64>,
+    pub fee_bps: Option<i32>,
     pub id: i64,
     pub gift_id: i64,
     pub title: String,
@@ -38446,7 +41894,7 @@ pub struct StarGiftUnique {
     pub craft_chance_permille: Option<i32>,
 }
 impl crate::Identifiable for StarGiftUnique {
-    const CONSTRUCTOR_ID: u32 = 0x85f0a9cd;
+    const CONSTRUCTOR_ID: u32 = 0x87214192;
 }
 impl crate::Serializable for StarGiftUnique {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -38458,6 +41906,11 @@ impl crate::Serializable for StarGiftUnique {
         if self.theme_available { _flag_flags |= 1 << 9; }
         if self.burned { _flag_flags |= 1 << 14; }
         if self.crafted { _flag_flags |= 1 << 15; }
+        if self.onchain_sale { _flag_flags |= 1 << 17; }
+        if self.fixed_sale { _flag_flags |= 1 << 19; }
+        if self.my_sale { _flag_flags |= 1 << 21; }
+        if self.offer_min_amount.is_some() { _flag_flags |= 1 << 18; }
+        if self.fee_bps.is_some() { _flag_flags |= 1 << 20; }
         if self.owner_id.is_some() { _flag_flags |= 1 << 0; }
         if self.owner_name.is_some() { _flag_flags |= 1 << 1; }
         if self.owner_address.is_some() { _flag_flags |= 1 << 2; }
@@ -38473,6 +41926,8 @@ impl crate::Serializable for StarGiftUnique {
         if self.offer_min_stars.is_some() { _flag_flags |= 1 << 13; }
         if self.craft_chance_permille.is_some() { _flag_flags |= 1 << 16; }
         (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.offer_min_amount { v.serialize(buf); }
+        if let Some(ref v) = self.fee_bps { v.serialize(buf); }
         self.id.serialize(buf);
         self.gift_id.serialize(buf);
         self.title.serialize(buf);
@@ -38506,6 +41961,11 @@ impl crate::Deserializable for StarGiftUnique {
         let theme_available = (_flag_flags & (1 << 9)) != 0;
         let burned = (_flag_flags & (1 << 14)) != 0;
         let crafted = (_flag_flags & (1 << 15)) != 0;
+        let onchain_sale = (_flag_flags & (1 << 17)) != 0;
+        let fixed_sale = (_flag_flags & (1 << 19)) != 0;
+        let my_sale = (_flag_flags & (1 << 21)) != 0;
+        let offer_min_amount = if (_flag_flags & (1 << 18)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let fee_bps = if (_flag_flags & (1 << 20)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
         let id = <i64>::deserialize(buf)?;
         let gift_id = <i64>::deserialize(buf)?;
         let title = <String>::deserialize(buf)?;
@@ -38534,6 +41994,11 @@ impl crate::Deserializable for StarGiftUnique {
             theme_available,
             burned,
             crafted,
+            onchain_sale,
+            fixed_sale,
+            my_sale,
+            offer_min_amount,
+            fee_bps,
             id,
             gift_id,
             title,
@@ -38872,10 +42337,10 @@ pub struct BotVerifierSettings {
     pub can_modify_custom_description: bool,
     pub icon: i64,
     pub company: String,
-    pub custom_description: Option<String>,
+    pub custom_description: Option<crate::enums::TextWithEntities>,
 }
 impl crate::Identifiable for BotVerifierSettings {
-    const CONSTRUCTOR_ID: u32 = 0xb0cd6617;
+    const CONSTRUCTOR_ID: u32 = 0xa12aefff;
 }
 impl crate::Serializable for BotVerifierSettings {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -38897,7 +42362,7 @@ impl crate::Deserializable for BotVerifierSettings {
         let can_modify_custom_description = (_flag_flags & (1 << 1)) != 0;
         let icon = <i64>::deserialize(buf)?;
         let company = <String>::deserialize(buf)?;
-        let custom_description = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let custom_description = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::TextWithEntities>::deserialize(buf)?) } else { None };
         Ok(Self {
             can_modify_custom_description,
             icon,
@@ -38911,10 +42376,10 @@ impl crate::Deserializable for BotVerifierSettings {
 pub struct BotVerification {
     pub bot_id: i64,
     pub icon: i64,
-    pub description: String,
+    pub description: crate::enums::TextWithEntities,
 }
 impl crate::Identifiable for BotVerification {
-    const CONSTRUCTOR_ID: u32 = 0xf93cd45c;
+    const CONSTRUCTOR_ID: u32 = 0xf72e0ed9;
 }
 impl crate::Serializable for BotVerification {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -38930,7 +42395,7 @@ impl crate::Deserializable for BotVerification {
         use crate::Deserializable;
         let bot_id = <i64>::deserialize(buf)?;
         let icon = <i64>::deserialize(buf)?;
-        let description = <String>::deserialize(buf)?;
+        let description = <crate::enums::TextWithEntities>::deserialize(buf)?;
         Ok(Self {
             bot_id,
             icon,
@@ -40889,30 +44354,6 @@ impl crate::Deserializable for InputPasskeyCredentialPublicKey {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct InputPasskeyCredentialFirebasePNV {
-    pub pnv_token: String,
-}
-impl crate::Identifiable for InputPasskeyCredentialFirebasePNV {
-    const CONSTRUCTOR_ID: u32 = 0x5b1ccb28;
-}
-impl crate::Serializable for InputPasskeyCredentialFirebasePNV {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        self.pnv_token.serialize(buf);
-    }
-}
-impl crate::Deserializable for InputPasskeyCredentialFirebasePNV {
-    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
-        use crate::Deserializable;
-        let pnv_token = <String>::deserialize(buf)?;
-        Ok(Self {
-            pnv_token,
-        })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
 pub struct StarGiftBackground {
     pub center_color: i32,
     pub edge_color: i32,
@@ -41140,6 +44581,3944 @@ impl crate::Deserializable for KeyboardButtonStyle {
             bg_danger,
             bg_success,
             icon,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputMessageReadMetric {
+    pub msg_id: i32,
+    pub view_id: i64,
+    pub time_in_view_ms: i32,
+    pub active_time_in_view_ms: i32,
+    pub height_to_viewport_ratio_permille: i32,
+    pub seen_range_ratio_permille: i32,
+    pub recommendation_id: Option<i64>,
+    pub recommendation_rank: Option<i32>,
+    pub recommendation_role: Option<String>,
+    pub surface: Option<String>,
+    pub event_time: Option<i32>,
+}
+impl crate::Identifiable for InputMessageReadMetric {
+    const CONSTRUCTOR_ID: u32 = 0xea8fc40d;
+}
+impl crate::Serializable for InputMessageReadMetric {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.msg_id.serialize(buf);
+        self.view_id.serialize(buf);
+        self.time_in_view_ms.serialize(buf);
+        self.active_time_in_view_ms.serialize(buf);
+        self.height_to_viewport_ratio_permille.serialize(buf);
+        self.seen_range_ratio_permille.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.recommendation_id.is_some() { _flag_flags |= 1 << 0; }
+        if self.recommendation_rank.is_some() { _flag_flags |= 1 << 1; }
+        if self.recommendation_role.is_some() { _flag_flags |= 1 << 2; }
+        if self.surface.is_some() { _flag_flags |= 1 << 3; }
+        if self.event_time.is_some() { _flag_flags |= 1 << 4; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.recommendation_id { v.serialize(buf); }
+        if let Some(ref v) = self.recommendation_rank { v.serialize(buf); }
+        if let Some(ref v) = self.recommendation_role { v.serialize(buf); }
+        if let Some(ref v) = self.surface { v.serialize(buf); }
+        if let Some(ref v) = self.event_time { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputMessageReadMetric {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let msg_id = <i32>::deserialize(buf)?;
+        let view_id = <i64>::deserialize(buf)?;
+        let time_in_view_ms = <i32>::deserialize(buf)?;
+        let active_time_in_view_ms = <i32>::deserialize(buf)?;
+        let height_to_viewport_ratio_permille = <i32>::deserialize(buf)?;
+        let seen_range_ratio_permille = <i32>::deserialize(buf)?;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let recommendation_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let recommendation_rank = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let recommendation_role = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let surface = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let event_time = if (_flag_flags & (1 << 4)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            msg_id,
+            view_id,
+            time_in_view_ms,
+            active_time_in_view_ms,
+            height_to_viewport_ratio_permille,
+            seen_range_ratio_permille,
+            recommendation_id,
+            recommendation_rank,
+            recommendation_role,
+            surface,
+            event_time,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputAiComposeToneDefault {
+    pub tone: String,
+}
+impl crate::Identifiable for InputAiComposeToneDefault {
+    const CONSTRUCTOR_ID: u32 = 0x1fe9a9bf;
+}
+impl crate::Serializable for InputAiComposeToneDefault {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.tone.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputAiComposeToneDefault {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let tone = <String>::deserialize(buf)?;
+        Ok(Self {
+            tone,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputAiComposeToneID {
+    pub id: i64,
+    pub access_hash: i64,
+}
+impl crate::Identifiable for InputAiComposeToneID {
+    const CONSTRUCTOR_ID: u32 = 0x0773c080;
+}
+impl crate::Serializable for InputAiComposeToneID {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.id.serialize(buf);
+        self.access_hash.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputAiComposeToneID {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = <i64>::deserialize(buf)?;
+        let access_hash = <i64>::deserialize(buf)?;
+        Ok(Self {
+            id,
+            access_hash,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputAiComposeToneSlug {
+    pub slug: String,
+}
+impl crate::Identifiable for InputAiComposeToneSlug {
+    const CONSTRUCTOR_ID: u32 = 0x1fa01357;
+}
+impl crate::Serializable for InputAiComposeToneSlug {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.slug.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputAiComposeToneSlug {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let slug = <String>::deserialize(buf)?;
+        Ok(Self {
+            slug,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputAiComposeToneSingleUse {
+    pub custom_prompt: String,
+}
+impl crate::Identifiable for InputAiComposeToneSingleUse {
+    const CONSTRUCTOR_ID: u32 = 0x0e0c35af;
+}
+impl crate::Serializable for InputAiComposeToneSingleUse {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.custom_prompt.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputAiComposeToneSingleUse {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let custom_prompt = <String>::deserialize(buf)?;
+        Ok(Self {
+            custom_prompt,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AiComposeTone {
+    pub creator: bool,
+    pub id: i64,
+    pub access_hash: i64,
+    pub slug: String,
+    pub title: String,
+    pub emoji_id: Option<i64>,
+    pub prompt: Option<String>,
+    pub installs_count: Option<i32>,
+    pub author_id: Option<i64>,
+    pub example_english: Option<crate::enums::AiComposeToneExample>,
+}
+impl crate::Identifiable for AiComposeTone {
+    const CONSTRUCTOR_ID: u32 = 0xcff63ea9;
+}
+impl crate::Serializable for AiComposeTone {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.creator { _flag_flags |= 1 << 0; }
+        if self.emoji_id.is_some() { _flag_flags |= 1 << 1; }
+        if self.prompt.is_some() { _flag_flags |= 1 << 4; }
+        if self.installs_count.is_some() { _flag_flags |= 1 << 2; }
+        if self.author_id.is_some() { _flag_flags |= 1 << 3; }
+        if self.example_english.is_some() { _flag_flags |= 1 << 5; }
+        (_flag_flags as i32).serialize(buf);
+        self.id.serialize(buf);
+        self.access_hash.serialize(buf);
+        self.slug.serialize(buf);
+        self.title.serialize(buf);
+        if let Some(ref v) = self.emoji_id { v.serialize(buf); }
+        if let Some(ref v) = self.prompt { v.serialize(buf); }
+        if let Some(ref v) = self.installs_count { v.serialize(buf); }
+        if let Some(ref v) = self.author_id { v.serialize(buf); }
+        if let Some(ref v) = self.example_english { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for AiComposeTone {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let creator = (_flag_flags & (1 << 0)) != 0;
+        let id = <i64>::deserialize(buf)?;
+        let access_hash = <i64>::deserialize(buf)?;
+        let slug = <String>::deserialize(buf)?;
+        let title = <String>::deserialize(buf)?;
+        let emoji_id = if (_flag_flags & (1 << 1)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let prompt = if (_flag_flags & (1 << 4)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let installs_count = if (_flag_flags & (1 << 2)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let author_id = if (_flag_flags & (1 << 3)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let example_english = if (_flag_flags & (1 << 5)) != 0 { Some(<crate::enums::AiComposeToneExample>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            creator,
+            id,
+            access_hash,
+            slug,
+            title,
+            emoji_id,
+            prompt,
+            installs_count,
+            author_id,
+            example_english,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AiComposeToneDefault {
+    pub tone: String,
+    pub emoji_id: i64,
+    pub title: String,
+}
+impl crate::Identifiable for AiComposeToneDefault {
+    const CONSTRUCTOR_ID: u32 = 0x9bad6414;
+}
+impl crate::Serializable for AiComposeToneDefault {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.tone.serialize(buf);
+        self.emoji_id.serialize(buf);
+        self.title.serialize(buf);
+    }
+}
+impl crate::Deserializable for AiComposeToneDefault {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let tone = <String>::deserialize(buf)?;
+        let emoji_id = <i64>::deserialize(buf)?;
+        let title = <String>::deserialize(buf)?;
+        Ok(Self {
+            tone,
+            emoji_id,
+            title,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AiComposeToneExample {
+    pub from: crate::enums::TextWithEntities,
+    pub to: crate::enums::TextWithEntities,
+}
+impl crate::Identifiable for AiComposeToneExample {
+    const CONSTRUCTOR_ID: u32 = 0xf1d628ec;
+}
+impl crate::Serializable for AiComposeToneExample {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.from.serialize(buf);
+        self.to.serialize(buf);
+    }
+}
+impl crate::Deserializable for AiComposeToneExample {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let from = <crate::enums::TextWithEntities>::deserialize(buf)?;
+        let to = <crate::enums::TextWithEntities>::deserialize(buf)?;
+        Ok(Self {
+            from,
+            to,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct JoinChatBotResultApproved {}
+impl crate::Identifiable for JoinChatBotResultApproved {
+    const CONSTRUCTOR_ID: u32 = 0xae152a69;
+}
+impl crate::Serializable for JoinChatBotResultApproved {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for JoinChatBotResultApproved {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct JoinChatBotResultDeclined {}
+impl crate::Identifiable for JoinChatBotResultDeclined {
+    const CONSTRUCTOR_ID: u32 = 0x0efa0194;
+}
+impl crate::Serializable for JoinChatBotResultDeclined {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for JoinChatBotResultDeclined {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct JoinChatBotResultQueued {}
+impl crate::Identifiable for JoinChatBotResultQueued {
+    const CONSTRUCTOR_ID: u32 = 0x98a3a840;
+}
+impl crate::Serializable for JoinChatBotResultQueued {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for JoinChatBotResultQueued {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct JoinChatBotResultWebView {
+    pub url: String,
+}
+impl crate::Identifiable for JoinChatBotResultWebView {
+    const CONSTRUCTOR_ID: u32 = 0xd6e3b813;
+}
+impl crate::Serializable for JoinChatBotResultWebView {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.url.serialize(buf);
+    }
+}
+impl crate::Deserializable for JoinChatBotResultWebView {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let url = <String>::deserialize(buf)?;
+        Ok(Self {
+            url,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WebDomainException {
+    pub domain: String,
+    pub url: String,
+    pub title: String,
+    pub favicon: Option<i64>,
+}
+impl crate::Identifiable for WebDomainException {
+    const CONSTRUCTOR_ID: u32 = 0x933ca597;
+}
+impl crate::Serializable for WebDomainException {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.favicon.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.domain.serialize(buf);
+        self.url.serialize(buf);
+        self.title.serialize(buf);
+        if let Some(ref v) = self.favicon { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for WebDomainException {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let domain = <String>::deserialize(buf)?;
+        let url = <String>::deserialize(buf)?;
+        let title = <String>::deserialize(buf)?;
+        let favicon = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            domain,
+            url,
+            title,
+            favicon,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputRichFilePhoto {
+    pub id: String,
+    pub photo: crate::enums::InputPhoto,
+}
+impl crate::Identifiable for InputRichFilePhoto {
+    const CONSTRUCTOR_ID: u32 = 0x9b00622b;
+}
+impl crate::Serializable for InputRichFilePhoto {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.id.serialize(buf);
+        self.photo.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputRichFilePhoto {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = <String>::deserialize(buf)?;
+        let photo = <crate::enums::InputPhoto>::deserialize(buf)?;
+        Ok(Self {
+            id,
+            photo,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputRichFileDocument {
+    pub id: String,
+    pub document: crate::enums::InputDocument,
+}
+impl crate::Identifiable for InputRichFileDocument {
+    const CONSTRUCTOR_ID: u32 = 0x83281dbd;
+}
+impl crate::Serializable for InputRichFileDocument {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.id.serialize(buf);
+        self.document.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputRichFileDocument {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = <String>::deserialize(buf)?;
+        let document = <crate::enums::InputDocument>::deserialize(buf)?;
+        Ok(Self {
+            id,
+            document,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputRichMessage {
+    pub rtl: bool,
+    pub noautolink: bool,
+    pub blocks: Vec<crate::enums::PageBlock>,
+    pub photos: Option<Vec<crate::enums::InputPhoto>>,
+    pub documents: Option<Vec<crate::enums::InputDocument>>,
+    pub users: Option<Vec<crate::enums::InputUser>>,
+}
+impl crate::Identifiable for InputRichMessage {
+    const CONSTRUCTOR_ID: u32 = 0xe4c449fc;
+}
+impl crate::Serializable for InputRichMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.rtl { _flag_flags |= 1 << 0; }
+        if self.noautolink { _flag_flags |= 1 << 1; }
+        if self.photos.is_some() { _flag_flags |= 1 << 2; }
+        if self.documents.is_some() { _flag_flags |= 1 << 3; }
+        if self.users.is_some() { _flag_flags |= 1 << 4; }
+        (_flag_flags as i32).serialize(buf);
+        self.blocks.serialize(buf);
+        if let Some(ref v) = self.photos { v.serialize(buf); }
+        if let Some(ref v) = self.documents { v.serialize(buf); }
+        if let Some(ref v) = self.users { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputRichMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let rtl = (_flag_flags & (1 << 0)) != 0;
+        let noautolink = (_flag_flags & (1 << 1)) != 0;
+        let blocks = <Vec<crate::enums::PageBlock>>::deserialize(buf)?;
+        let photos = if (_flag_flags & (1 << 2)) != 0 { Some(<Vec<crate::enums::InputPhoto>>::deserialize(buf)?) } else { None };
+        let documents = if (_flag_flags & (1 << 3)) != 0 { Some(<Vec<crate::enums::InputDocument>>::deserialize(buf)?) } else { None };
+        let users = if (_flag_flags & (1 << 4)) != 0 { Some(<Vec<crate::enums::InputUser>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            rtl,
+            noautolink,
+            blocks,
+            photos,
+            documents,
+            users,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputRichMessageHTML {
+    pub rtl: bool,
+    pub noautolink: bool,
+    pub html: String,
+    pub files: Option<Vec<crate::enums::InputRichFile>>,
+}
+impl crate::Identifiable for InputRichMessageHTML {
+    const CONSTRUCTOR_ID: u32 = 0xdacb836a;
+}
+impl crate::Serializable for InputRichMessageHTML {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.rtl { _flag_flags |= 1 << 0; }
+        if self.noautolink { _flag_flags |= 1 << 1; }
+        if self.files.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.html.serialize(buf);
+        if let Some(ref v) = self.files { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputRichMessageHTML {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let rtl = (_flag_flags & (1 << 0)) != 0;
+        let noautolink = (_flag_flags & (1 << 1)) != 0;
+        let html = <String>::deserialize(buf)?;
+        let files = if (_flag_flags & (1 << 2)) != 0 { Some(<Vec<crate::enums::InputRichFile>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            rtl,
+            noautolink,
+            html,
+            files,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputRichMessageMarkdown {
+    pub rtl: bool,
+    pub noautolink: bool,
+    pub markdown: String,
+    pub files: Option<Vec<crate::enums::InputRichFile>>,
+}
+impl crate::Identifiable for InputRichMessageMarkdown {
+    const CONSTRUCTOR_ID: u32 = 0x004b572c;
+}
+impl crate::Serializable for InputRichMessageMarkdown {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.rtl { _flag_flags |= 1 << 0; }
+        if self.noautolink { _flag_flags |= 1 << 1; }
+        if self.files.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.markdown.serialize(buf);
+        if let Some(ref v) = self.files { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputRichMessageMarkdown {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let rtl = (_flag_flags & (1 << 0)) != 0;
+        let noautolink = (_flag_flags & (1 << 1)) != 0;
+        let markdown = <String>::deserialize(buf)?;
+        let files = if (_flag_flags & (1 << 2)) != 0 { Some(<Vec<crate::enums::InputRichFile>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            rtl,
+            noautolink,
+            markdown,
+            files,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RichMessage {
+    pub rtl: bool,
+    pub part: bool,
+    pub blocks: Vec<crate::enums::PageBlock>,
+    pub photos: Vec<crate::enums::Photo>,
+    pub documents: Vec<crate::enums::Document>,
+}
+impl crate::Identifiable for RichMessage {
+    const CONSTRUCTOR_ID: u32 = 0xbaf39d8b;
+}
+impl crate::Serializable for RichMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.rtl { _flag_flags |= 1 << 0; }
+        if self.part { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.blocks.serialize(buf);
+        self.photos.serialize(buf);
+        self.documents.serialize(buf);
+    }
+}
+impl crate::Deserializable for RichMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let rtl = (_flag_flags & (1 << 0)) != 0;
+        let part = (_flag_flags & (1 << 1)) != 0;
+        let blocks = <Vec<crate::enums::PageBlock>>::deserialize(buf)?;
+        let photos = <Vec<crate::enums::Photo>>::deserialize(buf)?;
+        let documents = <Vec<crate::enums::Document>>::deserialize(buf)?;
+        Ok(Self {
+            rtl,
+            part,
+            blocks,
+            photos,
+            documents,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CommunityPeer {
+    pub can_view_history: bool,
+    pub visible: Option<bool>,
+    pub peer: crate::enums::Peer,
+}
+impl crate::Identifiable for CommunityPeer {
+    const CONSTRUCTOR_ID: u32 = 0x76141ebd;
+}
+impl crate::Serializable for CommunityPeer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.can_view_history { _flag_flags |= 1 << 2; }
+        if self.visible.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.visible { v.serialize(buf); }
+        self.peer.serialize(buf);
+    }
+}
+impl crate::Deserializable for CommunityPeer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let can_view_history = (_flag_flags & (1 << 2)) != 0;
+        let visible = if (_flag_flags & (1 << 0)) != 0 { Some(<bool>::deserialize(buf)?) } else { None };
+        let peer = <crate::enums::Peer>::deserialize(buf)?;
+        Ok(Self {
+            can_view_history,
+            visible,
+            peer,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CommunityPeerRequest {
+    pub visible: bool,
+    pub peer: crate::enums::Peer,
+    pub requested_by: i64,
+    pub date: i32,
+}
+impl crate::Identifiable for CommunityPeerRequest {
+    const CONSTRUCTOR_ID: u32 = 0x7beafa85;
+}
+impl crate::Serializable for CommunityPeerRequest {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.visible { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.peer.serialize(buf);
+        self.requested_by.serialize(buf);
+        self.date.serialize(buf);
+    }
+}
+impl crate::Deserializable for CommunityPeerRequest {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let visible = (_flag_flags & (1 << 0)) != 0;
+        let peer = <crate::enums::Peer>::deserialize(buf)?;
+        let requested_by = <i64>::deserialize(buf)?;
+        let date = <i32>::deserialize(buf)?;
+        Ok(Self {
+            visible,
+            peer,
+            requested_by,
+            date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct EphemeralMessage {
+    pub out: bool,
+    pub welcome_template: bool,
+    pub invert_media: bool,
+    pub noforwards: bool,
+    pub id: i32,
+    pub from_id: crate::enums::Peer,
+    pub peer_id: Option<crate::enums::Peer>,
+    pub receiver_id: i64,
+    pub top_msg_id: Option<i32>,
+    pub date: i32,
+    pub message: String,
+    pub entities: Option<Vec<crate::enums::MessageEntity>>,
+    pub media: Option<crate::enums::MessageMedia>,
+    pub reply_markup: Option<crate::enums::ReplyMarkup>,
+    pub reply_to: Option<crate::enums::MessageReplyHeader>,
+    pub rich_message: Option<crate::enums::RichMessage>,
+    pub chat_instance: Option<i64>,
+    pub anchor_msg_id: Option<i32>,
+}
+impl crate::Identifiable for EphemeralMessage {
+    const CONSTRUCTOR_ID: u32 = 0xdd27bee9;
+}
+impl crate::Serializable for EphemeralMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.out { _flag_flags |= 1 << 0; }
+        if self.welcome_template { _flag_flags |= 1 << 5; }
+        if self.invert_media { _flag_flags |= 1 << 7; }
+        if self.noforwards { _flag_flags |= 1 << 12; }
+        if self.peer_id.is_some() { _flag_flags |= 1 << 9; }
+        if self.top_msg_id.is_some() { _flag_flags |= 1 << 1; }
+        if self.entities.is_some() { _flag_flags |= 1 << 2; }
+        if self.media.is_some() { _flag_flags |= 1 << 3; }
+        if self.reply_markup.is_some() { _flag_flags |= 1 << 4; }
+        if self.reply_to.is_some() { _flag_flags |= 1 << 6; }
+        if self.rich_message.is_some() { _flag_flags |= 1 << 8; }
+        if self.chat_instance.is_some() { _flag_flags |= 1 << 10; }
+        if self.anchor_msg_id.is_some() { _flag_flags |= 1 << 11; }
+        (_flag_flags as i32).serialize(buf);
+        self.id.serialize(buf);
+        self.from_id.serialize(buf);
+        if let Some(ref v) = self.peer_id { v.serialize(buf); }
+        self.receiver_id.serialize(buf);
+        if let Some(ref v) = self.top_msg_id { v.serialize(buf); }
+        self.date.serialize(buf);
+        self.message.serialize(buf);
+        if let Some(ref v) = self.entities { v.serialize(buf); }
+        if let Some(ref v) = self.media { v.serialize(buf); }
+        if let Some(ref v) = self.reply_markup { v.serialize(buf); }
+        if let Some(ref v) = self.reply_to { v.serialize(buf); }
+        if let Some(ref v) = self.rich_message { v.serialize(buf); }
+        if let Some(ref v) = self.chat_instance { v.serialize(buf); }
+        if let Some(ref v) = self.anchor_msg_id { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for EphemeralMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let out = (_flag_flags & (1 << 0)) != 0;
+        let welcome_template = (_flag_flags & (1 << 5)) != 0;
+        let invert_media = (_flag_flags & (1 << 7)) != 0;
+        let noforwards = (_flag_flags & (1 << 12)) != 0;
+        let id = <i32>::deserialize(buf)?;
+        let from_id = <crate::enums::Peer>::deserialize(buf)?;
+        let peer_id = if (_flag_flags & (1 << 9)) != 0 { Some(<crate::enums::Peer>::deserialize(buf)?) } else { None };
+        let receiver_id = <i64>::deserialize(buf)?;
+        let top_msg_id = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let date = <i32>::deserialize(buf)?;
+        let message = <String>::deserialize(buf)?;
+        let entities = if (_flag_flags & (1 << 2)) != 0 { Some(<Vec<crate::enums::MessageEntity>>::deserialize(buf)?) } else { None };
+        let media = if (_flag_flags & (1 << 3)) != 0 { Some(<crate::enums::MessageMedia>::deserialize(buf)?) } else { None };
+        let reply_markup = if (_flag_flags & (1 << 4)) != 0 { Some(<crate::enums::ReplyMarkup>::deserialize(buf)?) } else { None };
+        let reply_to = if (_flag_flags & (1 << 6)) != 0 { Some(<crate::enums::MessageReplyHeader>::deserialize(buf)?) } else { None };
+        let rich_message = if (_flag_flags & (1 << 8)) != 0 { Some(<crate::enums::RichMessage>::deserialize(buf)?) } else { None };
+        let chat_instance = if (_flag_flags & (1 << 10)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let anchor_msg_id = if (_flag_flags & (1 << 11)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            out,
+            welcome_template,
+            invert_media,
+            noforwards,
+            id,
+            from_id,
+            peer_id,
+            receiver_id,
+            top_msg_id,
+            date,
+            message,
+            entities,
+            media,
+            reply_markup,
+            reply_to,
+            rich_message,
+            chat_instance,
+            anchor_msg_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ButtonTypeDefault {}
+impl crate::Identifiable for ButtonTypeDefault {
+    const CONSTRUCTOR_ID: u32 = 0xc9dd90e9;
+}
+impl crate::Serializable for ButtonTypeDefault {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for ButtonTypeDefault {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ButtonTypeRequestPhone {}
+impl crate::Identifiable for ButtonTypeRequestPhone {
+    const CONSTRUCTOR_ID: u32 = 0xdf3d36f9;
+}
+impl crate::Serializable for ButtonTypeRequestPhone {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for ButtonTypeRequestPhone {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ButtonTypeRequestGeoLocation {}
+impl crate::Identifiable for ButtonTypeRequestGeoLocation {
+    const CONSTRUCTOR_ID: u32 = 0x9beee140;
+}
+impl crate::Serializable for ButtonTypeRequestGeoLocation {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for ButtonTypeRequestGeoLocation {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ButtonTypeRequestPoll {
+    pub quiz: Option<bool>,
+}
+impl crate::Identifiable for ButtonTypeRequestPoll {
+    const CONSTRUCTOR_ID: u32 = 0xaacfff84;
+}
+impl crate::Serializable for ButtonTypeRequestPoll {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.quiz.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.quiz { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for ButtonTypeRequestPoll {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let quiz = if (_flag_flags & (1 << 0)) != 0 { Some(<bool>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            quiz,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ButtonTypeRequestPeer {
+    pub button_id: i32,
+    pub peer_type: crate::enums::RequestPeerType,
+    pub max_quantity: i32,
+}
+impl crate::Identifiable for ButtonTypeRequestPeer {
+    const CONSTRUCTOR_ID: u32 = 0x4f58a237;
+}
+impl crate::Serializable for ButtonTypeRequestPeer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        (_flag_flags as i32).serialize(buf);
+        self.button_id.serialize(buf);
+        self.peer_type.serialize(buf);
+        self.max_quantity.serialize(buf);
+    }
+}
+impl crate::Deserializable for ButtonTypeRequestPeer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let button_id = <i32>::deserialize(buf)?;
+        let peer_type = <crate::enums::RequestPeerType>::deserialize(buf)?;
+        let max_quantity = <i32>::deserialize(buf)?;
+        Ok(Self {
+            button_id,
+            peer_type,
+            max_quantity,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputButtonTypeRequestPeer {
+    pub name_requested: bool,
+    pub username_requested: bool,
+    pub photo_requested: bool,
+    pub button_id: i32,
+    pub peer_type: crate::enums::RequestPeerType,
+    pub max_quantity: i32,
+}
+impl crate::Identifiable for InputButtonTypeRequestPeer {
+    const CONSTRUCTOR_ID: u32 = 0x3fe268fe;
+}
+impl crate::Serializable for InputButtonTypeRequestPeer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.name_requested { _flag_flags |= 1 << 0; }
+        if self.username_requested { _flag_flags |= 1 << 1; }
+        if self.photo_requested { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.button_id.serialize(buf);
+        self.peer_type.serialize(buf);
+        self.max_quantity.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputButtonTypeRequestPeer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let name_requested = (_flag_flags & (1 << 0)) != 0;
+        let username_requested = (_flag_flags & (1 << 1)) != 0;
+        let photo_requested = (_flag_flags & (1 << 2)) != 0;
+        let button_id = <i32>::deserialize(buf)?;
+        let peer_type = <crate::enums::RequestPeerType>::deserialize(buf)?;
+        let max_quantity = <i32>::deserialize(buf)?;
+        Ok(Self {
+            name_requested,
+            username_requested,
+            photo_requested,
+            button_id,
+            peer_type,
+            max_quantity,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ButtonTypeSimpleWebView {
+    pub url: String,
+}
+impl crate::Identifiable for ButtonTypeSimpleWebView {
+    const CONSTRUCTOR_ID: u32 = 0xc01a597a;
+}
+impl crate::Serializable for ButtonTypeSimpleWebView {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.url.serialize(buf);
+    }
+}
+impl crate::Deserializable for ButtonTypeSimpleWebView {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let url = <String>::deserialize(buf)?;
+        Ok(Self {
+            url,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeUrl {
+    pub url: String,
+}
+impl crate::Identifiable for InlineButtonTypeUrl {
+    const CONSTRUCTOR_ID: u32 = 0xeca4f8d4;
+}
+impl crate::Serializable for InlineButtonTypeUrl {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.url.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeUrl {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let url = <String>::deserialize(buf)?;
+        Ok(Self {
+            url,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeUrlAuth {
+    pub fwd_text: Option<String>,
+    pub url: String,
+    pub button_id: i32,
+}
+impl crate::Identifiable for InlineButtonTypeUrlAuth {
+    const CONSTRUCTOR_ID: u32 = 0xbfd02da2;
+}
+impl crate::Serializable for InlineButtonTypeUrlAuth {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.fwd_text.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.fwd_text { v.serialize(buf); }
+        self.url.serialize(buf);
+        self.button_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeUrlAuth {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let fwd_text = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let url = <String>::deserialize(buf)?;
+        let button_id = <i32>::deserialize(buf)?;
+        Ok(Self {
+            fwd_text,
+            url,
+            button_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputInlineButtonTypeUrlAuth {
+    pub request_write_access: bool,
+    pub fwd_text: Option<String>,
+    pub url: String,
+    pub bot: Option<crate::enums::InputUser>,
+}
+impl crate::Identifiable for InputInlineButtonTypeUrlAuth {
+    const CONSTRUCTOR_ID: u32 = 0x9961bcb4;
+}
+impl crate::Serializable for InputInlineButtonTypeUrlAuth {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.request_write_access { _flag_flags |= 1 << 0; }
+        if self.fwd_text.is_some() { _flag_flags |= 1 << 1; }
+        if self.bot.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.fwd_text { v.serialize(buf); }
+        self.url.serialize(buf);
+        if let Some(ref v) = self.bot { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputInlineButtonTypeUrlAuth {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let request_write_access = (_flag_flags & (1 << 0)) != 0;
+        let fwd_text = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let url = <String>::deserialize(buf)?;
+        let bot = if (_flag_flags & (1 << 2)) != 0 { Some(<crate::enums::InputUser>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            request_write_access,
+            fwd_text,
+            url,
+            bot,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeWebView {
+    pub url: String,
+}
+impl crate::Identifiable for InlineButtonTypeWebView {
+    const CONSTRUCTOR_ID: u32 = 0x3bcab5b4;
+}
+impl crate::Serializable for InlineButtonTypeWebView {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.url.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeWebView {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let url = <String>::deserialize(buf)?;
+        Ok(Self {
+            url,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeCallback {
+    pub requires_password: bool,
+    pub data: Vec<u8>,
+}
+impl crate::Identifiable for InlineButtonTypeCallback {
+    const CONSTRUCTOR_ID: u32 = 0x2955bc38;
+}
+impl crate::Serializable for InlineButtonTypeCallback {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.requires_password { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.data.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeCallback {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let requires_password = (_flag_flags & (1 << 0)) != 0;
+        let data = <Vec<u8>>::deserialize(buf)?;
+        Ok(Self {
+            requires_password,
+            data,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeGame {}
+impl crate::Identifiable for InlineButtonTypeGame {
+    const CONSTRUCTOR_ID: u32 = 0x5cd3709d;
+}
+impl crate::Serializable for InlineButtonTypeGame {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeGame {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeBuy {}
+impl crate::Identifiable for InlineButtonTypeBuy {
+    const CONSTRUCTOR_ID: u32 = 0x48bad7a5;
+}
+impl crate::Serializable for InlineButtonTypeBuy {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeBuy {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeSwitchInline {
+    pub same_peer: bool,
+    pub query: String,
+    pub peer_types: Option<Vec<crate::enums::InlineQueryPeerType>>,
+}
+impl crate::Identifiable for InlineButtonTypeSwitchInline {
+    const CONSTRUCTOR_ID: u32 = 0x93773ff5;
+}
+impl crate::Serializable for InlineButtonTypeSwitchInline {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.same_peer { _flag_flags |= 1 << 0; }
+        if self.peer_types.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.query.serialize(buf);
+        if let Some(ref v) = self.peer_types { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InlineButtonTypeSwitchInline {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let same_peer = (_flag_flags & (1 << 0)) != 0;
+        let query = <String>::deserialize(buf)?;
+        let peer_types = if (_flag_flags & (1 << 1)) != 0 { Some(<Vec<crate::enums::InlineQueryPeerType>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            same_peer,
+            query,
+            peer_types,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeUserProfile {
+    pub user_id: i64,
+}
+impl crate::Identifiable for InlineButtonTypeUserProfile {
+    const CONSTRUCTOR_ID: u32 = 0x3fa33fcf;
+}
+impl crate::Serializable for InlineButtonTypeUserProfile {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.user_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeUserProfile {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let user_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            user_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputInlineButtonTypeUserProfile {
+    pub user_id: crate::enums::InputUser,
+}
+impl crate::Identifiable for InputInlineButtonTypeUserProfile {
+    const CONSTRUCTOR_ID: u32 = 0x53f3ce5a;
+}
+impl crate::Serializable for InputInlineButtonTypeUserProfile {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.user_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputInlineButtonTypeUserProfile {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let user_id = <crate::enums::InputUser>::deserialize(buf)?;
+        Ok(Self {
+            user_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeCopy {
+    pub copy_text: String,
+}
+impl crate::Identifiable for InlineButtonTypeCopy {
+    const CONSTRUCTOR_ID: u32 = 0xb41d3272;
+}
+impl crate::Serializable for InlineButtonTypeCopy {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.copy_text.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeCopy {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let copy_text = <String>::deserialize(buf)?;
+        Ok(Self {
+            copy_text,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InlineButtonTypeDisabled {}
+impl crate::Identifiable for InlineButtonTypeDisabled {
+    const CONSTRUCTOR_ID: u32 = 0xa438619d;
+}
+impl crate::Serializable for InlineButtonTypeDisabled {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for InlineButtonTypeDisabled {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct KeyboardInlineButton {
+    pub style: Option<crate::enums::KeyboardButtonStyle>,
+    pub text: String,
+    pub r#type: crate::enums::InlineButtonType,
+}
+impl crate::Identifiable for KeyboardInlineButton {
+    const CONSTRUCTOR_ID: u32 = 0x11c1a322;
+}
+impl crate::Serializable for KeyboardInlineButton {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.style.is_some() { _flag_flags |= 1 << 10; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.style { v.serialize(buf); }
+        self.text.serialize(buf);
+        self.r#type.serialize(buf);
+    }
+}
+impl crate::Deserializable for KeyboardInlineButton {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let style = if (_flag_flags & (1 << 10)) != 0 { Some(<crate::enums::KeyboardButtonStyle>::deserialize(buf)?) } else { None };
+        let text = <String>::deserialize(buf)?;
+        let r#type = <crate::enums::InlineButtonType>::deserialize(buf)?;
+        Ok(Self {
+            style,
+            text,
+            r#type,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct KeyboardInlineButtonRow {
+    pub buttons: Vec<crate::enums::KeyboardInlineButton>,
+}
+impl crate::Identifiable for KeyboardInlineButtonRow {
+    const CONSTRUCTOR_ID: u32 = 0x19420af6;
+}
+impl crate::Serializable for KeyboardInlineButtonRow {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.buttons.serialize(buf);
+    }
+}
+impl crate::Deserializable for KeyboardInlineButtonRow {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let buttons = <Vec<crate::enums::KeyboardInlineButton>>::deserialize(buf)?;
+        Ok(Self {
+            buttons,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RichButtonStyle {
+    pub bg_primary: bool,
+    pub bg_danger: bool,
+    pub bg_success: bool,
+    pub link: bool,
+}
+impl crate::Identifiable for RichButtonStyle {
+    const CONSTRUCTOR_ID: u32 = 0x03c610bd;
+}
+impl crate::Serializable for RichButtonStyle {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.bg_primary { _flag_flags |= 1 << 0; }
+        if self.bg_danger { _flag_flags |= 1 << 1; }
+        if self.bg_success { _flag_flags |= 1 << 2; }
+        if self.link { _flag_flags |= 1 << 3; }
+        (_flag_flags as i32).serialize(buf);
+    }
+}
+impl crate::Deserializable for RichButtonStyle {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let bg_primary = (_flag_flags & (1 << 0)) != 0;
+        let bg_danger = (_flag_flags & (1 << 1)) != 0;
+        let bg_success = (_flag_flags & (1 << 2)) != 0;
+        let link = (_flag_flags & (1 << 3)) != 0;
+        Ok(Self {
+            bg_primary,
+            bg_danger,
+            bg_success,
+            link,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PageButton {
+    pub text: crate::enums::RichText,
+    pub r#type: crate::enums::InlineButtonType,
+    pub style: Option<crate::enums::RichButtonStyle>,
+}
+impl crate::Identifiable for PageButton {
+    const CONSTRUCTOR_ID: u32 = 0x692a5488;
+}
+impl crate::Serializable for PageButton {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.style.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.text.serialize(buf);
+        self.r#type.serialize(buf);
+        if let Some(ref v) = self.style { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for PageButton {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let text = <crate::enums::RichText>::deserialize(buf)?;
+        let r#type = <crate::enums::InlineButtonType>::deserialize(buf)?;
+        let style = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::RichButtonStyle>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            text,
+            r#type,
+            style,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CurrencyRate {
+    pub currency: String,
+    pub rate: f64,
+}
+impl crate::Identifiable for CurrencyRate {
+    const CONSTRUCTOR_ID: u32 = 0x30d9743c;
+}
+impl crate::Serializable for CurrencyRate {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.currency.serialize(buf);
+        self.rate.serialize(buf);
+    }
+}
+impl crate::Deserializable for CurrencyRate {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let currency = <String>::deserialize(buf)?;
+        let rate = <f64>::deserialize(buf)?;
+        Ok(Self {
+            currency,
+            rate,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OnrampMethodAvailability {
+    pub available: bool,
+    pub payment_method: String,
+}
+impl crate::Identifiable for OnrampMethodAvailability {
+    const CONSTRUCTOR_ID: u32 = 0x9ec8c6a8;
+}
+impl crate::Serializable for OnrampMethodAvailability {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.available { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.payment_method.serialize(buf);
+    }
+}
+impl crate::Deserializable for OnrampMethodAvailability {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let available = (_flag_flags & (1 << 0)) != 0;
+        let payment_method = <String>::deserialize(buf)?;
+        Ok(Self {
+            available,
+            payment_method,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OnrampProviderInfo {
+    pub supports_base_currencies: bool,
+    pub supports_limits: bool,
+    pub supports_quote: bool,
+    pub id: String,
+    pub name: String,
+    pub crypto_currencies: Vec<String>,
+}
+impl crate::Identifiable for OnrampProviderInfo {
+    const CONSTRUCTOR_ID: u32 = 0x0dc27582;
+}
+impl crate::Serializable for OnrampProviderInfo {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.supports_base_currencies { _flag_flags |= 1 << 0; }
+        if self.supports_limits { _flag_flags |= 1 << 1; }
+        if self.supports_quote { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.id.serialize(buf);
+        self.name.serialize(buf);
+        self.crypto_currencies.serialize(buf);
+    }
+}
+impl crate::Deserializable for OnrampProviderInfo {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let supports_base_currencies = (_flag_flags & (1 << 0)) != 0;
+        let supports_limits = (_flag_flags & (1 << 1)) != 0;
+        let supports_quote = (_flag_flags & (1 << 2)) != 0;
+        let id = <String>::deserialize(buf)?;
+        let name = <String>::deserialize(buf)?;
+        let crypto_currencies = <Vec<String>>::deserialize(buf)?;
+        Ok(Self {
+            supports_base_currencies,
+            supports_limits,
+            supports_quote,
+            id,
+            name,
+            crypto_currencies,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OnrampAvailability {
+    pub allowed: bool,
+    pub buy_allowed: bool,
+    pub country_code: String,
+    pub state: Option<String>,
+    pub methods: Vec<crate::enums::OnrampMethodAvailability>,
+}
+impl crate::Identifiable for OnrampAvailability {
+    const CONSTRUCTOR_ID: u32 = 0xf9c84973;
+}
+impl crate::Serializable for OnrampAvailability {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.allowed { _flag_flags |= 1 << 0; }
+        if self.buy_allowed { _flag_flags |= 1 << 1; }
+        if self.state.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.country_code.serialize(buf);
+        if let Some(ref v) = self.state { v.serialize(buf); }
+        self.methods.serialize(buf);
+    }
+}
+impl crate::Deserializable for OnrampAvailability {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let allowed = (_flag_flags & (1 << 0)) != 0;
+        let buy_allowed = (_flag_flags & (1 << 1)) != 0;
+        let country_code = <String>::deserialize(buf)?;
+        let state = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let methods = <Vec<crate::enums::OnrampMethodAvailability>>::deserialize(buf)?;
+        Ok(Self {
+            allowed,
+            buy_allowed,
+            country_code,
+            state,
+            methods,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OnrampLimits {
+    pub base_currency: String,
+    pub base_min_amount: String,
+    pub base_max_amount: String,
+    pub crypto_min_amount: String,
+    pub crypto_max_amount: String,
+    pub payment_method: String,
+}
+impl crate::Identifiable for OnrampLimits {
+    const CONSTRUCTOR_ID: u32 = 0x7be2677e;
+}
+impl crate::Serializable for OnrampLimits {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.base_currency.serialize(buf);
+        self.base_min_amount.serialize(buf);
+        self.base_max_amount.serialize(buf);
+        self.crypto_min_amount.serialize(buf);
+        self.crypto_max_amount.serialize(buf);
+        self.payment_method.serialize(buf);
+    }
+}
+impl crate::Deserializable for OnrampLimits {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let base_currency = <String>::deserialize(buf)?;
+        let base_min_amount = <String>::deserialize(buf)?;
+        let base_max_amount = <String>::deserialize(buf)?;
+        let crypto_min_amount = <String>::deserialize(buf)?;
+        let crypto_max_amount = <String>::deserialize(buf)?;
+        let payment_method = <String>::deserialize(buf)?;
+        Ok(Self {
+            base_currency,
+            base_min_amount,
+            base_max_amount,
+            crypto_min_amount,
+            crypto_max_amount,
+            payment_method,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OnrampQuote {
+    pub base_currency: String,
+    pub base_amount: String,
+    pub crypto_currency: String,
+    pub crypto_amount: String,
+    pub crypto_price: String,
+    pub fee_amount: String,
+    pub extra_fee_amount: String,
+    pub network_fee_amount: String,
+    pub total_amount: String,
+    pub payment_method: String,
+    pub expires_date: i32,
+}
+impl crate::Identifiable for OnrampQuote {
+    const CONSTRUCTOR_ID: u32 = 0x7a8011e9;
+}
+impl crate::Serializable for OnrampQuote {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.base_currency.serialize(buf);
+        self.base_amount.serialize(buf);
+        self.crypto_currency.serialize(buf);
+        self.crypto_amount.serialize(buf);
+        self.crypto_price.serialize(buf);
+        self.fee_amount.serialize(buf);
+        self.extra_fee_amount.serialize(buf);
+        self.network_fee_amount.serialize(buf);
+        self.total_amount.serialize(buf);
+        self.payment_method.serialize(buf);
+        self.expires_date.serialize(buf);
+    }
+}
+impl crate::Deserializable for OnrampQuote {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let base_currency = <String>::deserialize(buf)?;
+        let base_amount = <String>::deserialize(buf)?;
+        let crypto_currency = <String>::deserialize(buf)?;
+        let crypto_amount = <String>::deserialize(buf)?;
+        let crypto_price = <String>::deserialize(buf)?;
+        let fee_amount = <String>::deserialize(buf)?;
+        let extra_fee_amount = <String>::deserialize(buf)?;
+        let network_fee_amount = <String>::deserialize(buf)?;
+        let total_amount = <String>::deserialize(buf)?;
+        let payment_method = <String>::deserialize(buf)?;
+        let expires_date = <i32>::deserialize(buf)?;
+        Ok(Self {
+            base_currency,
+            base_amount,
+            crypto_currency,
+            crypto_amount,
+            crypto_price,
+            fee_amount,
+            extra_fee_amount,
+            network_fee_amount,
+            total_amount,
+            payment_method,
+            expires_date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OnrampSession {
+    pub provider: String,
+    pub session_id: String,
+    pub url: String,
+    pub expires_date: i32,
+}
+impl crate::Identifiable for OnrampSession {
+    const CONSTRUCTOR_ID: u32 = 0xd1e42e24;
+}
+impl crate::Serializable for OnrampSession {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.provider.serialize(buf);
+        self.session_id.serialize(buf);
+        self.url.serialize(buf);
+        self.expires_date.serialize(buf);
+    }
+}
+impl crate::Deserializable for OnrampSession {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let provider = <String>::deserialize(buf)?;
+        let session_id = <String>::deserialize(buf)?;
+        let url = <String>::deserialize(buf)?;
+        let expires_date = <i32>::deserialize(buf)?;
+        Ok(Self {
+            provider,
+            session_id,
+            url,
+            expires_date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletStateEmpty {
+    pub creating: bool,
+}
+impl crate::Identifiable for WalletStateEmpty {
+    const CONSTRUCTOR_ID: u32 = 0x9cb9b2ec;
+}
+impl crate::Serializable for WalletStateEmpty {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.creating { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletStateEmpty {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let creating = (_flag_flags & (1 << 0)) != 0;
+        Ok(Self {
+            creating,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletState {
+    pub backup_enabled: bool,
+    pub can_export_phrase: bool,
+    pub can_enable_backup: bool,
+    pub address: String,
+    pub public_key: Vec<u8>,
+    pub balance: i64,
+}
+impl crate::Identifiable for WalletState {
+    const CONSTRUCTOR_ID: u32 = 0x95c5346b;
+}
+impl crate::Serializable for WalletState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.backup_enabled { _flag_flags |= 1 << 0; }
+        if self.can_export_phrase { _flag_flags |= 1 << 1; }
+        if self.can_enable_backup { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.address.serialize(buf);
+        self.public_key.serialize(buf);
+        self.balance.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletState {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let backup_enabled = (_flag_flags & (1 << 0)) != 0;
+        let can_export_phrase = (_flag_flags & (1 << 1)) != 0;
+        let can_enable_backup = (_flag_flags & (1 << 2)) != 0;
+        let address = <String>::deserialize(buf)?;
+        let public_key = <Vec<u8>>::deserialize(buf)?;
+        let balance = <i64>::deserialize(buf)?;
+        Ok(Self {
+            backup_enabled,
+            can_export_phrase,
+            can_enable_backup,
+            address,
+            public_key,
+            balance,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletUserAddress {
+    pub user_id: Option<i64>,
+    pub address: String,
+    pub public_key: Vec<u8>,
+}
+impl crate::Identifiable for WalletUserAddress {
+    const CONSTRUCTOR_ID: u32 = 0xfe78eecc;
+}
+impl crate::Serializable for WalletUserAddress {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.user_id.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.user_id { v.serialize(buf); }
+        self.address.serialize(buf);
+        self.public_key.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletUserAddress {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let user_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let address = <String>::deserialize(buf)?;
+        let public_key = <Vec<u8>>::deserialize(buf)?;
+        Ok(Self {
+            user_id,
+            address,
+            public_key,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransactionPeerUser {
+    pub user_id: i64,
+    pub address: String,
+    pub domain: Option<String>,
+}
+impl crate::Identifiable for WalletTransactionPeerUser {
+    const CONSTRUCTOR_ID: u32 = 0xd4ea706d;
+}
+impl crate::Serializable for WalletTransactionPeerUser {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.domain.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.user_id.serialize(buf);
+        self.address.serialize(buf);
+        if let Some(ref v) = self.domain { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for WalletTransactionPeerUser {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let user_id = <i64>::deserialize(buf)?;
+        let address = <String>::deserialize(buf)?;
+        let domain = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            user_id,
+            address,
+            domain,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransactionPeerAddress {
+    pub address: String,
+    pub domain: Option<String>,
+}
+impl crate::Identifiable for WalletTransactionPeerAddress {
+    const CONSTRUCTOR_ID: u32 = 0x062cc1bc;
+}
+impl crate::Serializable for WalletTransactionPeerAddress {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.domain.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.address.serialize(buf);
+        if let Some(ref v) = self.domain { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for WalletTransactionPeerAddress {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let address = <String>::deserialize(buf)?;
+        let domain = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            address,
+            domain,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransactionPeerOnramp {
+    pub address: String,
+    pub domain: Option<String>,
+    pub provider_name: String,
+}
+impl crate::Identifiable for WalletTransactionPeerOnramp {
+    const CONSTRUCTOR_ID: u32 = 0xe595186e;
+}
+impl crate::Serializable for WalletTransactionPeerOnramp {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.domain.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.address.serialize(buf);
+        if let Some(ref v) = self.domain { v.serialize(buf); }
+        self.provider_name.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletTransactionPeerOnramp {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let address = <String>::deserialize(buf)?;
+        let domain = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let provider_name = <String>::deserialize(buf)?;
+        Ok(Self {
+            address,
+            domain,
+            provider_name,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransactionPeerUnsupported {}
+impl crate::Identifiable for WalletTransactionPeerUnsupported {
+    const CONSTRUCTOR_ID: u32 = 0x728bed5a;
+}
+impl crate::Serializable for WalletTransactionPeerUnsupported {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletTransactionPeerUnsupported {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransactionPeerChannel {
+    pub channel_id: i64,
+    pub address: String,
+    pub domain: Option<String>,
+}
+impl crate::Identifiable for WalletTransactionPeerChannel {
+    const CONSTRUCTOR_ID: u32 = 0x54e70c31;
+}
+impl crate::Serializable for WalletTransactionPeerChannel {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.domain.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.channel_id.serialize(buf);
+        self.address.serialize(buf);
+        if let Some(ref v) = self.domain { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for WalletTransactionPeerChannel {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let channel_id = <i64>::deserialize(buf)?;
+        let address = <String>::deserialize(buf)?;
+        let domain = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            channel_id,
+            address,
+            domain,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransactionPeerTelegramGift {
+    pub own_profile: bool,
+}
+impl crate::Identifiable for WalletTransactionPeerTelegramGift {
+    const CONSTRUCTOR_ID: u32 = 0xf4729499;
+}
+impl crate::Serializable for WalletTransactionPeerTelegramGift {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.own_profile { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletTransactionPeerTelegramGift {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let own_profile = (_flag_flags & (1 << 0)) != 0;
+        Ok(Self {
+            own_profile,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransactionPeerOnchainGift {
+    pub action: crate::enums::WalletOnchainGiftAction,
+}
+impl crate::Identifiable for WalletTransactionPeerOnchainGift {
+    const CONSTRUCTOR_ID: u32 = 0x4af4aff8;
+}
+impl crate::Serializable for WalletTransactionPeerOnchainGift {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.action.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletTransactionPeerOnchainGift {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let action = <crate::enums::WalletOnchainGiftAction>::deserialize(buf)?;
+        Ok(Self {
+            action,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransactionPeerStaking {
+    pub action: crate::enums::WalletStakingAction,
+}
+impl crate::Identifiable for WalletTransactionPeerStaking {
+    const CONSTRUCTOR_ID: u32 = 0x9f7783f7;
+}
+impl crate::Serializable for WalletTransactionPeerStaking {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.action.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletTransactionPeerStaking {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let action = <crate::enums::WalletStakingAction>::deserialize(buf)?;
+        Ok(Self {
+            action,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletTransaction {
+    pub incoming: bool,
+    pub gasless: bool,
+    pub failed: bool,
+    pub key_change: bool,
+    pub comment_encrypted: bool,
+    pub suspected_spam: bool,
+    pub id: String,
+    pub amount: i64,
+    pub fee: i64,
+    pub date: i32,
+    pub peer: crate::enums::WalletTransactionPeer,
+    pub comment: Option<String>,
+    pub tx_hash: Option<String>,
+    pub nft: Option<crate::enums::wallet::NftItem>,
+}
+impl crate::Identifiable for WalletTransaction {
+    const CONSTRUCTOR_ID: u32 = 0x952dc143;
+}
+impl crate::Serializable for WalletTransaction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.incoming { _flag_flags |= 1 << 0; }
+        if self.gasless { _flag_flags |= 1 << 1; }
+        if self.failed { _flag_flags |= 1 << 2; }
+        if self.key_change { _flag_flags |= 1 << 5; }
+        if self.comment_encrypted { _flag_flags |= 1 << 6; }
+        if self.suspected_spam { _flag_flags |= 1 << 8; }
+        if self.comment.is_some() { _flag_flags |= 1 << 3; }
+        if self.tx_hash.is_some() { _flag_flags |= 1 << 4; }
+        if self.nft.is_some() { _flag_flags |= 1 << 7; }
+        (_flag_flags as i32).serialize(buf);
+        self.id.serialize(buf);
+        self.amount.serialize(buf);
+        self.fee.serialize(buf);
+        self.date.serialize(buf);
+        self.peer.serialize(buf);
+        if let Some(ref v) = self.comment { v.serialize(buf); }
+        if let Some(ref v) = self.tx_hash { v.serialize(buf); }
+        if let Some(ref v) = self.nft { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for WalletTransaction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let incoming = (_flag_flags & (1 << 0)) != 0;
+        let gasless = (_flag_flags & (1 << 1)) != 0;
+        let failed = (_flag_flags & (1 << 2)) != 0;
+        let key_change = (_flag_flags & (1 << 5)) != 0;
+        let comment_encrypted = (_flag_flags & (1 << 6)) != 0;
+        let suspected_spam = (_flag_flags & (1 << 8)) != 0;
+        let id = <String>::deserialize(buf)?;
+        let amount = <i64>::deserialize(buf)?;
+        let fee = <i64>::deserialize(buf)?;
+        let date = <i32>::deserialize(buf)?;
+        let peer = <crate::enums::WalletTransactionPeer>::deserialize(buf)?;
+        let comment = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let tx_hash = if (_flag_flags & (1 << 4)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let nft = if (_flag_flags & (1 << 7)) != 0 { Some(<crate::enums::wallet::NftItem>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            incoming,
+            gasless,
+            failed,
+            key_change,
+            comment_encrypted,
+            suspected_spam,
+            id,
+            amount,
+            fee,
+            date,
+            peer,
+            comment,
+            tx_hash,
+            nft,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOwnershipProof {
+    pub timestamp: i32,
+    pub signature: Vec<u8>,
+}
+impl crate::Identifiable for WalletOwnershipProof {
+    const CONSTRUCTOR_ID: u32 = 0x60bccb0d;
+}
+impl crate::Serializable for WalletOwnershipProof {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.timestamp.serialize(buf);
+        self.signature.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletOwnershipProof {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let timestamp = <i32>::deserialize(buf)?;
+        let signature = <Vec<u8>>::deserialize(buf)?;
+        Ok(Self {
+            timestamp,
+            signature,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputWalletNew {}
+impl crate::Identifiable for InputWalletNew {
+    const CONSTRUCTOR_ID: u32 = 0x63a440dc;
+}
+impl crate::Serializable for InputWalletNew {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputWalletNew {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputWalletImported {
+    pub public_key: Vec<u8>,
+    pub anchor_public_key: Option<Vec<u8>>,
+    pub proof: crate::enums::WalletOwnershipProof,
+}
+impl crate::Identifiable for InputWalletImported {
+    const CONSTRUCTOR_ID: u32 = 0x66a66a3b;
+}
+impl crate::Serializable for InputWalletImported {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.anchor_public_key.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.public_key.serialize(buf);
+        if let Some(ref v) = self.anchor_public_key { v.serialize(buf); }
+        self.proof.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputWalletImported {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let public_key = <Vec<u8>>::deserialize(buf)?;
+        let anchor_public_key = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<u8>>::deserialize(buf)?) } else { None };
+        let proof = <crate::enums::WalletOwnershipProof>::deserialize(buf)?;
+        Ok(Self {
+            public_key,
+            anchor_public_key,
+            proof,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TonConnectManifest {
+    pub url: String,
+    pub name: String,
+    pub icon: Option<crate::enums::WebDocument>,
+}
+impl crate::Identifiable for TonConnectManifest {
+    const CONSTRUCTOR_ID: u32 = 0x12229264;
+}
+impl crate::Serializable for TonConnectManifest {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.icon.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.url.serialize(buf);
+        self.name.serialize(buf);
+        if let Some(ref v) = self.icon { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for TonConnectManifest {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let url = <String>::deserialize(buf)?;
+        let name = <String>::deserialize(buf)?;
+        let icon = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::WebDocument>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            url,
+            name,
+            icon,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TonConnectSession {
+    pub pending: bool,
+    pub closing: bool,
+    pub closed: bool,
+    pub id: i64,
+    pub dapp_client_id: String,
+    pub client_id: Option<String>,
+    pub nonce: Vec<u8>,
+    pub manifest: Option<crate::enums::TonConnectManifest>,
+    pub manifest_error: Option<i32>,
+    pub date: i32,
+}
+impl crate::Identifiable for TonConnectSession {
+    const CONSTRUCTOR_ID: u32 = 0x126556c6;
+}
+impl crate::Serializable for TonConnectSession {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.pending { _flag_flags |= 1 << 0; }
+        if self.closing { _flag_flags |= 1 << 1; }
+        if self.closed { _flag_flags |= 1 << 2; }
+        if self.client_id.is_some() { _flag_flags |= 1 << 3; }
+        if self.manifest.is_some() { _flag_flags |= 1 << 4; }
+        if self.manifest_error.is_some() { _flag_flags |= 1 << 5; }
+        (_flag_flags as i32).serialize(buf);
+        self.id.serialize(buf);
+        self.dapp_client_id.serialize(buf);
+        if let Some(ref v) = self.client_id { v.serialize(buf); }
+        self.nonce.serialize(buf);
+        if let Some(ref v) = self.manifest { v.serialize(buf); }
+        if let Some(ref v) = self.manifest_error { v.serialize(buf); }
+        self.date.serialize(buf);
+    }
+}
+impl crate::Deserializable for TonConnectSession {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let pending = (_flag_flags & (1 << 0)) != 0;
+        let closing = (_flag_flags & (1 << 1)) != 0;
+        let closed = (_flag_flags & (1 << 2)) != 0;
+        let id = <i64>::deserialize(buf)?;
+        let dapp_client_id = <String>::deserialize(buf)?;
+        let client_id = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let nonce = <Vec<u8>>::deserialize(buf)?;
+        let manifest = if (_flag_flags & (1 << 4)) != 0 { Some(<crate::enums::TonConnectManifest>::deserialize(buf)?) } else { None };
+        let manifest_error = if (_flag_flags & (1 << 5)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let date = <i32>::deserialize(buf)?;
+        Ok(Self {
+            pending,
+            closing,
+            closed,
+            id,
+            dapp_client_id,
+            client_id,
+            nonce,
+            manifest,
+            manifest_error,
+            date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TonConnectNextEventId {
+    pub event_id: i64,
+}
+impl crate::Identifiable for TonConnectNextEventId {
+    const CONSTRUCTOR_ID: u32 = 0x582464e3;
+}
+impl crate::Serializable for TonConnectNextEventId {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.event_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for TonConnectNextEventId {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let event_id = <i64>::deserialize(buf)?;
+        Ok(Self {
+            event_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TonConnectRequest {
+    pub session_id: i64,
+    pub msg_id: i32,
+    pub body: Vec<u8>,
+    pub expires: i32,
+    pub topic: Option<String>,
+    pub trace_id: Option<String>,
+}
+impl crate::Identifiable for TonConnectRequest {
+    const CONSTRUCTOR_ID: u32 = 0xa15f8513;
+}
+impl crate::Serializable for TonConnectRequest {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.topic.is_some() { _flag_flags |= 1 << 0; }
+        if self.trace_id.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.session_id.serialize(buf);
+        self.msg_id.serialize(buf);
+        self.body.serialize(buf);
+        self.expires.serialize(buf);
+        if let Some(ref v) = self.topic { v.serialize(buf); }
+        if let Some(ref v) = self.trace_id { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for TonConnectRequest {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let session_id = <i64>::deserialize(buf)?;
+        let msg_id = <i32>::deserialize(buf)?;
+        let body = <Vec<u8>>::deserialize(buf)?;
+        let expires = <i32>::deserialize(buf)?;
+        let topic = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let trace_id = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            session_id,
+            msg_id,
+            body,
+            expires,
+            topic,
+            trace_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputTonConnectOauthSession {
+    pub session_id: i64,
+    pub challenge_answer: Vec<u8>,
+    pub body: Vec<u8>,
+    pub proof: crate::enums::WalletOwnershipProof,
+}
+impl crate::Identifiable for InputTonConnectOauthSession {
+    const CONSTRUCTOR_ID: u32 = 0x629f66ce;
+}
+impl crate::Serializable for InputTonConnectOauthSession {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.session_id.serialize(buf);
+        self.challenge_answer.serialize(buf);
+        self.body.serialize(buf);
+        self.proof.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputTonConnectOauthSession {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let session_id = <i64>::deserialize(buf)?;
+        let challenge_answer = <Vec<u8>>::deserialize(buf)?;
+        let body = <Vec<u8>>::deserialize(buf)?;
+        let proof = <crate::enums::WalletOwnershipProof>::deserialize(buf)?;
+        Ok(Self {
+            session_id,
+            challenge_answer,
+            body,
+            proof,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ExportedNoPaidMessagesToken {
+    pub token: String,
+    pub url: String,
+    pub expires: Option<i32>,
+}
+impl crate::Identifiable for ExportedNoPaidMessagesToken {
+    const CONSTRUCTOR_ID: u32 = 0x695dd042;
+}
+impl crate::Serializable for ExportedNoPaidMessagesToken {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.expires.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.token.serialize(buf);
+        self.url.serialize(buf);
+        if let Some(ref v) = self.expires { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for ExportedNoPaidMessagesToken {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let token = <String>::deserialize(buf)?;
+        let url = <String>::deserialize(buf)?;
+        let expires = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            token,
+            url,
+            expires,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShareThemeDefault {}
+impl crate::Identifiable for ShareThemeDefault {
+    const CONSTRUCTOR_ID: u32 = 0x95ace84f;
+}
+impl crate::Serializable for ShareThemeDefault {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for ShareThemeDefault {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShareThemeEmojiBackdrop {
+    pub backdrop_id: Option<i32>,
+    pub emojis: Option<Vec<crate::enums::Reaction>>,
+}
+impl crate::Identifiable for ShareThemeEmojiBackdrop {
+    const CONSTRUCTOR_ID: u32 = 0x64b334e1;
+}
+impl crate::Serializable for ShareThemeEmojiBackdrop {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.backdrop_id.is_some() { _flag_flags |= 1 << 0; }
+        if self.emojis.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.backdrop_id { v.serialize(buf); }
+        if let Some(ref v) = self.emojis { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for ShareThemeEmojiBackdrop {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let backdrop_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let emojis = if (_flag_flags & (1 << 1)) != 0 { Some(<Vec<crate::enums::Reaction>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            backdrop_id,
+            emojis,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShareThemeGift {
+    pub stargift: crate::enums::StarGift,
+}
+impl crate::Identifiable for ShareThemeGift {
+    const CONSTRUCTOR_ID: u32 = 0xebece66d;
+}
+impl crate::Serializable for ShareThemeGift {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.stargift.serialize(buf);
+    }
+}
+impl crate::Deserializable for ShareThemeGift {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let stargift = <crate::enums::StarGift>::deserialize(buf)?;
+        Ok(Self {
+            stargift,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputShareThemeGift {
+    pub stargift: crate::enums::InputSavedStarGift,
+}
+impl crate::Identifiable for InputShareThemeGift {
+    const CONSTRUCTOR_ID: u32 = 0x3fb92b5b;
+}
+impl crate::Serializable for InputShareThemeGift {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.stargift.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputShareThemeGift {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let stargift = <crate::enums::InputSavedStarGift>::deserialize(buf)?;
+        Ok(Self {
+            stargift,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShareThemeBackdropOption {
+    pub backdrop_id: i32,
+    pub name: String,
+    pub center_color: i32,
+    pub edge_color: i32,
+    pub pattern_color: i32,
+    pub text_color: i32,
+}
+impl crate::Identifiable for ShareThemeBackdropOption {
+    const CONSTRUCTOR_ID: u32 = 0x45c1d652;
+}
+impl crate::Serializable for ShareThemeBackdropOption {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.backdrop_id.serialize(buf);
+        self.name.serialize(buf);
+        self.center_color.serialize(buf);
+        self.edge_color.serialize(buf);
+        self.pattern_color.serialize(buf);
+        self.text_color.serialize(buf);
+    }
+}
+impl crate::Deserializable for ShareThemeBackdropOption {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let backdrop_id = <i32>::deserialize(buf)?;
+        let name = <String>::deserialize(buf)?;
+        let center_color = <i32>::deserialize(buf)?;
+        let edge_color = <i32>::deserialize(buf)?;
+        let pattern_color = <i32>::deserialize(buf)?;
+        let text_color = <i32>::deserialize(buf)?;
+        Ok(Self {
+            backdrop_id,
+            name,
+            center_color,
+            edge_color,
+            pattern_color,
+            text_color,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShareThemeBackdropsNotModified {}
+impl crate::Identifiable for ShareThemeBackdropsNotModified {
+    const CONSTRUCTOR_ID: u32 = 0x7a3f6dff;
+}
+impl crate::Serializable for ShareThemeBackdropsNotModified {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for ShareThemeBackdropsNotModified {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShareThemeBackdrops {
+    pub hash: i32,
+    pub backdrops: Vec<crate::enums::ShareThemeBackdropOption>,
+}
+impl crate::Identifiable for ShareThemeBackdrops {
+    const CONSTRUCTOR_ID: u32 = 0xaaeadce0;
+}
+impl crate::Serializable for ShareThemeBackdrops {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.hash.serialize(buf);
+        self.backdrops.serialize(buf);
+    }
+}
+impl crate::Deserializable for ShareThemeBackdrops {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let hash = <i32>::deserialize(buf)?;
+        let backdrops = <Vec<crate::enums::ShareThemeBackdropOption>>::deserialize(buf)?;
+        Ok(Self {
+            hash,
+            backdrops,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputWalletCardSticker {
+    pub coordinates: crate::enums::MediaAreaCoordinates,
+    pub nft_address: String,
+}
+impl crate::Identifiable for InputWalletCardSticker {
+    const CONSTRUCTOR_ID: u32 = 0x57df45a7;
+}
+impl crate::Serializable for InputWalletCardSticker {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.coordinates.serialize(buf);
+        self.nft_address.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputWalletCardSticker {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let coordinates = <crate::enums::MediaAreaCoordinates>::deserialize(buf)?;
+        let nft_address = <String>::deserialize(buf)?;
+        Ok(Self {
+            coordinates,
+            nft_address,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UserWallet {
+    pub address: String,
+    pub balance: i64,
+    pub public_key: Option<Vec<u8>>,
+    pub state_init: Option<Vec<u8>>,
+}
+impl crate::Identifiable for UserWallet {
+    const CONSTRUCTOR_ID: u32 = 0x454d2737;
+}
+impl crate::Serializable for UserWallet {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.public_key.is_some() { _flag_flags |= 1 << 0; }
+        if self.state_init.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.address.serialize(buf);
+        self.balance.serialize(buf);
+        if let Some(ref v) = self.public_key { v.serialize(buf); }
+        if let Some(ref v) = self.state_init { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for UserWallet {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let address = <String>::deserialize(buf)?;
+        let balance = <i64>::deserialize(buf)?;
+        let public_key = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<u8>>::deserialize(buf)?) } else { None };
+        let state_init = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<u8>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            address,
+            balance,
+            public_key,
+            state_init,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WidgetQueryTypeData {
+    pub with_wallet: bool,
+}
+impl crate::Identifiable for WidgetQueryTypeData {
+    const CONSTRUCTOR_ID: u32 = 0x16d8cf0b;
+}
+impl crate::Serializable for WidgetQueryTypeData {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.with_wallet { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+    }
+}
+impl crate::Deserializable for WidgetQueryTypeData {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let with_wallet = (_flag_flags & (1 << 0)) != 0;
+        Ok(Self {
+            with_wallet,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WidgetQueryTypeSignData {
+    pub wallet: crate::enums::UserWallet,
+    pub sign_data: crate::enums::DataJSON,
+}
+impl crate::Identifiable for WidgetQueryTypeSignData {
+    const CONSTRUCTOR_ID: u32 = 0x192047dc;
+}
+impl crate::Serializable for WidgetQueryTypeSignData {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.wallet.serialize(buf);
+        self.sign_data.serialize(buf);
+    }
+}
+impl crate::Deserializable for WidgetQueryTypeSignData {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let wallet = <crate::enums::UserWallet>::deserialize(buf)?;
+        let sign_data = <crate::enums::DataJSON>::deserialize(buf)?;
+        Ok(Self {
+            wallet,
+            sign_data,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WidgetQueryTypeSentTransaction {
+    pub wallet: crate::enums::UserWallet,
+    pub msg_hash: String,
+}
+impl crate::Identifiable for WidgetQueryTypeSentTransaction {
+    const CONSTRUCTOR_ID: u32 = 0xff3b33b4;
+}
+impl crate::Serializable for WidgetQueryTypeSentTransaction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.wallet.serialize(buf);
+        self.msg_hash.serialize(buf);
+    }
+}
+impl crate::Deserializable for WidgetQueryTypeSentTransaction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let wallet = <crate::enums::UserWallet>::deserialize(buf)?;
+        let msg_hash = <String>::deserialize(buf)?;
+        Ok(Self {
+            wallet,
+            msg_hash,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOnchainGiftActionBuy {}
+impl crate::Identifiable for WalletOnchainGiftActionBuy {
+    const CONSTRUCTOR_ID: u32 = 0xf932b52d;
+}
+impl crate::Serializable for WalletOnchainGiftActionBuy {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftActionBuy {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOnchainGiftActionDelist {}
+impl crate::Identifiable for WalletOnchainGiftActionDelist {
+    const CONSTRUCTOR_ID: u32 = 0x9a082f8e;
+}
+impl crate::Serializable for WalletOnchainGiftActionDelist {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftActionDelist {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOnchainGiftActionChangePrice {
+    pub old_price: Option<i64>,
+    pub new_price: i64,
+}
+impl crate::Identifiable for WalletOnchainGiftActionChangePrice {
+    const CONSTRUCTOR_ID: u32 = 0x480a59bd;
+}
+impl crate::Serializable for WalletOnchainGiftActionChangePrice {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.old_price.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.old_price { v.serialize(buf); }
+        self.new_price.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftActionChangePrice {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let old_price = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let new_price = <i64>::deserialize(buf)?;
+        Ok(Self {
+            old_price,
+            new_price,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOnchainGiftActionOfferCreate {
+    pub offer_address: String,
+    pub counterparty_address: Option<String>,
+    pub price: i64,
+    pub amount: i64,
+    pub service_fee: i64,
+    pub expires_at: Option<i32>,
+}
+impl crate::Identifiable for WalletOnchainGiftActionOfferCreate {
+    const CONSTRUCTOR_ID: u32 = 0xe50fd20e;
+}
+impl crate::Serializable for WalletOnchainGiftActionOfferCreate {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.counterparty_address.is_some() { _flag_flags |= 1 << 0; }
+        if self.expires_at.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.offer_address.serialize(buf);
+        if let Some(ref v) = self.counterparty_address { v.serialize(buf); }
+        self.price.serialize(buf);
+        self.amount.serialize(buf);
+        self.service_fee.serialize(buf);
+        if let Some(ref v) = self.expires_at { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftActionOfferCreate {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let offer_address = <String>::deserialize(buf)?;
+        let counterparty_address = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let price = <i64>::deserialize(buf)?;
+        let amount = <i64>::deserialize(buf)?;
+        let service_fee = <i64>::deserialize(buf)?;
+        let expires_at = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            offer_address,
+            counterparty_address,
+            price,
+            amount,
+            service_fee,
+            expires_at,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOnchainGiftActionOfferAccept {
+    pub buyer: bool,
+    pub offer_address: String,
+    pub counterparty_address: String,
+    pub price: i64,
+    pub service_fee: i64,
+}
+impl crate::Identifiable for WalletOnchainGiftActionOfferAccept {
+    const CONSTRUCTOR_ID: u32 = 0xf4d60e48;
+}
+impl crate::Serializable for WalletOnchainGiftActionOfferAccept {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.buyer { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.offer_address.serialize(buf);
+        self.counterparty_address.serialize(buf);
+        self.price.serialize(buf);
+        self.service_fee.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftActionOfferAccept {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let buyer = (_flag_flags & (1 << 0)) != 0;
+        let offer_address = <String>::deserialize(buf)?;
+        let counterparty_address = <String>::deserialize(buf)?;
+        let price = <i64>::deserialize(buf)?;
+        let service_fee = <i64>::deserialize(buf)?;
+        Ok(Self {
+            buyer,
+            offer_address,
+            counterparty_address,
+            price,
+            service_fee,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOnchainGiftActionOfferCancel {
+    pub offer_address: String,
+    pub counterparty_address: Option<String>,
+    pub price: Option<i64>,
+    pub refund_amount: i64,
+    pub fine: Option<i64>,
+}
+impl crate::Identifiable for WalletOnchainGiftActionOfferCancel {
+    const CONSTRUCTOR_ID: u32 = 0x65c8b78d;
+}
+impl crate::Serializable for WalletOnchainGiftActionOfferCancel {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.counterparty_address.is_some() { _flag_flags |= 1 << 0; }
+        if self.price.is_some() { _flag_flags |= 1 << 1; }
+        if self.fine.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.offer_address.serialize(buf);
+        if let Some(ref v) = self.counterparty_address { v.serialize(buf); }
+        if let Some(ref v) = self.price { v.serialize(buf); }
+        self.refund_amount.serialize(buf);
+        if let Some(ref v) = self.fine { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftActionOfferCancel {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let offer_address = <String>::deserialize(buf)?;
+        let counterparty_address = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let price = if (_flag_flags & (1 << 1)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let refund_amount = <i64>::deserialize(buf)?;
+        let fine = if (_flag_flags & (1 << 2)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            offer_address,
+            counterparty_address,
+            price,
+            refund_amount,
+            fine,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOnchainGiftActionOfferDecline {
+    pub offer_address: String,
+    pub counterparty_address: Option<String>,
+    pub price: Option<i64>,
+    pub refund_amount: i64,
+}
+impl crate::Identifiable for WalletOnchainGiftActionOfferDecline {
+    const CONSTRUCTOR_ID: u32 = 0xc5a854ec;
+}
+impl crate::Serializable for WalletOnchainGiftActionOfferDecline {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.counterparty_address.is_some() { _flag_flags |= 1 << 0; }
+        if self.price.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.offer_address.serialize(buf);
+        if let Some(ref v) = self.counterparty_address { v.serialize(buf); }
+        if let Some(ref v) = self.price { v.serialize(buf); }
+        self.refund_amount.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftActionOfferDecline {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let offer_address = <String>::deserialize(buf)?;
+        let counterparty_address = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let price = if (_flag_flags & (1 << 1)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let refund_amount = <i64>::deserialize(buf)?;
+        Ok(Self {
+            offer_address,
+            counterparty_address,
+            price,
+            refund_amount,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletOnchainGiftActionOfferExpire {
+    pub offer_address: String,
+    pub counterparty_address: Option<String>,
+    pub price: Option<i64>,
+    pub refund_amount: i64,
+}
+impl crate::Identifiable for WalletOnchainGiftActionOfferExpire {
+    const CONSTRUCTOR_ID: u32 = 0xda858ed0;
+}
+impl crate::Serializable for WalletOnchainGiftActionOfferExpire {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.counterparty_address.is_some() { _flag_flags |= 1 << 0; }
+        if self.price.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.offer_address.serialize(buf);
+        if let Some(ref v) = self.counterparty_address { v.serialize(buf); }
+        if let Some(ref v) = self.price { v.serialize(buf); }
+        self.refund_amount.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftActionOfferExpire {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let offer_address = <String>::deserialize(buf)?;
+        let counterparty_address = if (_flag_flags & (1 << 0)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let price = if (_flag_flags & (1 << 1)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let refund_amount = <i64>::deserialize(buf)?;
+        Ok(Self {
+            offer_address,
+            counterparty_address,
+            price,
+            refund_amount,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputAiComposeStyle {
+    pub emojify: bool,
+    pub proofread: bool,
+    pub tone: Option<crate::enums::InputAiComposeTone>,
+    pub to_lang: Option<String>,
+}
+impl crate::Identifiable for InputAiComposeStyle {
+    const CONSTRUCTOR_ID: u32 = 0xa82101f0;
+}
+impl crate::Serializable for InputAiComposeStyle {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.emojify { _flag_flags |= 1 << 2; }
+        if self.proofread { _flag_flags |= 1 << 3; }
+        if self.tone.is_some() { _flag_flags |= 1 << 0; }
+        if self.to_lang.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.tone { v.serialize(buf); }
+        if let Some(ref v) = self.to_lang { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputAiComposeStyle {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let emojify = (_flag_flags & (1 << 2)) != 0;
+        let proofread = (_flag_flags & (1 << 3)) != 0;
+        let tone = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::InputAiComposeTone>::deserialize(buf)?) } else { None };
+        let to_lang = if (_flag_flags & (1 << 1)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            emojify,
+            proofread,
+            tone,
+            to_lang,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TranscriptionModel {
+    pub document: crate::enums::Document,
+    pub languages: Vec<String>,
+    pub version: i32,
+}
+impl crate::Identifiable for TranscriptionModel {
+    const CONSTRUCTOR_ID: u32 = 0x00c16f15;
+}
+impl crate::Serializable for TranscriptionModel {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.document.serialize(buf);
+        self.languages.serialize(buf);
+        self.version.serialize(buf);
+    }
+}
+impl crate::Deserializable for TranscriptionModel {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let document = <crate::enums::Document>::deserialize(buf)?;
+        let languages = <Vec<String>>::deserialize(buf)?;
+        let version = <i32>::deserialize(buf)?;
+        Ok(Self {
+            document,
+            languages,
+            version,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct BotProfileWidget {
+    pub can_query: bool,
+    pub background_query: bool,
+    pub payload: Vec<u8>,
+    pub public_data: Option<String>,
+    pub public_data_hash: Option<i64>,
+    pub chat_data: Option<String>,
+}
+impl crate::Identifiable for BotProfileWidget {
+    const CONSTRUCTOR_ID: u32 = 0x7c1a8022;
+}
+impl crate::Serializable for BotProfileWidget {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.can_query { _flag_flags |= 1 << 0; }
+        if self.background_query { _flag_flags |= 1 << 1; }
+        if self.public_data.is_some() { _flag_flags |= 1 << 2; }
+        if self.public_data_hash.is_some() { _flag_flags |= 1 << 2; }
+        if self.chat_data.is_some() { _flag_flags |= 1 << 3; }
+        (_flag_flags as i32).serialize(buf);
+        self.payload.serialize(buf);
+        if let Some(ref v) = self.public_data { v.serialize(buf); }
+        if let Some(ref v) = self.public_data_hash { v.serialize(buf); }
+        if let Some(ref v) = self.chat_data { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for BotProfileWidget {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let can_query = (_flag_flags & (1 << 0)) != 0;
+        let background_query = (_flag_flags & (1 << 1)) != 0;
+        let payload = <Vec<u8>>::deserialize(buf)?;
+        let public_data = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let public_data_hash = if (_flag_flags & (1 << 2)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let chat_data = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            can_query,
+            background_query,
+            payload,
+            public_data,
+            public_data_hash,
+            chat_data,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FeedPosition {
+    pub date: i32,
+    pub peer: crate::enums::Peer,
+    pub id: i32,
+}
+impl crate::Identifiable for FeedPosition {
+    const CONSTRUCTOR_ID: u32 = 0x5059dc73;
+}
+impl crate::Serializable for FeedPosition {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.date.serialize(buf);
+        self.peer.serialize(buf);
+        self.id.serialize(buf);
+    }
+}
+impl crate::Deserializable for FeedPosition {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let date = <i32>::deserialize(buf)?;
+        let peer = <crate::enums::Peer>::deserialize(buf)?;
+        let id = <i32>::deserialize(buf)?;
+        Ok(Self {
+            date,
+            peer,
+            id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FeedItemMessage {
+    pub message: crate::enums::Message,
+}
+impl crate::Identifiable for FeedItemMessage {
+    const CONSTRUCTOR_ID: u32 = 0x7e73b3a5;
+}
+impl crate::Serializable for FeedItemMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.message.serialize(buf);
+    }
+}
+impl crate::Deserializable for FeedItemMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let message = <crate::enums::Message>::deserialize(buf)?;
+        Ok(Self {
+            message,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FeedItemMessageGroup {
+    pub messages: Vec<crate::enums::Message>,
+}
+impl crate::Identifiable for FeedItemMessageGroup {
+    const CONSTRUCTOR_ID: u32 = 0x652f4c71;
+}
+impl crate::Serializable for FeedItemMessageGroup {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.messages.serialize(buf);
+    }
+}
+impl crate::Deserializable for FeedItemMessageGroup {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let messages = <Vec<crate::enums::Message>>::deserialize(buf)?;
+        Ok(Self {
+            messages,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FeedItemInterestCategories {}
+impl crate::Identifiable for FeedItemInterestCategories {
+    const CONSTRUCTOR_ID: u32 = 0x6be7187b;
+}
+impl crate::Serializable for FeedItemInterestCategories {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for FeedItemInterestCategories {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputFeedEvent {
+    pub peer: crate::enums::InputPeer,
+    pub msg_id: i32,
+    pub action: String,
+    pub surface: String,
+    pub recommendation_id: Option<i64>,
+    pub recommendation_rank: Option<i32>,
+    pub recommendation_role: Option<String>,
+    pub kind: Option<String>,
+    pub duration_ms: Option<i32>,
+    pub event_time: Option<i32>,
+    pub random_id: Option<i64>,
+}
+impl crate::Identifiable for InputFeedEvent {
+    const CONSTRUCTOR_ID: u32 = 0x6f89170e;
+}
+impl crate::Serializable for InputFeedEvent {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.peer.serialize(buf);
+        self.msg_id.serialize(buf);
+        self.action.serialize(buf);
+        self.surface.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.recommendation_id.is_some() { _flag_flags |= 1 << 0; }
+        if self.recommendation_rank.is_some() { _flag_flags |= 1 << 1; }
+        if self.recommendation_role.is_some() { _flag_flags |= 1 << 2; }
+        if self.kind.is_some() { _flag_flags |= 1 << 3; }
+        if self.duration_ms.is_some() { _flag_flags |= 1 << 4; }
+        if self.event_time.is_some() { _flag_flags |= 1 << 5; }
+        if self.random_id.is_some() { _flag_flags |= 1 << 6; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.recommendation_id { v.serialize(buf); }
+        if let Some(ref v) = self.recommendation_rank { v.serialize(buf); }
+        if let Some(ref v) = self.recommendation_role { v.serialize(buf); }
+        if let Some(ref v) = self.kind { v.serialize(buf); }
+        if let Some(ref v) = self.duration_ms { v.serialize(buf); }
+        if let Some(ref v) = self.event_time { v.serialize(buf); }
+        if let Some(ref v) = self.random_id { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputFeedEvent {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let peer = <crate::enums::InputPeer>::deserialize(buf)?;
+        let msg_id = <i32>::deserialize(buf)?;
+        let action = <String>::deserialize(buf)?;
+        let surface = <String>::deserialize(buf)?;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let recommendation_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let recommendation_rank = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let recommendation_role = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let kind = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let duration_ms = if (_flag_flags & (1 << 4)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let event_time = if (_flag_flags & (1 << 5)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let random_id = if (_flag_flags & (1 << 6)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            peer,
+            msg_id,
+            action,
+            surface,
+            recommendation_id,
+            recommendation_rank,
+            recommendation_role,
+            kind,
+            duration_ms,
+            event_time,
+            random_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct VoipModel {
+    pub document: crate::enums::Document,
+    pub version: i32,
+}
+impl crate::Identifiable for VoipModel {
+    const CONSTRUCTOR_ID: u32 = 0x1736aece;
+}
+impl crate::Serializable for VoipModel {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.document.serialize(buf);
+        self.version.serialize(buf);
+    }
+}
+impl crate::Deserializable for VoipModel {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let document = <crate::enums::Document>::deserialize(buf)?;
+        let version = <i32>::deserialize(buf)?;
+        Ok(Self {
+            document,
+            version,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletStakingInfo {
+    pub halted: bool,
+    pub deposits_closed: bool,
+    pub apr: f64,
+    pub staked: i64,
+    pub available: i64,
+    pub pending_ton: i64,
+    pub round_closes_at: i32,
+}
+impl crate::Identifiable for WalletStakingInfo {
+    const CONSTRUCTOR_ID: u32 = 0x77f36bf3;
+}
+impl crate::Serializable for WalletStakingInfo {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.halted { _flag_flags |= 1 << 0; }
+        if self.deposits_closed { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.apr.serialize(buf);
+        self.staked.serialize(buf);
+        self.available.serialize(buf);
+        self.pending_ton.serialize(buf);
+        self.round_closes_at.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletStakingInfo {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let halted = (_flag_flags & (1 << 0)) != 0;
+        let deposits_closed = (_flag_flags & (1 << 1)) != 0;
+        let apr = <f64>::deserialize(buf)?;
+        let staked = <i64>::deserialize(buf)?;
+        let available = <i64>::deserialize(buf)?;
+        let pending_ton = <i64>::deserialize(buf)?;
+        let round_closes_at = <i32>::deserialize(buf)?;
+        Ok(Self {
+            halted,
+            deposits_closed,
+            apr,
+            staked,
+            available,
+            pending_ton,
+            round_closes_at,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletStakingPrepared {
+    pub destination: String,
+    pub value: i64,
+    pub body: Vec<u8>,
+}
+impl crate::Identifiable for WalletStakingPrepared {
+    const CONSTRUCTOR_ID: u32 = 0x3ea23faf;
+}
+impl crate::Serializable for WalletStakingPrepared {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.destination.serialize(buf);
+        self.value.serialize(buf);
+        self.body.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletStakingPrepared {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let destination = <String>::deserialize(buf)?;
+        let value = <i64>::deserialize(buf)?;
+        let body = <Vec<u8>>::deserialize(buf)?;
+        Ok(Self {
+            destination,
+            value,
+            body,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletStakingActionDeposit {}
+impl crate::Identifiable for WalletStakingActionDeposit {
+    const CONSTRUCTOR_ID: u32 = 0x55b9ed3b;
+}
+impl crate::Serializable for WalletStakingActionDeposit {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletStakingActionDeposit {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletStakingActionWithdraw {}
+impl crate::Identifiable for WalletStakingActionWithdraw {
+    const CONSTRUCTOR_ID: u32 = 0x0f18bd73;
+}
+impl crate::Serializable for WalletStakingActionWithdraw {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletStakingActionWithdraw {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WalletStakingActionWithdrawPending {}
+impl crate::Identifiable for WalletStakingActionWithdrawPending {
+    const CONSTRUCTOR_ID: u32 = 0x34e46ca8;
+}
+impl crate::Serializable for WalletStakingActionWithdrawPending {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for WalletStakingActionWithdrawPending {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputSimInfo {
+    pub ambiguous: bool,
+    pub subscription_id: Option<i32>,
+    pub carrier: Option<String>,
+    pub ios_token: Option<String>,
+}
+impl crate::Identifiable for InputSimInfo {
+    const CONSTRUCTOR_ID: u32 = 0xaa73cfff;
+}
+impl crate::Serializable for InputSimInfo {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.ambiguous { _flag_flags |= 1 << 1; }
+        if self.subscription_id.is_some() { _flag_flags |= 1 << 0; }
+        if self.carrier.is_some() { _flag_flags |= 1 << 2; }
+        if self.ios_token.is_some() { _flag_flags |= 1 << 3; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.subscription_id { v.serialize(buf); }
+        if let Some(ref v) = self.carrier { v.serialize(buf); }
+        if let Some(ref v) = self.ios_token { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputSimInfo {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let ambiguous = (_flag_flags & (1 << 1)) != 0;
+        let subscription_id = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let carrier = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let ios_token = if (_flag_flags & (1 << 3)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            ambiguous,
+            subscription_id,
+            carrier,
+            ios_token,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputSimBindDiagnosticSubscription {
+    pub subscription_id: i32,
+    pub slot_index: Option<i32>,
+    pub sim_state: Option<i32>,
+    pub home_mcc_mnc: Option<String>,
+}
+impl crate::Identifiable for InputSimBindDiagnosticSubscription {
+    const CONSTRUCTOR_ID: u32 = 0x24ece61c;
+}
+impl crate::Serializable for InputSimBindDiagnosticSubscription {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.slot_index.is_some() { _flag_flags |= 1 << 0; }
+        if self.sim_state.is_some() { _flag_flags |= 1 << 1; }
+        if self.home_mcc_mnc.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.subscription_id.serialize(buf);
+        if let Some(ref v) = self.slot_index { v.serialize(buf); }
+        if let Some(ref v) = self.sim_state { v.serialize(buf); }
+        if let Some(ref v) = self.home_mcc_mnc { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputSimBindDiagnosticSubscription {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let subscription_id = <i32>::deserialize(buf)?;
+        let slot_index = if (_flag_flags & (1 << 0)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let sim_state = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let home_mcc_mnc = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            subscription_id,
+            slot_index,
+            sim_state,
+            home_mcc_mnc,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputSimBindDiagnosticEvent {
+    pub sim_present: bool,
+    pub sim_changed: bool,
+    pub event_id: String,
+    pub correlation_id: Option<String>,
+    pub trigger: String,
+    pub network: String,
+    pub client_date: i32,
+    pub subscriptions: Option<Vec<crate::enums::InputSimBindDiagnosticSubscription>>,
+    pub active_subscription_count: Option<i32>,
+    pub background_seconds: Option<i32>,
+    pub check_duration_ms: Option<i32>,
+    pub reason: Option<String>,
+    pub ui_event: Option<String>,
+    pub local_bound_subscription_id: Option<i32>,
+    pub code_entry: Option<String>,
+    pub retriever_result: Option<String>,
+    pub retriever_error: Option<String>,
+    pub cached_state_age_seconds: Option<i32>,
+    pub last_server_outcome: Option<String>,
+    pub sim: Option<crate::enums::InputSimInfo>,
+}
+impl crate::Identifiable for InputSimBindDiagnosticEvent {
+    const CONSTRUCTOR_ID: u32 = 0xca57b6f6;
+}
+impl crate::Serializable for InputSimBindDiagnosticEvent {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.sim_present { _flag_flags |= 1 << 11; }
+        if self.sim_changed { _flag_flags |= 1 << 12; }
+        if self.correlation_id.is_some() { _flag_flags |= 1 << 14; }
+        if self.subscriptions.is_some() { _flag_flags |= 1 << 0; }
+        if self.active_subscription_count.is_some() { _flag_flags |= 1 << 1; }
+        if self.background_seconds.is_some() { _flag_flags |= 1 << 2; }
+        if self.check_duration_ms.is_some() { _flag_flags |= 1 << 3; }
+        if self.reason.is_some() { _flag_flags |= 1 << 4; }
+        if self.ui_event.is_some() { _flag_flags |= 1 << 5; }
+        if self.local_bound_subscription_id.is_some() { _flag_flags |= 1 << 6; }
+        if self.code_entry.is_some() { _flag_flags |= 1 << 7; }
+        if self.retriever_result.is_some() { _flag_flags |= 1 << 8; }
+        if self.retriever_error.is_some() { _flag_flags |= 1 << 15; }
+        if self.cached_state_age_seconds.is_some() { _flag_flags |= 1 << 9; }
+        if self.last_server_outcome.is_some() { _flag_flags |= 1 << 10; }
+        if self.sim.is_some() { _flag_flags |= 1 << 13; }
+        (_flag_flags as i32).serialize(buf);
+        self.event_id.serialize(buf);
+        if let Some(ref v) = self.correlation_id { v.serialize(buf); }
+        self.trigger.serialize(buf);
+        self.network.serialize(buf);
+        self.client_date.serialize(buf);
+        if let Some(ref v) = self.subscriptions { v.serialize(buf); }
+        if let Some(ref v) = self.active_subscription_count { v.serialize(buf); }
+        if let Some(ref v) = self.background_seconds { v.serialize(buf); }
+        if let Some(ref v) = self.check_duration_ms { v.serialize(buf); }
+        if let Some(ref v) = self.reason { v.serialize(buf); }
+        if let Some(ref v) = self.ui_event { v.serialize(buf); }
+        if let Some(ref v) = self.local_bound_subscription_id { v.serialize(buf); }
+        if let Some(ref v) = self.code_entry { v.serialize(buf); }
+        if let Some(ref v) = self.retriever_result { v.serialize(buf); }
+        if let Some(ref v) = self.retriever_error { v.serialize(buf); }
+        if let Some(ref v) = self.cached_state_age_seconds { v.serialize(buf); }
+        if let Some(ref v) = self.last_server_outcome { v.serialize(buf); }
+        if let Some(ref v) = self.sim { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for InputSimBindDiagnosticEvent {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let sim_present = (_flag_flags & (1 << 11)) != 0;
+        let sim_changed = (_flag_flags & (1 << 12)) != 0;
+        let event_id = <String>::deserialize(buf)?;
+        let correlation_id = if (_flag_flags & (1 << 14)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let trigger = <String>::deserialize(buf)?;
+        let network = <String>::deserialize(buf)?;
+        let client_date = <i32>::deserialize(buf)?;
+        let subscriptions = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<crate::enums::InputSimBindDiagnosticSubscription>>::deserialize(buf)?) } else { None };
+        let active_subscription_count = if (_flag_flags & (1 << 1)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let background_seconds = if (_flag_flags & (1 << 2)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let check_duration_ms = if (_flag_flags & (1 << 3)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let reason = if (_flag_flags & (1 << 4)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let ui_event = if (_flag_flags & (1 << 5)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let local_bound_subscription_id = if (_flag_flags & (1 << 6)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let code_entry = if (_flag_flags & (1 << 7)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let retriever_result = if (_flag_flags & (1 << 8)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let retriever_error = if (_flag_flags & (1 << 15)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let cached_state_age_seconds = if (_flag_flags & (1 << 9)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        let last_server_outcome = if (_flag_flags & (1 << 10)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let sim = if (_flag_flags & (1 << 13)) != 0 { Some(<crate::enums::InputSimInfo>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            sim_present,
+            sim_changed,
+            event_id,
+            correlation_id,
+            trigger,
+            network,
+            client_date,
+            subscriptions,
+            active_subscription_count,
+            background_seconds,
+            check_duration_ms,
+            reason,
+            ui_event,
+            local_bound_subscription_id,
+            code_entry,
+            retriever_result,
+            retriever_error,
+            cached_state_age_seconds,
+            last_server_outcome,
+            sim,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FeedSourcesSettings {
+    pub exclude_archive: bool,
+    pub filter_ids: Option<Vec<i32>>,
+}
+impl crate::Identifiable for FeedSourcesSettings {
+    const CONSTRUCTOR_ID: u32 = 0x13e71cbc;
+}
+impl crate::Serializable for FeedSourcesSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.exclude_archive { _flag_flags |= 1 << 0; }
+        if self.filter_ids.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.filter_ids { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for FeedSourcesSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let exclude_archive = (_flag_flags & (1 << 0)) != 0;
+        let filter_ids = if (_flag_flags & (1 << 1)) != 0 { Some(<Vec<i32>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            exclude_archive,
+            filter_ids,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FeedSettings {
+    pub exclude_archive: bool,
+    pub open_added: bool,
+    pub expanded_view: bool,
+    pub filter_ids: Vec<i32>,
+    pub for_you_translate_to_lang: Option<String>,
+    pub for_you_do_not_translate_langs: Option<Vec<String>>,
+}
+impl crate::Identifiable for FeedSettings {
+    const CONSTRUCTOR_ID: u32 = 0x721251fe;
+}
+impl crate::Serializable for FeedSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.exclude_archive { _flag_flags |= 1 << 0; }
+        if self.open_added { _flag_flags |= 1 << 1; }
+        if self.expanded_view { _flag_flags |= 1 << 4; }
+        if self.for_you_translate_to_lang.is_some() { _flag_flags |= 1 << 2; }
+        if self.for_you_do_not_translate_langs.is_some() { _flag_flags |= 1 << 3; }
+        (_flag_flags as i32).serialize(buf);
+        self.filter_ids.serialize(buf);
+        if let Some(ref v) = self.for_you_translate_to_lang { v.serialize(buf); }
+        if let Some(ref v) = self.for_you_do_not_translate_langs { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for FeedSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let exclude_archive = (_flag_flags & (1 << 0)) != 0;
+        let open_added = (_flag_flags & (1 << 1)) != 0;
+        let expanded_view = (_flag_flags & (1 << 4)) != 0;
+        let filter_ids = <Vec<i32>>::deserialize(buf)?;
+        let for_you_translate_to_lang = if (_flag_flags & (1 << 2)) != 0 { Some(<String>::deserialize(buf)?) } else { None };
+        let for_you_do_not_translate_langs = if (_flag_flags & (1 << 3)) != 0 { Some(<Vec<String>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            exclude_archive,
+            open_added,
+            expanded_view,
+            filter_ids,
+            for_you_translate_to_lang,
+            for_you_do_not_translate_langs,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputFeedPost {
+    pub peer: crate::enums::InputPeer,
+    pub msg_id: i32,
+}
+impl crate::Identifiable for InputFeedPost {
+    const CONSTRUCTOR_ID: u32 = 0x86083459;
+}
+impl crate::Serializable for InputFeedPost {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.peer.serialize(buf);
+        self.msg_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputFeedPost {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let peer = <crate::enums::InputPeer>::deserialize(buf)?;
+        let msg_id = <i32>::deserialize(buf)?;
+        Ok(Self {
+            peer,
+            msg_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputFeedPostText {
+    pub text: crate::enums::TextWithEntities,
+}
+impl crate::Identifiable for InputFeedPostText {
+    const CONSTRUCTOR_ID: u32 = 0xebbccfce;
+}
+impl crate::Serializable for InputFeedPostText {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.text.serialize(buf);
+    }
+}
+impl crate::Deserializable for InputFeedPostText {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let text = <crate::enums::TextWithEntities>::deserialize(buf)?;
+        Ok(Self {
+            text,
         })
     }
 }

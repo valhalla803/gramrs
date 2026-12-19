@@ -192,11 +192,23 @@ pub fn message_from_tl(msg: &types::Message, peers: &HashMap<i64, PeerEntry>) ->
         h.from_id.as_ref().map(peer_raw_user_id)
     });
 
+    let (has_rich_message, text) = match &msg.rich_message {
+        Some(enums::RichMessage::RichMessage(rm)) => {
+            let txt = if msg.message.is_empty() {
+                flatten_rich_message_text(rm)
+            } else {
+                msg.message.clone()
+            };
+            (true, txt)
+        }
+        None => (false, msg.message.clone()),
+    };
+
     IncomingMessage {
         id: msg.id,
         chat_id,
         sender_id,
-        text: msg.message.clone(),
+        text,
         date: msg.date,
         edit_date: msg.edit_date,
         outgoing: msg.out,
@@ -209,6 +221,7 @@ pub fn message_from_tl(msg: &types::Message, peers: &HashMap<i64, PeerEntry>) ->
         entities: msg.entities.clone().unwrap_or_default(),
         views: msg.views,
         has_spoiler,
+        has_rich_message,
         is_service: false,
         service_action: None,
         poll,
@@ -249,6 +262,7 @@ pub fn service_message_from_tl(
         entities: Vec::new(),
         views: None,
         has_spoiler: false,
+        has_rich_message: false,
         is_service: true,
         service_action: Some(format!("{:?}", msg.action)),
         poll: None,
@@ -644,6 +658,7 @@ pub fn extract_incoming_events(
                     entities: m.entities.clone().unwrap_or_default(),
                     views: None,
                     has_spoiler: false,
+                    has_rich_message: false,
                     is_service: false,
                     service_action: None,
                     poll: None,
@@ -684,6 +699,7 @@ pub fn extract_incoming_events(
                     entities: m.entities.clone().unwrap_or_default(),
                     views: None,
                     has_spoiler: false,
+                    has_rich_message: false,
                     is_service: false,
                     service_action: None,
                     poll: None,
@@ -727,4 +743,102 @@ pub fn extract_incoming_events(
         enums::Updates::UpdateShortSentMessage(_) => {}
     }
     res
+}
+
+
+fn flatten_rich_text(rt: &enums::RichText, out: &mut String) {
+    match rt {
+        enums::RichText::TextPlain(t) => out.push_str(&t.text),
+        enums::RichText::TextBold(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextItalic(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextUnderline(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextStrike(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextFixed(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextUrl(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextEmail(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextSubscript(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextSuperscript(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextMarked(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextPhone(t) => out.push_str(&t.phone),
+        enums::RichText::TextAnchor(t) => flatten_rich_text(&t.text, out),
+        enums::RichText::TextConcat(t) => {
+            for item in &t.texts {
+                flatten_rich_text(item, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn flatten_page_blocks(blocks: &[enums::PageBlock], lines: &mut Vec<String>) {
+    for block in blocks {
+        match block {
+            enums::PageBlock::PageBlockTitle(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockSubtitle(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockHeader(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockSubheader(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockKicker(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockParagraph(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockPreformatted(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockFooter(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockBlockquote(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockPullquote(b) => push_rt(&b.text, lines),
+            enums::PageBlock::PageBlockDetails(b) => {
+                push_rt(&b.title, lines);
+                flatten_page_blocks(&b.blocks, lines);
+            }
+            enums::PageBlock::PageBlockList(b) => {
+                for item in &b.items {
+                    match item {
+                        enums::PageListItem::PageListItemText(it) => push_rt(&it.text, lines),
+                        enums::PageListItem::PageListItemBlocks(it) => flatten_page_blocks(&it.blocks, lines),
+                    }
+                }
+            }
+            enums::PageBlock::PageBlockOrderedList(b) => {
+                for item in &b.items {
+                    match item {
+                        enums::PageListOrderedItem::PageListOrderedItemText(it) => push_rt(&it.text, lines),
+                        enums::PageListOrderedItem::PageListOrderedItemBlocks(it) => flatten_page_blocks(&it.blocks, lines),
+                    }
+                }
+            }
+            enums::PageBlock::PageBlockTable(b) => {
+                push_rt(&b.title, lines);
+                for row in &b.rows {
+                    let enums::PageTableRow::PageTableRow(r) = row;
+                    let mut cells = Vec::new();
+                    for cell in &r.cells {
+                        let enums::PageTableCell::PageTableCell(c) = cell;
+                        if let Some(ref rt) = c.text {
+                            let mut s = String::new();
+                            flatten_rich_text(rt, &mut s);
+                            if !s.is_empty() {
+                                cells.push(s);
+                            }
+                        }
+                    }
+                    if !cells.is_empty() {
+                        lines.push(cells.join(" | "));
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+fn push_rt(rt: &enums::RichText, lines: &mut Vec<String>) {
+    let mut s = String::new();
+    flatten_rich_text(rt, &mut s);
+    let trimmed = s.trim();
+    if !trimmed.is_empty() {
+        lines.push(trimmed.to_string());
+    }
+}
+
+fn flatten_rich_message_text(rm: &types::RichMessage) -> String {
+    let mut lines = Vec::new();
+    flatten_page_blocks(&rm.blocks, &mut lines);
+    lines.join("\n")
 }

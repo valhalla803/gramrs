@@ -237,7 +237,9 @@ class InlineKeyboardButton:
     switch_inline_query_current_chat: str | None
     web_app_url: str | None
     copy_text: str | None
-    def __init__(self, text: Any, callback_data: str | None = None, url: Any = None, switch_inline_query: str | None = None, switch_inline_query_current_chat: str | None = None, web_app_url: str | None = None, copy_text: str | None = None) -> Any: ...
+    style: str | None
+    icon_custom_emoji_id: int | None
+    def __init__(self, text: Any, callback_data: str | None = None, url: Any = None, switch_inline_query: str | None = None, switch_inline_query_current_chat: str | None = None, web_app_url: str | None = None, copy_text: str | None = None, style: str | None = None, icon_custom_emoji_id: int | None = None) -> None: ...
 
 class InlineKeyboardMarkup:
     inline_keyboard: list[list[InlineKeyboardButton]]
@@ -285,7 +287,23 @@ class InlineQueryResultArticle:
     url: str | None
     thumb_url: str | None
     reply_markup: InlineKeyboardMarkup | None
-    def __init__(self, id: str, title: Any, message_text: Any, parse_mode: str | None = None, description: str | None = None, url: Any = None, thumb_url: Any = None, reply_markup: InlineKeyboardMarkup | None = None) -> Any: ...
+    def __init__(
+        self,
+        id: str,
+        title: str,
+        message_text: str = "",
+        parse_mode: str | None = None,
+        description: str | None = None,
+        url: str | None = None,
+        thumb_url: str | None = None,
+        reply_markup: InlineKeyboardMarkup | None = None,
+        rich_markdown: str | None = None,
+        rich_html: str | None = None,
+        rich_blocks: list[dict[str, Any]] | None = None,
+        files: dict[str, str] | None = None,
+        rtl: bool = False,
+        noautolink: bool = False,
+    ) -> None: ...
 
 class InputMedia:
     kind: str
@@ -515,6 +533,10 @@ class Message:
     @property
     def has_spoiler(self) -> bool: ...
     @property
+    def has_rich_message(self) -> bool: ...
+    @property
+    def rich_message(self) -> dict[str, Any] | None: ...
+    @property
     def is_service(self) -> bool: ...
     @property
     def service_action(self) -> str | None: ...
@@ -569,6 +591,22 @@ class Message:
     @property
     def md_text(self) -> str: ...
     async def reply(self, text: Any, reply_markup: Any | None = None, buttons: Any | None = None, parse_mode: str | None = None, disable_web_page_preview: bool = False, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, quote: bool = True) -> Any: ...
+    async def reply_rich(
+        self,
+        markdown: str | None = None,
+        html: str | None = None,
+        *,
+        blocks: list[dict[str, Any]] | None = None,
+        files: dict[str, str] | None = None,
+        rtl: bool = False,
+        noautolink: bool = False,
+        reply_markup: Any | None = None,
+        buttons: Any | None = None,
+        disable_notification: bool = False,
+        silent: bool = False,
+        protect_content: bool = False,
+        quote: bool = True,
+    ) -> Message: ...
     def reply_text(self, text: Any, reply_markup: Any | None = None, buttons: Any | None = None, parse_mode: str | None = None, disable_web_page_preview: bool = False, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, quote: bool = True) -> Any: ...
     def answer(self, text: Any, reply_markup: Any | None = None, buttons: Any | None = None, parse_mode: str | None = None, disable_web_page_preview: bool = False, disable_notification: bool = False, silent: bool = False) -> Any: ...
     async def edit_text(self, text: Any, reply_markup: Any | None = None, buttons: Any | None = None, parse_mode: str | None = None, disable_web_page_preview: bool = False) -> Any: ...
@@ -665,6 +703,12 @@ class MessageReaction:
 class DeletedMessages:
     chat_id: int | None
     message_ids: list[int]
+
+class StoppedMessageGeneration:
+    user_id: int
+    chat_id: int
+    draft_id: int
+    top_msg_id: int | None
 
 class Authorization:
     hash: int
@@ -1080,11 +1124,113 @@ class Client:
     def on_message_reaction_count(self, filters: Filter | None = None, group: int = 0) -> HandlerDecorator: ...
     def on_connect(self, group: int = 0) -> HandlerDecorator: ...
     def on_disconnect(self, group: int = 0) -> HandlerDecorator: ...
+    def on_stopped_message_generation(self, group: int = 0) -> HandlerDecorator: ...
     def remove_handler(self, callback: Any, group: int = 0) -> bool: ...
     async def next_dispatch_batch(self) -> Any: ...
     async def ask(self, chat: Any, text: Any, timeout: Any = 60, filters: Filter | None = None, user_id: Any = None, reply_markup: Any | None = None, buttons: Any | None = None, parse_mode: str | None = None) -> Any: ...
     async def wait_for(self, chat: Any | None = None, user_id: Any = None, filters: Filter | None = None, timeout: Any = 60, kind: str = "message_or_callback", exclusive: bool = True) -> Any: ...
     async def send_message(self, chat_id: Any, text: Any, reply_to_message_id: int | None = None, message_thread_id: Any = None, quote_text: str | None = None, parse_mode: str | None = None, reply_markup: Any | None = None, buttons: Any | None = None, disable_web_page_preview: bool = False, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, invert_media: bool = False, schedule_date: int | None = None, effect_id: int | None = None) -> Any: ...
+    async def send_rich_message(
+        self,
+        chat_id: int | str,
+        markdown: str | None = None,
+        html: str | None = None,
+        *,
+        blocks: list[dict[str, Any]] | None = None,
+        files: dict[str, str] | None = None,
+        rtl: bool = False,
+        noautolink: bool = False,
+        reply_to_message_id: int | None = None,
+        message_thread_id: int | None = None,
+        quote_text: str | None = None,
+        reply_markup: Any | None = None,
+        buttons: Any | None = None,
+        disable_web_page_preview: bool = False,
+        disable_notification: bool = False,
+        silent: bool = False,
+        protect_content: bool = False,
+        invert_media: bool = False,
+        schedule_date: int | None = None,
+        effect_id: int | None = None,
+    ) -> Message: ...
+    async def edit_rich_message(
+        self,
+        chat_id: int | str,
+        message_id: int,
+        markdown: str | None = None,
+        html: str | None = None,
+        *,
+        blocks: list[dict[str, Any]] | None = None,
+        files: dict[str, str] | None = None,
+        rtl: bool = False,
+        noautolink: bool = False,
+        reply_markup: Any | None = None,
+        buttons: Any | None = None,
+    ) -> Message: ...
+    async def send_rich_message_draft(
+        self,
+        chat_id: int | str,
+        random_id: int,
+        markdown: str | None = None,
+        html: str | None = None,
+        *,
+        blocks: list[dict[str, Any]] | None = None,
+        files: dict[str, str] | None = None,
+        rtl: bool = False,
+        noautolink: bool = False,
+        can_stop: bool = False,
+        keep_on_stop: bool = True,
+        message_thread_id: int | None = None,
+    ) -> bool: ...
+    async def send_ephemeral_message(
+        self,
+        chat_id: int | str,
+        user_id: int | str,
+        text: str | None = None,
+        *,
+        markdown: str | None = None,
+        html: str | None = None,
+        blocks: list[dict[str, Any]] | None = None,
+        files: dict[str, str] | None = None,
+        rtl: bool = False,
+        noautolink: bool = False,
+        parse_mode: str | None = None,
+        reply_to_message_id: int | None = None,
+        reply_markup: Any | None = None,
+        buttons: Any | None = None,
+        protect_content: bool = False,
+        invert_media: bool = False,
+    ) -> Message: ...
+    async def edit_ephemeral_message(
+        self,
+        chat_id: int | str,
+        user_id: int | str,
+        message_id: int,
+        text: str | None = None,
+        *,
+        markdown: str | None = None,
+        html: str | None = None,
+        blocks: list[dict[str, Any]] | None = None,
+        files: dict[str, str] | None = None,
+        rtl: bool = False,
+        noautolink: bool = False,
+        parse_mode: str | None = None,
+        reply_markup: Any | None = None,
+        buttons: Any | None = None,
+    ) -> Message: ...
+    async def edit_inline_rich_message(
+        self,
+        inline_message_id: bytes,
+        markdown: str | None = None,
+        html: str | None = None,
+        *,
+        blocks: list[dict[str, Any]] | None = None,
+        files: dict[str, str] | None = None,
+        rtl: bool = False,
+        noautolink: bool = False,
+        reply_markup: Any | None = None,
+        buttons: Any | None = None,
+    ) -> bool: ...
     async def edit_message_text(self, chat_id: Any, message_id: Any, text: Any, parse_mode: str | None = None, reply_markup: Any | None = None, buttons: Any | None = None, disable_web_page_preview: bool = False) -> Any: ...
     async def edit_message_reply_markup(self, chat: Any, message_id: Any, reply_markup: Any | None = None, buttons: Any | None = None) -> Any: ...
     async def delete_messages(self, chat: Any, message_ids: Any, revoke: bool = True) -> Any: ...

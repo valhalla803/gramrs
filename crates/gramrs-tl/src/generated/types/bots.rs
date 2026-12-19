@@ -90,3 +90,83 @@ impl crate::Deserializable for PreviewInfo {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct ExportedBotToken {
+    pub token: String,
+}
+impl crate::Identifiable for ExportedBotToken {
+    const CONSTRUCTOR_ID: u32 = 0x3c60b621;
+}
+impl crate::Serializable for ExportedBotToken {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.token.serialize(buf);
+    }
+}
+impl crate::Deserializable for ExportedBotToken {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let token = <String>::deserialize(buf)?;
+        Ok(Self {
+            token,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RequestedButton {
+    pub webapp_req_id: String,
+}
+impl crate::Identifiable for RequestedButton {
+    const CONSTRUCTOR_ID: u32 = 0xf13bbcd7;
+}
+impl crate::Serializable for RequestedButton {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.webapp_req_id.serialize(buf);
+    }
+}
+impl crate::Deserializable for RequestedButton {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let webapp_req_id = <String>::deserialize(buf)?;
+        Ok(Self {
+            webapp_req_id,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AccessSettings {
+    pub restricted: bool,
+    pub add_users: Option<Vec<crate::enums::User>>,
+}
+impl crate::Identifiable for AccessSettings {
+    const CONSTRUCTOR_ID: u32 = 0xdd1fbf93;
+}
+impl crate::Serializable for AccessSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.restricted { _flag_flags |= 1 << 0; }
+        if self.add_users.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.add_users { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for AccessSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let restricted = (_flag_flags & (1 << 0)) != 0;
+        let add_users = if (_flag_flags & (1 << 1)) != 0 { Some(<Vec<crate::enums::User>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            restricted,
+            add_users,
+        })
+    }
+}
+

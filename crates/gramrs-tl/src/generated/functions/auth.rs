@@ -552,3 +552,88 @@ impl crate::RemoteCall for FinishPasskeyLogin {
     type Return = crate::enums::auth::Authorization;
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct CancelWebTokenAuthorization {
+    pub web_auth_token: String,
+}
+impl crate::Identifiable for CancelWebTokenAuthorization {
+    const CONSTRUCTOR_ID: u32 = 0x490dada1;
+}
+impl crate::Serializable for CancelWebTokenAuthorization {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.web_auth_token.serialize(buf);
+    }
+}
+impl crate::RemoteCall for CancelWebTokenAuthorization {
+    type Return = bool;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct InitFirebasePnvLogin {
+    pub except_ids: Option<Vec<i64>>,
+    pub api_id: i32,
+    pub api_hash: String,
+}
+impl crate::Identifiable for InitFirebasePnvLogin {
+    const CONSTRUCTOR_ID: u32 = 0x644f15c0;
+}
+impl crate::Serializable for InitFirebasePnvLogin {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.except_ids.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.except_ids { v.serialize(buf); }
+        self.api_id.serialize(buf);
+        self.api_hash.serialize(buf);
+    }
+}
+impl crate::RemoteCall for InitFirebasePnvLogin {
+    type Return = crate::enums::auth::FirebasePnvIntent;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FinishFirebasePnvLogin {
+    pub google_token: String,
+}
+impl crate::Identifiable for FinishFirebasePnvLogin {
+    const CONSTRUCTOR_ID: u32 = 0x2c85094c;
+}
+impl crate::Serializable for FinishFirebasePnvLogin {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.google_token.serialize(buf);
+    }
+}
+impl crate::RemoteCall for FinishFirebasePnvLogin {
+    type Return = crate::enums::auth::Authorization;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FirebasePnvSignUp {
+    pub no_joined_notifications: bool,
+    pub first_name: String,
+    pub last_name: String,
+}
+impl crate::Identifiable for FirebasePnvSignUp {
+    const CONSTRUCTOR_ID: u32 = 0x783f6b56;
+}
+impl crate::Serializable for FirebasePnvSignUp {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.no_joined_notifications { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.first_name.serialize(buf);
+        self.last_name.serialize(buf);
+    }
+}
+impl crate::RemoteCall for FirebasePnvSignUp {
+    type Return = crate::enums::auth::Authorization;
+}
+

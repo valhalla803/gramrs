@@ -206,19 +206,22 @@ pub struct EditAdmin {
     pub channel: crate::enums::InputChannel,
     pub user_id: crate::enums::InputUser,
     pub admin_rights: crate::enums::ChatAdminRights,
-    pub rank: String,
+    pub rank: Option<String>,
 }
 impl crate::Identifiable for EditAdmin {
-    const CONSTRUCTOR_ID: u32 = 0xd33c8902;
+    const CONSTRUCTOR_ID: u32 = 0x9a98ad68;
 }
 impl crate::Serializable for EditAdmin {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.rank.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.channel.serialize(buf);
         self.user_id.serialize(buf);
         self.admin_rights.serialize(buf);
-        self.rank.serialize(buf);
+        if let Some(ref v) = self.rank { v.serialize(buf); }
     }
 }
 impl crate::RemoteCall for EditAdmin {
@@ -307,20 +310,24 @@ impl crate::RemoteCall for UpdateUsername {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct JoinChannel {
+    pub for_news: bool,
     pub channel: crate::enums::InputChannel,
 }
 impl crate::Identifiable for JoinChannel {
-    const CONSTRUCTOR_ID: u32 = 0x24b524c5;
+    const CONSTRUCTOR_ID: u32 = 0x416cb50c;
 }
 impl crate::Serializable for JoinChannel {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.for_news { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.channel.serialize(buf);
     }
 }
 impl crate::RemoteCall for JoinChannel {
-    type Return = crate::enums::Updates;
+    type Return = crate::enums::messages::ChatInviteJoinResult;
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -434,6 +441,7 @@ pub struct GetAdminedPublicChannels {
     pub by_location: bool,
     pub check_limit: bool,
     pub for_personal: bool,
+    pub for_community_peer: bool,
 }
 impl crate::Identifiable for GetAdminedPublicChannels {
     const CONSTRUCTOR_ID: u32 = 0xf8b036af;
@@ -446,6 +454,7 @@ impl crate::Serializable for GetAdminedPublicChannels {
         if self.by_location { _flag_flags |= 1 << 0; }
         if self.check_limit { _flag_flags |= 1 << 1; }
         if self.for_personal { _flag_flags |= 1 << 2; }
+        if self.for_community_peer { _flag_flags |= 1 << 3; }
         (_flag_flags as i32).serialize(buf);
     }
 }
@@ -647,28 +656,6 @@ impl crate::RemoteCall for SetDiscussionGroup {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct EditCreator {
-    pub channel: crate::enums::InputChannel,
-    pub user_id: crate::enums::InputUser,
-    pub password: crate::enums::InputCheckPasswordSRP,
-}
-impl crate::Identifiable for EditCreator {
-    const CONSTRUCTOR_ID: u32 = 0x8f38cd1f;
-}
-impl crate::Serializable for EditCreator {
-    fn serialize(&self, buf: &mut Vec<u8>) {
-        use crate::{Identifiable, Serializable};
-        Self::CONSTRUCTOR_ID.serialize(buf);
-        self.channel.serialize(buf);
-        self.user_id.serialize(buf);
-        self.password.serialize(buf);
-    }
-}
-impl crate::RemoteCall for EditCreator {
-    type Return = crate::enums::Updates;
-}
-
-#[derive(Clone, Debug, PartialEq)]
 pub struct EditLocation {
     pub channel: crate::enums::InputChannel,
     pub geo_point: crate::enums::InputGeoPoint,
@@ -809,18 +796,25 @@ impl crate::RemoteCall for ToggleJoinToSend {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ToggleJoinRequest {
+    pub apply_to_invites: bool,
     pub channel: crate::enums::InputChannel,
     pub enabled: bool,
+    pub guard_bot: Option<crate::enums::InputUser>,
 }
 impl crate::Identifiable for ToggleJoinRequest {
-    const CONSTRUCTOR_ID: u32 = 0x4c2985b6;
+    const CONSTRUCTOR_ID: u32 = 0x0ecc2618;
 }
 impl crate::Serializable for ToggleJoinRequest {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.apply_to_invites { _flag_flags |= 1 << 1; }
+        if self.guard_bot.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
         self.channel.serialize(buf);
         self.enabled.serialize(buf);
+        if let Some(ref v) = self.guard_bot { v.serialize(buf); }
     }
 }
 impl crate::RemoteCall for ToggleJoinRequest {
@@ -892,9 +886,10 @@ pub struct ToggleForum {
     pub channel: crate::enums::InputChannel,
     pub enabled: bool,
     pub tabs: bool,
+    pub sidebar: bool,
 }
 impl crate::Identifiable for ToggleForum {
-    const CONSTRUCTOR_ID: u32 = 0x3ff75734;
+    const CONSTRUCTOR_ID: u32 = 0xa2952b54;
 }
 impl crate::Serializable for ToggleForum {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -903,6 +898,7 @@ impl crate::Serializable for ToggleForum {
         self.channel.serialize(buf);
         self.enabled.serialize(buf);
         self.tabs.serialize(buf);
+        self.sidebar.serialize(buf);
     }
 }
 impl crate::RemoteCall for ToggleForum {
@@ -1259,20 +1255,22 @@ impl crate::RemoteCall for SetMainProfileTab {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct GetFutureCreatorAfterLeave {
+pub struct EditChannelNews {
     pub channel: crate::enums::InputChannel,
+    pub news: bool,
 }
-impl crate::Identifiable for GetFutureCreatorAfterLeave {
-    const CONSTRUCTOR_ID: u32 = 0xa00918af;
+impl crate::Identifiable for EditChannelNews {
+    const CONSTRUCTOR_ID: u32 = 0xd704f985;
 }
-impl crate::Serializable for GetFutureCreatorAfterLeave {
+impl crate::Serializable for EditChannelNews {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
         self.channel.serialize(buf);
+        self.news.serialize(buf);
     }
 }
-impl crate::RemoteCall for GetFutureCreatorAfterLeave {
-    type Return = crate::enums::User;
+impl crate::RemoteCall for EditChannelNews {
+    type Return = crate::enums::Updates;
 }
 

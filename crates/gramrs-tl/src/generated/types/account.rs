@@ -1104,3 +1104,144 @@ impl crate::Deserializable for PasskeyRegistrationOptions {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct WebBrowserSettingsNotModified {}
+impl crate::Identifiable for WebBrowserSettingsNotModified {
+    const CONSTRUCTOR_ID: u32 = 0xc31c8f4e;
+}
+impl crate::Serializable for WebBrowserSettingsNotModified {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::Deserializable for WebBrowserSettingsNotModified {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        let _ = buf;
+        Ok(Self {})
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WebBrowserSettings {
+    pub open_external_browser: bool,
+    pub display_close_button: bool,
+    pub external_exceptions: Vec<crate::enums::WebDomainException>,
+    pub inapp_exceptions: Vec<crate::enums::WebDomainException>,
+    pub hash: i64,
+}
+impl crate::Identifiable for WebBrowserSettings {
+    const CONSTRUCTOR_ID: u32 = 0x79eb8cb3;
+}
+impl crate::Serializable for WebBrowserSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.open_external_browser { _flag_flags |= 1 << 0; }
+        if self.display_close_button { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.external_exceptions.serialize(buf);
+        self.inapp_exceptions.serialize(buf);
+        self.hash.serialize(buf);
+    }
+}
+impl crate::Deserializable for WebBrowserSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let open_external_browser = (_flag_flags & (1 << 0)) != 0;
+        let display_close_button = (_flag_flags & (1 << 1)) != 0;
+        let external_exceptions = <Vec<crate::enums::WebDomainException>>::deserialize(buf)?;
+        let inapp_exceptions = <Vec<crate::enums::WebDomainException>>::deserialize(buf)?;
+        let hash = <i64>::deserialize(buf)?;
+        Ok(Self {
+            open_external_browser,
+            display_close_button,
+            external_exceptions,
+            inapp_exceptions,
+            hash,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SimBindState {
+    pub bound: bool,
+    pub primary: bool,
+    pub weak: bool,
+    pub required: bool,
+    pub restricted: bool,
+    pub until_date: Option<i32>,
+}
+impl crate::Identifiable for SimBindState {
+    const CONSTRUCTOR_ID: u32 = 0x0ea80490;
+}
+impl crate::Serializable for SimBindState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.bound { _flag_flags |= 1 << 0; }
+        if self.primary { _flag_flags |= 1 << 1; }
+        if self.weak { _flag_flags |= 1 << 2; }
+        if self.required { _flag_flags |= 1 << 4; }
+        if self.restricted { _flag_flags |= 1 << 5; }
+        if self.until_date.is_some() { _flag_flags |= 1 << 3; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.until_date { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for SimBindState {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let bound = (_flag_flags & (1 << 0)) != 0;
+        let primary = (_flag_flags & (1 << 1)) != 0;
+        let weak = (_flag_flags & (1 << 2)) != 0;
+        let required = (_flag_flags & (1 << 4)) != 0;
+        let restricted = (_flag_flags & (1 << 5)) != 0;
+        let until_date = if (_flag_flags & (1 << 3)) != 0 { Some(<i32>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            bound,
+            primary,
+            weak,
+            required,
+            restricted,
+            until_date,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SimBindChallenge {
+    pub token: String,
+    pub expires: i32,
+    pub numbers: Vec<String>,
+}
+impl crate::Identifiable for SimBindChallenge {
+    const CONSTRUCTOR_ID: u32 = 0x7a0a14f5;
+}
+impl crate::Serializable for SimBindChallenge {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.token.serialize(buf);
+        self.expires.serialize(buf);
+        self.numbers.serialize(buf);
+    }
+}
+impl crate::Deserializable for SimBindChallenge {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let token = <String>::deserialize(buf)?;
+        let expires = <i32>::deserialize(buf)?;
+        let numbers = <Vec<String>>::deserialize(buf)?;
+        Ok(Self {
+            token,
+            expires,
+            numbers,
+        })
+    }
+}
+

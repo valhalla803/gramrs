@@ -32,9 +32,10 @@ pub struct SendStory {
     pub fwd_from_id: Option<crate::enums::InputPeer>,
     pub fwd_from_story: Option<i32>,
     pub albums: Option<Vec<i32>>,
+    pub music: Option<crate::enums::InputDocument>,
 }
 impl crate::Identifiable for SendStory {
-    const CONSTRUCTOR_ID: u32 = 0x737fc2ec;
+    const CONSTRUCTOR_ID: u32 = 0x8f9e6898;
 }
 impl crate::Serializable for SendStory {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -51,6 +52,7 @@ impl crate::Serializable for SendStory {
         if self.fwd_from_id.is_some() { _flag_flags |= 1 << 6; }
         if self.fwd_from_story.is_some() { _flag_flags |= 1 << 6; }
         if self.albums.is_some() { _flag_flags |= 1 << 8; }
+        if self.music.is_some() { _flag_flags |= 1 << 9; }
         (_flag_flags as i32).serialize(buf);
         self.peer.serialize(buf);
         self.media.serialize(buf);
@@ -63,6 +65,7 @@ impl crate::Serializable for SendStory {
         if let Some(ref v) = self.fwd_from_id { v.serialize(buf); }
         if let Some(ref v) = self.fwd_from_story { v.serialize(buf); }
         if let Some(ref v) = self.albums { v.serialize(buf); }
+        if let Some(ref v) = self.music { v.serialize(buf); }
     }
 }
 impl crate::RemoteCall for SendStory {
@@ -78,9 +81,10 @@ pub struct EditStory {
     pub caption: Option<String>,
     pub entities: Option<Vec<crate::enums::MessageEntity>>,
     pub privacy_rules: Option<Vec<crate::enums::InputPrivacyRule>>,
+    pub music: Option<crate::enums::InputDocument>,
 }
 impl crate::Identifiable for EditStory {
-    const CONSTRUCTOR_ID: u32 = 0xb583ba46;
+    const CONSTRUCTOR_ID: u32 = 0x2c63a72b;
 }
 impl crate::Serializable for EditStory {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -92,6 +96,7 @@ impl crate::Serializable for EditStory {
         if self.caption.is_some() { _flag_flags |= 1 << 1; }
         if self.entities.is_some() { _flag_flags |= 1 << 1; }
         if self.privacy_rules.is_some() { _flag_flags |= 1 << 2; }
+        if self.music.is_some() { _flag_flags |= 1 << 4; }
         (_flag_flags as i32).serialize(buf);
         self.peer.serialize(buf);
         self.id.serialize(buf);
@@ -100,6 +105,7 @@ impl crate::Serializable for EditStory {
         if let Some(ref v) = self.caption { v.serialize(buf); }
         if let Some(ref v) = self.entities { v.serialize(buf); }
         if let Some(ref v) = self.privacy_rules { v.serialize(buf); }
+        if let Some(ref v) = self.music { v.serialize(buf); }
     }
 }
 impl crate::RemoteCall for EditStory {

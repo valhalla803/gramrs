@@ -286,7 +286,7 @@ impl<T: Deserializable> Deserializable for Box<T> {
     }
 }
 
-// --- Generated Telegram Layer 222 schema modules (split by namespace into src/generated/) ---
+// --- Generated Telegram Layer 237 schema modules (split by namespace into src/generated/) ---
 
 mod generated;
 pub use generated::{LAYER, enums, functions, name_for_id, types};
@@ -296,8 +296,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn generated_layer_is_222() {
-        assert_eq!(LAYER, 222);
+    fn generated_layer_is_237() {
+        assert_eq!(LAYER, 237);
         assert_eq!(name_for_id(functions::InvokeWithLayer::CONSTRUCTOR_ID), "invokeWithLayer");
         assert_eq!(name_for_id(functions::help::GetConfig::CONSTRUCTOR_ID), "help.getConfig");
     }
@@ -337,7 +337,7 @@ mod tests {
         let raw = wrapped.to_bytes();
         // First 4 bytes must be invokeWithLayer constructor ID (0xda9b0d0d).
         assert_eq!(u32::from_le_bytes(raw[0..4].try_into().unwrap()), 0xda9b_0d0d);
-        // Next 4 bytes must be LAYER (222).
-        assert_eq!(i32::from_le_bytes(raw[4..8].try_into().unwrap()), 222);
+        // Next 4 bytes must be LAYER (237).
+        assert_eq!(i32::from_le_bytes(raw[4..8].try_into().unwrap()), 237);
     }
 }

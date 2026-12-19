@@ -1,13 +1,13 @@
 {
   "meta": {
     "name": "GramRs",
-    "version": "0.4.0",
-    "layer": 222,
+    "version": "0.6.0",
+    "layer": 237,
     "repo": "https://github.com/valhalla803/gramrs",
     "pypi": "https://pypi.org/project/gramrs/",
     "counts": {
-      "methods": 317,
-      "types": 75,
+      "methods": 324,
+      "types": 76,
       "handlers": 23,
       "filters": 35,
       "enums": 9,
@@ -27,7 +27,7 @@
     "Chats, Channels & Forums",
     "Users & Account",
     "Bots, Inline & Payments",
-    "Layer 222 & Modern Features",
+    "Layer 237 & Rich Messages",
     "Utilities & Misc"
   ],
   "methods": [
@@ -6770,7 +6770,7 @@
     },
     {
       "name": "add_checklist_tasks",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def add_checklist_tasks(chat_id, essage_id: int, asks: list[tuple[int, str]]) -> Any",
       "params": [
@@ -6800,7 +6800,7 @@
     },
     {
       "name": "apply_boost",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def apply_boost(chat_id, slots: list[int] | None = None) -> Any",
       "params": [
@@ -6824,7 +6824,7 @@
     },
     {
       "name": "apply_gift_code",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def apply_gift_code(slug: str) -> Any",
       "params": [
@@ -6842,7 +6842,7 @@
     },
     {
       "name": "can_post_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def can_post_stories(chat_id: Any | None = None) -> Any",
       "params": [
@@ -6860,7 +6860,7 @@
     },
     {
       "name": "check_gift_code",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def check_gift_code(slug: str) -> Any",
       "params": [
@@ -6878,7 +6878,7 @@
     },
     {
       "name": "convert_gift_to_stars",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def convert_gift_to_stars(msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -6914,7 +6914,7 @@
     },
     {
       "name": "copy_story",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def copy_story(chat_id, from_chat_id, story_id: int, caption: str | None = None, parse_mode: str | None = None, disable_notification: bool = False) -> Any",
       "params": [
@@ -6962,7 +6962,7 @@
     },
     {
       "name": "create_business_chat_link",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def create_business_chat_link(message, title = None, parse_mode: str | None = None) -> Any",
       "params": [
@@ -6992,7 +6992,7 @@
     },
     {
       "name": "create_gift_collection",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def create_gift_collection(peer_id, title, msg_ids = None) -> Any",
       "params": [
@@ -7022,7 +7022,7 @@
     },
     {
       "name": "create_story_album",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def create_story_album(chat_id, itle: str, story_ids: list[int]) -> Any",
       "params": [
@@ -7052,7 +7052,7 @@
     },
     {
       "name": "delete_business_chat_link",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def delete_business_chat_link(slug: str) -> Any",
       "params": [
@@ -7070,7 +7070,7 @@
     },
     {
       "name": "delete_chat_history",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def delete_chat_history(chat_id, just_clear: bool = False, revoke: bool = False, max_id = 0) -> Any",
       "params": [
@@ -7106,7 +7106,7 @@
     },
     {
       "name": "delete_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def delete_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -7130,7 +7130,7 @@
     },
     {
       "name": "delete_story_album",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def delete_story_album(chat_id, album_id: int) -> Any",
       "params": [
@@ -7154,7 +7154,7 @@
     },
     {
       "name": "delete_user_history",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def delete_user_history(chat, ser) -> Any",
       "params": [
@@ -7178,7 +7178,7 @@
     },
     {
       "name": "edit_story_caption",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def edit_story_caption(chat_id, story_id: int, caption: str, parse_mode: str | None = None) -> Any",
       "params": [
@@ -7214,7 +7214,7 @@
     },
     {
       "name": "edit_story_media",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def edit_story_media(chat_id, story_id: int, edia: str) -> Any",
       "params": [
@@ -7244,7 +7244,7 @@
     },
     {
       "name": "edit_story_privacy",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def edit_story_privacy(chat_id, story_id: int, privacy: str) -> Any",
       "params": [
@@ -7274,7 +7274,7 @@
     },
     {
       "name": "export_story_link",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def export_story_link(chat_id, story_id: int) -> Any",
       "params": [
@@ -7298,7 +7298,7 @@
     },
     {
       "name": "forward_story",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def forward_story(chat_id, from_chat_id, story_id: int, caption: str | None = None, parse_mode: str | None = None, disable_notification: bool = False) -> Any",
       "params": [
@@ -7346,7 +7346,7 @@
     },
     {
       "name": "get_all_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_all_stories(hidden: bool = False) -> Any",
       "params": [
@@ -7364,7 +7364,7 @@
     },
     {
       "name": "get_archived_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_archived_stories(chat_id, offset_id: int = 0, limit: int = 50) -> Any",
       "params": [
@@ -7394,7 +7394,7 @@
     },
     {
       "name": "get_available_effects",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_available_effects() -> Any",
       "params": [],
@@ -7405,7 +7405,7 @@
     },
     {
       "name": "get_available_gifts",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_available_gifts() -> Any",
       "params": [],
@@ -7416,7 +7416,7 @@
     },
     {
       "name": "get_boosts",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_boosts(chat_id, gifts_only: bool = False, offset: str = '', limit: int = 50) -> Any",
       "params": [
@@ -7452,7 +7452,7 @@
     },
     {
       "name": "get_boosts_status",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_boosts_status(chat_id) -> Any",
       "params": [
@@ -7470,7 +7470,7 @@
     },
     {
       "name": "get_business_chat_links",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_business_chat_links() -> Any",
       "params": [],
@@ -7481,7 +7481,7 @@
     },
     {
       "name": "get_business_connection",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_business_connection(connection_id: str) -> Any",
       "params": [
@@ -7499,7 +7499,7 @@
     },
     {
       "name": "get_chat_gifts",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_chat_gifts(chat_id, offset: str = '', limit: int = 50) -> Any",
       "params": [
@@ -7529,7 +7529,7 @@
     },
     {
       "name": "get_chat_history",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": false,
       "signature": "def get_chat_history(chat_id, limit: int = 20, offset_id: int = 0, offset_date: int = 0, max_id: int = 0, min_id: int = 0) -> _AsyncList",
       "params": [
@@ -7577,7 +7577,7 @@
     },
     {
       "name": "get_chat_history_count",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_chat_history_count(chat_id) -> Any",
       "params": [
@@ -7595,7 +7595,7 @@
     },
     {
       "name": "get_chat_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_chat_stories(chat_id) -> Any",
       "params": [
@@ -7613,7 +7613,7 @@
     },
     {
       "name": "get_default_emoji_statuses",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_default_emoji_statuses() -> Any",
       "params": [],
@@ -7624,7 +7624,7 @@
     },
     {
       "name": "get_gift_collections",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_gift_collections(peer_id) -> Any",
       "params": [
@@ -7642,7 +7642,7 @@
     },
     {
       "name": "get_my_boosts",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_my_boosts() -> Any",
       "params": [],
@@ -7653,7 +7653,7 @@
     },
     {
       "name": "get_pinned_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_pinned_stories(chat_id, offset_id: int = 0, limit: int = 50) -> Any",
       "params": [
@@ -7683,7 +7683,7 @@
     },
     {
       "name": "get_quick_replies",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_quick_replies() -> Any",
       "params": [],
@@ -7694,7 +7694,7 @@
     },
     {
       "name": "get_stars_balance",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_stars_balance(chat_id: Any | None = None, ton = False) -> Any",
       "params": [
@@ -7718,7 +7718,7 @@
     },
     {
       "name": "get_stars_transactions",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_stars_transactions(chat_id: Any | None = None, inbound: bool = False, outbound: bool = False, ascending: bool = False, ton = False, offset: str = '', limit: int = 50) -> Any",
       "params": [
@@ -7772,7 +7772,7 @@
     },
     {
       "name": "get_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -7796,7 +7796,7 @@
     },
     {
       "name": "get_story_albums",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_story_albums(chat_id) -> Any",
       "params": [
@@ -7814,7 +7814,7 @@
     },
     {
       "name": "get_story_views",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def get_story_views(chat_id, story_id: int, query: str | None = None, offset: str = '', limit: int = 100) -> Any",
       "params": [
@@ -7856,7 +7856,7 @@
     },
     {
       "name": "hide_chat_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def hide_chat_stories(chat_id) -> Any",
       "params": [
@@ -7874,7 +7874,7 @@
     },
     {
       "name": "hide_gift",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def hide_gift(msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -7910,7 +7910,7 @@
     },
     {
       "name": "mark_checklist_tasks_as_done",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def mark_checklist_tasks_as_done(chat_id, message_id, marked_as_done = None, marked_as_not_done = None) -> Any",
       "params": [
@@ -7946,7 +7946,7 @@
     },
     {
       "name": "pin_chat_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def pin_chat_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -7970,7 +7970,7 @@
     },
     {
       "name": "qr_login_start",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def qr_login_start(except_ids: list[int] | None = None) -> Any",
       "params": [
@@ -7988,7 +7988,7 @@
     },
     {
       "name": "read_chat_history",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def read_chat_history(chat, max_id = 0) -> Any",
       "params": [
@@ -8012,7 +8012,7 @@
     },
     {
       "name": "read_chat_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def read_chat_stories(chat_id, ax_id: int) -> Any",
       "params": [
@@ -8036,7 +8036,7 @@
     },
     {
       "name": "refund_star_payment",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def refund_star_payment(ser_id, elegram_payment_charge_id: str) -> Any",
       "params": [
@@ -8060,7 +8060,7 @@
     },
     {
       "name": "save_gift",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def save_gift(msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -8096,7 +8096,7 @@
     },
     {
       "name": "send_checklist",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def send_checklist(chat_id, title, tasks, others_can_add_tasks: bool = False, others_can_mark_tasks_as_done: bool = True, reply_to_message_id: int | None = None, disable_notification: bool = False) -> Any",
       "params": [
@@ -8150,7 +8150,7 @@
     },
     {
       "name": "send_gift",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def send_gift(chat_id, gift_id: int, text = None, hide_my_name: bool = False, pay_for_upgrade: bool = False) -> Any",
       "params": [
@@ -8192,7 +8192,7 @@
     },
     {
       "name": "send_paid_media",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def send_paid_media(chat_id, stars_amount: int, media, caption: str | None = None, parse_mode: str | None = None, payload: str | None = None, reply_to_message_id: int | None = None, disable_notification: bool = False) -> Any",
       "params": [
@@ -8252,7 +8252,7 @@
     },
     {
       "name": "send_story",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def send_story(chat_id, media, caption: str | None = None, parse_mode: str | None = None, privacy: str = 'public', period: int | None = None, pinned: bool = False, protect_content: bool = False, albums: list[int] | None = None) -> Any",
       "params": [
@@ -8318,7 +8318,7 @@
     },
     {
       "name": "send_story_reaction",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def send_story_reaction(chat_id, story_id: int, emoji: Any | None = None, add_to_recent: bool = True) -> Any",
       "params": [
@@ -8354,7 +8354,7 @@
     },
     {
       "name": "set_emoji_status",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def set_emoji_status(emoji_status: Any | None = None, until_date = None) -> Any",
       "params": [
@@ -8378,7 +8378,7 @@
     },
     {
       "name": "set_personal_channel",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def set_personal_channel(chat_id: Any | None = None) -> Any",
       "params": [
@@ -8396,7 +8396,7 @@
     },
     {
       "name": "show_chat_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def show_chat_stories(chat_id) -> Any",
       "params": [
@@ -8414,7 +8414,7 @@
     },
     {
       "name": "transcribe_audio",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def transcribe_audio(chat_id, essage_id: int) -> Any",
       "params": [
@@ -8438,7 +8438,7 @@
     },
     {
       "name": "transfer_gift",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def transfer_gift(to_chat_id, msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -8480,7 +8480,7 @@
     },
     {
       "name": "unpin_chat_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def unpin_chat_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -8504,7 +8504,7 @@
     },
     {
       "name": "update_birthday",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def update_birthday(day: int | None = None, month = None, year: int | None = None, birthday: Any | None = None) -> Any",
       "params": [
@@ -8540,7 +8540,7 @@
     },
     {
       "name": "update_personal_channel",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def update_personal_channel(channel: Any | None = None) -> Any",
       "params": [
@@ -8558,7 +8558,7 @@
     },
     {
       "name": "upgrade_gift",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def upgrade_gift(keep_original_details: bool = False, msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -8600,7 +8600,7 @@
     },
     {
       "name": "view_stories",
-      "category": "Layer 222 & Modern Features",
+      "category": "Layer 237 & Rich Messages",
       "is_async": true,
       "signature": "async def view_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -9117,6 +9117,336 @@
       "returns": "Any",
       "doc": "Update status (Utilities & Misc).",
       "example": "result = await app.update_status(True)",
+      "source": "rust"
+    },
+    {
+      "name": "send_rich_message",
+      "category": "Layer 237 & Rich Messages",
+      "is_async": true,
+      "signature": "async def send_rich_message(chat_id: int | str, markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_to_message_id: int | None = None, message_thread_id: int | None = None, quote_text: str | None = None, reply_markup: Any = None, buttons: Any = None, disable_web_page_preview: bool = False, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, invert_media: bool = False, schedule_date: int | None = None, effect_id: int | None = None) -> Message",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "dict[str, str] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "rtl",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "noautolink",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "buttons",
+          "type": "InlineKeyboardMarkup | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "Message",
+      "doc": "Sends a Telegram Layer 237 Rich Message (up to 32,768 chars) using Markdown, HTML, or programmatic blocks. Supports file_id and automatic local file uploads in files={...}.",
+      "example": "await app.send_rich_message(chat_id, markdown=\"# Report\\n| A | B |\\n|---|---|\\n| 1 | 2 |\")",
+      "source": "rust"
+    },
+    {
+      "name": "edit_rich_message",
+      "category": "Layer 237 & Rich Messages",
+      "is_async": true,
+      "signature": "async def edit_rich_message(chat_id: int | str, message_id: int, markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any = None, buttons: Any = None) -> Message",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "message_id",
+          "type": "int",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "dict[str, str] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "rtl",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "noautolink",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        }
+      ],
+      "returns": "Message",
+      "doc": "Edits an existing message with new Rich Message content (Markdown, HTML, or programmatic blocks).",
+      "example": "await app.edit_rich_message(chat_id, msg.id, markdown=\"## Updated Report\")",
+      "source": "rust"
+    },
+    {
+      "name": "send_rich_message_draft",
+      "category": "Layer 237 & Rich Messages",
+      "is_async": true,
+      "signature": "async def send_rich_message_draft(chat_id: int | str, random_id: int, markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, can_stop: bool = False, keep_on_stop: bool = True, message_thread_id: int | None = None) -> bool",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "random_id",
+          "type": "int",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "can_stop",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "keep_on_stop",
+          "type": "bool",
+          "default": "True",
+          "required": false
+        }
+      ],
+      "returns": "bool",
+      "doc": "Streams a live animated Rich Message draft in private chats (supports <tg-thinking> and Telegram's Stop button).",
+      "example": "await app.send_rich_message_draft(chat_id, draft_id, html=\"<tg-thinking>Thinking...</tg-thinking>\", can_stop=True)",
+      "source": "rust"
+    },
+    {
+      "name": "send_ephemeral_message",
+      "category": "Layer 237 & Rich Messages",
+      "is_async": true,
+      "signature": "async def send_ephemeral_message(chat_id: int | str, user_id: int | str, text: str | None = None, *, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, parse_mode: str | None = None, reply_to_message_id: int | None = None, reply_markup: Any = None, buttons: Any = None, protect_content: bool = False, invert_media: bool = False) -> Message",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "Message",
+      "doc": "Sends an ephemeral message visible only to user_id inside chat_id (supports plain text or Rich Messages).",
+      "example": "await app.send_ephemeral_message(group_id, user_id, markdown=\"**Only you can see this**\")",
+      "source": "rust"
+    },
+    {
+      "name": "edit_ephemeral_message",
+      "category": "Layer 237 & Rich Messages",
+      "is_async": true,
+      "signature": "async def edit_ephemeral_message(chat_id: int | str, user_id: int | str, message_id: int, text: str | None = None, *, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, parse_mode: str | None = None, reply_markup: Any = None, buttons: Any = None) -> Message",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "message_id",
+          "type": "int",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "Message",
+      "doc": "Edits an ephemeral message visible only to user_id inside chat_id (plain text or Rich Message).",
+      "example": "await app.edit_ephemeral_message(group_id, user_id, msg.id, markdown=\"Updated ephemeral note\")",
+      "source": "rust"
+    },
+    {
+      "name": "edit_inline_rich_message",
+      "category": "Layer 237 & Rich Messages",
+      "is_async": true,
+      "signature": "async def edit_inline_rich_message(inline_message_id: bytes, markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any = None, buttons: Any = None) -> bool",
+      "params": [
+        {
+          "name": "inline_message_id",
+          "type": "bytes",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "bool",
+      "doc": "Edits an inline bot message with Rich Message content (Markdown, HTML, or programmatic blocks).",
+      "example": "await app.edit_inline_rich_message(inline_msg_id, markdown=\"## Live Inline Update\")",
+      "source": "rust"
+    },
+    {
+      "name": "on_stopped_message_generation",
+      "category": "Handlers & Lifecycle",
+      "is_async": false,
+      "signature": "def on_stopped_message_generation(group: int = 0) -> HandlerDecorator",
+      "params": [
+        {
+          "name": "group",
+          "type": "int",
+          "default": "0",
+          "required": false
+        }
+      ],
+      "returns": "HandlerDecorator",
+      "doc": "Decorator registering a handler invoked with StoppedMessageGeneration when a user clicks Stop on a live streaming draft.",
+      "example": "@app.on_stopped_message_generation()\nasync def on_stop(client, ev):\n    print(ev.user_id, ev.draft_id)",
       "source": "rust"
     }
   ],
@@ -10453,6 +10783,14 @@
         {
           "name": "copy_text",
           "type": "str | None"
+        },
+        {
+          "name": "style",
+          "type": "str | None"
+        },
+        {
+          "name": "icon_custom_emoji_id",
+          "type": "int | None"
         }
       ],
       "methods": []
@@ -10732,7 +11070,16 @@
     {
       "name": "Message",
       "doc": "Telegram Message object.",
-      "fields": [],
+      "fields": [
+        {
+          "name": "has_rich_message",
+          "type": "bool"
+        },
+        {
+          "name": "rich_message",
+          "type": "dict[str, Any] | None"
+        }
+      ],
       "methods": [
         {
           "name": "id",
@@ -11153,6 +11500,11 @@
           "is_async": true,
           "signature": "async def reply_media_group(media, silent: bool = False) -> Any",
           "doc": ""
+        },
+        {
+          "name": "reply_rich",
+          "signature": "async def reply_rich(markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any = None, buttons: Any = None, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, quote: bool = True) -> Message",
+          "doc": "Replies to this message with a Telegram Layer 237 Rich Message."
         }
       ]
     },
@@ -12181,6 +12533,29 @@
           "doc": "Creates a new database file or opens an existing one."
         }
       ]
+    },
+    {
+      "name": "StoppedMessageGeneration",
+      "doc": "Emitted when a user clicks Stop on a live streaming draft sent with send_rich_message_draft(can_stop=True).",
+      "fields": [
+        {
+          "name": "user_id",
+          "type": "int"
+        },
+        {
+          "name": "chat_id",
+          "type": "int"
+        },
+        {
+          "name": "draft_id",
+          "type": "int"
+        },
+        {
+          "name": "top_msg_id",
+          "type": "int | None"
+        }
+      ],
+      "methods": []
     }
   ],
   "functions": [

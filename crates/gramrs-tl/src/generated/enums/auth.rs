@@ -104,6 +104,31 @@ impl From<crate::types::auth::ExportedAuthorization> for ExportedAuthorization {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum FirebasePnvIntent {
+    FirebasePnvIntent(Box<crate::types::auth::FirebasePnvIntent>),
+}
+impl crate::Serializable for FirebasePnvIntent {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::FirebasePnvIntent(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for FirebasePnvIntent {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xdf5ac00c => Ok(Self::FirebasePnvIntent(Box::new(<crate::types::auth::FirebasePnvIntent>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::auth::FirebasePnvIntent> for FirebasePnvIntent {
+    fn from(v: crate::types::auth::FirebasePnvIntent) -> Self { Self::FirebasePnvIntent(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum LoggedOut {
     LoggedOut(Box<crate::types::auth::LoggedOut>),
 }
@@ -237,7 +262,7 @@ impl crate::Deserializable for SentCode {
         match id {
             0x5e002502 => Ok(Self::SentCode(Box::new(<crate::types::auth::SentCode>::deserialize(buf)?))),
             0x2390fe44 => Ok(Self::SentCodeSuccess(Box::new(<crate::types::auth::SentCodeSuccess>::deserialize(buf)?))),
-            0xe0955a3c => Ok(Self::SentCodePaymentRequired(Box::new(<crate::types::auth::SentCodePaymentRequired>::deserialize(buf)?))),
+            0xf8827ebf => Ok(Self::SentCodePaymentRequired(Box::new(<crate::types::auth::SentCodePaymentRequired>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }

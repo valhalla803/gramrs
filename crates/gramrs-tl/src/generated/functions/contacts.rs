@@ -173,16 +173,22 @@ impl crate::RemoteCall for GetBlocked {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Search {
+    pub broadcasts: bool,
+    pub bots: bool,
     pub q: String,
     pub limit: i32,
 }
 impl crate::Identifiable for Search {
-    const CONSTRUCTOR_ID: u32 = 0x11f812d8;
+    const CONSTRUCTOR_ID: u32 = 0x05f58d0f;
 }
 impl crate::Serializable for Search {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.broadcasts { _flag_flags |= 1 << 0; }
+        if self.bots { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
         self.q.serialize(buf);
         self.limit.serialize(buf);
     }
@@ -225,6 +231,7 @@ pub struct GetTopPeers {
     pub groups: bool,
     pub channels: bool,
     pub bots_app: bool,
+    pub bots_guestchat: bool,
     pub offset: i32,
     pub limit: i32,
     pub hash: i64,
@@ -246,6 +253,7 @@ impl crate::Serializable for GetTopPeers {
         if self.groups { _flag_flags |= 1 << 10; }
         if self.channels { _flag_flags |= 1 << 15; }
         if self.bots_app { _flag_flags |= 1 << 16; }
+        if self.bots_guestchat { _flag_flags |= 1 << 17; }
         (_flag_flags as i32).serialize(buf);
         self.offset.serialize(buf);
         self.limit.serialize(buf);
@@ -568,5 +576,47 @@ impl crate::Serializable for UpdateContactNote {
 }
 impl crate::RemoteCall for UpdateContactNote {
     type Return = bool;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ExportNoPaidMessagesToken {
+    pub revoke: bool,
+    pub temporary: bool,
+}
+impl crate::Identifiable for ExportNoPaidMessagesToken {
+    const CONSTRUCTOR_ID: u32 = 0x83c586ae;
+}
+impl crate::Serializable for ExportNoPaidMessagesToken {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.revoke { _flag_flags |= 1 << 0; }
+        if self.temporary { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+    }
+}
+impl crate::RemoteCall for ExportNoPaidMessagesToken {
+    type Return = crate::enums::ExportedNoPaidMessagesToken;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ImportNoPaidMessagesToken {
+    pub user_id: crate::enums::InputUser,
+    pub token: String,
+}
+impl crate::Identifiable for ImportNoPaidMessagesToken {
+    const CONSTRUCTOR_ID: u32 = 0x35a7c6ca;
+}
+impl crate::Serializable for ImportNoPaidMessagesToken {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.user_id.serialize(buf);
+        self.token.serialize(buf);
+    }
+}
+impl crate::RemoteCall for ImportNoPaidMessagesToken {
+    type Return = crate::enums::User;
 }
 

@@ -19,8 +19,8 @@ impl crate::Deserializable for ChannelDifference {
         let id = u32::deserialize(buf)?;
         match id {
             0x3e11affb => Ok(Self::ChannelDifferenceEmpty(Box::new(<crate::types::updates::ChannelDifferenceEmpty>::deserialize(buf)?))),
-            0xa4bcc6fe => Ok(Self::ChannelDifferenceTooLong(Box::new(<crate::types::updates::ChannelDifferenceTooLong>::deserialize(buf)?))),
-            0x2064674e => Ok(Self::ChannelDifference(Box::new(<crate::types::updates::ChannelDifference>::deserialize(buf)?))),
+            0x15b37781 => Ok(Self::ChannelDifferenceTooLong(Box::new(<crate::types::updates::ChannelDifferenceTooLong>::deserialize(buf)?))),
+            0xd29de13d => Ok(Self::ChannelDifference(Box::new(<crate::types::updates::ChannelDifference>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -58,8 +58,8 @@ impl crate::Deserializable for Difference {
         let id = u32::deserialize(buf)?;
         match id {
             0x5d75a138 => Ok(Self::DifferenceEmpty(Box::new(<crate::types::updates::DifferenceEmpty>::deserialize(buf)?))),
-            0x00f49ca0 => Ok(Self::Difference(Box::new(<crate::types::updates::Difference>::deserialize(buf)?))),
-            0xa8fb1981 => Ok(Self::DifferenceSlice(Box::new(<crate::types::updates::DifferenceSlice>::deserialize(buf)?))),
+            0xb78fca40 => Ok(Self::Difference(Box::new(<crate::types::updates::Difference>::deserialize(buf)?))),
+            0x07c52f53 => Ok(Self::DifferenceSlice(Box::new(<crate::types::updates::DifferenceSlice>::deserialize(buf)?))),
             0x4afe8f6d => Ok(Self::DifferenceTooLong(Box::new(<crate::types::updates::DifferenceTooLong>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }

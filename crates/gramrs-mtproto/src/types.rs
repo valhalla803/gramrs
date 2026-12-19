@@ -337,6 +337,9 @@ impl ChatPermissions {
             send_voices: !(self.can_send_voice_notes || media),
             send_docs: !(self.can_send_documents || media),
             send_plain: !self.can_send_messages,
+            edit_rank: false,
+            send_reactions: false,
+            manage_linked_peers: false,
             until_date,
         }
     }
@@ -458,6 +461,9 @@ impl ChatPrivileges {
             edit_stories: self.can_edit_stories,
             delete_stories: self.can_delete_stories,
             manage_direct_messages: false,
+            manage_ranks: false,
+            manage_linked_peers: false,
+            manage_welcome_messages: false,
         }
     }
 
@@ -557,8 +563,10 @@ impl PollInfo {
         let options = poll
             .answers
             .iter()
-            .map(|ans| {
-                let enums::PollAnswer::PollAnswer(a) = ans;
+            .filter_map(|ans| {
+                let enums::PollAnswer::PollAnswer(a) = ans else {
+                    return None;
+                };
                 let enums::TextWithEntities::TextWithEntities(at) = &a.text;
                 let mut voter_count = 0;
                 let mut chosen = false;
@@ -567,20 +575,20 @@ impl PollInfo {
                     for v in vlist {
                         let enums::PollAnswerVoters::PollAnswerVoters(vv) = v;
                         if vv.option == a.option {
-                            voter_count = vv.voters;
+                            voter_count = vv.voters.unwrap_or(0);
                             chosen = vv.chosen;
                             correct = vv.correct;
                             break;
                         }
                     }
                 }
-                PollOptionInfo {
+                Some(PollOptionInfo {
                     text: at.text.clone(),
                     data: a.option.clone(),
                     voter_count,
                     chosen,
                     correct,
-                }
+                })
             })
             .collect();
 
@@ -684,6 +692,10 @@ pub struct InlineButtonSpec {
     pub switch_inline_query_current_chat: Option<String>,
     pub web_app_url: Option<String>,
     pub copy_text: Option<String>,
+    /// Optional button color style: `"primary"`, `"danger"`, or `"success"`.
+    pub style: Option<String>,
+    /// Optional custom emoji document ID displayed as the button icon.
+    pub icon_custom_emoji_id: Option<i64>,
 }
 
 impl InlineButtonSpec {
@@ -696,6 +708,8 @@ impl InlineButtonSpec {
             switch_inline_query_current_chat: None,
             web_app_url: None,
             copy_text: None,
+            style: None,
+            icon_custom_emoji_id: None,
         }
     }
 
@@ -708,64 +722,76 @@ impl InlineButtonSpec {
             switch_inline_query_current_chat: None,
             web_app_url: None,
             copy_text: None,
+            style: None,
+            icon_custom_emoji_id: None,
         }
     }
 
-    pub fn into_tl(&self) -> enums::KeyboardButton {
-        if let Some(copy) = &self.copy_text {
-            return enums::KeyboardButton::KeyboardButtonCopy(Box::new(types::KeyboardButtonCopy {
-                style: None,
-                text: self.text.clone(),
+    fn tl_style(&self) -> Option<enums::KeyboardButtonStyle> {
+        let s = self.style.as_deref().map(|v| v.trim().to_ascii_lowercase());
+        let bg_primary = matches!(s.as_deref(), Some("primary" | "blue"));
+        let bg_danger = matches!(s.as_deref(), Some("danger" | "destructive" | "red"));
+        let bg_success = matches!(s.as_deref(), Some("success" | "green"));
+        if bg_primary || bg_danger || bg_success || self.icon_custom_emoji_id.is_some() {
+            Some(enums::KeyboardButtonStyle::KeyboardButtonStyle(Box::new(
+                types::KeyboardButtonStyle {
+                    bg_primary,
+                    bg_danger,
+                    bg_success,
+                    icon: self.icon_custom_emoji_id,
+                },
+            )))
+        } else {
+            None
+        }
+    }
+
+    pub fn into_tl(&self) -> enums::KeyboardInlineButton {
+        let btn_type = if let Some(copy) = &self.copy_text {
+            enums::InlineButtonType::InlineButtonTypeCopy(Box::new(types::InlineButtonTypeCopy {
                 copy_text: copy.clone(),
-            }));
-        }
-        if let Some(web_url) = &self.web_app_url {
-            return enums::KeyboardButton::KeyboardButtonWebView(Box::new(types::KeyboardButtonWebView {
-                style: None,
-                text: self.text.clone(),
-                url: web_url.clone(),
-            }));
-        }
-        if let Some(q) = &self.switch_inline_query_current_chat {
-            return enums::KeyboardButton::KeyboardButtonSwitchInline(Box::new(
-                types::KeyboardButtonSwitchInline {
+            }))
+        } else if let Some(web_url) = &self.web_app_url {
+            enums::InlineButtonType::InlineButtonTypeWebView(Box::new(
+                types::InlineButtonTypeWebView {
+                    url: web_url.clone(),
+                },
+            ))
+        } else if let Some(q) = &self.switch_inline_query_current_chat {
+            enums::InlineButtonType::InlineButtonTypeSwitchInline(Box::new(
+                types::InlineButtonTypeSwitchInline {
                     same_peer: true,
-                    style: None,
-                    text: self.text.clone(),
                     query: q.clone(),
                     peer_types: None,
                 },
-            ));
-        }
-        if let Some(q) = &self.switch_inline_query {
-            return enums::KeyboardButton::KeyboardButtonSwitchInline(Box::new(
-                types::KeyboardButtonSwitchInline {
+            ))
+        } else if let Some(q) = &self.switch_inline_query {
+            enums::InlineButtonType::InlineButtonTypeSwitchInline(Box::new(
+                types::InlineButtonTypeSwitchInline {
                     same_peer: false,
-                    style: None,
-                    text: self.text.clone(),
                     query: q.clone(),
                     peer_types: None,
                 },
-            ));
-        }
-        if let Some(url) = &self.url {
-            return enums::KeyboardButton::KeyboardButtonUrl(Box::new(types::KeyboardButtonUrl {
-                style: None,
-                text: self.text.clone(),
+            ))
+        } else if let Some(url) = &self.url {
+            enums::InlineButtonType::InlineButtonTypeUrl(Box::new(types::InlineButtonTypeUrl {
                 url: url.clone(),
-            }));
-        }
-        if let Some(data) = &self.callback_data {
-            return enums::KeyboardButton::KeyboardButtonCallback(Box::new(types::KeyboardButtonCallback {
-                requires_password: false,
-                style: None,
-                text: self.text.clone(),
-                data: data.clone(),
-            }));
-        }
-        enums::KeyboardButton::KeyboardButton(Box::new(types::KeyboardButton {
-            style: None,
+            }))
+        } else if let Some(data) = &self.callback_data {
+            enums::InlineButtonType::InlineButtonTypeCallback(Box::new(
+                types::InlineButtonTypeCallback {
+                    requires_password: false,
+                    data: data.clone(),
+                },
+            ))
+        } else {
+            enums::InlineButtonType::InlineButtonTypeDisabled
+        };
+
+        enums::KeyboardInlineButton::KeyboardInlineButton(Box::new(types::KeyboardInlineButton {
+            style: self.tl_style(),
             text: self.text.clone(),
+            r#type: btn_type,
         }))
     }
 }
@@ -782,43 +808,26 @@ pub struct ReplyButtonSpec {
 
 impl ReplyButtonSpec {
     pub fn into_tl(&self) -> enums::KeyboardButton {
-        if let Some(url) = &self.web_app_url {
-            return enums::KeyboardButton::KeyboardButtonSimpleWebView(Box::new(
-                types::KeyboardButtonSimpleWebView {
-                    style: None,
-                    text: self.text.clone(),
-                    url: url.clone(),
-                },
-            ));
-        }
-        if self.request_contact {
-            return enums::KeyboardButton::KeyboardButtonRequestPhone(Box::new(
-                types::KeyboardButtonRequestPhone {
-                    style: None,
-                    text: self.text.clone(),
-                },
-            ));
-        }
-        if self.request_location {
-            return enums::KeyboardButton::KeyboardButtonRequestGeoLocation(Box::new(
-                types::KeyboardButtonRequestGeoLocation {
-                    style: None,
-                    text: self.text.clone(),
-                },
-            ));
-        }
-        if let Some(quiz) = self.request_poll {
-            return enums::KeyboardButton::KeyboardButtonRequestPoll(Box::new(
-                types::KeyboardButtonRequestPoll {
-                    style: None,
-                    quiz: Some(quiz),
-                    text: self.text.clone(),
-                },
-            ));
-        }
+        let btn_type = if let Some(url) = &self.web_app_url {
+            enums::ButtonType::ButtonTypeSimpleWebView(Box::new(types::ButtonTypeSimpleWebView {
+                url: url.clone(),
+            }))
+        } else if self.request_contact {
+            enums::ButtonType::ButtonTypeRequestPhone
+        } else if self.request_location {
+            enums::ButtonType::ButtonTypeRequestGeoLocation
+        } else if let Some(quiz) = self.request_poll {
+            enums::ButtonType::ButtonTypeRequestPoll(Box::new(types::ButtonTypeRequestPoll {
+                quiz: Some(quiz),
+            }))
+        } else {
+            enums::ButtonType::ButtonTypeDefault
+        };
+
         enums::KeyboardButton::KeyboardButton(Box::new(types::KeyboardButton {
             style: None,
             text: self.text.clone(),
+            r#type: btn_type,
         }))
     }
 }
@@ -854,14 +863,15 @@ impl ReplyMarkupInput {
                 let tl_rows = rows
                     .iter()
                     .map(|row| {
-                        enums::KeyboardButtonRow::KeyboardButtonRow(Box::new(
-                            types::KeyboardButtonRow {
+                        enums::KeyboardInlineButtonRow::KeyboardInlineButtonRow(Box::new(
+                            types::KeyboardInlineButtonRow {
                                 buttons: row.iter().map(|b| b.into_tl()).collect(),
                             },
                         ))
                     })
                     .collect();
                 enums::ReplyMarkup::ReplyInlineMarkup(Box::new(types::ReplyInlineMarkup {
+                    force_reply: false,
                     rows: tl_rows,
                 }))
             }
@@ -888,6 +898,7 @@ impl ReplyMarkupInput {
                     single_use: *single_use,
                     selective: *selective,
                     persistent: *persistent,
+                    force_reply: false,
                     rows: tl_rows,
                     placeholder: placeholder.clone(),
                 }))
@@ -932,6 +943,7 @@ pub struct IncomingMessage {
     pub entities: Vec<enums::MessageEntity>,
     pub views: Option<i32>,
     pub has_spoiler: bool,
+    pub has_rich_message: bool,
     pub is_service: bool,
     pub service_action: Option<String>,
     pub poll: Option<PollInfo>,

@@ -204,9 +204,11 @@ impl TelegramClient {
                 Ok(enums::InputMedia::InputMediaUploadedPhoto(Box::new(
                     types::InputMediaUploadedPhoto {
                         spoiler,
+                        live_photo: false,
                         file: uploaded.input_file,
                         stickers: None,
                         ttl_seconds: None,
+                        video: None,
                     },
                 )))
             } else {
@@ -264,6 +266,7 @@ impl TelegramClient {
                 schedule_date: None,
                 schedule_repeat_period: None,
                 quick_reply_shortcut_id: None,
+                rich_message: None,
             })
             .await?;
         self.ingest_updates_entities(&updates).await;
@@ -307,6 +310,7 @@ impl TelegramClient {
                 schedule_date: None,
                 schedule_repeat_period: None,
                 quick_reply_shortcut_id: None,
+                rich_message: None,
             })
             .await?;
         self.ingest_updates_entities(&updates).await;
@@ -334,6 +338,7 @@ impl TelegramClient {
             media: None,
             reply_markup: reply_markup.map(|m| m.into_tl()),
             entities: ents,
+            rich_message: None,
         })
         .await
     }
@@ -380,6 +385,7 @@ impl TelegramClient {
             media: Some(tl_media),
             reply_markup: reply_markup.map(|m| m.into_tl()),
             entities: ents,
+            rich_message: None,
         })
         .await
     }
@@ -399,6 +405,7 @@ impl TelegramClient {
             media: None,
             reply_markup: reply_markup.map(|m| m.into_tl()),
             entities: None,
+            rich_message: None,
         })
         .await
     }
@@ -642,6 +649,8 @@ impl TelegramClient {
                 quote_offset: None,
                 monoforum_peer_id: None,
                 todo_item_id: None,
+                poll_option: None,
+                quote_rich: None,
             }))
         });
         let random_id: i64 = rand::rng().random();
@@ -1581,6 +1590,7 @@ impl TelegramClient {
                 caption: None,
                 entities: None,
                 privacy_rules: None,
+                music: None,
             })
             .await?;
         self.ingest_updates_entities(&updates).await;
@@ -1612,6 +1622,7 @@ impl TelegramClient {
                 caption: None,
                 entities: None,
                 privacy_rules: Some(rules),
+                music: None,
             })
             .await?;
         self.ingest_updates_entities(&updates).await;

@@ -42,7 +42,7 @@ pub use media::{
     MediaInfo, ProgressCallback, UploadedFile, DEFAULT_MEDIA_CONNS, DEFAULT_WORKERS,
     DOWNLOAD_CHUNK_SIZE, MAX_MEDIA_CONNS, MAX_WORKERS, UPLOAD_PART_SIZE,
 };
-pub use messages::{SendMediaOptions, SendMessageOptions};
+pub use messages::{RichMessageInput, SendMediaOptions, SendMessageOptions};
 pub use session::{b64url_decode, b64url_encode, PeerEntry, PeerKind, SessionData, SessionLock};
 pub use transport::{IntermediateTransport, ProxyConfig, ProxyKind};
 pub use types::{

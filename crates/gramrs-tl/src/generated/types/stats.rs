@@ -294,3 +294,27 @@ impl crate::Deserializable for PublicForwards {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct PollStats {
+    pub votes_graph: crate::enums::StatsGraph,
+}
+impl crate::Identifiable for PollStats {
+    const CONSTRUCTOR_ID: u32 = 0x2999beed;
+}
+impl crate::Serializable for PollStats {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.votes_graph.serialize(buf);
+    }
+}
+impl crate::Deserializable for PollStats {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let votes_graph = <crate::enums::StatsGraph>::deserialize(buf)?;
+        Ok(Self {
+            votes_graph,
+        })
+    }
+}
+

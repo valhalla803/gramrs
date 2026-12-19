@@ -2413,3 +2413,235 @@ impl crate::RemoteCall for DeletePasskey {
     type Return = bool;
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct ConfirmBotConnection {
+    pub bot_id: crate::enums::InputUser,
+}
+impl crate::Identifiable for ConfirmBotConnection {
+    const CONSTRUCTOR_ID: u32 = 0x67ed1f68;
+}
+impl crate::Serializable for ConfirmBotConnection {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.bot_id.serialize(buf);
+    }
+}
+impl crate::RemoteCall for ConfirmBotConnection {
+    type Return = bool;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetWebBrowserSettings {
+    pub hash: i64,
+}
+impl crate::Identifiable for GetWebBrowserSettings {
+    const CONSTRUCTOR_ID: u32 = 0x56655768;
+}
+impl crate::Serializable for GetWebBrowserSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.hash.serialize(buf);
+    }
+}
+impl crate::RemoteCall for GetWebBrowserSettings {
+    type Return = crate::enums::account::WebBrowserSettings;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateWebBrowserSettings {
+    pub open_external_browser: bool,
+    pub display_close_button: bool,
+}
+impl crate::Identifiable for UpdateWebBrowserSettings {
+    const CONSTRUCTOR_ID: u32 = 0x9adf82fe;
+}
+impl crate::Serializable for UpdateWebBrowserSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.open_external_browser { _flag_flags |= 1 << 0; }
+        if self.display_close_button { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+    }
+}
+impl crate::RemoteCall for UpdateWebBrowserSettings {
+    type Return = crate::enums::account::WebBrowserSettings;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ToggleWebBrowserSettingsException {
+    pub delete: bool,
+    pub open_external_browser: Option<bool>,
+    pub url: String,
+}
+impl crate::Identifiable for ToggleWebBrowserSettingsException {
+    const CONSTRUCTOR_ID: u32 = 0x60ed4229;
+}
+impl crate::Serializable for ToggleWebBrowserSettingsException {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.delete { _flag_flags |= 1 << 1; }
+        if self.open_external_browser.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.open_external_browser { v.serialize(buf); }
+        self.url.serialize(buf);
+    }
+}
+impl crate::RemoteCall for ToggleWebBrowserSettingsException {
+    type Return = crate::enums::Updates;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct DeleteWebBrowserSettingsExceptions {}
+impl crate::Identifiable for DeleteWebBrowserSettingsExceptions {
+    const CONSTRUCTOR_ID: u32 = 0x86a0765d;
+}
+impl crate::Serializable for DeleteWebBrowserSettingsExceptions {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::RemoteCall for DeleteWebBrowserSettingsExceptions {
+    type Return = crate::enums::account::WebBrowserSettings;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RequestSimBind {
+    pub settings: crate::enums::CodeSettings,
+}
+impl crate::Identifiable for RequestSimBind {
+    const CONSTRUCTOR_ID: u32 = 0x8fc93f87;
+}
+impl crate::Serializable for RequestSimBind {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.settings.serialize(buf);
+    }
+}
+impl crate::RemoteCall for RequestSimBind {
+    type Return = crate::enums::auth::SentCode;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ConfirmSimBind {
+    pub phone_code_hash: String,
+    pub phone_code: String,
+    pub sim: Option<crate::enums::InputSimInfo>,
+}
+impl crate::Identifiable for ConfirmSimBind {
+    const CONSTRUCTOR_ID: u32 = 0x6dbb3e3e;
+}
+impl crate::Serializable for ConfirmSimBind {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.sim.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.phone_code_hash.serialize(buf);
+        self.phone_code.serialize(buf);
+        if let Some(ref v) = self.sim { v.serialize(buf); }
+    }
+}
+impl crate::RemoteCall for ConfirmSimBind {
+    type Return = crate::enums::Updates;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RequestSimBindOutbound {}
+impl crate::Identifiable for RequestSimBindOutbound {
+    const CONSTRUCTOR_ID: u32 = 0xe4c9dede;
+}
+impl crate::Serializable for RequestSimBindOutbound {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::RemoteCall for RequestSimBindOutbound {
+    type Return = crate::enums::account::SimBindChallenge;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ConfirmSimBindOutbound {
+    pub token: String,
+}
+impl crate::Identifiable for ConfirmSimBindOutbound {
+    const CONSTRUCTOR_ID: u32 = 0xf5e5a683;
+}
+impl crate::Serializable for ConfirmSimBindOutbound {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.token.serialize(buf);
+    }
+}
+impl crate::RemoteCall for ConfirmSimBindOutbound {
+    type Return = crate::enums::Updates;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetSimBindState {}
+impl crate::Identifiable for GetSimBindState {
+    const CONSTRUCTOR_ID: u32 = 0x4e8a6aad;
+}
+impl crate::Serializable for GetSimBindState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::RemoteCall for GetSimBindState {
+    type Return = crate::enums::Updates;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ReportSimState {
+    pub sim_present: bool,
+    pub sim_changed: bool,
+    pub sim: Option<crate::enums::InputSimInfo>,
+}
+impl crate::Identifiable for ReportSimState {
+    const CONSTRUCTOR_ID: u32 = 0x03e968b8;
+}
+impl crate::Serializable for ReportSimState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.sim_present { _flag_flags |= 1 << 0; }
+        if self.sim_changed { _flag_flags |= 1 << 1; }
+        if self.sim.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.sim { v.serialize(buf); }
+    }
+}
+impl crate::RemoteCall for ReportSimState {
+    type Return = crate::enums::Updates;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ReportSimBindDiagnostics {
+    pub events: Vec<crate::enums::InputSimBindDiagnosticEvent>,
+}
+impl crate::Identifiable for ReportSimBindDiagnostics {
+    const CONSTRUCTOR_ID: u32 = 0x012573e2;
+}
+impl crate::Serializable for ReportSimBindDiagnostics {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.events.serialize(buf);
+    }
+}
+impl crate::RemoteCall for ReportSimBindDiagnostics {
+    type Return = crate::enums::Updates;
+}
+

@@ -136,6 +136,7 @@ impl TelegramClient {
             media: None,
             reply_markup: reply_markup.map(|m| m.into_tl()),
             entities,
+            rich_message: None,
         })
         .await
     }
@@ -150,6 +151,7 @@ impl TelegramClient {
             .into_iter()
             .map(|c| {
                 enums::BotCommand::BotCommand(Box::new(types::BotCommand {
+                    ephemeral: false,
                     command: c.command.trim_start_matches('/').to_string(),
                     description: c.description,
                 }))

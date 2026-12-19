@@ -622,6 +622,56 @@ impl From<crate::types::account::SentEmailCode> for SentEmailCode {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum SimBindChallenge {
+    SimBindChallenge(Box<crate::types::account::SimBindChallenge>),
+}
+impl crate::Serializable for SimBindChallenge {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::SimBindChallenge(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for SimBindChallenge {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x7a0a14f5 => Ok(Self::SimBindChallenge(Box::new(<crate::types::account::SimBindChallenge>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::account::SimBindChallenge> for SimBindChallenge {
+    fn from(v: crate::types::account::SimBindChallenge) -> Self { Self::SimBindChallenge(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum SimBindState {
+    SimBindState(Box<crate::types::account::SimBindState>),
+}
+impl crate::Serializable for SimBindState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::SimBindState(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for SimBindState {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x0ea80490 => Ok(Self::SimBindState(Box::new(<crate::types::account::SimBindState>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::account::SimBindState> for SimBindState {
+    fn from(v: crate::types::account::SimBindState) -> Self { Self::SimBindState(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum Takeout {
     Takeout(Box<crate::types::account::Takeout>),
 }
@@ -756,5 +806,36 @@ impl crate::Deserializable for WebAuthorizations {
 }
 impl From<crate::types::account::WebAuthorizations> for WebAuthorizations {
     fn from(v: crate::types::account::WebAuthorizations) -> Self { Self::WebAuthorizations(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WebBrowserSettings {
+    WebBrowserSettingsNotModified,
+    WebBrowserSettings(Box<crate::types::account::WebBrowserSettings>),
+}
+impl crate::Serializable for WebBrowserSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WebBrowserSettingsNotModified => 0xc31c8f4eu32.serialize(buf),
+            Self::WebBrowserSettings(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WebBrowserSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xc31c8f4e => Ok(Self::WebBrowserSettingsNotModified),
+            0x79eb8cb3 => Ok(Self::WebBrowserSettings(Box::new(<crate::types::account::WebBrowserSettings>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::account::WebBrowserSettingsNotModified> for WebBrowserSettings {
+    fn from(_: crate::types::account::WebBrowserSettingsNotModified) -> Self { Self::WebBrowserSettingsNotModified }
+}
+impl From<crate::types::account::WebBrowserSettings> for WebBrowserSettings {
+    fn from(v: crate::types::account::WebBrowserSettings) -> Self { Self::WebBrowserSettings(Box::new(v)) }
 }
 

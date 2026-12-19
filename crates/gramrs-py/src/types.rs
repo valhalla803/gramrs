@@ -8,7 +8,7 @@ use gramrs_mtproto::{
     ForumTopicInfo, IncomingCallbackQuery, IncomingChatJoinRequest, IncomingChatMemberUpdated,
     IncomingEvent, IncomingInlineQuery, IncomingMessage, IncomingMessageReaction, InviteLinkInfo,
     MediaInfo, PeerRef, PollInfo, PollOptionInfo, ProgressCallback, QrLoginToken, ReactionInput,
-    SendMediaOptions, SendMessageOptions, SentCodeInfo, TelegramClient, UserInfo,
+    RichMessageInput, SendMediaOptions, SendMessageOptions, SentCodeInfo, TelegramClient, UserInfo,
 };
 use pyo3::exceptions::PyTypeError;
 use pyo3::prelude::*;
@@ -1063,6 +1063,7 @@ pub struct Message {
     pub forward_from_id: Option<i64>,
     pub views: Option<i32>,
     pub has_spoiler: bool,
+    pub has_rich_message: bool,
     pub is_service: bool,
     pub service_action: Option<String>,
     pub poll: Option<Poll>,
@@ -1093,6 +1094,7 @@ impl Message {
             forward_from_id: m.forward_from_id,
             views: m.views,
             has_spoiler: m.has_spoiler,
+            has_rich_message: m.has_rich_message,
             is_service: m.is_service,
             service_action: m.service_action,
             poll: m.poll.map(Poll::from_core),
@@ -1134,6 +1136,7 @@ impl Message {
             forward_from_id: None,
             views: None,
             has_spoiler: false,
+            has_rich_message: false,
             is_service: false,
             service_action: None,
             poll: None,
@@ -1193,6 +1196,8 @@ impl Message {
     pub fn views(&self) -> Option<i32> { self.views }
     #[getter]
     pub fn has_spoiler(&self) -> bool { self.has_spoiler }
+    #[getter]
+    pub fn has_rich_message(&self) -> bool { self.has_rich_message }
     #[getter]
     pub fn is_service(&self) -> bool { self.is_service }
     #[getter]
@@ -1431,6 +1436,68 @@ impl Message {
                 .await
                 .map_err(to_py_err)?;
             Ok(Message::sent_stub(c, chat_id, msg_id, text, chat_type, reply_id, thread_id))
+        })
+    }
+
+    /// Replies to this message with a Telegram Rich Message (Markdown or HTML).
+    #[pyo3(signature = (markdown=None, html=None, *, files=None, rtl=false, noautolink=false, reply_markup=None, buttons=None, disable_notification=false, silent=false, protect_content=false, quote=true))]
+    #[allow(clippy::too_many_arguments)]
+    pub fn reply_rich<'py>(
+        &self,
+        py: Python<'py>,
+        markdown: Option<String>,
+        html: Option<String>,
+        files: Option<std::collections::HashMap<String, String>>,
+        rtl: bool,
+        noautolink: bool,
+        reply_markup: Option<&Bound<'_, PyAny>>,
+        buttons: Option<&Bound<'_, PyAny>>,
+        disable_notification: bool,
+        silent: bool,
+        protect_content: bool,
+        quote: bool,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
+        let rich = match (markdown, html) {
+            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
+            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
+            (Some(_), Some(_)) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Provide either 'markdown' or 'html', not both",
+                ));
+            }
+            (None, None) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Either 'markdown' or 'html' is required for reply_rich",
+                ));
+            }
+        };
+        let preview = rich.raw_text().to_string();
+        let markup = extract_reply_markup(reply_markup, buttons)?;
+        let c = Arc::clone(&self.client);
+        let chat_id = self.chat_id;
+        let chat_type = self.chat_type.clone();
+        let reply_id = if quote { Some(self.id) } else { None };
+        let thread_id = self.message_thread_id;
+        let is_silent = silent || disable_notification;
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let msg_id = c
+                .send_rich_message(
+                    &PeerRef::Id(chat_id),
+                    rich,
+                    SendMessageOptions {
+                        reply_to_message_id: reply_id,
+                        message_thread_id: thread_id,
+                        parse_mode: None,
+                        reply_markup: markup,
+                        silent: is_silent,
+                        protect_content,
+                        ..Default::default()
+                    },
+                )
+                .await
+                .map_err(to_py_err)?;
+            Ok(Message::sent_stub(c, chat_id, msg_id, preview, chat_type, reply_id, thread_id))
         })
     }
 

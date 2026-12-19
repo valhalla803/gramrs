@@ -105,6 +105,31 @@ impl From<crate::types::payments::ConnectedStarRefBots> for ConnectedStarRefBots
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum CurrencyRates {
+    CurrencyRates(Box<crate::types::payments::CurrencyRates>),
+}
+impl crate::Serializable for CurrencyRates {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::CurrencyRates(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for CurrencyRates {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xbbcce4c2 => Ok(Self::CurrencyRates(Box::new(<crate::types::payments::CurrencyRates>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::payments::CurrencyRates> for CurrencyRates {
+    fn from(v: crate::types::payments::CurrencyRates) -> Self { Self::CurrencyRates(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum ExportedInvoice {
     ExportedInvoice(Box<crate::types::payments::ExportedInvoice>),
 }
@@ -444,6 +469,137 @@ impl From<crate::types::payments::StarGiftCollectionsNotModified> for StarGiftCo
 }
 impl From<crate::types::payments::StarGiftCollections> for StarGiftCollections {
     fn from(v: crate::types::payments::StarGiftCollections) -> Self { Self::StarGiftCollections(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum StarGiftDepositPayload {
+    StarGiftDepositPayload(Box<crate::types::payments::StarGiftDepositPayload>),
+}
+impl crate::Serializable for StarGiftDepositPayload {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::StarGiftDepositPayload(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for StarGiftDepositPayload {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x725bb4eb => Ok(Self::StarGiftDepositPayload(Box::new(<crate::types::payments::StarGiftDepositPayload>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::payments::StarGiftDepositPayload> for StarGiftDepositPayload {
+    fn from(v: crate::types::payments::StarGiftDepositPayload) -> Self { Self::StarGiftDepositPayload(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum StarGiftOnchainOfferTx {
+    StarGiftOnchainOfferTx(Box<crate::types::payments::StarGiftOnchainOfferTx>),
+}
+impl crate::Serializable for StarGiftOnchainOfferTx {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::StarGiftOnchainOfferTx(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for StarGiftOnchainOfferTx {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xfe5681cf => Ok(Self::StarGiftOnchainOfferTx(Box::new(<crate::types::payments::StarGiftOnchainOfferTx>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::payments::StarGiftOnchainOfferTx> for StarGiftOnchainOfferTx {
+    fn from(v: crate::types::payments::StarGiftOnchainOfferTx) -> Self { Self::StarGiftOnchainOfferTx(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum StarGiftOnchainOfferTxInitState {
+    StarGiftOnchainOfferTxInitState(Box<crate::types::payments::StarGiftOnchainOfferTxInitState>),
+}
+impl crate::Serializable for StarGiftOnchainOfferTxInitState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::StarGiftOnchainOfferTxInitState(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for StarGiftOnchainOfferTxInitState {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x08d6e475 => Ok(Self::StarGiftOnchainOfferTxInitState(Box::new(<crate::types::payments::StarGiftOnchainOfferTxInitState>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::payments::StarGiftOnchainOfferTxInitState> for StarGiftOnchainOfferTxInitState {
+    fn from(v: crate::types::payments::StarGiftOnchainOfferTxInitState) -> Self { Self::StarGiftOnchainOfferTxInitState(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum StarGiftOnchainOfferTxMessage {
+    StarGiftOnchainOfferTxMessage(Box<crate::types::payments::StarGiftOnchainOfferTxMessage>),
+}
+impl crate::Serializable for StarGiftOnchainOfferTxMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::StarGiftOnchainOfferTxMessage(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for StarGiftOnchainOfferTxMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x889c8615 => Ok(Self::StarGiftOnchainOfferTxMessage(Box::new(<crate::types::payments::StarGiftOnchainOfferTxMessage>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::payments::StarGiftOnchainOfferTxMessage> for StarGiftOnchainOfferTxMessage {
+    fn from(v: crate::types::payments::StarGiftOnchainOfferTxMessage) -> Self { Self::StarGiftOnchainOfferTxMessage(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum StarGiftOnchainSalePayload {
+    StarGiftOnchainSalePayload(Box<crate::types::payments::StarGiftOnchainSalePayload>),
+    StarGiftOnchainFixedSalePayload(Box<crate::types::payments::StarGiftOnchainFixedSalePayload>),
+}
+impl crate::Serializable for StarGiftOnchainSalePayload {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::StarGiftOnchainSalePayload(v) => v.serialize(buf),
+            Self::StarGiftOnchainFixedSalePayload(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for StarGiftOnchainSalePayload {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x3d1356f0 => Ok(Self::StarGiftOnchainSalePayload(Box::new(<crate::types::payments::StarGiftOnchainSalePayload>::deserialize(buf)?))),
+            0x82f9c2b7 => Ok(Self::StarGiftOnchainFixedSalePayload(Box::new(<crate::types::payments::StarGiftOnchainFixedSalePayload>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::payments::StarGiftOnchainSalePayload> for StarGiftOnchainSalePayload {
+    fn from(v: crate::types::payments::StarGiftOnchainSalePayload) -> Self { Self::StarGiftOnchainSalePayload(Box::new(v)) }
+}
+impl From<crate::types::payments::StarGiftOnchainFixedSalePayload> for StarGiftOnchainSalePayload {
+    fn from(v: crate::types::payments::StarGiftOnchainFixedSalePayload) -> Self { Self::StarGiftOnchainFixedSalePayload(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]

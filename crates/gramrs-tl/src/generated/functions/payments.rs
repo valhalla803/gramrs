@@ -966,17 +966,19 @@ impl crate::RemoteCall for GetSavedStarGift {
 #[derive(Clone, Debug, PartialEq)]
 pub struct GetStarGiftWithdrawalUrl {
     pub stargift: crate::enums::InputSavedStarGift,
-    pub password: crate::enums::InputCheckPasswordSRP,
+    pub tmp_password: Vec<u8>,
 }
 impl crate::Identifiable for GetStarGiftWithdrawalUrl {
-    const CONSTRUCTOR_ID: u32 = 0xd06e93a8;
+    const CONSTRUCTOR_ID: u32 = 0xc8ca817b;
 }
 impl crate::Serializable for GetStarGiftWithdrawalUrl {
     fn serialize(&self, buf: &mut Vec<u8>) {
         use crate::{Identifiable, Serializable};
         Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        (_flag_flags as i32).serialize(buf);
         self.stargift.serialize(buf);
-        self.password.serialize(buf);
+        self.tmp_password.serialize(buf);
     }
 }
 impl crate::RemoteCall for GetStarGiftWithdrawalUrl {
@@ -1048,6 +1050,9 @@ pub struct GetResaleStarGifts {
     pub sort_by_price: bool,
     pub sort_by_num: bool,
     pub for_craft: bool,
+    pub stars_only: bool,
+    pub ton_only: bool,
+    pub fragment_only: bool,
     pub attributes_hash: Option<i64>,
     pub gift_id: i64,
     pub attributes: Option<Vec<crate::enums::StarGiftAttributeId>>,
@@ -1065,6 +1070,9 @@ impl crate::Serializable for GetResaleStarGifts {
         if self.sort_by_price { _flag_flags |= 1 << 1; }
         if self.sort_by_num { _flag_flags |= 1 << 2; }
         if self.for_craft { _flag_flags |= 1 << 4; }
+        if self.stars_only { _flag_flags |= 1 << 5; }
+        if self.ton_only { _flag_flags |= 1 << 6; }
+        if self.fragment_only { _flag_flags |= 1 << 7; }
         if self.attributes_hash.is_some() { _flag_flags |= 1 << 0; }
         if self.attributes.is_some() { _flag_flags |= 1 << 3; }
         (_flag_flags as i32).serialize(buf);
@@ -1416,5 +1424,499 @@ impl crate::Serializable for CraftStarGift {
 }
 impl crate::RemoteCall for CraftStarGift {
     type Return = crate::enums::Updates;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetCurrencyRates {}
+impl crate::Identifiable for GetCurrencyRates {
+    const CONSTRUCTOR_ID: u32 = 0xd35983e8;
+}
+impl crate::Serializable for GetCurrencyRates {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+    }
+}
+impl crate::RemoteCall for GetCurrencyRates {
+    type Return = crate::enums::payments::CurrencyRates;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetOnrampProviders {
+    pub crypto_currency: Option<String>,
+}
+impl crate::Identifiable for GetOnrampProviders {
+    const CONSTRUCTOR_ID: u32 = 0x3f3e00dc;
+}
+impl crate::Serializable for GetOnrampProviders {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.crypto_currency.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.crypto_currency { v.serialize(buf); }
+    }
+}
+impl crate::RemoteCall for GetOnrampProviders {
+    type Return = Vec<crate::enums::OnrampProviderInfo>;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetOnrampBaseCurrencies {
+    pub provider: String,
+    pub crypto_currency: String,
+}
+impl crate::Identifiable for GetOnrampBaseCurrencies {
+    const CONSTRUCTOR_ID: u32 = 0x1c8bedf3;
+}
+impl crate::Serializable for GetOnrampBaseCurrencies {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.provider.serialize(buf);
+        self.crypto_currency.serialize(buf);
+    }
+}
+impl crate::RemoteCall for GetOnrampBaseCurrencies {
+    type Return = Vec<String>;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetOnrampAvailability {
+    pub provider: String,
+    pub crypto_currency: String,
+    pub base_currency: Option<String>,
+}
+impl crate::Identifiable for GetOnrampAvailability {
+    const CONSTRUCTOR_ID: u32 = 0x2ec29951;
+}
+impl crate::Serializable for GetOnrampAvailability {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.base_currency.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.provider.serialize(buf);
+        self.crypto_currency.serialize(buf);
+        if let Some(ref v) = self.base_currency { v.serialize(buf); }
+    }
+}
+impl crate::RemoteCall for GetOnrampAvailability {
+    type Return = crate::enums::OnrampAvailability;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetOnrampLimits {
+    pub provider: String,
+    pub crypto_currency: String,
+    pub base_currency: String,
+    pub payment_method: Option<String>,
+}
+impl crate::Identifiable for GetOnrampLimits {
+    const CONSTRUCTOR_ID: u32 = 0x80e851fd;
+}
+impl crate::Serializable for GetOnrampLimits {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.payment_method.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.provider.serialize(buf);
+        self.crypto_currency.serialize(buf);
+        self.base_currency.serialize(buf);
+        if let Some(ref v) = self.payment_method { v.serialize(buf); }
+    }
+}
+impl crate::RemoteCall for GetOnrampLimits {
+    type Return = crate::enums::OnrampLimits;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetOnrampQuote {
+    pub provider: String,
+    pub crypto_currency: String,
+    pub base_currency: String,
+    pub base_amount: Option<String>,
+    pub crypto_amount: Option<String>,
+    pub payment_method: Option<String>,
+}
+impl crate::Identifiable for GetOnrampQuote {
+    const CONSTRUCTOR_ID: u32 = 0xe06645fa;
+}
+impl crate::Serializable for GetOnrampQuote {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.base_amount.is_some() { _flag_flags |= 1 << 0; }
+        if self.crypto_amount.is_some() { _flag_flags |= 1 << 1; }
+        if self.payment_method.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.provider.serialize(buf);
+        self.crypto_currency.serialize(buf);
+        self.base_currency.serialize(buf);
+        if let Some(ref v) = self.base_amount { v.serialize(buf); }
+        if let Some(ref v) = self.crypto_amount { v.serialize(buf); }
+        if let Some(ref v) = self.payment_method { v.serialize(buf); }
+    }
+}
+impl crate::RemoteCall for GetOnrampQuote {
+    type Return = crate::enums::OnrampQuote;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CreateOnrampSession {
+    pub provider: String,
+    pub crypto_currency: String,
+    pub address: String,
+    pub payment_method: Option<String>,
+    pub base_currency: Option<String>,
+    pub base_amount: Option<String>,
+    pub memo: Option<String>,
+    pub theme: Option<String>,
+    pub success_return_url: Option<String>,
+    pub fail_return_url: Option<String>,
+    pub crypto_amount: Option<String>,
+}
+impl crate::Identifiable for CreateOnrampSession {
+    const CONSTRUCTOR_ID: u32 = 0xa2197cf6;
+}
+impl crate::Serializable for CreateOnrampSession {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.payment_method.is_some() { _flag_flags |= 1 << 0; }
+        if self.base_currency.is_some() { _flag_flags |= 1 << 1; }
+        if self.base_amount.is_some() { _flag_flags |= 1 << 2; }
+        if self.memo.is_some() { _flag_flags |= 1 << 3; }
+        if self.theme.is_some() { _flag_flags |= 1 << 4; }
+        if self.success_return_url.is_some() { _flag_flags |= 1 << 5; }
+        if self.fail_return_url.is_some() { _flag_flags |= 1 << 6; }
+        if self.crypto_amount.is_some() { _flag_flags |= 1 << 7; }
+        (_flag_flags as i32).serialize(buf);
+        self.provider.serialize(buf);
+        self.crypto_currency.serialize(buf);
+        self.address.serialize(buf);
+        if let Some(ref v) = self.payment_method { v.serialize(buf); }
+        if let Some(ref v) = self.base_currency { v.serialize(buf); }
+        if let Some(ref v) = self.base_amount { v.serialize(buf); }
+        if let Some(ref v) = self.memo { v.serialize(buf); }
+        if let Some(ref v) = self.theme { v.serialize(buf); }
+        if let Some(ref v) = self.success_return_url { v.serialize(buf); }
+        if let Some(ref v) = self.fail_return_url { v.serialize(buf); }
+        if let Some(ref v) = self.crypto_amount { v.serialize(buf); }
+    }
+}
+impl crate::RemoteCall for CreateOnrampSession {
+    type Return = crate::enums::OnrampSession;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WithdrawStarGift {
+    pub keep_on_profile: bool,
+    pub stargift: crate::enums::InputSavedStarGift,
+    pub tmp_password: Vec<u8>,
+}
+impl crate::Identifiable for WithdrawStarGift {
+    const CONSTRUCTOR_ID: u32 = 0xec2030ae;
+}
+impl crate::Serializable for WithdrawStarGift {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.keep_on_profile { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.stargift.serialize(buf);
+        self.tmp_password.serialize(buf);
+    }
+}
+impl crate::RemoteCall for WithdrawStarGift {
+    type Return = bool;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct DepositStarGift {
+    pub hide_sender: bool,
+    pub peer: crate::enums::InputPeer,
+    pub slug: String,
+}
+impl crate::Identifiable for DepositStarGift {
+    const CONSTRUCTOR_ID: u32 = 0xc0a2ea9f;
+}
+impl crate::Serializable for DepositStarGift {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.hide_sender { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.peer.serialize(buf);
+        self.slug.serialize(buf);
+    }
+}
+impl crate::RemoteCall for DepositStarGift {
+    type Return = crate::enums::payments::StarGiftDepositPayload;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct DisplayStarGift {
+    pub peer: Option<crate::enums::InputPeer>,
+    pub slug: String,
+}
+impl crate::Identifiable for DisplayStarGift {
+    const CONSTRUCTOR_ID: u32 = 0x4aa5f0fe;
+}
+impl crate::Serializable for DisplayStarGift {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.peer.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.peer { v.serialize(buf); }
+        self.slug.serialize(buf);
+    }
+}
+impl crate::RemoteCall for DisplayStarGift {
+    type Return = bool;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct DeleteStarGift {
+    pub stargift: crate::enums::InputSavedStarGift,
+}
+impl crate::Identifiable for DeleteStarGift {
+    const CONSTRUCTOR_ID: u32 = 0x3cdaf8aa;
+}
+impl crate::Serializable for DeleteStarGift {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.stargift.serialize(buf);
+    }
+}
+impl crate::RemoteCall for DeleteStarGift {
+    type Return = bool;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WithdrawStarsRevenueToWallet {
+    pub ton: bool,
+    pub peer: crate::enums::InputPeer,
+    pub amount: Option<i64>,
+    pub tmp_password: Vec<u8>,
+}
+impl crate::Identifiable for WithdrawStarsRevenueToWallet {
+    const CONSTRUCTOR_ID: u32 = 0x5717e709;
+}
+impl crate::Serializable for WithdrawStarsRevenueToWallet {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.ton { _flag_flags |= 1 << 0; }
+        if self.amount.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.peer.serialize(buf);
+        if let Some(ref v) = self.amount { v.serialize(buf); }
+        self.tmp_password.serialize(buf);
+    }
+}
+impl crate::RemoteCall for WithdrawStarsRevenueToWallet {
+    type Return = bool;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct BuyStarGiftOnchain {
+    pub show_name: bool,
+    pub slug: String,
+    pub expected_amount: i64,
+    pub peer: Option<crate::enums::InputPeer>,
+    pub message: Option<crate::enums::TextWithEntities>,
+}
+impl crate::Identifiable for BuyStarGiftOnchain {
+    const CONSTRUCTOR_ID: u32 = 0x5c76a369;
+}
+impl crate::Serializable for BuyStarGiftOnchain {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.show_name { _flag_flags |= 1 << 2; }
+        if self.peer.is_some() { _flag_flags |= 1 << 0; }
+        if self.message.is_some() { _flag_flags |= 1 << 1; }
+        (_flag_flags as i32).serialize(buf);
+        self.slug.serialize(buf);
+        self.expected_amount.serialize(buf);
+        if let Some(ref v) = self.peer { v.serialize(buf); }
+        if let Some(ref v) = self.message { v.serialize(buf); }
+    }
+}
+impl crate::RemoteCall for BuyStarGiftOnchain {
+    type Return = crate::enums::payments::StarGiftOnchainSalePayload;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateStarGiftOnchainPrice {
+    pub slug: String,
+    pub amount: i64,
+}
+impl crate::Identifiable for UpdateStarGiftOnchainPrice {
+    const CONSTRUCTOR_ID: u32 = 0xc240e3cf;
+}
+impl crate::Serializable for UpdateStarGiftOnchainPrice {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.slug.serialize(buf);
+        self.amount.serialize(buf);
+    }
+}
+impl crate::RemoteCall for UpdateStarGiftOnchainPrice {
+    type Return = crate::enums::payments::StarGiftOnchainSalePayload;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CancelStarGiftOnchainSale {
+    pub slug: String,
+}
+impl crate::Identifiable for CancelStarGiftOnchainSale {
+    const CONSTRUCTOR_ID: u32 = 0xa24f493a;
+}
+impl crate::Serializable for CancelStarGiftOnchainSale {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.slug.serialize(buf);
+    }
+}
+impl crate::RemoteCall for CancelStarGiftOnchainSale {
+    type Return = crate::enums::payments::StarGiftOnchainSalePayload;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SendStarGiftOnchainOffer {
+    pub slug: String,
+    pub amount: i64,
+    pub duration: i32,
+    pub random_id: i64,
+}
+impl crate::Identifiable for SendStarGiftOnchainOffer {
+    const CONSTRUCTOR_ID: u32 = 0xb57d903e;
+}
+impl crate::Serializable for SendStarGiftOnchainOffer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.slug.serialize(buf);
+        self.amount.serialize(buf);
+        self.duration.serialize(buf);
+        self.random_id.serialize(buf);
+    }
+}
+impl crate::RemoteCall for SendStarGiftOnchainOffer {
+    type Return = crate::enums::payments::StarGiftOnchainOfferTx;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AcceptStarGiftOnchainOffer {
+    pub offer_msg_id: i32,
+}
+impl crate::Identifiable for AcceptStarGiftOnchainOffer {
+    const CONSTRUCTOR_ID: u32 = 0xfbba9ede;
+}
+impl crate::Serializable for AcceptStarGiftOnchainOffer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.offer_msg_id.serialize(buf);
+    }
+}
+impl crate::RemoteCall for AcceptStarGiftOnchainOffer {
+    type Return = crate::enums::payments::StarGiftOnchainOfferTx;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct DeclineStarGiftOnchainOffer {
+    pub offer_msg_id: i32,
+}
+impl crate::Identifiable for DeclineStarGiftOnchainOffer {
+    const CONSTRUCTOR_ID: u32 = 0x5a1186a6;
+}
+impl crate::Serializable for DeclineStarGiftOnchainOffer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.offer_msg_id.serialize(buf);
+    }
+}
+impl crate::RemoteCall for DeclineStarGiftOnchainOffer {
+    type Return = crate::enums::Updates;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CancelStarGiftOnchainOffer {
+    pub offer_msg_id: i32,
+}
+impl crate::Identifiable for CancelStarGiftOnchainOffer {
+    const CONSTRUCTOR_ID: u32 = 0x1c12babc;
+}
+impl crate::Serializable for CancelStarGiftOnchainOffer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.offer_msg_id.serialize(buf);
+    }
+}
+impl crate::RemoteCall for CancelStarGiftOnchainOffer {
+    type Return = crate::enums::payments::StarGiftOnchainOfferTx;
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetResaleStarGiftsMerged {
+    pub sort_by_price: bool,
+    pub sort_by_num: bool,
+    pub sort_desc: bool,
+    pub stars_only: bool,
+    pub ton_only: bool,
+    pub attributes_hash: Option<i64>,
+    pub gift_ids: Vec<i64>,
+    pub attributes: Option<Vec<crate::enums::StarGiftAttributeId>>,
+    pub query: Option<String>,
+    pub offset: String,
+    pub limit: i32,
+}
+impl crate::Identifiable for GetResaleStarGiftsMerged {
+    const CONSTRUCTOR_ID: u32 = 0x6d2df2ad;
+}
+impl crate::Serializable for GetResaleStarGiftsMerged {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.sort_by_price { _flag_flags |= 1 << 1; }
+        if self.sort_by_num { _flag_flags |= 1 << 2; }
+        if self.sort_desc { _flag_flags |= 1 << 4; }
+        if self.stars_only { _flag_flags |= 1 << 5; }
+        if self.ton_only { _flag_flags |= 1 << 6; }
+        if self.attributes_hash.is_some() { _flag_flags |= 1 << 0; }
+        if self.attributes.is_some() { _flag_flags |= 1 << 3; }
+        if self.query.is_some() { _flag_flags |= 1 << 7; }
+        (_flag_flags as i32).serialize(buf);
+        if let Some(ref v) = self.attributes_hash { v.serialize(buf); }
+        self.gift_ids.serialize(buf);
+        if let Some(ref v) = self.attributes { v.serialize(buf); }
+        if let Some(ref v) = self.query { v.serialize(buf); }
+        self.offset.serialize(buf);
+        self.limit.serialize(buf);
+    }
+}
+impl crate::RemoteCall for GetResaleStarGiftsMerged {
+    type Return = crate::enums::payments::ResaleStarGifts;
 }
 

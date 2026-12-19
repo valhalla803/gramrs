@@ -128,12 +128,14 @@ impl MediaInfo {
         if self.kind == "photo" {
             enums::InputMedia::InputMediaPhoto(Box::new(types::InputMediaPhoto {
                 spoiler,
+                live_photo: false,
                 id: enums::InputPhoto::InputPhoto(Box::new(types::InputPhoto {
                     id: self.id,
                     access_hash: self.access_hash,
                     file_reference: self.file_reference.clone(),
                 })),
                 ttl_seconds: None,
+                video: None,
             }))
         } else {
             enums::InputMedia::InputMediaDocument(Box::new(types::InputMediaDocument {

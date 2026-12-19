@@ -161,3 +161,27 @@ impl crate::RemoteCall for GetStoryPublicForwards {
     type Return = crate::enums::stats::PublicForwards;
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct GetPollStats {
+    pub dark: bool,
+    pub peer: crate::enums::InputPeer,
+    pub msg_id: i32,
+}
+impl crate::Identifiable for GetPollStats {
+    const CONSTRUCTOR_ID: u32 = 0xc27dfa68;
+}
+impl crate::Serializable for GetPollStats {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.dark { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.peer.serialize(buf);
+        self.msg_id.serialize(buf);
+    }
+}
+impl crate::RemoteCall for GetPollStats {
+    type Return = crate::enums::stats::PollStats;
+}
+

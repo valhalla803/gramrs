@@ -1,9 +1,13 @@
 pub mod account;
+pub mod aicompose;
 pub mod auth;
 pub mod bots;
 pub mod channels;
 pub mod chatlists;
+pub mod communities;
 pub mod contacts;
+pub mod ephemeral;
+pub mod feed;
 pub mod fragment;
 pub mod help;
 pub mod messages;
@@ -16,9 +20,11 @@ pub mod stats;
 pub mod stickers;
 pub mod storage;
 pub mod stories;
+pub mod toncenter;
 pub mod updates;
 pub mod upload;
 pub mod users;
+pub mod wallet;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum AccountDaysTTL {
@@ -43,6 +49,62 @@ impl crate::Deserializable for AccountDaysTTL {
 }
 impl From<crate::types::AccountDaysTTL> for AccountDaysTTL {
     fn from(v: crate::types::AccountDaysTTL) -> Self { Self::AccountDaysTTL(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum AiComposeTone {
+    AiComposeTone(Box<crate::types::AiComposeTone>),
+    AiComposeToneDefault(Box<crate::types::AiComposeToneDefault>),
+}
+impl crate::Serializable for AiComposeTone {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::AiComposeTone(v) => v.serialize(buf),
+            Self::AiComposeToneDefault(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for AiComposeTone {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xcff63ea9 => Ok(Self::AiComposeTone(Box::new(<crate::types::AiComposeTone>::deserialize(buf)?))),
+            0x9bad6414 => Ok(Self::AiComposeToneDefault(Box::new(<crate::types::AiComposeToneDefault>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::AiComposeTone> for AiComposeTone {
+    fn from(v: crate::types::AiComposeTone) -> Self { Self::AiComposeTone(Box::new(v)) }
+}
+impl From<crate::types::AiComposeToneDefault> for AiComposeTone {
+    fn from(v: crate::types::AiComposeToneDefault) -> Self { Self::AiComposeToneDefault(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum AiComposeToneExample {
+    AiComposeToneExample(Box<crate::types::AiComposeToneExample>),
+}
+impl crate::Serializable for AiComposeToneExample {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::AiComposeToneExample(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for AiComposeToneExample {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xf1d628ec => Ok(Self::AiComposeToneExample(Box::new(<crate::types::AiComposeToneExample>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::AiComposeToneExample> for AiComposeToneExample {
+    fn from(v: crate::types::AiComposeToneExample) -> Self { Self::AiComposeToneExample(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -621,7 +683,7 @@ impl crate::Deserializable for BotCommand {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xc27ac8c7 => Ok(Self::BotCommand(Box::new(<crate::types::BotCommand>::deserialize(buf)?))),
+            0x9852d6d2 => Ok(Self::BotCommand(Box::new(<crate::types::BotCommand>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -725,6 +787,8 @@ pub enum BotInlineMessage {
     BotInlineMessageMediaContact(Box<crate::types::BotInlineMessageMediaContact>),
     BotInlineMessageMediaInvoice(Box<crate::types::BotInlineMessageMediaInvoice>),
     BotInlineMessageMediaWebPage(Box<crate::types::BotInlineMessageMediaWebPage>),
+    BotInlineMessageRichMessage(Box<crate::types::BotInlineMessageRichMessage>),
+    BotInlineMessageWidget(Box<crate::types::BotInlineMessageWidget>),
 }
 impl crate::Serializable for BotInlineMessage {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -736,6 +800,8 @@ impl crate::Serializable for BotInlineMessage {
             Self::BotInlineMessageMediaContact(v) => v.serialize(buf),
             Self::BotInlineMessageMediaInvoice(v) => v.serialize(buf),
             Self::BotInlineMessageMediaWebPage(v) => v.serialize(buf),
+            Self::BotInlineMessageRichMessage(v) => v.serialize(buf),
+            Self::BotInlineMessageWidget(v) => v.serialize(buf),
         }
     }
 }
@@ -751,6 +817,8 @@ impl crate::Deserializable for BotInlineMessage {
             0x18d1cdc2 => Ok(Self::BotInlineMessageMediaContact(Box::new(<crate::types::BotInlineMessageMediaContact>::deserialize(buf)?))),
             0x354a9b09 => Ok(Self::BotInlineMessageMediaInvoice(Box::new(<crate::types::BotInlineMessageMediaInvoice>::deserialize(buf)?))),
             0x809ad9a6 => Ok(Self::BotInlineMessageMediaWebPage(Box::new(<crate::types::BotInlineMessageMediaWebPage>::deserialize(buf)?))),
+            0x0a617e7b => Ok(Self::BotInlineMessageRichMessage(Box::new(<crate::types::BotInlineMessageRichMessage>::deserialize(buf)?))),
+            0xbaa17834 => Ok(Self::BotInlineMessageWidget(Box::new(<crate::types::BotInlineMessageWidget>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -775,6 +843,12 @@ impl From<crate::types::BotInlineMessageMediaInvoice> for BotInlineMessage {
 }
 impl From<crate::types::BotInlineMessageMediaWebPage> for BotInlineMessage {
     fn from(v: crate::types::BotInlineMessageMediaWebPage) -> Self { Self::BotInlineMessageMediaWebPage(Box::new(v)) }
+}
+impl From<crate::types::BotInlineMessageRichMessage> for BotInlineMessage {
+    fn from(v: crate::types::BotInlineMessageRichMessage) -> Self { Self::BotInlineMessageRichMessage(Box::new(v)) }
+}
+impl From<crate::types::BotInlineMessageWidget> for BotInlineMessage {
+    fn from(v: crate::types::BotInlineMessageWidget) -> Self { Self::BotInlineMessageWidget(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -871,6 +945,31 @@ impl From<crate::types::BotPreviewMedia> for BotPreviewMedia {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum BotProfileWidget {
+    BotProfileWidget(Box<crate::types::BotProfileWidget>),
+}
+impl crate::Serializable for BotProfileWidget {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::BotProfileWidget(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for BotProfileWidget {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x7c1a8022 => Ok(Self::BotProfileWidget(Box::new(<crate::types::BotProfileWidget>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::BotProfileWidget> for BotProfileWidget {
+    fn from(v: crate::types::BotProfileWidget) -> Self { Self::BotProfileWidget(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum BotVerification {
     BotVerification(Box<crate::types::BotVerification>),
 }
@@ -886,7 +985,7 @@ impl crate::Deserializable for BotVerification {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xf93cd45c => Ok(Self::BotVerification(Box::new(<crate::types::BotVerification>::deserialize(buf)?))),
+            0xf72e0ed9 => Ok(Self::BotVerification(Box::new(<crate::types::BotVerification>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -911,7 +1010,7 @@ impl crate::Deserializable for BotVerifierSettings {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xb0cd6617 => Ok(Self::BotVerifierSettings(Box::new(<crate::types::BotVerifierSettings>::deserialize(buf)?))),
+            0xa12aefff => Ok(Self::BotVerifierSettings(Box::new(<crate::types::BotVerifierSettings>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -1208,6 +1307,67 @@ impl From<crate::types::BusinessWorkHours> for BusinessWorkHours {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum ButtonType {
+    ButtonTypeDefault,
+    ButtonTypeRequestPhone,
+    ButtonTypeRequestGeoLocation,
+    ButtonTypeRequestPoll(Box<crate::types::ButtonTypeRequestPoll>),
+    ButtonTypeRequestPeer(Box<crate::types::ButtonTypeRequestPeer>),
+    InputButtonTypeRequestPeer(Box<crate::types::InputButtonTypeRequestPeer>),
+    ButtonTypeSimpleWebView(Box<crate::types::ButtonTypeSimpleWebView>),
+}
+impl crate::Serializable for ButtonType {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::ButtonTypeDefault => 0xc9dd90e9u32.serialize(buf),
+            Self::ButtonTypeRequestPhone => 0xdf3d36f9u32.serialize(buf),
+            Self::ButtonTypeRequestGeoLocation => 0x9beee140u32.serialize(buf),
+            Self::ButtonTypeRequestPoll(v) => v.serialize(buf),
+            Self::ButtonTypeRequestPeer(v) => v.serialize(buf),
+            Self::InputButtonTypeRequestPeer(v) => v.serialize(buf),
+            Self::ButtonTypeSimpleWebView(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for ButtonType {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xc9dd90e9 => Ok(Self::ButtonTypeDefault),
+            0xdf3d36f9 => Ok(Self::ButtonTypeRequestPhone),
+            0x9beee140 => Ok(Self::ButtonTypeRequestGeoLocation),
+            0xaacfff84 => Ok(Self::ButtonTypeRequestPoll(Box::new(<crate::types::ButtonTypeRequestPoll>::deserialize(buf)?))),
+            0x4f58a237 => Ok(Self::ButtonTypeRequestPeer(Box::new(<crate::types::ButtonTypeRequestPeer>::deserialize(buf)?))),
+            0x3fe268fe => Ok(Self::InputButtonTypeRequestPeer(Box::new(<crate::types::InputButtonTypeRequestPeer>::deserialize(buf)?))),
+            0xc01a597a => Ok(Self::ButtonTypeSimpleWebView(Box::new(<crate::types::ButtonTypeSimpleWebView>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::ButtonTypeDefault> for ButtonType {
+    fn from(_: crate::types::ButtonTypeDefault) -> Self { Self::ButtonTypeDefault }
+}
+impl From<crate::types::ButtonTypeRequestPhone> for ButtonType {
+    fn from(_: crate::types::ButtonTypeRequestPhone) -> Self { Self::ButtonTypeRequestPhone }
+}
+impl From<crate::types::ButtonTypeRequestGeoLocation> for ButtonType {
+    fn from(_: crate::types::ButtonTypeRequestGeoLocation) -> Self { Self::ButtonTypeRequestGeoLocation }
+}
+impl From<crate::types::ButtonTypeRequestPoll> for ButtonType {
+    fn from(v: crate::types::ButtonTypeRequestPoll) -> Self { Self::ButtonTypeRequestPoll(Box::new(v)) }
+}
+impl From<crate::types::ButtonTypeRequestPeer> for ButtonType {
+    fn from(v: crate::types::ButtonTypeRequestPeer) -> Self { Self::ButtonTypeRequestPeer(Box::new(v)) }
+}
+impl From<crate::types::InputButtonTypeRequestPeer> for ButtonType {
+    fn from(v: crate::types::InputButtonTypeRequestPeer) -> Self { Self::InputButtonTypeRequestPeer(Box::new(v)) }
+}
+impl From<crate::types::ButtonTypeSimpleWebView> for ButtonType {
+    fn from(v: crate::types::ButtonTypeSimpleWebView) -> Self { Self::ButtonTypeSimpleWebView(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum CdnConfig {
     CdnConfig(Box<crate::types::CdnConfig>),
 }
@@ -1335,6 +1495,7 @@ pub enum ChannelAdminLogEventAction {
     ChannelAdminLogEventActionToggleSignatureProfiles(Box<crate::types::ChannelAdminLogEventActionToggleSignatureProfiles>),
     ChannelAdminLogEventActionParticipantSubExtend(Box<crate::types::ChannelAdminLogEventActionParticipantSubExtend>),
     ChannelAdminLogEventActionToggleAutotranslation(Box<crate::types::ChannelAdminLogEventActionToggleAutotranslation>),
+    ChannelAdminLogEventActionParticipantEditRank(Box<crate::types::ChannelAdminLogEventActionParticipantEditRank>),
 }
 impl crate::Serializable for ChannelAdminLogEventAction {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -1390,6 +1551,7 @@ impl crate::Serializable for ChannelAdminLogEventAction {
             Self::ChannelAdminLogEventActionToggleSignatureProfiles(v) => v.serialize(buf),
             Self::ChannelAdminLogEventActionParticipantSubExtend(v) => v.serialize(buf),
             Self::ChannelAdminLogEventActionToggleAutotranslation(v) => v.serialize(buf),
+            Self::ChannelAdminLogEventActionParticipantEditRank(v) => v.serialize(buf),
         }
     }
 }
@@ -1449,6 +1611,7 @@ impl crate::Deserializable for ChannelAdminLogEventAction {
             0x60a79c79 => Ok(Self::ChannelAdminLogEventActionToggleSignatureProfiles(Box::new(<crate::types::ChannelAdminLogEventActionToggleSignatureProfiles>::deserialize(buf)?))),
             0x64642db3 => Ok(Self::ChannelAdminLogEventActionParticipantSubExtend(Box::new(<crate::types::ChannelAdminLogEventActionParticipantSubExtend>::deserialize(buf)?))),
             0xc517f77e => Ok(Self::ChannelAdminLogEventActionToggleAutotranslation(Box::new(<crate::types::ChannelAdminLogEventActionToggleAutotranslation>::deserialize(buf)?))),
+            0x5806b4ec => Ok(Self::ChannelAdminLogEventActionParticipantEditRank(Box::new(<crate::types::ChannelAdminLogEventActionParticipantEditRank>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -1606,6 +1769,9 @@ impl From<crate::types::ChannelAdminLogEventActionParticipantSubExtend> for Chan
 impl From<crate::types::ChannelAdminLogEventActionToggleAutotranslation> for ChannelAdminLogEventAction {
     fn from(v: crate::types::ChannelAdminLogEventActionToggleAutotranslation) -> Self { Self::ChannelAdminLogEventActionToggleAutotranslation(Box::new(v)) }
 }
+impl From<crate::types::ChannelAdminLogEventActionParticipantEditRank> for ChannelAdminLogEventAction {
+    fn from(v: crate::types::ChannelAdminLogEventActionParticipantEditRank) -> Self { Self::ChannelAdminLogEventActionParticipantEditRank(Box::new(v)) }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum ChannelAdminLogEventsFilter {
@@ -1720,11 +1886,11 @@ impl crate::Deserializable for ChannelParticipant {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xcb397619 => Ok(Self::ChannelParticipant(Box::new(<crate::types::ChannelParticipant>::deserialize(buf)?))),
-            0x4f607bef => Ok(Self::ChannelParticipantSelf(Box::new(<crate::types::ChannelParticipantSelf>::deserialize(buf)?))),
+            0x1bd54456 => Ok(Self::ChannelParticipant(Box::new(<crate::types::ChannelParticipant>::deserialize(buf)?))),
+            0xa9478a1a => Ok(Self::ChannelParticipantSelf(Box::new(<crate::types::ChannelParticipantSelf>::deserialize(buf)?))),
             0x2fe601d3 => Ok(Self::ChannelParticipantCreator(Box::new(<crate::types::ChannelParticipantCreator>::deserialize(buf)?))),
             0x34c3bb53 => Ok(Self::ChannelParticipantAdmin(Box::new(<crate::types::ChannelParticipantAdmin>::deserialize(buf)?))),
-            0x6df8014e => Ok(Self::ChannelParticipantBanned(Box::new(<crate::types::ChannelParticipantBanned>::deserialize(buf)?))),
+            0xd5f0ad91 => Ok(Self::ChannelParticipantBanned(Box::new(<crate::types::ChannelParticipantBanned>::deserialize(buf)?))),
             0x1b03f006 => Ok(Self::ChannelParticipantLeft(Box::new(<crate::types::ChannelParticipantLeft>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
@@ -1823,6 +1989,8 @@ pub enum Chat {
     ChatForbidden(Box<crate::types::ChatForbidden>),
     Channel(Box<crate::types::Channel>),
     ChannelForbidden(Box<crate::types::ChannelForbidden>),
+    CommunityForbidden(Box<crate::types::CommunityForbidden>),
+    Community(Box<crate::types::Community>),
 }
 impl crate::Serializable for Chat {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -1832,6 +2000,8 @@ impl crate::Serializable for Chat {
             Self::ChatForbidden(v) => v.serialize(buf),
             Self::Channel(v) => v.serialize(buf),
             Self::ChannelForbidden(v) => v.serialize(buf),
+            Self::CommunityForbidden(v) => v.serialize(buf),
+            Self::Community(v) => v.serialize(buf),
         }
     }
 }
@@ -1843,8 +2013,10 @@ impl crate::Deserializable for Chat {
             0x29562865 => Ok(Self::ChatEmpty(Box::new(<crate::types::ChatEmpty>::deserialize(buf)?))),
             0x41cbf256 => Ok(Self::Chat(Box::new(<crate::types::Chat>::deserialize(buf)?))),
             0x6592a1a7 => Ok(Self::ChatForbidden(Box::new(<crate::types::ChatForbidden>::deserialize(buf)?))),
-            0x1c32b11c => Ok(Self::Channel(Box::new(<crate::types::Channel>::deserialize(buf)?))),
+            0x7ad15240 => Ok(Self::Channel(Box::new(<crate::types::Channel>::deserialize(buf)?))),
             0x17d493d5 => Ok(Self::ChannelForbidden(Box::new(<crate::types::ChannelForbidden>::deserialize(buf)?))),
+            0xfd3cdab8 => Ok(Self::CommunityForbidden(Box::new(<crate::types::CommunityForbidden>::deserialize(buf)?))),
+            0x65efe954 => Ok(Self::Community(Box::new(<crate::types::Community>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -1863,6 +2035,12 @@ impl From<crate::types::Channel> for Chat {
 }
 impl From<crate::types::ChannelForbidden> for Chat {
     fn from(v: crate::types::ChannelForbidden) -> Self { Self::ChannelForbidden(Box::new(v)) }
+}
+impl From<crate::types::CommunityForbidden> for Chat {
+    fn from(v: crate::types::CommunityForbidden) -> Self { Self::CommunityForbidden(Box::new(v)) }
+}
+impl From<crate::types::Community> for Chat {
+    fn from(v: crate::types::Community) -> Self { Self::Community(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -1944,12 +2122,14 @@ impl From<crate::types::ChatBannedRights> for ChatBannedRights {
 pub enum ChatFull {
     ChatFull(Box<crate::types::ChatFull>),
     ChannelFull(Box<crate::types::ChannelFull>),
+    CommunityFull(Box<crate::types::CommunityFull>),
 }
 impl crate::Serializable for ChatFull {
     fn serialize(&self, buf: &mut Vec<u8>) {
         match self {
             Self::ChatFull(v) => v.serialize(buf),
             Self::ChannelFull(v) => v.serialize(buf),
+            Self::CommunityFull(v) => v.serialize(buf),
         }
     }
 }
@@ -1959,7 +2139,8 @@ impl crate::Deserializable for ChatFull {
         let id = u32::deserialize(buf)?;
         match id {
             0x2633421b => Ok(Self::ChatFull(Box::new(<crate::types::ChatFull>::deserialize(buf)?))),
-            0xe4e0b29d => Ok(Self::ChannelFull(Box::new(<crate::types::ChannelFull>::deserialize(buf)?))),
+            0xc4c4dd40 => Ok(Self::ChannelFull(Box::new(<crate::types::ChannelFull>::deserialize(buf)?))),
+            0x706702fb => Ok(Self::CommunityFull(Box::new(<crate::types::CommunityFull>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -1969,6 +2150,9 @@ impl From<crate::types::ChatFull> for ChatFull {
 }
 impl From<crate::types::ChannelFull> for ChatFull {
     fn from(v: crate::types::ChannelFull) -> Self { Self::ChannelFull(Box::new(v)) }
+}
+impl From<crate::types::CommunityFull> for ChatFull {
+    fn from(v: crate::types::CommunityFull) -> Self { Self::CommunityFull(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -2078,9 +2262,9 @@ impl crate::Deserializable for ChatParticipant {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xc02d4007 => Ok(Self::ChatParticipant(Box::new(<crate::types::ChatParticipant>::deserialize(buf)?))),
-            0xe46bcee4 => Ok(Self::ChatParticipantCreator(Box::new(<crate::types::ChatParticipantCreator>::deserialize(buf)?))),
-            0xa0933f5b => Ok(Self::ChatParticipantAdmin(Box::new(<crate::types::ChatParticipantAdmin>::deserialize(buf)?))),
+            0x38e79fde => Ok(Self::ChatParticipant(Box::new(<crate::types::ChatParticipant>::deserialize(buf)?))),
+            0xe1f867b8 => Ok(Self::ChatParticipantCreator(Box::new(<crate::types::ChatParticipantCreator>::deserialize(buf)?))),
+            0x0360d5d2 => Ok(Self::ChatParticipantAdmin(Box::new(<crate::types::ChatParticipantAdmin>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -2251,6 +2435,56 @@ impl From<crate::types::CodeSettings> for CodeSettings {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum CommunityPeer {
+    CommunityPeer(Box<crate::types::CommunityPeer>),
+}
+impl crate::Serializable for CommunityPeer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::CommunityPeer(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for CommunityPeer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x76141ebd => Ok(Self::CommunityPeer(Box::new(<crate::types::CommunityPeer>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::CommunityPeer> for CommunityPeer {
+    fn from(v: crate::types::CommunityPeer) -> Self { Self::CommunityPeer(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum CommunityPeerRequest {
+    CommunityPeerRequest(Box<crate::types::CommunityPeerRequest>),
+}
+impl crate::Serializable for CommunityPeerRequest {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::CommunityPeerRequest(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for CommunityPeerRequest {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x7beafa85 => Ok(Self::CommunityPeerRequest(Box::new(<crate::types::CommunityPeerRequest>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::CommunityPeerRequest> for CommunityPeerRequest {
+    fn from(v: crate::types::CommunityPeerRequest) -> Self { Self::CommunityPeerRequest(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum Config {
     Config(Box<crate::types::Config>),
 }
@@ -2291,7 +2525,7 @@ impl crate::Deserializable for ConnectedBot {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xcd64636c => Ok(Self::ConnectedBot(Box::new(<crate::types::ConnectedBot>::deserialize(buf)?))),
+            0x033ed001 => Ok(Self::ConnectedBot(Box::new(<crate::types::ConnectedBot>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -2401,6 +2635,31 @@ impl From<crate::types::ContactStatus> for ContactStatus {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum CurrencyRate {
+    CurrencyRate(Box<crate::types::CurrencyRate>),
+}
+impl crate::Serializable for CurrencyRate {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::CurrencyRate(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for CurrencyRate {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x30d9743c => Ok(Self::CurrencyRate(Box::new(<crate::types::CurrencyRate>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::CurrencyRate> for CurrencyRate {
+    fn from(v: crate::types::CurrencyRate) -> Self { Self::CurrencyRate(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum DataJSON {
     DataJSON(Box<crate::types::DataJSON>),
 }
@@ -2479,12 +2738,14 @@ impl From<crate::types::DefaultHistoryTTL> for DefaultHistoryTTL {
 pub enum Dialog {
     Dialog(Box<crate::types::Dialog>),
     DialogFolder(Box<crate::types::DialogFolder>),
+    DialogCommunity(Box<crate::types::DialogCommunity>),
 }
 impl crate::Serializable for Dialog {
     fn serialize(&self, buf: &mut Vec<u8>) {
         match self {
             Self::Dialog(v) => v.serialize(buf),
             Self::DialogFolder(v) => v.serialize(buf),
+            Self::DialogCommunity(v) => v.serialize(buf),
         }
     }
 }
@@ -2493,8 +2754,9 @@ impl crate::Deserializable for Dialog {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xd58a08c6 => Ok(Self::Dialog(Box::new(<crate::types::Dialog>::deserialize(buf)?))),
+            0xfc89f7f3 => Ok(Self::Dialog(Box::new(<crate::types::Dialog>::deserialize(buf)?))),
             0x71bd134c => Ok(Self::DialogFolder(Box::new(<crate::types::DialogFolder>::deserialize(buf)?))),
+            0xf78a0973 => Ok(Self::DialogCommunity(Box::new(<crate::types::DialogCommunity>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -2504,6 +2766,9 @@ impl From<crate::types::Dialog> for Dialog {
 }
 impl From<crate::types::DialogFolder> for Dialog {
     fn from(v: crate::types::DialogFolder) -> Self { Self::DialogFolder(Box::new(v)) }
+}
+impl From<crate::types::DialogCommunity> for Dialog {
+    fn from(v: crate::types::DialogCommunity) -> Self { Self::DialogCommunity(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -2572,12 +2837,14 @@ impl From<crate::types::DialogFilterSuggested> for DialogFilterSuggested {
 pub enum DialogPeer {
     DialogPeer(Box<crate::types::DialogPeer>),
     DialogPeerFolder(Box<crate::types::DialogPeerFolder>),
+    DialogPeerCommunity(Box<crate::types::DialogPeerCommunity>),
 }
 impl crate::Serializable for DialogPeer {
     fn serialize(&self, buf: &mut Vec<u8>) {
         match self {
             Self::DialogPeer(v) => v.serialize(buf),
             Self::DialogPeerFolder(v) => v.serialize(buf),
+            Self::DialogPeerCommunity(v) => v.serialize(buf),
         }
     }
 }
@@ -2588,6 +2855,7 @@ impl crate::Deserializable for DialogPeer {
         match id {
             0xe56dbf05 => Ok(Self::DialogPeer(Box::new(<crate::types::DialogPeer>::deserialize(buf)?))),
             0x514519e2 => Ok(Self::DialogPeerFolder(Box::new(<crate::types::DialogPeerFolder>::deserialize(buf)?))),
+            0x2f65c8e4 => Ok(Self::DialogPeerCommunity(Box::new(<crate::types::DialogPeerCommunity>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -2597,6 +2865,9 @@ impl From<crate::types::DialogPeer> for DialogPeer {
 }
 impl From<crate::types::DialogPeerFolder> for DialogPeer {
     fn from(v: crate::types::DialogPeerFolder) -> Self { Self::DialogPeerFolder(Box::new(v)) }
+}
+impl From<crate::types::DialogPeerCommunity> for DialogPeer {
+    fn from(v: crate::types::DialogPeerCommunity) -> Self { Self::DialogPeerCommunity(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -2740,8 +3011,8 @@ impl crate::Deserializable for DraftMessage {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x1b0c841a => Ok(Self::DraftMessageEmpty(Box::new(<crate::types::DraftMessageEmpty>::deserialize(buf)?))),
-            0x96eaa5eb => Ok(Self::DraftMessage(Box::new(<crate::types::DraftMessage>::deserialize(buf)?))),
+            0x22c44bc8 => Ok(Self::DraftMessageEmpty(Box::new(<crate::types::DraftMessageEmpty>::deserialize(buf)?))),
+            0x9cb1d4fa => Ok(Self::DraftMessage(Box::new(<crate::types::DraftMessage>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -3156,6 +3427,31 @@ impl From<crate::types::EncryptedMessageService> for EncryptedMessage {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum EphemeralMessage {
+    EphemeralMessage(Box<crate::types::EphemeralMessage>),
+}
+impl crate::Serializable for EphemeralMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::EphemeralMessage(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for EphemeralMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xdd27bee9 => Ok(Self::EphemeralMessage(Box::new(<crate::types::EphemeralMessage>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::EphemeralMessage> for EphemeralMessage {
+    fn from(v: crate::types::EphemeralMessage) -> Self { Self::EphemeralMessage(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum Error {
     Error(Box<crate::types::Error>),
 }
@@ -3287,6 +3583,31 @@ impl From<crate::types::ExportedMessageLink> for ExportedMessageLink {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum ExportedNoPaidMessagesToken {
+    ExportedNoPaidMessagesToken(Box<crate::types::ExportedNoPaidMessagesToken>),
+}
+impl crate::Serializable for ExportedNoPaidMessagesToken {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::ExportedNoPaidMessagesToken(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for ExportedNoPaidMessagesToken {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x695dd042 => Ok(Self::ExportedNoPaidMessagesToken(Box::new(<crate::types::ExportedNoPaidMessagesToken>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::ExportedNoPaidMessagesToken> for ExportedNoPaidMessagesToken {
+    fn from(v: crate::types::ExportedNoPaidMessagesToken) -> Self { Self::ExportedNoPaidMessagesToken(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum ExportedStoryLink {
     ExportedStoryLink(Box<crate::types::ExportedStoryLink>),
 }
@@ -3334,6 +3655,118 @@ impl crate::Deserializable for FactCheck {
 }
 impl From<crate::types::FactCheck> for FactCheck {
     fn from(v: crate::types::FactCheck) -> Self { Self::FactCheck(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum FeedItem {
+    FeedItemMessage(Box<crate::types::FeedItemMessage>),
+    FeedItemMessageGroup(Box<crate::types::FeedItemMessageGroup>),
+    FeedItemInterestCategories,
+}
+impl crate::Serializable for FeedItem {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::FeedItemMessage(v) => v.serialize(buf),
+            Self::FeedItemMessageGroup(v) => v.serialize(buf),
+            Self::FeedItemInterestCategories => 0x6be7187bu32.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for FeedItem {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x7e73b3a5 => Ok(Self::FeedItemMessage(Box::new(<crate::types::FeedItemMessage>::deserialize(buf)?))),
+            0x652f4c71 => Ok(Self::FeedItemMessageGroup(Box::new(<crate::types::FeedItemMessageGroup>::deserialize(buf)?))),
+            0x6be7187b => Ok(Self::FeedItemInterestCategories),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::FeedItemMessage> for FeedItem {
+    fn from(v: crate::types::FeedItemMessage) -> Self { Self::FeedItemMessage(Box::new(v)) }
+}
+impl From<crate::types::FeedItemMessageGroup> for FeedItem {
+    fn from(v: crate::types::FeedItemMessageGroup) -> Self { Self::FeedItemMessageGroup(Box::new(v)) }
+}
+impl From<crate::types::FeedItemInterestCategories> for FeedItem {
+    fn from(_: crate::types::FeedItemInterestCategories) -> Self { Self::FeedItemInterestCategories }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum FeedPosition {
+    FeedPosition(Box<crate::types::FeedPosition>),
+}
+impl crate::Serializable for FeedPosition {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::FeedPosition(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for FeedPosition {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x5059dc73 => Ok(Self::FeedPosition(Box::new(<crate::types::FeedPosition>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::FeedPosition> for FeedPosition {
+    fn from(v: crate::types::FeedPosition) -> Self { Self::FeedPosition(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum FeedSettings {
+    FeedSettings(Box<crate::types::FeedSettings>),
+}
+impl crate::Serializable for FeedSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::FeedSettings(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for FeedSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x721251fe => Ok(Self::FeedSettings(Box::new(<crate::types::FeedSettings>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::FeedSettings> for FeedSettings {
+    fn from(v: crate::types::FeedSettings) -> Self { Self::FeedSettings(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum FeedSourcesSettings {
+    FeedSourcesSettings(Box<crate::types::FeedSourcesSettings>),
+}
+impl crate::Serializable for FeedSourcesSettings {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::FeedSourcesSettings(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for FeedSourcesSettings {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x13e71cbc => Ok(Self::FeedSourcesSettings(Box::new(<crate::types::FeedSourcesSettings>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::FeedSourcesSettings> for FeedSourcesSettings {
+    fn from(v: crate::types::FeedSourcesSettings) -> Self { Self::FeedSourcesSettings(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -3430,7 +3863,7 @@ impl crate::Deserializable for ForumTopic {
         let id = u32::deserialize(buf)?;
         match id {
             0x023f109b => Ok(Self::ForumTopicDeleted(Box::new(<crate::types::ForumTopicDeleted>::deserialize(buf)?))),
-            0xcdff0eca => Ok(Self::ForumTopic(Box::new(<crate::types::ForumTopic>::deserialize(buf)?))),
+            0xfcdad815 => Ok(Self::ForumTopic(Box::new(<crate::types::ForumTopic>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -3855,6 +4288,97 @@ impl From<crate::types::InlineBotWebView> for InlineBotWebView {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum InlineButtonType {
+    InlineButtonTypeUrl(Box<crate::types::InlineButtonTypeUrl>),
+    InlineButtonTypeUrlAuth(Box<crate::types::InlineButtonTypeUrlAuth>),
+    InputInlineButtonTypeUrlAuth(Box<crate::types::InputInlineButtonTypeUrlAuth>),
+    InlineButtonTypeWebView(Box<crate::types::InlineButtonTypeWebView>),
+    InlineButtonTypeCallback(Box<crate::types::InlineButtonTypeCallback>),
+    InlineButtonTypeGame,
+    InlineButtonTypeBuy,
+    InlineButtonTypeSwitchInline(Box<crate::types::InlineButtonTypeSwitchInline>),
+    InlineButtonTypeUserProfile(Box<crate::types::InlineButtonTypeUserProfile>),
+    InputInlineButtonTypeUserProfile(Box<crate::types::InputInlineButtonTypeUserProfile>),
+    InlineButtonTypeCopy(Box<crate::types::InlineButtonTypeCopy>),
+    InlineButtonTypeDisabled,
+}
+impl crate::Serializable for InlineButtonType {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InlineButtonTypeUrl(v) => v.serialize(buf),
+            Self::InlineButtonTypeUrlAuth(v) => v.serialize(buf),
+            Self::InputInlineButtonTypeUrlAuth(v) => v.serialize(buf),
+            Self::InlineButtonTypeWebView(v) => v.serialize(buf),
+            Self::InlineButtonTypeCallback(v) => v.serialize(buf),
+            Self::InlineButtonTypeGame => 0x5cd3709du32.serialize(buf),
+            Self::InlineButtonTypeBuy => 0x48bad7a5u32.serialize(buf),
+            Self::InlineButtonTypeSwitchInline(v) => v.serialize(buf),
+            Self::InlineButtonTypeUserProfile(v) => v.serialize(buf),
+            Self::InputInlineButtonTypeUserProfile(v) => v.serialize(buf),
+            Self::InlineButtonTypeCopy(v) => v.serialize(buf),
+            Self::InlineButtonTypeDisabled => 0xa438619du32.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InlineButtonType {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xeca4f8d4 => Ok(Self::InlineButtonTypeUrl(Box::new(<crate::types::InlineButtonTypeUrl>::deserialize(buf)?))),
+            0xbfd02da2 => Ok(Self::InlineButtonTypeUrlAuth(Box::new(<crate::types::InlineButtonTypeUrlAuth>::deserialize(buf)?))),
+            0x9961bcb4 => Ok(Self::InputInlineButtonTypeUrlAuth(Box::new(<crate::types::InputInlineButtonTypeUrlAuth>::deserialize(buf)?))),
+            0x3bcab5b4 => Ok(Self::InlineButtonTypeWebView(Box::new(<crate::types::InlineButtonTypeWebView>::deserialize(buf)?))),
+            0x2955bc38 => Ok(Self::InlineButtonTypeCallback(Box::new(<crate::types::InlineButtonTypeCallback>::deserialize(buf)?))),
+            0x5cd3709d => Ok(Self::InlineButtonTypeGame),
+            0x48bad7a5 => Ok(Self::InlineButtonTypeBuy),
+            0x93773ff5 => Ok(Self::InlineButtonTypeSwitchInline(Box::new(<crate::types::InlineButtonTypeSwitchInline>::deserialize(buf)?))),
+            0x3fa33fcf => Ok(Self::InlineButtonTypeUserProfile(Box::new(<crate::types::InlineButtonTypeUserProfile>::deserialize(buf)?))),
+            0x53f3ce5a => Ok(Self::InputInlineButtonTypeUserProfile(Box::new(<crate::types::InputInlineButtonTypeUserProfile>::deserialize(buf)?))),
+            0xb41d3272 => Ok(Self::InlineButtonTypeCopy(Box::new(<crate::types::InlineButtonTypeCopy>::deserialize(buf)?))),
+            0xa438619d => Ok(Self::InlineButtonTypeDisabled),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InlineButtonTypeUrl> for InlineButtonType {
+    fn from(v: crate::types::InlineButtonTypeUrl) -> Self { Self::InlineButtonTypeUrl(Box::new(v)) }
+}
+impl From<crate::types::InlineButtonTypeUrlAuth> for InlineButtonType {
+    fn from(v: crate::types::InlineButtonTypeUrlAuth) -> Self { Self::InlineButtonTypeUrlAuth(Box::new(v)) }
+}
+impl From<crate::types::InputInlineButtonTypeUrlAuth> for InlineButtonType {
+    fn from(v: crate::types::InputInlineButtonTypeUrlAuth) -> Self { Self::InputInlineButtonTypeUrlAuth(Box::new(v)) }
+}
+impl From<crate::types::InlineButtonTypeWebView> for InlineButtonType {
+    fn from(v: crate::types::InlineButtonTypeWebView) -> Self { Self::InlineButtonTypeWebView(Box::new(v)) }
+}
+impl From<crate::types::InlineButtonTypeCallback> for InlineButtonType {
+    fn from(v: crate::types::InlineButtonTypeCallback) -> Self { Self::InlineButtonTypeCallback(Box::new(v)) }
+}
+impl From<crate::types::InlineButtonTypeGame> for InlineButtonType {
+    fn from(_: crate::types::InlineButtonTypeGame) -> Self { Self::InlineButtonTypeGame }
+}
+impl From<crate::types::InlineButtonTypeBuy> for InlineButtonType {
+    fn from(_: crate::types::InlineButtonTypeBuy) -> Self { Self::InlineButtonTypeBuy }
+}
+impl From<crate::types::InlineButtonTypeSwitchInline> for InlineButtonType {
+    fn from(v: crate::types::InlineButtonTypeSwitchInline) -> Self { Self::InlineButtonTypeSwitchInline(Box::new(v)) }
+}
+impl From<crate::types::InlineButtonTypeUserProfile> for InlineButtonType {
+    fn from(v: crate::types::InlineButtonTypeUserProfile) -> Self { Self::InlineButtonTypeUserProfile(Box::new(v)) }
+}
+impl From<crate::types::InputInlineButtonTypeUserProfile> for InlineButtonType {
+    fn from(v: crate::types::InputInlineButtonTypeUserProfile) -> Self { Self::InputInlineButtonTypeUserProfile(Box::new(v)) }
+}
+impl From<crate::types::InlineButtonTypeCopy> for InlineButtonType {
+    fn from(v: crate::types::InlineButtonTypeCopy) -> Self { Self::InlineButtonTypeCopy(Box::new(v)) }
+}
+impl From<crate::types::InlineButtonTypeDisabled> for InlineButtonType {
+    fn from(_: crate::types::InlineButtonTypeDisabled) -> Self { Self::InlineButtonTypeDisabled }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum InlineQueryPeerType {
     InlineQueryPeerTypeSameBotPM,
     InlineQueryPeerTypePM,
@@ -3907,6 +4431,74 @@ impl From<crate::types::InlineQueryPeerTypeBroadcast> for InlineQueryPeerType {
 }
 impl From<crate::types::InlineQueryPeerTypeBotPM> for InlineQueryPeerType {
     fn from(_: crate::types::InlineQueryPeerTypeBotPM) -> Self { Self::InlineQueryPeerTypeBotPM }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputAiComposeStyle {
+    InputAiComposeStyle(Box<crate::types::InputAiComposeStyle>),
+}
+impl crate::Serializable for InputAiComposeStyle {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputAiComposeStyle(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputAiComposeStyle {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xa82101f0 => Ok(Self::InputAiComposeStyle(Box::new(<crate::types::InputAiComposeStyle>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputAiComposeStyle> for InputAiComposeStyle {
+    fn from(v: crate::types::InputAiComposeStyle) -> Self { Self::InputAiComposeStyle(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputAiComposeTone {
+    InputAiComposeToneDefault(Box<crate::types::InputAiComposeToneDefault>),
+    InputAiComposeToneID(Box<crate::types::InputAiComposeToneID>),
+    InputAiComposeToneSlug(Box<crate::types::InputAiComposeToneSlug>),
+    InputAiComposeToneSingleUse(Box<crate::types::InputAiComposeToneSingleUse>),
+}
+impl crate::Serializable for InputAiComposeTone {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputAiComposeToneDefault(v) => v.serialize(buf),
+            Self::InputAiComposeToneID(v) => v.serialize(buf),
+            Self::InputAiComposeToneSlug(v) => v.serialize(buf),
+            Self::InputAiComposeToneSingleUse(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputAiComposeTone {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x1fe9a9bf => Ok(Self::InputAiComposeToneDefault(Box::new(<crate::types::InputAiComposeToneDefault>::deserialize(buf)?))),
+            0x0773c080 => Ok(Self::InputAiComposeToneID(Box::new(<crate::types::InputAiComposeToneID>::deserialize(buf)?))),
+            0x1fa01357 => Ok(Self::InputAiComposeToneSlug(Box::new(<crate::types::InputAiComposeToneSlug>::deserialize(buf)?))),
+            0x0e0c35af => Ok(Self::InputAiComposeToneSingleUse(Box::new(<crate::types::InputAiComposeToneSingleUse>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputAiComposeToneDefault> for InputAiComposeTone {
+    fn from(v: crate::types::InputAiComposeToneDefault) -> Self { Self::InputAiComposeToneDefault(Box::new(v)) }
+}
+impl From<crate::types::InputAiComposeToneID> for InputAiComposeTone {
+    fn from(v: crate::types::InputAiComposeToneID) -> Self { Self::InputAiComposeToneID(Box::new(v)) }
+}
+impl From<crate::types::InputAiComposeToneSlug> for InputAiComposeTone {
+    fn from(v: crate::types::InputAiComposeToneSlug) -> Self { Self::InputAiComposeToneSlug(Box::new(v)) }
+}
+impl From<crate::types::InputAiComposeToneSingleUse> for InputAiComposeTone {
+    fn from(v: crate::types::InputAiComposeToneSingleUse) -> Self { Self::InputAiComposeToneSingleUse(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -3975,6 +4567,9 @@ pub enum InputBotInlineMessage {
     InputBotInlineMessageGame(Box<crate::types::InputBotInlineMessageGame>),
     InputBotInlineMessageMediaInvoice(Box<crate::types::InputBotInlineMessageMediaInvoice>),
     InputBotInlineMessageMediaWebPage(Box<crate::types::InputBotInlineMessageMediaWebPage>),
+    InputBotInlineMessageRichMessage(Box<crate::types::InputBotInlineMessageRichMessage>),
+    InputBotInlineMessageWidget(Box<crate::types::InputBotInlineMessageWidget>),
+    InputBotInlineMessageWidgetId(Box<crate::types::InputBotInlineMessageWidgetId>),
 }
 impl crate::Serializable for InputBotInlineMessage {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -3987,6 +4582,9 @@ impl crate::Serializable for InputBotInlineMessage {
             Self::InputBotInlineMessageGame(v) => v.serialize(buf),
             Self::InputBotInlineMessageMediaInvoice(v) => v.serialize(buf),
             Self::InputBotInlineMessageMediaWebPage(v) => v.serialize(buf),
+            Self::InputBotInlineMessageRichMessage(v) => v.serialize(buf),
+            Self::InputBotInlineMessageWidget(v) => v.serialize(buf),
+            Self::InputBotInlineMessageWidgetId(v) => v.serialize(buf),
         }
     }
 }
@@ -4003,6 +4601,9 @@ impl crate::Deserializable for InputBotInlineMessage {
             0x4b425864 => Ok(Self::InputBotInlineMessageGame(Box::new(<crate::types::InputBotInlineMessageGame>::deserialize(buf)?))),
             0xd7e78225 => Ok(Self::InputBotInlineMessageMediaInvoice(Box::new(<crate::types::InputBotInlineMessageMediaInvoice>::deserialize(buf)?))),
             0xbddcc510 => Ok(Self::InputBotInlineMessageMediaWebPage(Box::new(<crate::types::InputBotInlineMessageMediaWebPage>::deserialize(buf)?))),
+            0xb43df56c => Ok(Self::InputBotInlineMessageRichMessage(Box::new(<crate::types::InputBotInlineMessageRichMessage>::deserialize(buf)?))),
+            0xf597a3f0 => Ok(Self::InputBotInlineMessageWidget(Box::new(<crate::types::InputBotInlineMessageWidget>::deserialize(buf)?))),
+            0xfe8b792b => Ok(Self::InputBotInlineMessageWidgetId(Box::new(<crate::types::InputBotInlineMessageWidgetId>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -4030,6 +4631,15 @@ impl From<crate::types::InputBotInlineMessageMediaInvoice> for InputBotInlineMes
 }
 impl From<crate::types::InputBotInlineMessageMediaWebPage> for InputBotInlineMessage {
     fn from(v: crate::types::InputBotInlineMessageMediaWebPage) -> Self { Self::InputBotInlineMessageMediaWebPage(Box::new(v)) }
+}
+impl From<crate::types::InputBotInlineMessageRichMessage> for InputBotInlineMessage {
+    fn from(v: crate::types::InputBotInlineMessageRichMessage) -> Self { Self::InputBotInlineMessageRichMessage(Box::new(v)) }
+}
+impl From<crate::types::InputBotInlineMessageWidget> for InputBotInlineMessage {
+    fn from(v: crate::types::InputBotInlineMessageWidget) -> Self { Self::InputBotInlineMessageWidget(Box::new(v)) }
+}
+impl From<crate::types::InputBotInlineMessageWidgetId> for InputBotInlineMessage {
+    fn from(v: crate::types::InputBotInlineMessageWidgetId) -> Self { Self::InputBotInlineMessageWidgetId(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -4508,12 +5118,14 @@ impl From<crate::types::InputPhoneContact> for InputContact {
 pub enum InputDialogPeer {
     InputDialogPeer(Box<crate::types::InputDialogPeer>),
     InputDialogPeerFolder(Box<crate::types::InputDialogPeerFolder>),
+    InputDialogPeerCommunity(Box<crate::types::InputDialogPeerCommunity>),
 }
 impl crate::Serializable for InputDialogPeer {
     fn serialize(&self, buf: &mut Vec<u8>) {
         match self {
             Self::InputDialogPeer(v) => v.serialize(buf),
             Self::InputDialogPeerFolder(v) => v.serialize(buf),
+            Self::InputDialogPeerCommunity(v) => v.serialize(buf),
         }
     }
 }
@@ -4524,6 +5136,7 @@ impl crate::Deserializable for InputDialogPeer {
         match id {
             0xfcaafeb7 => Ok(Self::InputDialogPeer(Box::new(<crate::types::InputDialogPeer>::deserialize(buf)?))),
             0x64600527 => Ok(Self::InputDialogPeerFolder(Box::new(<crate::types::InputDialogPeerFolder>::deserialize(buf)?))),
+            0x69ef72c4 => Ok(Self::InputDialogPeerCommunity(Box::new(<crate::types::InputDialogPeerCommunity>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -4533,6 +5146,9 @@ impl From<crate::types::InputDialogPeer> for InputDialogPeer {
 }
 impl From<crate::types::InputDialogPeerFolder> for InputDialogPeer {
     fn from(v: crate::types::InputDialogPeerFolder) -> Self { Self::InputDialogPeerFolder(Box::new(v)) }
+}
+impl From<crate::types::InputDialogPeerCommunity> for InputDialogPeer {
+    fn from(v: crate::types::InputDialogPeerCommunity) -> Self { Self::InputDialogPeerCommunity(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -4632,6 +5248,62 @@ impl From<crate::types::InputEncryptedFile> for InputEncryptedFile {
 }
 impl From<crate::types::InputEncryptedFileBigUploaded> for InputEncryptedFile {
     fn from(v: crate::types::InputEncryptedFileBigUploaded) -> Self { Self::InputEncryptedFileBigUploaded(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputFeedEvent {
+    InputFeedEvent(Box<crate::types::InputFeedEvent>),
+}
+impl crate::Serializable for InputFeedEvent {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputFeedEvent(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputFeedEvent {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x6f89170e => Ok(Self::InputFeedEvent(Box::new(<crate::types::InputFeedEvent>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputFeedEvent> for InputFeedEvent {
+    fn from(v: crate::types::InputFeedEvent) -> Self { Self::InputFeedEvent(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputFeedPost {
+    InputFeedPost(Box<crate::types::InputFeedPost>),
+    InputFeedPostText(Box<crate::types::InputFeedPostText>),
+}
+impl crate::Serializable for InputFeedPost {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputFeedPost(v) => v.serialize(buf),
+            Self::InputFeedPostText(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputFeedPost {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x86083459 => Ok(Self::InputFeedPost(Box::new(<crate::types::InputFeedPost>::deserialize(buf)?))),
+            0xebbccfce => Ok(Self::InputFeedPostText(Box::new(<crate::types::InputFeedPostText>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputFeedPost> for InputFeedPost {
+    fn from(v: crate::types::InputFeedPost) -> Self { Self::InputFeedPost(Box::new(v)) }
+}
+impl From<crate::types::InputFeedPostText> for InputFeedPost {
+    fn from(v: crate::types::InputFeedPostText) -> Self { Self::InputFeedPostText(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -4928,7 +5600,7 @@ impl crate::Deserializable for InputInvoice {
             0x4a5f5bd9 => Ok(Self::InputInvoiceStarGiftTransfer(Box::new(<crate::types::InputInvoiceStarGiftTransfer>::deserialize(buf)?))),
             0xdabab2ef => Ok(Self::InputInvoicePremiumGiftStars(Box::new(<crate::types::InputInvoicePremiumGiftStars>::deserialize(buf)?))),
             0xf4997e42 => Ok(Self::InputInvoiceBusinessBotTransferStars(Box::new(<crate::types::InputInvoiceBusinessBotTransferStars>::deserialize(buf)?))),
-            0xc39f5324 => Ok(Self::InputInvoiceStarGiftResale(Box::new(<crate::types::InputInvoiceStarGiftResale>::deserialize(buf)?))),
+            0xe9b0c658 => Ok(Self::InputInvoiceStarGiftResale(Box::new(<crate::types::InputInvoiceStarGiftResale>::deserialize(buf)?))),
             0x9a0b48b8 => Ok(Self::InputInvoiceStarGiftPrepaidUpgrade(Box::new(<crate::types::InputInvoiceStarGiftPrepaidUpgrade>::deserialize(buf)?))),
             0x3e77f614 => Ok(Self::InputInvoicePremiumAuthCode(Box::new(<crate::types::InputInvoicePremiumAuthCode>::deserialize(buf)?))),
             0x0923d8d1 => Ok(Self::InputInvoiceStarGiftDropOriginalDetails(Box::new(<crate::types::InputInvoiceStarGiftDropOriginalDetails>::deserialize(buf)?))),
@@ -5005,6 +5677,8 @@ pub enum InputMedia {
     InputMediaPaidMedia(Box<crate::types::InputMediaPaidMedia>),
     InputMediaTodo(Box<crate::types::InputMediaTodo>),
     InputMediaStakeDice(Box<crate::types::InputMediaStakeDice>),
+    InputMediaWidget(Box<crate::types::InputMediaWidget>),
+    InputMediaWidgetId(Box<crate::types::InputMediaWidgetId>),
 }
 impl crate::Serializable for InputMedia {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -5029,6 +5703,8 @@ impl crate::Serializable for InputMedia {
             Self::InputMediaPaidMedia(v) => v.serialize(buf),
             Self::InputMediaTodo(v) => v.serialize(buf),
             Self::InputMediaStakeDice(v) => v.serialize(buf),
+            Self::InputMediaWidget(v) => v.serialize(buf),
+            Self::InputMediaWidgetId(v) => v.serialize(buf),
         }
     }
 }
@@ -5038,8 +5714,8 @@ impl crate::Deserializable for InputMedia {
         let id = u32::deserialize(buf)?;
         match id {
             0x9664f57f => Ok(Self::InputMediaEmpty),
-            0x1e287d04 => Ok(Self::InputMediaUploadedPhoto(Box::new(<crate::types::InputMediaUploadedPhoto>::deserialize(buf)?))),
-            0xb3ba0635 => Ok(Self::InputMediaPhoto(Box::new(<crate::types::InputMediaPhoto>::deserialize(buf)?))),
+            0x7d8375da => Ok(Self::InputMediaUploadedPhoto(Box::new(<crate::types::InputMediaUploadedPhoto>::deserialize(buf)?))),
+            0xe3af4434 => Ok(Self::InputMediaPhoto(Box::new(<crate::types::InputMediaPhoto>::deserialize(buf)?))),
             0xf9c44144 => Ok(Self::InputMediaGeoPoint(Box::new(<crate::types::InputMediaGeoPoint>::deserialize(buf)?))),
             0xf8ab7dfb => Ok(Self::InputMediaContact(Box::new(<crate::types::InputMediaContact>::deserialize(buf)?))),
             0x037c9330 => Ok(Self::InputMediaUploadedDocument(Box::new(<crate::types::InputMediaUploadedDocument>::deserialize(buf)?))),
@@ -5050,13 +5726,15 @@ impl crate::Deserializable for InputMedia {
             0xd33f43f3 => Ok(Self::InputMediaGame(Box::new(<crate::types::InputMediaGame>::deserialize(buf)?))),
             0x405fef0d => Ok(Self::InputMediaInvoice(Box::new(<crate::types::InputMediaInvoice>::deserialize(buf)?))),
             0x971fa843 => Ok(Self::InputMediaGeoLive(Box::new(<crate::types::InputMediaGeoLive>::deserialize(buf)?))),
-            0x0f94e5f1 => Ok(Self::InputMediaPoll(Box::new(<crate::types::InputMediaPoll>::deserialize(buf)?))),
+            0x883a4108 => Ok(Self::InputMediaPoll(Box::new(<crate::types::InputMediaPoll>::deserialize(buf)?))),
             0xe66fbf7b => Ok(Self::InputMediaDice(Box::new(<crate::types::InputMediaDice>::deserialize(buf)?))),
             0x89fdd778 => Ok(Self::InputMediaStory(Box::new(<crate::types::InputMediaStory>::deserialize(buf)?))),
             0xc21b8849 => Ok(Self::InputMediaWebPage(Box::new(<crate::types::InputMediaWebPage>::deserialize(buf)?))),
             0xc4103386 => Ok(Self::InputMediaPaidMedia(Box::new(<crate::types::InputMediaPaidMedia>::deserialize(buf)?))),
             0x9fc55fde => Ok(Self::InputMediaTodo(Box::new(<crate::types::InputMediaTodo>::deserialize(buf)?))),
             0xf3a9244a => Ok(Self::InputMediaStakeDice(Box::new(<crate::types::InputMediaStakeDice>::deserialize(buf)?))),
+            0x44f6c04e => Ok(Self::InputMediaWidget(Box::new(<crate::types::InputMediaWidget>::deserialize(buf)?))),
+            0x7c855cb5 => Ok(Self::InputMediaWidgetId(Box::new(<crate::types::InputMediaWidgetId>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -5121,6 +5799,12 @@ impl From<crate::types::InputMediaTodo> for InputMedia {
 impl From<crate::types::InputMediaStakeDice> for InputMedia {
     fn from(v: crate::types::InputMediaStakeDice) -> Self { Self::InputMediaStakeDice(Box::new(v)) }
 }
+impl From<crate::types::InputMediaWidget> for InputMedia {
+    fn from(v: crate::types::InputMediaWidget) -> Self { Self::InputMediaWidget(Box::new(v)) }
+}
+impl From<crate::types::InputMediaWidgetId> for InputMedia {
+    fn from(v: crate::types::InputMediaWidgetId) -> Self { Self::InputMediaWidgetId(Box::new(v)) }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum InputMessage {
@@ -5166,12 +5850,38 @@ impl From<crate::types::InputMessageCallbackQuery> for InputMessage {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum InputMessageReadMetric {
+    InputMessageReadMetric(Box<crate::types::InputMessageReadMetric>),
+}
+impl crate::Serializable for InputMessageReadMetric {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputMessageReadMetric(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputMessageReadMetric {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xea8fc40d => Ok(Self::InputMessageReadMetric(Box::new(<crate::types::InputMessageReadMetric>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputMessageReadMetric> for InputMessageReadMetric {
+    fn from(v: crate::types::InputMessageReadMetric) -> Self { Self::InputMessageReadMetric(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum InputNotifyPeer {
     InputNotifyPeer(Box<crate::types::InputNotifyPeer>),
     InputNotifyUsers,
     InputNotifyChats,
     InputNotifyBroadcasts,
     InputNotifyForumTopic(Box<crate::types::InputNotifyForumTopic>),
+    InputNotifyCommunity(Box<crate::types::InputNotifyCommunity>),
 }
 impl crate::Serializable for InputNotifyPeer {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -5181,6 +5891,7 @@ impl crate::Serializable for InputNotifyPeer {
             Self::InputNotifyChats => 0x4a95e84eu32.serialize(buf),
             Self::InputNotifyBroadcasts => 0xb1db7c7eu32.serialize(buf),
             Self::InputNotifyForumTopic(v) => v.serialize(buf),
+            Self::InputNotifyCommunity(v) => v.serialize(buf),
         }
     }
 }
@@ -5194,6 +5905,7 @@ impl crate::Deserializable for InputNotifyPeer {
             0x4a95e84e => Ok(Self::InputNotifyChats),
             0xb1db7c7e => Ok(Self::InputNotifyBroadcasts),
             0x5c467992 => Ok(Self::InputNotifyForumTopic(Box::new(<crate::types::InputNotifyForumTopic>::deserialize(buf)?))),
+            0x27bb1adc => Ok(Self::InputNotifyCommunity(Box::new(<crate::types::InputNotifyCommunity>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -5213,17 +5925,18 @@ impl From<crate::types::InputNotifyBroadcasts> for InputNotifyPeer {
 impl From<crate::types::InputNotifyForumTopic> for InputNotifyPeer {
     fn from(v: crate::types::InputNotifyForumTopic) -> Self { Self::InputNotifyForumTopic(Box::new(v)) }
 }
+impl From<crate::types::InputNotifyCommunity> for InputNotifyPeer {
+    fn from(v: crate::types::InputNotifyCommunity) -> Self { Self::InputNotifyCommunity(Box::new(v)) }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum InputPasskeyCredential {
     InputPasskeyCredentialPublicKey(Box<crate::types::InputPasskeyCredentialPublicKey>),
-    InputPasskeyCredentialFirebasePNV(Box<crate::types::InputPasskeyCredentialFirebasePNV>),
 }
 impl crate::Serializable for InputPasskeyCredential {
     fn serialize(&self, buf: &mut Vec<u8>) {
         match self {
             Self::InputPasskeyCredentialPublicKey(v) => v.serialize(buf),
-            Self::InputPasskeyCredentialFirebasePNV(v) => v.serialize(buf),
         }
     }
 }
@@ -5233,16 +5946,12 @@ impl crate::Deserializable for InputPasskeyCredential {
         let id = u32::deserialize(buf)?;
         match id {
             0x3c27b78f => Ok(Self::InputPasskeyCredentialPublicKey(Box::new(<crate::types::InputPasskeyCredentialPublicKey>::deserialize(buf)?))),
-            0x5b1ccb28 => Ok(Self::InputPasskeyCredentialFirebasePNV(Box::new(<crate::types::InputPasskeyCredentialFirebasePNV>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
 }
 impl From<crate::types::InputPasskeyCredentialPublicKey> for InputPasskeyCredential {
     fn from(v: crate::types::InputPasskeyCredentialPublicKey) -> Self { Self::InputPasskeyCredentialPublicKey(Box::new(v)) }
-}
-impl From<crate::types::InputPasskeyCredentialFirebasePNV> for InputPasskeyCredential {
-    fn from(v: crate::types::InputPasskeyCredentialFirebasePNV) -> Self { Self::InputPasskeyCredentialFirebasePNV(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -5691,6 +6400,7 @@ pub enum InputReplyTo {
     InputReplyToMessage(Box<crate::types::InputReplyToMessage>),
     InputReplyToStory(Box<crate::types::InputReplyToStory>),
     InputReplyToMonoForum(Box<crate::types::InputReplyToMonoForum>),
+    InputReplyToEphemeralMessage(Box<crate::types::InputReplyToEphemeralMessage>),
 }
 impl crate::Serializable for InputReplyTo {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -5698,6 +6408,7 @@ impl crate::Serializable for InputReplyTo {
             Self::InputReplyToMessage(v) => v.serialize(buf),
             Self::InputReplyToStory(v) => v.serialize(buf),
             Self::InputReplyToMonoForum(v) => v.serialize(buf),
+            Self::InputReplyToEphemeralMessage(v) => v.serialize(buf),
         }
     }
 }
@@ -5706,9 +6417,10 @@ impl crate::Deserializable for InputReplyTo {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x869fbe10 => Ok(Self::InputReplyToMessage(Box::new(<crate::types::InputReplyToMessage>::deserialize(buf)?))),
+            0x75c1ad70 => Ok(Self::InputReplyToMessage(Box::new(<crate::types::InputReplyToMessage>::deserialize(buf)?))),
             0x5881323a => Ok(Self::InputReplyToStory(Box::new(<crate::types::InputReplyToStory>::deserialize(buf)?))),
             0x69d66c45 => Ok(Self::InputReplyToMonoForum(Box::new(<crate::types::InputReplyToMonoForum>::deserialize(buf)?))),
+            0x4119b95e => Ok(Self::InputReplyToEphemeralMessage(Box::new(<crate::types::InputReplyToEphemeralMessage>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -5721,6 +6433,77 @@ impl From<crate::types::InputReplyToStory> for InputReplyTo {
 }
 impl From<crate::types::InputReplyToMonoForum> for InputReplyTo {
     fn from(v: crate::types::InputReplyToMonoForum) -> Self { Self::InputReplyToMonoForum(Box::new(v)) }
+}
+impl From<crate::types::InputReplyToEphemeralMessage> for InputReplyTo {
+    fn from(v: crate::types::InputReplyToEphemeralMessage) -> Self { Self::InputReplyToEphemeralMessage(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputRichFile {
+    InputRichFilePhoto(Box<crate::types::InputRichFilePhoto>),
+    InputRichFileDocument(Box<crate::types::InputRichFileDocument>),
+}
+impl crate::Serializable for InputRichFile {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputRichFilePhoto(v) => v.serialize(buf),
+            Self::InputRichFileDocument(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputRichFile {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x9b00622b => Ok(Self::InputRichFilePhoto(Box::new(<crate::types::InputRichFilePhoto>::deserialize(buf)?))),
+            0x83281dbd => Ok(Self::InputRichFileDocument(Box::new(<crate::types::InputRichFileDocument>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputRichFilePhoto> for InputRichFile {
+    fn from(v: crate::types::InputRichFilePhoto) -> Self { Self::InputRichFilePhoto(Box::new(v)) }
+}
+impl From<crate::types::InputRichFileDocument> for InputRichFile {
+    fn from(v: crate::types::InputRichFileDocument) -> Self { Self::InputRichFileDocument(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputRichMessage {
+    InputRichMessage(Box<crate::types::InputRichMessage>),
+    InputRichMessageHTML(Box<crate::types::InputRichMessageHTML>),
+    InputRichMessageMarkdown(Box<crate::types::InputRichMessageMarkdown>),
+}
+impl crate::Serializable for InputRichMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputRichMessage(v) => v.serialize(buf),
+            Self::InputRichMessageHTML(v) => v.serialize(buf),
+            Self::InputRichMessageMarkdown(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputRichMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xe4c449fc => Ok(Self::InputRichMessage(Box::new(<crate::types::InputRichMessage>::deserialize(buf)?))),
+            0xdacb836a => Ok(Self::InputRichMessageHTML(Box::new(<crate::types::InputRichMessageHTML>::deserialize(buf)?))),
+            0x004b572c => Ok(Self::InputRichMessageMarkdown(Box::new(<crate::types::InputRichMessageMarkdown>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputRichMessage> for InputRichMessage {
+    fn from(v: crate::types::InputRichMessage) -> Self { Self::InputRichMessage(Box::new(v)) }
+}
+impl From<crate::types::InputRichMessageHTML> for InputRichMessage {
+    fn from(v: crate::types::InputRichMessageHTML) -> Self { Self::InputRichMessageHTML(Box::new(v)) }
+}
+impl From<crate::types::InputRichMessageMarkdown> for InputRichMessage {
+    fn from(v: crate::types::InputRichMessageMarkdown) -> Self { Self::InputRichMessageMarkdown(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -5814,6 +6597,81 @@ impl crate::Deserializable for InputSecureValue {
 }
 impl From<crate::types::InputSecureValue> for InputSecureValue {
     fn from(v: crate::types::InputSecureValue) -> Self { Self::InputSecureValue(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputSimBindDiagnosticEvent {
+    InputSimBindDiagnosticEvent(Box<crate::types::InputSimBindDiagnosticEvent>),
+}
+impl crate::Serializable for InputSimBindDiagnosticEvent {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputSimBindDiagnosticEvent(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputSimBindDiagnosticEvent {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xca57b6f6 => Ok(Self::InputSimBindDiagnosticEvent(Box::new(<crate::types::InputSimBindDiagnosticEvent>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputSimBindDiagnosticEvent> for InputSimBindDiagnosticEvent {
+    fn from(v: crate::types::InputSimBindDiagnosticEvent) -> Self { Self::InputSimBindDiagnosticEvent(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputSimBindDiagnosticSubscription {
+    InputSimBindDiagnosticSubscription(Box<crate::types::InputSimBindDiagnosticSubscription>),
+}
+impl crate::Serializable for InputSimBindDiagnosticSubscription {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputSimBindDiagnosticSubscription(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputSimBindDiagnosticSubscription {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x24ece61c => Ok(Self::InputSimBindDiagnosticSubscription(Box::new(<crate::types::InputSimBindDiagnosticSubscription>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputSimBindDiagnosticSubscription> for InputSimBindDiagnosticSubscription {
+    fn from(v: crate::types::InputSimBindDiagnosticSubscription) -> Self { Self::InputSimBindDiagnosticSubscription(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputSimInfo {
+    InputSimInfo(Box<crate::types::InputSimInfo>),
+}
+impl crate::Serializable for InputSimInfo {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputSimInfo(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputSimInfo {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xaa73cfff => Ok(Self::InputSimInfo(Box::new(<crate::types::InputSimInfo>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputSimInfo> for InputSimInfo {
+    fn from(v: crate::types::InputSimInfo) -> Self { Self::InputSimInfo(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -6081,7 +6939,7 @@ impl crate::Deserializable for InputStorePaymentPurpose {
             0xf9a2a6cb => Ok(Self::InputStorePaymentStarsTopup(Box::new(<crate::types::InputStorePaymentStarsTopup>::deserialize(buf)?))),
             0x1d741ef7 => Ok(Self::InputStorePaymentStarsGift(Box::new(<crate::types::InputStorePaymentStarsGift>::deserialize(buf)?))),
             0x751f08fa => Ok(Self::InputStorePaymentStarsGiveaway(Box::new(<crate::types::InputStorePaymentStarsGiveaway>::deserialize(buf)?))),
-            0x9bb2636d => Ok(Self::InputStorePaymentAuthCode(Box::new(<crate::types::InputStorePaymentAuthCode>::deserialize(buf)?))),
+            0x3fc18057 => Ok(Self::InputStorePaymentAuthCode(Box::new(<crate::types::InputStorePaymentAuthCode>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -6168,6 +7026,31 @@ impl From<crate::types::InputThemeSettings> for InputThemeSettings {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum InputTonConnectOauthSession {
+    InputTonConnectOauthSession(Box<crate::types::InputTonConnectOauthSession>),
+}
+impl crate::Serializable for InputTonConnectOauthSession {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputTonConnectOauthSession(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputTonConnectOauthSession {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x629f66ce => Ok(Self::InputTonConnectOauthSession(Box::new(<crate::types::InputTonConnectOauthSession>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputTonConnectOauthSession> for InputTonConnectOauthSession {
+    fn from(v: crate::types::InputTonConnectOauthSession) -> Self { Self::InputTonConnectOauthSession(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum InputUser {
     InputUserEmpty,
     InputUserSelf,
@@ -6245,6 +7128,62 @@ impl From<crate::types::InputWallPaperSlug> for InputWallPaper {
 }
 impl From<crate::types::InputWallPaperNoFile> for InputWallPaper {
     fn from(v: crate::types::InputWallPaperNoFile) -> Self { Self::InputWallPaperNoFile(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputWalletCardSticker {
+    InputWalletCardSticker(Box<crate::types::InputWalletCardSticker>),
+}
+impl crate::Serializable for InputWalletCardSticker {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputWalletCardSticker(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputWalletCardSticker {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x57df45a7 => Ok(Self::InputWalletCardSticker(Box::new(<crate::types::InputWalletCardSticker>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputWalletCardSticker> for InputWalletCardSticker {
+    fn from(v: crate::types::InputWalletCardSticker) -> Self { Self::InputWalletCardSticker(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputWalletReplacement {
+    InputWalletNew,
+    InputWalletImported(Box<crate::types::InputWalletImported>),
+}
+impl crate::Serializable for InputWalletReplacement {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::InputWalletNew => 0x63a440dcu32.serialize(buf),
+            Self::InputWalletImported(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for InputWalletReplacement {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x63a440dc => Ok(Self::InputWalletNew),
+            0x66a66a3b => Ok(Self::InputWalletImported(Box::new(<crate::types::InputWalletImported>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::InputWalletNew> for InputWalletReplacement {
+    fn from(_: crate::types::InputWalletNew) -> Self { Self::InputWalletNew }
+}
+impl From<crate::types::InputWalletImported> for InputWalletReplacement {
+    fn from(v: crate::types::InputWalletImported) -> Self { Self::InputWalletImported(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -6415,47 +7354,56 @@ impl From<crate::types::JsonObject> for JSONValue {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum JoinChatBotResult {
+    JoinChatBotResultApproved,
+    JoinChatBotResultDeclined,
+    JoinChatBotResultQueued,
+    JoinChatBotResultWebView(Box<crate::types::JoinChatBotResultWebView>),
+}
+impl crate::Serializable for JoinChatBotResult {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::JoinChatBotResultApproved => 0xae152a69u32.serialize(buf),
+            Self::JoinChatBotResultDeclined => 0x0efa0194u32.serialize(buf),
+            Self::JoinChatBotResultQueued => 0x98a3a840u32.serialize(buf),
+            Self::JoinChatBotResultWebView(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for JoinChatBotResult {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xae152a69 => Ok(Self::JoinChatBotResultApproved),
+            0x0efa0194 => Ok(Self::JoinChatBotResultDeclined),
+            0x98a3a840 => Ok(Self::JoinChatBotResultQueued),
+            0xd6e3b813 => Ok(Self::JoinChatBotResultWebView(Box::new(<crate::types::JoinChatBotResultWebView>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::JoinChatBotResultApproved> for JoinChatBotResult {
+    fn from(_: crate::types::JoinChatBotResultApproved) -> Self { Self::JoinChatBotResultApproved }
+}
+impl From<crate::types::JoinChatBotResultDeclined> for JoinChatBotResult {
+    fn from(_: crate::types::JoinChatBotResultDeclined) -> Self { Self::JoinChatBotResultDeclined }
+}
+impl From<crate::types::JoinChatBotResultQueued> for JoinChatBotResult {
+    fn from(_: crate::types::JoinChatBotResultQueued) -> Self { Self::JoinChatBotResultQueued }
+}
+impl From<crate::types::JoinChatBotResultWebView> for JoinChatBotResult {
+    fn from(v: crate::types::JoinChatBotResultWebView) -> Self { Self::JoinChatBotResultWebView(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum KeyboardButton {
     KeyboardButton(Box<crate::types::KeyboardButton>),
-    KeyboardButtonUrl(Box<crate::types::KeyboardButtonUrl>),
-    KeyboardButtonCallback(Box<crate::types::KeyboardButtonCallback>),
-    KeyboardButtonRequestPhone(Box<crate::types::KeyboardButtonRequestPhone>),
-    KeyboardButtonRequestGeoLocation(Box<crate::types::KeyboardButtonRequestGeoLocation>),
-    KeyboardButtonSwitchInline(Box<crate::types::KeyboardButtonSwitchInline>),
-    KeyboardButtonGame(Box<crate::types::KeyboardButtonGame>),
-    KeyboardButtonBuy(Box<crate::types::KeyboardButtonBuy>),
-    KeyboardButtonUrlAuth(Box<crate::types::KeyboardButtonUrlAuth>),
-    InputKeyboardButtonUrlAuth(Box<crate::types::InputKeyboardButtonUrlAuth>),
-    KeyboardButtonRequestPoll(Box<crate::types::KeyboardButtonRequestPoll>),
-    InputKeyboardButtonUserProfile(Box<crate::types::InputKeyboardButtonUserProfile>),
-    KeyboardButtonUserProfile(Box<crate::types::KeyboardButtonUserProfile>),
-    KeyboardButtonWebView(Box<crate::types::KeyboardButtonWebView>),
-    KeyboardButtonSimpleWebView(Box<crate::types::KeyboardButtonSimpleWebView>),
-    KeyboardButtonRequestPeer(Box<crate::types::KeyboardButtonRequestPeer>),
-    InputKeyboardButtonRequestPeer(Box<crate::types::InputKeyboardButtonRequestPeer>),
-    KeyboardButtonCopy(Box<crate::types::KeyboardButtonCopy>),
 }
 impl crate::Serializable for KeyboardButton {
     fn serialize(&self, buf: &mut Vec<u8>) {
         match self {
             Self::KeyboardButton(v) => v.serialize(buf),
-            Self::KeyboardButtonUrl(v) => v.serialize(buf),
-            Self::KeyboardButtonCallback(v) => v.serialize(buf),
-            Self::KeyboardButtonRequestPhone(v) => v.serialize(buf),
-            Self::KeyboardButtonRequestGeoLocation(v) => v.serialize(buf),
-            Self::KeyboardButtonSwitchInline(v) => v.serialize(buf),
-            Self::KeyboardButtonGame(v) => v.serialize(buf),
-            Self::KeyboardButtonBuy(v) => v.serialize(buf),
-            Self::KeyboardButtonUrlAuth(v) => v.serialize(buf),
-            Self::InputKeyboardButtonUrlAuth(v) => v.serialize(buf),
-            Self::KeyboardButtonRequestPoll(v) => v.serialize(buf),
-            Self::InputKeyboardButtonUserProfile(v) => v.serialize(buf),
-            Self::KeyboardButtonUserProfile(v) => v.serialize(buf),
-            Self::KeyboardButtonWebView(v) => v.serialize(buf),
-            Self::KeyboardButtonSimpleWebView(v) => v.serialize(buf),
-            Self::KeyboardButtonRequestPeer(v) => v.serialize(buf),
-            Self::InputKeyboardButtonRequestPeer(v) => v.serialize(buf),
-            Self::KeyboardButtonCopy(v) => v.serialize(buf),
         }
     }
 }
@@ -6464,81 +7412,13 @@ impl crate::Deserializable for KeyboardButton {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x7d170cff => Ok(Self::KeyboardButton(Box::new(<crate::types::KeyboardButton>::deserialize(buf)?))),
-            0xd80c25ec => Ok(Self::KeyboardButtonUrl(Box::new(<crate::types::KeyboardButtonUrl>::deserialize(buf)?))),
-            0xe62bc960 => Ok(Self::KeyboardButtonCallback(Box::new(<crate::types::KeyboardButtonCallback>::deserialize(buf)?))),
-            0x417efd8f => Ok(Self::KeyboardButtonRequestPhone(Box::new(<crate::types::KeyboardButtonRequestPhone>::deserialize(buf)?))),
-            0xaa40f94d => Ok(Self::KeyboardButtonRequestGeoLocation(Box::new(<crate::types::KeyboardButtonRequestGeoLocation>::deserialize(buf)?))),
-            0x991399fc => Ok(Self::KeyboardButtonSwitchInline(Box::new(<crate::types::KeyboardButtonSwitchInline>::deserialize(buf)?))),
-            0x89c590f9 => Ok(Self::KeyboardButtonGame(Box::new(<crate::types::KeyboardButtonGame>::deserialize(buf)?))),
-            0x3fa53905 => Ok(Self::KeyboardButtonBuy(Box::new(<crate::types::KeyboardButtonBuy>::deserialize(buf)?))),
-            0xf51006f9 => Ok(Self::KeyboardButtonUrlAuth(Box::new(<crate::types::KeyboardButtonUrlAuth>::deserialize(buf)?))),
-            0x68013e72 => Ok(Self::InputKeyboardButtonUrlAuth(Box::new(<crate::types::InputKeyboardButtonUrlAuth>::deserialize(buf)?))),
-            0x7a11d782 => Ok(Self::KeyboardButtonRequestPoll(Box::new(<crate::types::KeyboardButtonRequestPoll>::deserialize(buf)?))),
-            0x7d5e07c7 => Ok(Self::InputKeyboardButtonUserProfile(Box::new(<crate::types::InputKeyboardButtonUserProfile>::deserialize(buf)?))),
-            0xc0fd5d09 => Ok(Self::KeyboardButtonUserProfile(Box::new(<crate::types::KeyboardButtonUserProfile>::deserialize(buf)?))),
-            0xe846b1a0 => Ok(Self::KeyboardButtonWebView(Box::new(<crate::types::KeyboardButtonWebView>::deserialize(buf)?))),
-            0xe15c4370 => Ok(Self::KeyboardButtonSimpleWebView(Box::new(<crate::types::KeyboardButtonSimpleWebView>::deserialize(buf)?))),
-            0x5b0f15f5 => Ok(Self::KeyboardButtonRequestPeer(Box::new(<crate::types::KeyboardButtonRequestPeer>::deserialize(buf)?))),
-            0x02b78156 => Ok(Self::InputKeyboardButtonRequestPeer(Box::new(<crate::types::InputKeyboardButtonRequestPeer>::deserialize(buf)?))),
-            0xbcc4af10 => Ok(Self::KeyboardButtonCopy(Box::new(<crate::types::KeyboardButtonCopy>::deserialize(buf)?))),
+            0x2f67a72f => Ok(Self::KeyboardButton(Box::new(<crate::types::KeyboardButton>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
 }
 impl From<crate::types::KeyboardButton> for KeyboardButton {
     fn from(v: crate::types::KeyboardButton) -> Self { Self::KeyboardButton(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonUrl> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonUrl) -> Self { Self::KeyboardButtonUrl(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonCallback> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonCallback) -> Self { Self::KeyboardButtonCallback(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonRequestPhone> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonRequestPhone) -> Self { Self::KeyboardButtonRequestPhone(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonRequestGeoLocation> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonRequestGeoLocation) -> Self { Self::KeyboardButtonRequestGeoLocation(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonSwitchInline> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonSwitchInline) -> Self { Self::KeyboardButtonSwitchInline(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonGame> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonGame) -> Self { Self::KeyboardButtonGame(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonBuy> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonBuy) -> Self { Self::KeyboardButtonBuy(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonUrlAuth> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonUrlAuth) -> Self { Self::KeyboardButtonUrlAuth(Box::new(v)) }
-}
-impl From<crate::types::InputKeyboardButtonUrlAuth> for KeyboardButton {
-    fn from(v: crate::types::InputKeyboardButtonUrlAuth) -> Self { Self::InputKeyboardButtonUrlAuth(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonRequestPoll> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonRequestPoll) -> Self { Self::KeyboardButtonRequestPoll(Box::new(v)) }
-}
-impl From<crate::types::InputKeyboardButtonUserProfile> for KeyboardButton {
-    fn from(v: crate::types::InputKeyboardButtonUserProfile) -> Self { Self::InputKeyboardButtonUserProfile(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonUserProfile> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonUserProfile) -> Self { Self::KeyboardButtonUserProfile(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonWebView> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonWebView) -> Self { Self::KeyboardButtonWebView(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonSimpleWebView> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonSimpleWebView) -> Self { Self::KeyboardButtonSimpleWebView(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonRequestPeer> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonRequestPeer) -> Self { Self::KeyboardButtonRequestPeer(Box::new(v)) }
-}
-impl From<crate::types::InputKeyboardButtonRequestPeer> for KeyboardButton {
-    fn from(v: crate::types::InputKeyboardButtonRequestPeer) -> Self { Self::InputKeyboardButtonRequestPeer(Box::new(v)) }
-}
-impl From<crate::types::KeyboardButtonCopy> for KeyboardButton {
-    fn from(v: crate::types::KeyboardButtonCopy) -> Self { Self::KeyboardButtonCopy(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -6589,6 +7469,56 @@ impl crate::Deserializable for KeyboardButtonStyle {
 }
 impl From<crate::types::KeyboardButtonStyle> for KeyboardButtonStyle {
     fn from(v: crate::types::KeyboardButtonStyle) -> Self { Self::KeyboardButtonStyle(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum KeyboardInlineButton {
+    KeyboardInlineButton(Box<crate::types::KeyboardInlineButton>),
+}
+impl crate::Serializable for KeyboardInlineButton {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::KeyboardInlineButton(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for KeyboardInlineButton {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x11c1a322 => Ok(Self::KeyboardInlineButton(Box::new(<crate::types::KeyboardInlineButton>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::KeyboardInlineButton> for KeyboardInlineButton {
+    fn from(v: crate::types::KeyboardInlineButton) -> Self { Self::KeyboardInlineButton(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum KeyboardInlineButtonRow {
+    KeyboardInlineButtonRow(Box<crate::types::KeyboardInlineButtonRow>),
+}
+impl crate::Serializable for KeyboardInlineButtonRow {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::KeyboardInlineButtonRow(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for KeyboardInlineButtonRow {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x19420af6 => Ok(Self::KeyboardInlineButtonRow(Box::new(<crate::types::KeyboardInlineButtonRow>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::KeyboardInlineButtonRow> for KeyboardInlineButtonRow {
+    fn from(v: crate::types::KeyboardInlineButtonRow) -> Self { Self::KeyboardInlineButtonRow(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -6847,7 +7777,7 @@ impl crate::Deserializable for Message {
         let id = u32::deserialize(buf)?;
         match id {
             0x90a6ca84 => Ok(Self::MessageEmpty(Box::new(<crate::types::MessageEmpty>::deserialize(buf)?))),
-            0x9cb490e9 => Ok(Self::Message(Box::new(<crate::types::Message>::deserialize(buf)?))),
+            0x7600b9d3 => Ok(Self::Message(Box::new(<crate::types::Message>::deserialize(buf)?))),
             0x7a800e0a => Ok(Self::MessageService(Box::new(<crate::types::MessageService>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
@@ -6927,6 +7857,18 @@ pub enum MessageAction {
     MessageActionStarGiftPurchaseOfferDeclined(Box<crate::types::MessageActionStarGiftPurchaseOfferDeclined>),
     MessageActionNewCreatorPending(Box<crate::types::MessageActionNewCreatorPending>),
     MessageActionChangeCreator(Box<crate::types::MessageActionChangeCreator>),
+    MessageActionNoForwardsToggle(Box<crate::types::MessageActionNoForwardsToggle>),
+    MessageActionNoForwardsRequest(Box<crate::types::MessageActionNoForwardsRequest>),
+    MessageActionPollAppendAnswer(Box<crate::types::MessageActionPollAppendAnswer>),
+    MessageActionPollDeleteAnswer(Box<crate::types::MessageActionPollDeleteAnswer>),
+    MessageActionManagedBotCreated(Box<crate::types::MessageActionManagedBotCreated>),
+    MessageActionChangeCommunity(Box<crate::types::MessageActionChangeCommunity>),
+    MessageActionChatJoinedViaCommunity(Box<crate::types::MessageActionChatJoinedViaCommunity>),
+    MessageActionGramTransfer(Box<crate::types::MessageActionGramTransfer>),
+    MessageActionWalletTonConnectRequest(Box<crate::types::MessageActionWalletTonConnectRequest>),
+    MessageActionNoPaidMessagesTokenUsed,
+    MessageActionStarGiftOnchainOffer(Box<crate::types::MessageActionStarGiftOnchainOffer>),
+    MessageActionBotInvite(Box<crate::types::MessageActionBotInvite>),
 }
 impl crate::Serializable for MessageAction {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -6993,6 +7935,18 @@ impl crate::Serializable for MessageAction {
             Self::MessageActionStarGiftPurchaseOfferDeclined(v) => v.serialize(buf),
             Self::MessageActionNewCreatorPending(v) => v.serialize(buf),
             Self::MessageActionChangeCreator(v) => v.serialize(buf),
+            Self::MessageActionNoForwardsToggle(v) => v.serialize(buf),
+            Self::MessageActionNoForwardsRequest(v) => v.serialize(buf),
+            Self::MessageActionPollAppendAnswer(v) => v.serialize(buf),
+            Self::MessageActionPollDeleteAnswer(v) => v.serialize(buf),
+            Self::MessageActionManagedBotCreated(v) => v.serialize(buf),
+            Self::MessageActionChangeCommunity(v) => v.serialize(buf),
+            Self::MessageActionChatJoinedViaCommunity(v) => v.serialize(buf),
+            Self::MessageActionGramTransfer(v) => v.serialize(buf),
+            Self::MessageActionWalletTonConnectRequest(v) => v.serialize(buf),
+            Self::MessageActionNoPaidMessagesTokenUsed => 0xc1d2f1c6u32.serialize(buf),
+            Self::MessageActionStarGiftOnchainOffer(v) => v.serialize(buf),
+            Self::MessageActionBotInvite(v) => v.serialize(buf),
         }
     }
 }
@@ -7048,7 +8002,7 @@ impl crate::Deserializable for MessageAction {
             0x45d5b021 => Ok(Self::MessageActionGiftStars(Box::new(<crate::types::MessageActionGiftStars>::deserialize(buf)?))),
             0xb00c47a2 => Ok(Self::MessageActionPrizeStars(Box::new(<crate::types::MessageActionPrizeStars>::deserialize(buf)?))),
             0xea2c31d3 => Ok(Self::MessageActionStarGift(Box::new(<crate::types::MessageActionStarGift>::deserialize(buf)?))),
-            0xe6c31522 => Ok(Self::MessageActionStarGiftUnique(Box::new(<crate::types::MessageActionStarGiftUnique>::deserialize(buf)?))),
+            0x7e1c1187 => Ok(Self::MessageActionStarGiftUnique(Box::new(<crate::types::MessageActionStarGiftUnique>::deserialize(buf)?))),
             0xac1f1fcd => Ok(Self::MessageActionPaidMessagesRefunded(Box::new(<crate::types::MessageActionPaidMessagesRefunded>::deserialize(buf)?))),
             0x84b88578 => Ok(Self::MessageActionPaidMessagesPrice(Box::new(<crate::types::MessageActionPaidMessagesPrice>::deserialize(buf)?))),
             0x2ffe2f7a => Ok(Self::MessageActionConferenceCall(Box::new(<crate::types::MessageActionConferenceCall>::deserialize(buf)?))),
@@ -7063,6 +8017,18 @@ impl crate::Deserializable for MessageAction {
             0x73ada76b => Ok(Self::MessageActionStarGiftPurchaseOfferDeclined(Box::new(<crate::types::MessageActionStarGiftPurchaseOfferDeclined>::deserialize(buf)?))),
             0xb07ed085 => Ok(Self::MessageActionNewCreatorPending(Box::new(<crate::types::MessageActionNewCreatorPending>::deserialize(buf)?))),
             0xe188503b => Ok(Self::MessageActionChangeCreator(Box::new(<crate::types::MessageActionChangeCreator>::deserialize(buf)?))),
+            0xbf7d6572 => Ok(Self::MessageActionNoForwardsToggle(Box::new(<crate::types::MessageActionNoForwardsToggle>::deserialize(buf)?))),
+            0x3e2793ba => Ok(Self::MessageActionNoForwardsRequest(Box::new(<crate::types::MessageActionNoForwardsRequest>::deserialize(buf)?))),
+            0x9da1cd6c => Ok(Self::MessageActionPollAppendAnswer(Box::new(<crate::types::MessageActionPollAppendAnswer>::deserialize(buf)?))),
+            0x399674dc => Ok(Self::MessageActionPollDeleteAnswer(Box::new(<crate::types::MessageActionPollDeleteAnswer>::deserialize(buf)?))),
+            0x16605e3e => Ok(Self::MessageActionManagedBotCreated(Box::new(<crate::types::MessageActionManagedBotCreated>::deserialize(buf)?))),
+            0x5d20bae8 => Ok(Self::MessageActionChangeCommunity(Box::new(<crate::types::MessageActionChangeCommunity>::deserialize(buf)?))),
+            0x4a8bfe80 => Ok(Self::MessageActionChatJoinedViaCommunity(Box::new(<crate::types::MessageActionChatJoinedViaCommunity>::deserialize(buf)?))),
+            0x34f87469 => Ok(Self::MessageActionGramTransfer(Box::new(<crate::types::MessageActionGramTransfer>::deserialize(buf)?))),
+            0x69b8c4bf => Ok(Self::MessageActionWalletTonConnectRequest(Box::new(<crate::types::MessageActionWalletTonConnectRequest>::deserialize(buf)?))),
+            0xc1d2f1c6 => Ok(Self::MessageActionNoPaidMessagesTokenUsed),
+            0x444a6568 => Ok(Self::MessageActionStarGiftOnchainOffer(Box::new(<crate::types::MessageActionStarGiftOnchainOffer>::deserialize(buf)?))),
+            0xe509b17b => Ok(Self::MessageActionBotInvite(Box::new(<crate::types::MessageActionBotInvite>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -7253,6 +8219,42 @@ impl From<crate::types::MessageActionNewCreatorPending> for MessageAction {
 impl From<crate::types::MessageActionChangeCreator> for MessageAction {
     fn from(v: crate::types::MessageActionChangeCreator) -> Self { Self::MessageActionChangeCreator(Box::new(v)) }
 }
+impl From<crate::types::MessageActionNoForwardsToggle> for MessageAction {
+    fn from(v: crate::types::MessageActionNoForwardsToggle) -> Self { Self::MessageActionNoForwardsToggle(Box::new(v)) }
+}
+impl From<crate::types::MessageActionNoForwardsRequest> for MessageAction {
+    fn from(v: crate::types::MessageActionNoForwardsRequest) -> Self { Self::MessageActionNoForwardsRequest(Box::new(v)) }
+}
+impl From<crate::types::MessageActionPollAppendAnswer> for MessageAction {
+    fn from(v: crate::types::MessageActionPollAppendAnswer) -> Self { Self::MessageActionPollAppendAnswer(Box::new(v)) }
+}
+impl From<crate::types::MessageActionPollDeleteAnswer> for MessageAction {
+    fn from(v: crate::types::MessageActionPollDeleteAnswer) -> Self { Self::MessageActionPollDeleteAnswer(Box::new(v)) }
+}
+impl From<crate::types::MessageActionManagedBotCreated> for MessageAction {
+    fn from(v: crate::types::MessageActionManagedBotCreated) -> Self { Self::MessageActionManagedBotCreated(Box::new(v)) }
+}
+impl From<crate::types::MessageActionChangeCommunity> for MessageAction {
+    fn from(v: crate::types::MessageActionChangeCommunity) -> Self { Self::MessageActionChangeCommunity(Box::new(v)) }
+}
+impl From<crate::types::MessageActionChatJoinedViaCommunity> for MessageAction {
+    fn from(v: crate::types::MessageActionChatJoinedViaCommunity) -> Self { Self::MessageActionChatJoinedViaCommunity(Box::new(v)) }
+}
+impl From<crate::types::MessageActionGramTransfer> for MessageAction {
+    fn from(v: crate::types::MessageActionGramTransfer) -> Self { Self::MessageActionGramTransfer(Box::new(v)) }
+}
+impl From<crate::types::MessageActionWalletTonConnectRequest> for MessageAction {
+    fn from(v: crate::types::MessageActionWalletTonConnectRequest) -> Self { Self::MessageActionWalletTonConnectRequest(Box::new(v)) }
+}
+impl From<crate::types::MessageActionNoPaidMessagesTokenUsed> for MessageAction {
+    fn from(_: crate::types::MessageActionNoPaidMessagesTokenUsed) -> Self { Self::MessageActionNoPaidMessagesTokenUsed }
+}
+impl From<crate::types::MessageActionStarGiftOnchainOffer> for MessageAction {
+    fn from(v: crate::types::MessageActionStarGiftOnchainOffer) -> Self { Self::MessageActionStarGiftOnchainOffer(Box::new(v)) }
+}
+impl From<crate::types::MessageActionBotInvite> for MessageAction {
+    fn from(v: crate::types::MessageActionBotInvite) -> Self { Self::MessageActionBotInvite(Box::new(v)) }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum MessageEntity {
@@ -7277,6 +8279,11 @@ pub enum MessageEntity {
     MessageEntitySpoiler(Box<crate::types::MessageEntitySpoiler>),
     MessageEntityCustomEmoji(Box<crate::types::MessageEntityCustomEmoji>),
     MessageEntityBlockquote(Box<crate::types::MessageEntityBlockquote>),
+    MessageEntityFormattedDate(Box<crate::types::MessageEntityFormattedDate>),
+    MessageEntityDiffInsert(Box<crate::types::MessageEntityDiffInsert>),
+    MessageEntityDiffReplace(Box<crate::types::MessageEntityDiffReplace>),
+    MessageEntityDiffDelete(Box<crate::types::MessageEntityDiffDelete>),
+    MessageEntityTonAddress(Box<crate::types::MessageEntityTonAddress>),
 }
 impl crate::Serializable for MessageEntity {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -7302,6 +8309,11 @@ impl crate::Serializable for MessageEntity {
             Self::MessageEntitySpoiler(v) => v.serialize(buf),
             Self::MessageEntityCustomEmoji(v) => v.serialize(buf),
             Self::MessageEntityBlockquote(v) => v.serialize(buf),
+            Self::MessageEntityFormattedDate(v) => v.serialize(buf),
+            Self::MessageEntityDiffInsert(v) => v.serialize(buf),
+            Self::MessageEntityDiffReplace(v) => v.serialize(buf),
+            Self::MessageEntityDiffDelete(v) => v.serialize(buf),
+            Self::MessageEntityTonAddress(v) => v.serialize(buf),
         }
     }
 }
@@ -7331,6 +8343,11 @@ impl crate::Deserializable for MessageEntity {
             0x32ca960f => Ok(Self::MessageEntitySpoiler(Box::new(<crate::types::MessageEntitySpoiler>::deserialize(buf)?))),
             0xc8cf05f8 => Ok(Self::MessageEntityCustomEmoji(Box::new(<crate::types::MessageEntityCustomEmoji>::deserialize(buf)?))),
             0xf1ccaaac => Ok(Self::MessageEntityBlockquote(Box::new(<crate::types::MessageEntityBlockquote>::deserialize(buf)?))),
+            0x904ac7c7 => Ok(Self::MessageEntityFormattedDate(Box::new(<crate::types::MessageEntityFormattedDate>::deserialize(buf)?))),
+            0x71777116 => Ok(Self::MessageEntityDiffInsert(Box::new(<crate::types::MessageEntityDiffInsert>::deserialize(buf)?))),
+            0xc6c1e5a7 => Ok(Self::MessageEntityDiffReplace(Box::new(<crate::types::MessageEntityDiffReplace>::deserialize(buf)?))),
+            0x0652c1c5 => Ok(Self::MessageEntityDiffDelete(Box::new(<crate::types::MessageEntityDiffDelete>::deserialize(buf)?))),
+            0xfdabbfcd => Ok(Self::MessageEntityTonAddress(Box::new(<crate::types::MessageEntityTonAddress>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -7397,6 +8414,21 @@ impl From<crate::types::MessageEntityCustomEmoji> for MessageEntity {
 }
 impl From<crate::types::MessageEntityBlockquote> for MessageEntity {
     fn from(v: crate::types::MessageEntityBlockquote) -> Self { Self::MessageEntityBlockquote(Box::new(v)) }
+}
+impl From<crate::types::MessageEntityFormattedDate> for MessageEntity {
+    fn from(v: crate::types::MessageEntityFormattedDate) -> Self { Self::MessageEntityFormattedDate(Box::new(v)) }
+}
+impl From<crate::types::MessageEntityDiffInsert> for MessageEntity {
+    fn from(v: crate::types::MessageEntityDiffInsert) -> Self { Self::MessageEntityDiffInsert(Box::new(v)) }
+}
+impl From<crate::types::MessageEntityDiffReplace> for MessageEntity {
+    fn from(v: crate::types::MessageEntityDiffReplace) -> Self { Self::MessageEntityDiffReplace(Box::new(v)) }
+}
+impl From<crate::types::MessageEntityDiffDelete> for MessageEntity {
+    fn from(v: crate::types::MessageEntityDiffDelete) -> Self { Self::MessageEntityDiffDelete(Box::new(v)) }
+}
+impl From<crate::types::MessageEntityTonAddress> for MessageEntity {
+    fn from(v: crate::types::MessageEntityTonAddress) -> Self { Self::MessageEntityTonAddress(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -7476,6 +8508,7 @@ pub enum MessageMedia {
     MessageMediaPaidMedia(Box<crate::types::MessageMediaPaidMedia>),
     MessageMediaToDo(Box<crate::types::MessageMediaToDo>),
     MessageMediaVideoStream(Box<crate::types::MessageMediaVideoStream>),
+    MessageMediaWidget(Box<crate::types::MessageMediaWidget>),
 }
 impl crate::Serializable for MessageMedia {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -7499,6 +8532,7 @@ impl crate::Serializable for MessageMedia {
             Self::MessageMediaPaidMedia(v) => v.serialize(buf),
             Self::MessageMediaToDo(v) => v.serialize(buf),
             Self::MessageMediaVideoStream(v) => v.serialize(buf),
+            Self::MessageMediaWidget(v) => v.serialize(buf),
         }
     }
 }
@@ -7508,7 +8542,7 @@ impl crate::Deserializable for MessageMedia {
         let id = u32::deserialize(buf)?;
         match id {
             0x3ded6320 => Ok(Self::MessageMediaEmpty),
-            0x695150d7 => Ok(Self::MessageMediaPhoto(Box::new(<crate::types::MessageMediaPhoto>::deserialize(buf)?))),
+            0xe216eb63 => Ok(Self::MessageMediaPhoto(Box::new(<crate::types::MessageMediaPhoto>::deserialize(buf)?))),
             0x56e0d474 => Ok(Self::MessageMediaGeo(Box::new(<crate::types::MessageMediaGeo>::deserialize(buf)?))),
             0x70322949 => Ok(Self::MessageMediaContact(Box::new(<crate::types::MessageMediaContact>::deserialize(buf)?))),
             0x9f84f49e => Ok(Self::MessageMediaUnsupported),
@@ -7518,7 +8552,7 @@ impl crate::Deserializable for MessageMedia {
             0xfdb19008 => Ok(Self::MessageMediaGame(Box::new(<crate::types::MessageMediaGame>::deserialize(buf)?))),
             0xf6a548d3 => Ok(Self::MessageMediaInvoice(Box::new(<crate::types::MessageMediaInvoice>::deserialize(buf)?))),
             0xb940c666 => Ok(Self::MessageMediaGeoLive(Box::new(<crate::types::MessageMediaGeoLive>::deserialize(buf)?))),
-            0x4bd6e798 => Ok(Self::MessageMediaPoll(Box::new(<crate::types::MessageMediaPoll>::deserialize(buf)?))),
+            0x773f4e66 => Ok(Self::MessageMediaPoll(Box::new(<crate::types::MessageMediaPoll>::deserialize(buf)?))),
             0x08cbec07 => Ok(Self::MessageMediaDice(Box::new(<crate::types::MessageMediaDice>::deserialize(buf)?))),
             0x68cb6283 => Ok(Self::MessageMediaStory(Box::new(<crate::types::MessageMediaStory>::deserialize(buf)?))),
             0xaa073beb => Ok(Self::MessageMediaGiveaway(Box::new(<crate::types::MessageMediaGiveaway>::deserialize(buf)?))),
@@ -7526,6 +8560,7 @@ impl crate::Deserializable for MessageMedia {
             0xa8852491 => Ok(Self::MessageMediaPaidMedia(Box::new(<crate::types::MessageMediaPaidMedia>::deserialize(buf)?))),
             0x8a53b014 => Ok(Self::MessageMediaToDo(Box::new(<crate::types::MessageMediaToDo>::deserialize(buf)?))),
             0xca5cab89 => Ok(Self::MessageMediaVideoStream(Box::new(<crate::types::MessageMediaVideoStream>::deserialize(buf)?))),
+            0x2238f214 => Ok(Self::MessageMediaWidget(Box::new(<crate::types::MessageMediaWidget>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -7586,6 +8621,9 @@ impl From<crate::types::MessageMediaToDo> for MessageMedia {
 }
 impl From<crate::types::MessageMediaVideoStream> for MessageMedia {
     fn from(v: crate::types::MessageMediaVideoStream) -> Self { Self::MessageMediaVideoStream(Box::new(v)) }
+}
+impl From<crate::types::MessageMediaWidget> for MessageMedia {
+    fn from(v: crate::types::MessageMediaWidget) -> Self { Self::MessageMediaWidget(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -7768,7 +8806,7 @@ impl crate::Deserializable for MessageReplyHeader {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x6917560b => Ok(Self::MessageReplyHeader(Box::new(<crate::types::MessageReplyHeader>::deserialize(buf)?))),
+            0xddb5ab75 => Ok(Self::MessageReplyHeader(Box::new(<crate::types::MessageReplyHeader>::deserialize(buf)?))),
             0x0e5af939 => Ok(Self::MessageReplyStoryHeader(Box::new(<crate::types::MessageReplyStoryHeader>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
@@ -7850,6 +8888,7 @@ pub enum MessagesFilter {
     InputMessagesFilterGeo,
     InputMessagesFilterContacts,
     InputMessagesFilterPinned,
+    InputMessagesFilterPoll,
 }
 impl crate::Serializable for MessagesFilter {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -7871,6 +8910,7 @@ impl crate::Serializable for MessagesFilter {
             Self::InputMessagesFilterGeo => 0xe7026d0du32.serialize(buf),
             Self::InputMessagesFilterContacts => 0xe062db83u32.serialize(buf),
             Self::InputMessagesFilterPinned => 0x1bb00451u32.serialize(buf),
+            Self::InputMessagesFilterPoll => 0xfa2bc90au32.serialize(buf),
         }
     }
 }
@@ -7896,6 +8936,7 @@ impl crate::Deserializable for MessagesFilter {
             0xe7026d0d => Ok(Self::InputMessagesFilterGeo),
             0xe062db83 => Ok(Self::InputMessagesFilterContacts),
             0x1bb00451 => Ok(Self::InputMessagesFilterPinned),
+            0xfa2bc90a => Ok(Self::InputMessagesFilterPoll),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -7950,6 +8991,9 @@ impl From<crate::types::InputMessagesFilterContacts> for MessagesFilter {
 }
 impl From<crate::types::InputMessagesFilterPinned> for MessagesFilter {
     fn from(_: crate::types::InputMessagesFilterPinned) -> Self { Self::InputMessagesFilterPinned }
+}
+impl From<crate::types::InputMessagesFilterPoll> for MessagesFilter {
+    fn from(_: crate::types::InputMessagesFilterPoll) -> Self { Self::InputMessagesFilterPoll }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -8077,6 +9121,7 @@ pub enum NotifyPeer {
     NotifyChats,
     NotifyBroadcasts,
     NotifyForumTopic(Box<crate::types::NotifyForumTopic>),
+    NotifyCommunity(Box<crate::types::NotifyCommunity>),
 }
 impl crate::Serializable for NotifyPeer {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -8086,6 +9131,7 @@ impl crate::Serializable for NotifyPeer {
             Self::NotifyChats => 0xc007cec3u32.serialize(buf),
             Self::NotifyBroadcasts => 0xd612e8efu32.serialize(buf),
             Self::NotifyForumTopic(v) => v.serialize(buf),
+            Self::NotifyCommunity(v) => v.serialize(buf),
         }
     }
 }
@@ -8099,6 +9145,7 @@ impl crate::Deserializable for NotifyPeer {
             0xc007cec3 => Ok(Self::NotifyChats),
             0xd612e8ef => Ok(Self::NotifyBroadcasts),
             0x226e6308 => Ok(Self::NotifyForumTopic(Box::new(<crate::types::NotifyForumTopic>::deserialize(buf)?))),
+            0xbe376999 => Ok(Self::NotifyCommunity(Box::new(<crate::types::NotifyCommunity>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -8117,6 +9164,9 @@ impl From<crate::types::NotifyBroadcasts> for NotifyPeer {
 }
 impl From<crate::types::NotifyForumTopic> for NotifyPeer {
     fn from(v: crate::types::NotifyForumTopic) -> Self { Self::NotifyForumTopic(Box::new(v)) }
+}
+impl From<crate::types::NotifyCommunity> for NotifyPeer {
+    fn from(v: crate::types::NotifyCommunity) -> Self { Self::NotifyCommunity(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -8142,6 +9192,156 @@ impl crate::Deserializable for Null {
 }
 impl From<crate::types::Null> for Null {
     fn from(_: crate::types::Null) -> Self { Self::Null }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum OnrampAvailability {
+    OnrampAvailability(Box<crate::types::OnrampAvailability>),
+}
+impl crate::Serializable for OnrampAvailability {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::OnrampAvailability(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for OnrampAvailability {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xf9c84973 => Ok(Self::OnrampAvailability(Box::new(<crate::types::OnrampAvailability>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::OnrampAvailability> for OnrampAvailability {
+    fn from(v: crate::types::OnrampAvailability) -> Self { Self::OnrampAvailability(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum OnrampLimits {
+    OnrampLimits(Box<crate::types::OnrampLimits>),
+}
+impl crate::Serializable for OnrampLimits {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::OnrampLimits(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for OnrampLimits {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x7be2677e => Ok(Self::OnrampLimits(Box::new(<crate::types::OnrampLimits>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::OnrampLimits> for OnrampLimits {
+    fn from(v: crate::types::OnrampLimits) -> Self { Self::OnrampLimits(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum OnrampMethodAvailability {
+    OnrampMethodAvailability(Box<crate::types::OnrampMethodAvailability>),
+}
+impl crate::Serializable for OnrampMethodAvailability {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::OnrampMethodAvailability(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for OnrampMethodAvailability {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x9ec8c6a8 => Ok(Self::OnrampMethodAvailability(Box::new(<crate::types::OnrampMethodAvailability>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::OnrampMethodAvailability> for OnrampMethodAvailability {
+    fn from(v: crate::types::OnrampMethodAvailability) -> Self { Self::OnrampMethodAvailability(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum OnrampProviderInfo {
+    OnrampProviderInfo(Box<crate::types::OnrampProviderInfo>),
+}
+impl crate::Serializable for OnrampProviderInfo {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::OnrampProviderInfo(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for OnrampProviderInfo {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x0dc27582 => Ok(Self::OnrampProviderInfo(Box::new(<crate::types::OnrampProviderInfo>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::OnrampProviderInfo> for OnrampProviderInfo {
+    fn from(v: crate::types::OnrampProviderInfo) -> Self { Self::OnrampProviderInfo(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum OnrampQuote {
+    OnrampQuote(Box<crate::types::OnrampQuote>),
+}
+impl crate::Serializable for OnrampQuote {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::OnrampQuote(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for OnrampQuote {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x7a8011e9 => Ok(Self::OnrampQuote(Box::new(<crate::types::OnrampQuote>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::OnrampQuote> for OnrampQuote {
+    fn from(v: crate::types::OnrampQuote) -> Self { Self::OnrampQuote(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum OnrampSession {
+    OnrampSession(Box<crate::types::OnrampSession>),
+}
+impl crate::Serializable for OnrampSession {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::OnrampSession(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for OnrampSession {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xd1e42e24 => Ok(Self::OnrampSession(Box::new(<crate::types::OnrampSession>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::OnrampSession> for OnrampSession {
+    fn from(v: crate::types::OnrampSession) -> Self { Self::OnrampSession(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -8225,6 +9425,18 @@ pub enum PageBlock {
     PageBlockDetails(Box<crate::types::PageBlockDetails>),
     PageBlockRelatedArticles(Box<crate::types::PageBlockRelatedArticles>),
     PageBlockMap(Box<crate::types::PageBlockMap>),
+    PageBlockHeading1(Box<crate::types::PageBlockHeading1>),
+    PageBlockHeading2(Box<crate::types::PageBlockHeading2>),
+    PageBlockHeading3(Box<crate::types::PageBlockHeading3>),
+    PageBlockHeading4(Box<crate::types::PageBlockHeading4>),
+    PageBlockHeading5(Box<crate::types::PageBlockHeading5>),
+    PageBlockHeading6(Box<crate::types::PageBlockHeading6>),
+    PageBlockMath(Box<crate::types::PageBlockMath>),
+    PageBlockThinking(Box<crate::types::PageBlockThinking>),
+    InputPageBlockMap(Box<crate::types::InputPageBlockMap>),
+    PageBlockBlockquoteBlocks(Box<crate::types::PageBlockBlockquoteBlocks>),
+    PageBlockButtonRow(Box<crate::types::PageBlockButtonRow>),
+    PageBlockDocument(Box<crate::types::PageBlockDocument>),
 }
 impl crate::Serializable for PageBlock {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -8258,6 +9470,18 @@ impl crate::Serializable for PageBlock {
             Self::PageBlockDetails(v) => v.serialize(buf),
             Self::PageBlockRelatedArticles(v) => v.serialize(buf),
             Self::PageBlockMap(v) => v.serialize(buf),
+            Self::PageBlockHeading1(v) => v.serialize(buf),
+            Self::PageBlockHeading2(v) => v.serialize(buf),
+            Self::PageBlockHeading3(v) => v.serialize(buf),
+            Self::PageBlockHeading4(v) => v.serialize(buf),
+            Self::PageBlockHeading5(v) => v.serialize(buf),
+            Self::PageBlockHeading6(v) => v.serialize(buf),
+            Self::PageBlockMath(v) => v.serialize(buf),
+            Self::PageBlockThinking(v) => v.serialize(buf),
+            Self::InputPageBlockMap(v) => v.serialize(buf),
+            Self::PageBlockBlockquoteBlocks(v) => v.serialize(buf),
+            Self::PageBlockButtonRow(v) => v.serialize(buf),
+            Self::PageBlockDocument(v) => v.serialize(buf),
         }
     }
 }
@@ -8278,7 +9502,7 @@ impl crate::Deserializable for PageBlock {
             0xdb20b188 => Ok(Self::PageBlockDivider),
             0xce0d37b0 => Ok(Self::PageBlockAnchor(Box::new(<crate::types::PageBlockAnchor>::deserialize(buf)?))),
             0xe4e88011 => Ok(Self::PageBlockList(Box::new(<crate::types::PageBlockList>::deserialize(buf)?))),
-            0x263d7c26 => Ok(Self::PageBlockBlockquote(Box::new(<crate::types::PageBlockBlockquote>::deserialize(buf)?))),
+            0x66d1670b => Ok(Self::PageBlockBlockquote(Box::new(<crate::types::PageBlockBlockquote>::deserialize(buf)?))),
             0x4f4456d3 => Ok(Self::PageBlockPullquote(Box::new(<crate::types::PageBlockPullquote>::deserialize(buf)?))),
             0x1759c560 => Ok(Self::PageBlockPhoto(Box::new(<crate::types::PageBlockPhoto>::deserialize(buf)?))),
             0x7c8fe7b6 => Ok(Self::PageBlockVideo(Box::new(<crate::types::PageBlockVideo>::deserialize(buf)?))),
@@ -8291,10 +9515,22 @@ impl crate::Deserializable for PageBlock {
             0x804361ea => Ok(Self::PageBlockAudio(Box::new(<crate::types::PageBlockAudio>::deserialize(buf)?))),
             0x1e148390 => Ok(Self::PageBlockKicker(Box::new(<crate::types::PageBlockKicker>::deserialize(buf)?))),
             0xbf4dea82 => Ok(Self::PageBlockTable(Box::new(<crate::types::PageBlockTable>::deserialize(buf)?))),
-            0x9a8ae1e1 => Ok(Self::PageBlockOrderedList(Box::new(<crate::types::PageBlockOrderedList>::deserialize(buf)?))),
+            0x1fd6f6c1 => Ok(Self::PageBlockOrderedList(Box::new(<crate::types::PageBlockOrderedList>::deserialize(buf)?))),
             0x76768bed => Ok(Self::PageBlockDetails(Box::new(<crate::types::PageBlockDetails>::deserialize(buf)?))),
             0x16115a96 => Ok(Self::PageBlockRelatedArticles(Box::new(<crate::types::PageBlockRelatedArticles>::deserialize(buf)?))),
             0xa44f3ef6 => Ok(Self::PageBlockMap(Box::new(<crate::types::PageBlockMap>::deserialize(buf)?))),
+            0xbaff072f => Ok(Self::PageBlockHeading1(Box::new(<crate::types::PageBlockHeading1>::deserialize(buf)?))),
+            0x096b2aec => Ok(Self::PageBlockHeading2(Box::new(<crate::types::PageBlockHeading2>::deserialize(buf)?))),
+            0x67e731ad => Ok(Self::PageBlockHeading3(Box::new(<crate::types::PageBlockHeading3>::deserialize(buf)?))),
+            0xb532772b => Ok(Self::PageBlockHeading4(Box::new(<crate::types::PageBlockHeading4>::deserialize(buf)?))),
+            0xdbbe6c6a => Ok(Self::PageBlockHeading5(Box::new(<crate::types::PageBlockHeading5>::deserialize(buf)?))),
+            0x682a41a9 => Ok(Self::PageBlockHeading6(Box::new(<crate::types::PageBlockHeading6>::deserialize(buf)?))),
+            0x59080c20 => Ok(Self::PageBlockMath(Box::new(<crate::types::PageBlockMath>::deserialize(buf)?))),
+            0x3c29a3e2 => Ok(Self::PageBlockThinking(Box::new(<crate::types::PageBlockThinking>::deserialize(buf)?))),
+            0x574b617f => Ok(Self::InputPageBlockMap(Box::new(<crate::types::InputPageBlockMap>::deserialize(buf)?))),
+            0x2613f896 => Ok(Self::PageBlockBlockquoteBlocks(Box::new(<crate::types::PageBlockBlockquoteBlocks>::deserialize(buf)?))),
+            0x6d640318 => Ok(Self::PageBlockButtonRow(Box::new(<crate::types::PageBlockButtonRow>::deserialize(buf)?))),
+            0x38fa3ba3 => Ok(Self::PageBlockDocument(Box::new(<crate::types::PageBlockDocument>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -8386,6 +9622,67 @@ impl From<crate::types::PageBlockRelatedArticles> for PageBlock {
 impl From<crate::types::PageBlockMap> for PageBlock {
     fn from(v: crate::types::PageBlockMap) -> Self { Self::PageBlockMap(Box::new(v)) }
 }
+impl From<crate::types::PageBlockHeading1> for PageBlock {
+    fn from(v: crate::types::PageBlockHeading1) -> Self { Self::PageBlockHeading1(Box::new(v)) }
+}
+impl From<crate::types::PageBlockHeading2> for PageBlock {
+    fn from(v: crate::types::PageBlockHeading2) -> Self { Self::PageBlockHeading2(Box::new(v)) }
+}
+impl From<crate::types::PageBlockHeading3> for PageBlock {
+    fn from(v: crate::types::PageBlockHeading3) -> Self { Self::PageBlockHeading3(Box::new(v)) }
+}
+impl From<crate::types::PageBlockHeading4> for PageBlock {
+    fn from(v: crate::types::PageBlockHeading4) -> Self { Self::PageBlockHeading4(Box::new(v)) }
+}
+impl From<crate::types::PageBlockHeading5> for PageBlock {
+    fn from(v: crate::types::PageBlockHeading5) -> Self { Self::PageBlockHeading5(Box::new(v)) }
+}
+impl From<crate::types::PageBlockHeading6> for PageBlock {
+    fn from(v: crate::types::PageBlockHeading6) -> Self { Self::PageBlockHeading6(Box::new(v)) }
+}
+impl From<crate::types::PageBlockMath> for PageBlock {
+    fn from(v: crate::types::PageBlockMath) -> Self { Self::PageBlockMath(Box::new(v)) }
+}
+impl From<crate::types::PageBlockThinking> for PageBlock {
+    fn from(v: crate::types::PageBlockThinking) -> Self { Self::PageBlockThinking(Box::new(v)) }
+}
+impl From<crate::types::InputPageBlockMap> for PageBlock {
+    fn from(v: crate::types::InputPageBlockMap) -> Self { Self::InputPageBlockMap(Box::new(v)) }
+}
+impl From<crate::types::PageBlockBlockquoteBlocks> for PageBlock {
+    fn from(v: crate::types::PageBlockBlockquoteBlocks) -> Self { Self::PageBlockBlockquoteBlocks(Box::new(v)) }
+}
+impl From<crate::types::PageBlockButtonRow> for PageBlock {
+    fn from(v: crate::types::PageBlockButtonRow) -> Self { Self::PageBlockButtonRow(Box::new(v)) }
+}
+impl From<crate::types::PageBlockDocument> for PageBlock {
+    fn from(v: crate::types::PageBlockDocument) -> Self { Self::PageBlockDocument(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum PageButton {
+    PageButton(Box<crate::types::PageButton>),
+}
+impl crate::Serializable for PageButton {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::PageButton(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for PageButton {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x692a5488 => Ok(Self::PageButton(Box::new(<crate::types::PageButton>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::PageButton> for PageButton {
+    fn from(v: crate::types::PageButton) -> Self { Self::PageButton(Box::new(v)) }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum PageCaption {
@@ -8430,8 +9727,8 @@ impl crate::Deserializable for PageListItem {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xb92fb6cd => Ok(Self::PageListItemText(Box::new(<crate::types::PageListItemText>::deserialize(buf)?))),
-            0x25e073fc => Ok(Self::PageListItemBlocks(Box::new(<crate::types::PageListItemBlocks>::deserialize(buf)?))),
+            0x2f58683c => Ok(Self::PageListItemText(Box::new(<crate::types::PageListItemText>::deserialize(buf)?))),
+            0x63ca67aa => Ok(Self::PageListItemBlocks(Box::new(<crate::types::PageListItemBlocks>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -8461,8 +9758,8 @@ impl crate::Deserializable for PageListOrderedItem {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x5e068047 => Ok(Self::PageListOrderedItemText(Box::new(<crate::types::PageListOrderedItemText>::deserialize(buf)?))),
-            0x98dd8936 => Ok(Self::PageListOrderedItemBlocks(Box::new(<crate::types::PageListOrderedItemBlocks>::deserialize(buf)?))),
+            0x15031189 => Ok(Self::PageListOrderedItemText(Box::new(<crate::types::PageListOrderedItemText>::deserialize(buf)?))),
+            0x8ff2d5f0 => Ok(Self::PageListOrderedItemBlocks(Box::new(<crate::types::PageListOrderedItemBlocks>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -8913,7 +10210,7 @@ impl crate::Deserializable for PeerSettings {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xf47741f7 => Ok(Self::PeerSettings(Box::new(<crate::types::PeerSettings>::deserialize(buf)?))),
+            0x2441c84b => Ok(Self::PeerSettings(Box::new(<crate::types::PeerSettings>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -9234,7 +10531,7 @@ impl crate::Deserializable for Poll {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x58747131 => Ok(Self::Poll(Box::new(<crate::types::Poll>::deserialize(buf)?))),
+            0x966e2dbf => Ok(Self::Poll(Box::new(<crate::types::Poll>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -9246,11 +10543,13 @@ impl From<crate::types::Poll> for Poll {
 #[derive(Clone, Debug, PartialEq)]
 pub enum PollAnswer {
     PollAnswer(Box<crate::types::PollAnswer>),
+    InputPollAnswer(Box<crate::types::InputPollAnswer>),
 }
 impl crate::Serializable for PollAnswer {
     fn serialize(&self, buf: &mut Vec<u8>) {
         match self {
             Self::PollAnswer(v) => v.serialize(buf),
+            Self::InputPollAnswer(v) => v.serialize(buf),
         }
     }
 }
@@ -9259,13 +10558,17 @@ impl crate::Deserializable for PollAnswer {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xff16e2ca => Ok(Self::PollAnswer(Box::new(<crate::types::PollAnswer>::deserialize(buf)?))),
+            0x4b7d786a => Ok(Self::PollAnswer(Box::new(<crate::types::PollAnswer>::deserialize(buf)?))),
+            0x199fed96 => Ok(Self::InputPollAnswer(Box::new(<crate::types::InputPollAnswer>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
 }
 impl From<crate::types::PollAnswer> for PollAnswer {
     fn from(v: crate::types::PollAnswer) -> Self { Self::PollAnswer(Box::new(v)) }
+}
+impl From<crate::types::InputPollAnswer> for PollAnswer {
+    fn from(v: crate::types::InputPollAnswer) -> Self { Self::InputPollAnswer(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -9284,7 +10587,7 @@ impl crate::Deserializable for PollAnswerVoters {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x3b6ddad2 => Ok(Self::PollAnswerVoters(Box::new(<crate::types::PollAnswerVoters>::deserialize(buf)?))),
+            0x3645230a => Ok(Self::PollAnswerVoters(Box::new(<crate::types::PollAnswerVoters>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -9309,7 +10612,7 @@ impl crate::Deserializable for PollResults {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x7adf2420 => Ok(Self::PollResults(Box::new(<crate::types::PollResults>::deserialize(buf)?))),
+            0xba7bb15e => Ok(Self::PollResults(Box::new(<crate::types::PollResults>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -9912,7 +11215,7 @@ impl crate::Deserializable for ReactionsNotifySettings {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x56e34970 => Ok(Self::ReactionsNotifySettings(Box::new(<crate::types::ReactionsNotifySettings>::deserialize(buf)?))),
+            0x71e4ea58 => Ok(Self::ReactionsNotifySettings(Box::new(<crate::types::ReactionsNotifySettings>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -10070,7 +11373,7 @@ impl crate::Deserializable for ReplyMarkup {
             0xa03e5b85 => Ok(Self::ReplyKeyboardHide(Box::new(<crate::types::ReplyKeyboardHide>::deserialize(buf)?))),
             0x86b40b08 => Ok(Self::ReplyKeyboardForceReply(Box::new(<crate::types::ReplyKeyboardForceReply>::deserialize(buf)?))),
             0x85dd99d1 => Ok(Self::ReplyKeyboardMarkup(Box::new(<crate::types::ReplyKeyboardMarkup>::deserialize(buf)?))),
-            0x48a30254 => Ok(Self::ReplyInlineMarkup(Box::new(<crate::types::ReplyInlineMarkup>::deserialize(buf)?))),
+            0xb2b15770 => Ok(Self::ReplyInlineMarkup(Box::new(<crate::types::ReplyInlineMarkup>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -10209,6 +11512,7 @@ pub enum RequestPeerType {
     RequestPeerTypeUser(Box<crate::types::RequestPeerTypeUser>),
     RequestPeerTypeChat(Box<crate::types::RequestPeerTypeChat>),
     RequestPeerTypeBroadcast(Box<crate::types::RequestPeerTypeBroadcast>),
+    RequestPeerTypeCreateBot(Box<crate::types::RequestPeerTypeCreateBot>),
 }
 impl crate::Serializable for RequestPeerType {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -10216,6 +11520,7 @@ impl crate::Serializable for RequestPeerType {
             Self::RequestPeerTypeUser(v) => v.serialize(buf),
             Self::RequestPeerTypeChat(v) => v.serialize(buf),
             Self::RequestPeerTypeBroadcast(v) => v.serialize(buf),
+            Self::RequestPeerTypeCreateBot(v) => v.serialize(buf),
         }
     }
 }
@@ -10227,6 +11532,7 @@ impl crate::Deserializable for RequestPeerType {
             0x5f3b8a00 => Ok(Self::RequestPeerTypeUser(Box::new(<crate::types::RequestPeerTypeUser>::deserialize(buf)?))),
             0xc9f06e1b => Ok(Self::RequestPeerTypeChat(Box::new(<crate::types::RequestPeerTypeChat>::deserialize(buf)?))),
             0x339bef6c => Ok(Self::RequestPeerTypeBroadcast(Box::new(<crate::types::RequestPeerTypeBroadcast>::deserialize(buf)?))),
+            0x3e81e078 => Ok(Self::RequestPeerTypeCreateBot(Box::new(<crate::types::RequestPeerTypeCreateBot>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -10239,6 +11545,9 @@ impl From<crate::types::RequestPeerTypeChat> for RequestPeerType {
 }
 impl From<crate::types::RequestPeerTypeBroadcast> for RequestPeerType {
     fn from(v: crate::types::RequestPeerTypeBroadcast) -> Self { Self::RequestPeerTypeBroadcast(Box::new(v)) }
+}
+impl From<crate::types::RequestPeerTypeCreateBot> for RequestPeerType {
+    fn from(v: crate::types::RequestPeerTypeCreateBot) -> Self { Self::RequestPeerTypeCreateBot(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -10341,6 +11650,56 @@ impl From<crate::types::RestrictionReason> for RestrictionReason {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum RichButtonStyle {
+    RichButtonStyle(Box<crate::types::RichButtonStyle>),
+}
+impl crate::Serializable for RichButtonStyle {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::RichButtonStyle(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for RichButtonStyle {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x03c610bd => Ok(Self::RichButtonStyle(Box::new(<crate::types::RichButtonStyle>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::RichButtonStyle> for RichButtonStyle {
+    fn from(v: crate::types::RichButtonStyle) -> Self { Self::RichButtonStyle(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum RichMessage {
+    RichMessage(Box<crate::types::RichMessage>),
+}
+impl crate::Serializable for RichMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::RichMessage(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for RichMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xbaf39d8b => Ok(Self::RichMessage(Box::new(<crate::types::RichMessage>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::RichMessage> for RichMessage {
+    fn from(v: crate::types::RichMessage) -> Self { Self::RichMessage(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum RichText {
     TextEmpty,
     TextPlain(Box<crate::types::TextPlain>),
@@ -10358,6 +11717,22 @@ pub enum RichText {
     TextPhone(Box<crate::types::TextPhone>),
     TextImage(Box<crate::types::TextImage>),
     TextAnchor(Box<crate::types::TextAnchor>),
+    TextMath(Box<crate::types::TextMath>),
+    TextCustomEmoji(Box<crate::types::TextCustomEmoji>),
+    TextSpoiler(Box<crate::types::TextSpoiler>),
+    TextMention(Box<crate::types::TextMention>),
+    TextHashtag(Box<crate::types::TextHashtag>),
+    TextBotCommand(Box<crate::types::TextBotCommand>),
+    TextCashtag(Box<crate::types::TextCashtag>),
+    TextAutoUrl(Box<crate::types::TextAutoUrl>),
+    TextAutoEmail(Box<crate::types::TextAutoEmail>),
+    TextAutoPhone(Box<crate::types::TextAutoPhone>),
+    TextBankCard(Box<crate::types::TextBankCard>),
+    TextMentionName(Box<crate::types::TextMentionName>),
+    TextDate(Box<crate::types::TextDate>),
+    TextDiff(Box<crate::types::TextDiff>),
+    TextButton(Box<crate::types::TextButton>),
+    TextTonAddress(Box<crate::types::TextTonAddress>),
 }
 impl crate::Serializable for RichText {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -10378,6 +11753,22 @@ impl crate::Serializable for RichText {
             Self::TextPhone(v) => v.serialize(buf),
             Self::TextImage(v) => v.serialize(buf),
             Self::TextAnchor(v) => v.serialize(buf),
+            Self::TextMath(v) => v.serialize(buf),
+            Self::TextCustomEmoji(v) => v.serialize(buf),
+            Self::TextSpoiler(v) => v.serialize(buf),
+            Self::TextMention(v) => v.serialize(buf),
+            Self::TextHashtag(v) => v.serialize(buf),
+            Self::TextBotCommand(v) => v.serialize(buf),
+            Self::TextCashtag(v) => v.serialize(buf),
+            Self::TextAutoUrl(v) => v.serialize(buf),
+            Self::TextAutoEmail(v) => v.serialize(buf),
+            Self::TextAutoPhone(v) => v.serialize(buf),
+            Self::TextBankCard(v) => v.serialize(buf),
+            Self::TextMentionName(v) => v.serialize(buf),
+            Self::TextDate(v) => v.serialize(buf),
+            Self::TextDiff(v) => v.serialize(buf),
+            Self::TextButton(v) => v.serialize(buf),
+            Self::TextTonAddress(v) => v.serialize(buf),
         }
     }
 }
@@ -10402,6 +11793,22 @@ impl crate::Deserializable for RichText {
             0x1ccb966a => Ok(Self::TextPhone(Box::new(<crate::types::TextPhone>::deserialize(buf)?))),
             0x081ccf4f => Ok(Self::TextImage(Box::new(<crate::types::TextImage>::deserialize(buf)?))),
             0x35553762 => Ok(Self::TextAnchor(Box::new(<crate::types::TextAnchor>::deserialize(buf)?))),
+            0x9d2eac97 => Ok(Self::TextMath(Box::new(<crate::types::TextMath>::deserialize(buf)?))),
+            0xa26156c0 => Ok(Self::TextCustomEmoji(Box::new(<crate::types::TextCustomEmoji>::deserialize(buf)?))),
+            0x4c2a5d62 => Ok(Self::TextSpoiler(Box::new(<crate::types::TextSpoiler>::deserialize(buf)?))),
+            0xcd24cf44 => Ok(Self::TextMention(Box::new(<crate::types::TextMention>::deserialize(buf)?))),
+            0x519524ea => Ok(Self::TextHashtag(Box::new(<crate::types::TextHashtag>::deserialize(buf)?))),
+            0x02ff29d3 => Ok(Self::TextBotCommand(Box::new(<crate::types::TextBotCommand>::deserialize(buf)?))),
+            0x7b9e1801 => Ok(Self::TextCashtag(Box::new(<crate::types::TextCashtag>::deserialize(buf)?))),
+            0xac6a83aa => Ok(Self::TextAutoUrl(Box::new(<crate::types::TextAutoUrl>::deserialize(buf)?))),
+            0xc556a45d => Ok(Self::TextAutoEmail(Box::new(<crate::types::TextAutoEmail>::deserialize(buf)?))),
+            0x24c26789 => Ok(Self::TextAutoPhone(Box::new(<crate::types::TextAutoPhone>::deserialize(buf)?))),
+            0xb956812d => Ok(Self::TextBankCard(Box::new(<crate::types::TextBankCard>::deserialize(buf)?))),
+            0x01a9fbfc => Ok(Self::TextMentionName(Box::new(<crate::types::TextMentionName>::deserialize(buf)?))),
+            0xa5b45e2b => Ok(Self::TextDate(Box::new(<crate::types::TextDate>::deserialize(buf)?))),
+            0x9686cb50 => Ok(Self::TextDiff(Box::new(<crate::types::TextDiff>::deserialize(buf)?))),
+            0xafc79cd6 => Ok(Self::TextButton(Box::new(<crate::types::TextButton>::deserialize(buf)?))),
+            0x3cd2a36a => Ok(Self::TextTonAddress(Box::new(<crate::types::TextTonAddress>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -10453,6 +11860,54 @@ impl From<crate::types::TextImage> for RichText {
 }
 impl From<crate::types::TextAnchor> for RichText {
     fn from(v: crate::types::TextAnchor) -> Self { Self::TextAnchor(Box::new(v)) }
+}
+impl From<crate::types::TextMath> for RichText {
+    fn from(v: crate::types::TextMath) -> Self { Self::TextMath(Box::new(v)) }
+}
+impl From<crate::types::TextCustomEmoji> for RichText {
+    fn from(v: crate::types::TextCustomEmoji) -> Self { Self::TextCustomEmoji(Box::new(v)) }
+}
+impl From<crate::types::TextSpoiler> for RichText {
+    fn from(v: crate::types::TextSpoiler) -> Self { Self::TextSpoiler(Box::new(v)) }
+}
+impl From<crate::types::TextMention> for RichText {
+    fn from(v: crate::types::TextMention) -> Self { Self::TextMention(Box::new(v)) }
+}
+impl From<crate::types::TextHashtag> for RichText {
+    fn from(v: crate::types::TextHashtag) -> Self { Self::TextHashtag(Box::new(v)) }
+}
+impl From<crate::types::TextBotCommand> for RichText {
+    fn from(v: crate::types::TextBotCommand) -> Self { Self::TextBotCommand(Box::new(v)) }
+}
+impl From<crate::types::TextCashtag> for RichText {
+    fn from(v: crate::types::TextCashtag) -> Self { Self::TextCashtag(Box::new(v)) }
+}
+impl From<crate::types::TextAutoUrl> for RichText {
+    fn from(v: crate::types::TextAutoUrl) -> Self { Self::TextAutoUrl(Box::new(v)) }
+}
+impl From<crate::types::TextAutoEmail> for RichText {
+    fn from(v: crate::types::TextAutoEmail) -> Self { Self::TextAutoEmail(Box::new(v)) }
+}
+impl From<crate::types::TextAutoPhone> for RichText {
+    fn from(v: crate::types::TextAutoPhone) -> Self { Self::TextAutoPhone(Box::new(v)) }
+}
+impl From<crate::types::TextBankCard> for RichText {
+    fn from(v: crate::types::TextBankCard) -> Self { Self::TextBankCard(Box::new(v)) }
+}
+impl From<crate::types::TextMentionName> for RichText {
+    fn from(v: crate::types::TextMentionName) -> Self { Self::TextMentionName(Box::new(v)) }
+}
+impl From<crate::types::TextDate> for RichText {
+    fn from(v: crate::types::TextDate) -> Self { Self::TextDate(Box::new(v)) }
+}
+impl From<crate::types::TextDiff> for RichText {
+    fn from(v: crate::types::TextDiff) -> Self { Self::TextDiff(Box::new(v)) }
+}
+impl From<crate::types::TextButton> for RichText {
+    fn from(v: crate::types::TextButton) -> Self { Self::TextButton(Box::new(v)) }
+}
+impl From<crate::types::TextTonAddress> for RichText {
+    fn from(v: crate::types::TextTonAddress) -> Self { Self::TextTonAddress(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -11107,6 +12562,9 @@ pub enum SendMessageAction {
     SendMessageEmojiInteraction(Box<crate::types::SendMessageEmojiInteraction>),
     SendMessageEmojiInteractionSeen(Box<crate::types::SendMessageEmojiInteractionSeen>),
     SendMessageTextDraftAction(Box<crate::types::SendMessageTextDraftAction>),
+    InputSendMessageRichMessageDraftAction(Box<crate::types::InputSendMessageRichMessageDraftAction>),
+    SendMessageRichMessageDraftAction(Box<crate::types::SendMessageRichMessageDraftAction>),
+    SendMessageStopDraftAction(Box<crate::types::SendMessageStopDraftAction>),
 }
 impl crate::Serializable for SendMessageAction {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -11130,6 +12588,9 @@ impl crate::Serializable for SendMessageAction {
             Self::SendMessageEmojiInteraction(v) => v.serialize(buf),
             Self::SendMessageEmojiInteractionSeen(v) => v.serialize(buf),
             Self::SendMessageTextDraftAction(v) => v.serialize(buf),
+            Self::InputSendMessageRichMessageDraftAction(v) => v.serialize(buf),
+            Self::SendMessageRichMessageDraftAction(v) => v.serialize(buf),
+            Self::SendMessageStopDraftAction(v) => v.serialize(buf),
         }
     }
 }
@@ -11156,7 +12617,10 @@ impl crate::Deserializable for SendMessageAction {
             0xb05ac6b1 => Ok(Self::SendMessageChooseStickerAction),
             0x25972bcb => Ok(Self::SendMessageEmojiInteraction(Box::new(<crate::types::SendMessageEmojiInteraction>::deserialize(buf)?))),
             0xb665902e => Ok(Self::SendMessageEmojiInteractionSeen(Box::new(<crate::types::SendMessageEmojiInteractionSeen>::deserialize(buf)?))),
-            0x376d975c => Ok(Self::SendMessageTextDraftAction(Box::new(<crate::types::SendMessageTextDraftAction>::deserialize(buf)?))),
+            0x3630b85a => Ok(Self::SendMessageTextDraftAction(Box::new(<crate::types::SendMessageTextDraftAction>::deserialize(buf)?))),
+            0xa937c7be => Ok(Self::InputSendMessageRichMessageDraftAction(Box::new(<crate::types::InputSendMessageRichMessageDraftAction>::deserialize(buf)?))),
+            0x52564893 => Ok(Self::SendMessageRichMessageDraftAction(Box::new(<crate::types::SendMessageRichMessageDraftAction>::deserialize(buf)?))),
+            0xfbf902b0 => Ok(Self::SendMessageStopDraftAction(Box::new(<crate::types::SendMessageStopDraftAction>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -11217,6 +12681,114 @@ impl From<crate::types::SendMessageEmojiInteractionSeen> for SendMessageAction {
 }
 impl From<crate::types::SendMessageTextDraftAction> for SendMessageAction {
     fn from(v: crate::types::SendMessageTextDraftAction) -> Self { Self::SendMessageTextDraftAction(Box::new(v)) }
+}
+impl From<crate::types::InputSendMessageRichMessageDraftAction> for SendMessageAction {
+    fn from(v: crate::types::InputSendMessageRichMessageDraftAction) -> Self { Self::InputSendMessageRichMessageDraftAction(Box::new(v)) }
+}
+impl From<crate::types::SendMessageRichMessageDraftAction> for SendMessageAction {
+    fn from(v: crate::types::SendMessageRichMessageDraftAction) -> Self { Self::SendMessageRichMessageDraftAction(Box::new(v)) }
+}
+impl From<crate::types::SendMessageStopDraftAction> for SendMessageAction {
+    fn from(v: crate::types::SendMessageStopDraftAction) -> Self { Self::SendMessageStopDraftAction(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum ShareTheme {
+    ShareThemeDefault,
+    ShareThemeEmojiBackdrop(Box<crate::types::ShareThemeEmojiBackdrop>),
+    ShareThemeGift(Box<crate::types::ShareThemeGift>),
+    InputShareThemeGift(Box<crate::types::InputShareThemeGift>),
+}
+impl crate::Serializable for ShareTheme {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::ShareThemeDefault => 0x95ace84fu32.serialize(buf),
+            Self::ShareThemeEmojiBackdrop(v) => v.serialize(buf),
+            Self::ShareThemeGift(v) => v.serialize(buf),
+            Self::InputShareThemeGift(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for ShareTheme {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x95ace84f => Ok(Self::ShareThemeDefault),
+            0x64b334e1 => Ok(Self::ShareThemeEmojiBackdrop(Box::new(<crate::types::ShareThemeEmojiBackdrop>::deserialize(buf)?))),
+            0xebece66d => Ok(Self::ShareThemeGift(Box::new(<crate::types::ShareThemeGift>::deserialize(buf)?))),
+            0x3fb92b5b => Ok(Self::InputShareThemeGift(Box::new(<crate::types::InputShareThemeGift>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::ShareThemeDefault> for ShareTheme {
+    fn from(_: crate::types::ShareThemeDefault) -> Self { Self::ShareThemeDefault }
+}
+impl From<crate::types::ShareThemeEmojiBackdrop> for ShareTheme {
+    fn from(v: crate::types::ShareThemeEmojiBackdrop) -> Self { Self::ShareThemeEmojiBackdrop(Box::new(v)) }
+}
+impl From<crate::types::ShareThemeGift> for ShareTheme {
+    fn from(v: crate::types::ShareThemeGift) -> Self { Self::ShareThemeGift(Box::new(v)) }
+}
+impl From<crate::types::InputShareThemeGift> for ShareTheme {
+    fn from(v: crate::types::InputShareThemeGift) -> Self { Self::InputShareThemeGift(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum ShareThemeBackdropOption {
+    ShareThemeBackdropOption(Box<crate::types::ShareThemeBackdropOption>),
+}
+impl crate::Serializable for ShareThemeBackdropOption {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::ShareThemeBackdropOption(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for ShareThemeBackdropOption {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x45c1d652 => Ok(Self::ShareThemeBackdropOption(Box::new(<crate::types::ShareThemeBackdropOption>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::ShareThemeBackdropOption> for ShareThemeBackdropOption {
+    fn from(v: crate::types::ShareThemeBackdropOption) -> Self { Self::ShareThemeBackdropOption(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum ShareThemeBackdrops {
+    ShareThemeBackdropsNotModified,
+    ShareThemeBackdrops(Box<crate::types::ShareThemeBackdrops>),
+}
+impl crate::Serializable for ShareThemeBackdrops {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::ShareThemeBackdropsNotModified => 0x7a3f6dffu32.serialize(buf),
+            Self::ShareThemeBackdrops(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for ShareThemeBackdrops {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x7a3f6dff => Ok(Self::ShareThemeBackdropsNotModified),
+            0xaaeadce0 => Ok(Self::ShareThemeBackdrops(Box::new(<crate::types::ShareThemeBackdrops>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::ShareThemeBackdropsNotModified> for ShareThemeBackdrops {
+    fn from(_: crate::types::ShareThemeBackdropsNotModified) -> Self { Self::ShareThemeBackdropsNotModified }
+}
+impl From<crate::types::ShareThemeBackdrops> for ShareThemeBackdrops {
+    fn from(v: crate::types::ShareThemeBackdrops) -> Self { Self::ShareThemeBackdrops(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -11363,7 +12935,7 @@ impl crate::Deserializable for StarGift {
         let id = u32::deserialize(buf)?;
         match id {
             0x313a9547 => Ok(Self::StarGift(Box::new(<crate::types::StarGift>::deserialize(buf)?))),
-            0x85f0a9cd => Ok(Self::StarGiftUnique(Box::new(<crate::types::StarGiftUnique>::deserialize(buf)?))),
+            0x87214192 => Ok(Self::StarGiftUnique(Box::new(<crate::types::StarGiftUnique>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -12522,7 +14094,7 @@ impl crate::Deserializable for StoryItem {
         match id {
             0x51e6ee4f => Ok(Self::StoryItemDeleted(Box::new(<crate::types::StoryItemDeleted>::deserialize(buf)?))),
             0xffadc913 => Ok(Self::StoryItemSkipped(Box::new(<crate::types::StoryItemSkipped>::deserialize(buf)?))),
-            0xedf164f1 => Ok(Self::StoryItem(Box::new(<crate::types::StoryItem>::deserialize(buf)?))),
+            0x16a4b93c => Ok(Self::StoryItem(Box::new(<crate::types::StoryItem>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -12837,6 +14409,106 @@ impl From<crate::types::TodoList> for TodoList {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum TonConnectManifest {
+    TonConnectManifest(Box<crate::types::TonConnectManifest>),
+}
+impl crate::Serializable for TonConnectManifest {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::TonConnectManifest(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for TonConnectManifest {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x12229264 => Ok(Self::TonConnectManifest(Box::new(<crate::types::TonConnectManifest>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::TonConnectManifest> for TonConnectManifest {
+    fn from(v: crate::types::TonConnectManifest) -> Self { Self::TonConnectManifest(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum TonConnectNextEventId {
+    TonConnectNextEventId(Box<crate::types::TonConnectNextEventId>),
+}
+impl crate::Serializable for TonConnectNextEventId {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::TonConnectNextEventId(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for TonConnectNextEventId {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x582464e3 => Ok(Self::TonConnectNextEventId(Box::new(<crate::types::TonConnectNextEventId>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::TonConnectNextEventId> for TonConnectNextEventId {
+    fn from(v: crate::types::TonConnectNextEventId) -> Self { Self::TonConnectNextEventId(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum TonConnectRequest {
+    TonConnectRequest(Box<crate::types::TonConnectRequest>),
+}
+impl crate::Serializable for TonConnectRequest {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::TonConnectRequest(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for TonConnectRequest {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xa15f8513 => Ok(Self::TonConnectRequest(Box::new(<crate::types::TonConnectRequest>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::TonConnectRequest> for TonConnectRequest {
+    fn from(v: crate::types::TonConnectRequest) -> Self { Self::TonConnectRequest(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum TonConnectSession {
+    TonConnectSession(Box<crate::types::TonConnectSession>),
+}
+impl crate::Serializable for TonConnectSession {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::TonConnectSession(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for TonConnectSession {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x126556c6 => Ok(Self::TonConnectSession(Box::new(<crate::types::TonConnectSession>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::TonConnectSession> for TonConnectSession {
+    fn from(v: crate::types::TonConnectSession) -> Self { Self::TonConnectSession(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum TopPeer {
     TopPeer(Box<crate::types::TopPeer>),
 }
@@ -12872,6 +14544,7 @@ pub enum TopPeerCategory {
     TopPeerCategoryForwardUsers,
     TopPeerCategoryForwardChats,
     TopPeerCategoryBotsApp,
+    TopPeerCategoryBotsGuestChat,
 }
 impl crate::Serializable for TopPeerCategory {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -12885,6 +14558,7 @@ impl crate::Serializable for TopPeerCategory {
             Self::TopPeerCategoryForwardUsers => 0xa8406ca9u32.serialize(buf),
             Self::TopPeerCategoryForwardChats => 0xfbeec0f0u32.serialize(buf),
             Self::TopPeerCategoryBotsApp => 0xfd9e7becu32.serialize(buf),
+            Self::TopPeerCategoryBotsGuestChat => 0x6c24f3ddu32.serialize(buf),
         }
     }
 }
@@ -12902,6 +14576,7 @@ impl crate::Deserializable for TopPeerCategory {
             0xa8406ca9 => Ok(Self::TopPeerCategoryForwardUsers),
             0xfbeec0f0 => Ok(Self::TopPeerCategoryForwardChats),
             0xfd9e7bec => Ok(Self::TopPeerCategoryBotsApp),
+            0x6c24f3dd => Ok(Self::TopPeerCategoryBotsGuestChat),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -12933,6 +14608,9 @@ impl From<crate::types::TopPeerCategoryForwardChats> for TopPeerCategory {
 impl From<crate::types::TopPeerCategoryBotsApp> for TopPeerCategory {
     fn from(_: crate::types::TopPeerCategoryBotsApp) -> Self { Self::TopPeerCategoryBotsApp }
 }
+impl From<crate::types::TopPeerCategoryBotsGuestChat> for TopPeerCategory {
+    fn from(_: crate::types::TopPeerCategoryBotsGuestChat) -> Self { Self::TopPeerCategoryBotsGuestChat }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum TopPeerCategoryPeers {
@@ -12957,6 +14635,31 @@ impl crate::Deserializable for TopPeerCategoryPeers {
 }
 impl From<crate::types::TopPeerCategoryPeers> for TopPeerCategoryPeers {
     fn from(v: crate::types::TopPeerCategoryPeers) -> Self { Self::TopPeerCategoryPeers(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum TranscriptionModel {
+    TranscriptionModel(Box<crate::types::TranscriptionModel>),
+}
+impl crate::Serializable for TranscriptionModel {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::TranscriptionModel(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for TranscriptionModel {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x00c16f15 => Ok(Self::TranscriptionModel(Box::new(<crate::types::TranscriptionModel>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::TranscriptionModel> for TranscriptionModel {
+    fn from(v: crate::types::TranscriptionModel) -> Self { Self::TranscriptionModel(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -13113,6 +14816,36 @@ pub enum Update {
     UpdateStarGiftAuctionUserState(Box<crate::types::UpdateStarGiftAuctionUserState>),
     UpdateEmojiGameInfo(Box<crate::types::UpdateEmojiGameInfo>),
     UpdateStarGiftCraftFail,
+    UpdateChatParticipantRank(Box<crate::types::UpdateChatParticipantRank>),
+    UpdateManagedBot(Box<crate::types::UpdateManagedBot>),
+    UpdateBotGuestChatQuery(Box<crate::types::UpdateBotGuestChatQuery>),
+    UpdateAiComposeTones,
+    UpdateJoinChatWebViewDecision(Box<crate::types::UpdateJoinChatWebViewDecision>),
+    UpdateNewBotConnection(Box<crate::types::UpdateNewBotConnection>),
+    UpdateWebBrowserSettings(Box<crate::types::UpdateWebBrowserSettings>),
+    UpdateWebBrowserException(Box<crate::types::UpdateWebBrowserException>),
+    UpdateNewEphemeralMessage(Box<crate::types::UpdateNewEphemeralMessage>),
+    UpdateDeleteEphemeralMessages(Box<crate::types::UpdateDeleteEphemeralMessages>),
+    UpdateEditEphemeralMessage(Box<crate::types::UpdateEditEphemeralMessage>),
+    UpdateEphemeralBotCallbackQuery(Box<crate::types::UpdateEphemeralBotCallbackQuery>),
+    UpdateBotStarsSubscription(Box<crate::types::UpdateBotStarsSubscription>),
+    UpdateWalletState(Box<crate::types::UpdateWalletState>),
+    UpdateSentWalletTransaction(Box<crate::types::UpdateSentWalletTransaction>),
+    UpdateWalletGaslessInfo(Box<crate::types::UpdateWalletGaslessInfo>),
+    UpdateWalletTonConnectSession(Box<crate::types::UpdateWalletTonConnectSession>),
+    UpdateWalletTonConnectPendingDisconnect(Box<crate::types::UpdateWalletTonConnectPendingDisconnect>),
+    UpdateEditForumTopic(Box<crate::types::UpdateEditForumTopic>),
+    UpdateBotWidgetQuery(Box<crate::types::UpdateBotWidgetQuery>),
+    UpdateInlineBotWidgetQuery(Box<crate::types::UpdateInlineBotWidgetQuery>),
+    UpdateBotWidgetCopyQuery(Box<crate::types::UpdateBotWidgetCopyQuery>),
+    UpdateMessageWidgetData(Box<crate::types::UpdateMessageWidgetData>),
+    UpdateTranscribedAudioFile(Box<crate::types::UpdateTranscribedAudioFile>),
+    UpdateBotProfileWidgetQuery(Box<crate::types::UpdateBotProfileWidgetQuery>),
+    UpdateBotProfileWidgetData(Box<crate::types::UpdateBotProfileWidgetData>),
+    UpdateBotProfileWidget(Box<crate::types::UpdateBotProfileWidget>),
+    UpdateReadFeed(Box<crate::types::UpdateReadFeed>),
+    UpdateSimBindState(Box<crate::types::UpdateSimBindState>),
+    UpdateForYouSettings(Box<crate::types::UpdateForYouSettings>),
 }
 impl crate::Serializable for Update {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -13269,6 +15002,36 @@ impl crate::Serializable for Update {
             Self::UpdateStarGiftAuctionUserState(v) => v.serialize(buf),
             Self::UpdateEmojiGameInfo(v) => v.serialize(buf),
             Self::UpdateStarGiftCraftFail => 0xac072444u32.serialize(buf),
+            Self::UpdateChatParticipantRank(v) => v.serialize(buf),
+            Self::UpdateManagedBot(v) => v.serialize(buf),
+            Self::UpdateBotGuestChatQuery(v) => v.serialize(buf),
+            Self::UpdateAiComposeTones => 0x8c0f91fbu32.serialize(buf),
+            Self::UpdateJoinChatWebViewDecision(v) => v.serialize(buf),
+            Self::UpdateNewBotConnection(v) => v.serialize(buf),
+            Self::UpdateWebBrowserSettings(v) => v.serialize(buf),
+            Self::UpdateWebBrowserException(v) => v.serialize(buf),
+            Self::UpdateNewEphemeralMessage(v) => v.serialize(buf),
+            Self::UpdateDeleteEphemeralMessages(v) => v.serialize(buf),
+            Self::UpdateEditEphemeralMessage(v) => v.serialize(buf),
+            Self::UpdateEphemeralBotCallbackQuery(v) => v.serialize(buf),
+            Self::UpdateBotStarsSubscription(v) => v.serialize(buf),
+            Self::UpdateWalletState(v) => v.serialize(buf),
+            Self::UpdateSentWalletTransaction(v) => v.serialize(buf),
+            Self::UpdateWalletGaslessInfo(v) => v.serialize(buf),
+            Self::UpdateWalletTonConnectSession(v) => v.serialize(buf),
+            Self::UpdateWalletTonConnectPendingDisconnect(v) => v.serialize(buf),
+            Self::UpdateEditForumTopic(v) => v.serialize(buf),
+            Self::UpdateBotWidgetQuery(v) => v.serialize(buf),
+            Self::UpdateInlineBotWidgetQuery(v) => v.serialize(buf),
+            Self::UpdateBotWidgetCopyQuery(v) => v.serialize(buf),
+            Self::UpdateMessageWidgetData(v) => v.serialize(buf),
+            Self::UpdateTranscribedAudioFile(v) => v.serialize(buf),
+            Self::UpdateBotProfileWidgetQuery(v) => v.serialize(buf),
+            Self::UpdateBotProfileWidgetData(v) => v.serialize(buf),
+            Self::UpdateBotProfileWidget(v) => v.serialize(buf),
+            Self::UpdateReadFeed(v) => v.serialize(buf),
+            Self::UpdateSimBindState(v) => v.serialize(buf),
+            Self::UpdateForYouSettings(v) => v.serialize(buf),
         }
     }
 }
@@ -13301,7 +15064,7 @@ impl crate::Deserializable for Update {
             0x2f2f21bf => Ok(Self::UpdateReadHistoryOutbox(Box::new(<crate::types::UpdateReadHistoryOutbox>::deserialize(buf)?))),
             0x7f891213 => Ok(Self::UpdateWebPage(Box::new(<crate::types::UpdateWebPage>::deserialize(buf)?))),
             0xf8227181 => Ok(Self::UpdateReadMessagesContents(Box::new(<crate::types::UpdateReadMessagesContents>::deserialize(buf)?))),
-            0x108d941f => Ok(Self::UpdateChannelTooLong(Box::new(<crate::types::UpdateChannelTooLong>::deserialize(buf)?))),
+            0x0f4e4e5a => Ok(Self::UpdateChannelTooLong(Box::new(<crate::types::UpdateChannelTooLong>::deserialize(buf)?))),
             0x635b4c09 => Ok(Self::UpdateChannel(Box::new(<crate::types::UpdateChannel>::deserialize(buf)?))),
             0x62ba04d9 => Ok(Self::UpdateNewChannelMessage(Box::new(<crate::types::UpdateNewChannelMessage>::deserialize(buf)?))),
             0x922e6e10 => Ok(Self::UpdateReadChannelInbox(Box::new(<crate::types::UpdateReadChannelInbox>::deserialize(buf)?))),
@@ -13339,7 +15102,7 @@ impl crate::Deserializable for Update {
             0x7084a7be => Ok(Self::UpdateContactsReset),
             0xb23fc698 => Ok(Self::UpdateChannelAvailableMessages(Box::new(<crate::types::UpdateChannelAvailableMessages>::deserialize(buf)?))),
             0xb658f23e => Ok(Self::UpdateDialogUnreadMark(Box::new(<crate::types::UpdateDialogUnreadMark>::deserialize(buf)?))),
-            0xaca1657b => Ok(Self::UpdateMessagePoll(Box::new(<crate::types::UpdateMessagePoll>::deserialize(buf)?))),
+            0xd64c522b => Ok(Self::UpdateMessagePoll(Box::new(<crate::types::UpdateMessagePoll>::deserialize(buf)?))),
             0x54c01850 => Ok(Self::UpdateChatDefaultBannedRights(Box::new(<crate::types::UpdateChatDefaultBannedRights>::deserialize(buf)?))),
             0x19360dc0 => Ok(Self::UpdateFolderPeers(Box::new(<crate::types::UpdateFolderPeers>::deserialize(buf)?))),
             0x6a7e7366 => Ok(Self::UpdatePeerSettings(Box::new(<crate::types::UpdatePeerSettings>::deserialize(buf)?))),
@@ -13349,7 +15112,7 @@ impl crate::Deserializable for Update {
             0x8216fba3 => Ok(Self::UpdateTheme(Box::new(<crate::types::UpdateTheme>::deserialize(buf)?))),
             0x871fb939 => Ok(Self::UpdateGeoLiveViewed(Box::new(<crate::types::UpdateGeoLiveViewed>::deserialize(buf)?))),
             0x564fe691 => Ok(Self::UpdateLoginToken),
-            0x24f40e77 => Ok(Self::UpdateMessagePollVote(Box::new(<crate::types::UpdateMessagePollVote>::deserialize(buf)?))),
+            0x7699f014 => Ok(Self::UpdateMessagePollVote(Box::new(<crate::types::UpdateMessagePollVote>::deserialize(buf)?))),
             0x26ffde7d => Ok(Self::UpdateDialogFilter(Box::new(<crate::types::UpdateDialogFilter>::deserialize(buf)?))),
             0xa5d72105 => Ok(Self::UpdateDialogFilterOrder(Box::new(<crate::types::UpdateDialogFilterOrder>::deserialize(buf)?))),
             0x3504914f => Ok(Self::UpdateDialogFilters),
@@ -13371,7 +15134,7 @@ impl crate::Deserializable for Update {
             0x0b783982 => Ok(Self::UpdateGroupCallConnection(Box::new(<crate::types::UpdateGroupCallConnection>::deserialize(buf)?))),
             0x4d712f2e => Ok(Self::UpdateBotCommands(Box::new(<crate::types::UpdateBotCommands>::deserialize(buf)?))),
             0x7063c3db => Ok(Self::UpdatePendingJoinRequests(Box::new(<crate::types::UpdatePendingJoinRequests>::deserialize(buf)?))),
-            0x11dfa986 => Ok(Self::UpdateBotChatInviteRequester(Box::new(<crate::types::UpdateBotChatInviteRequester>::deserialize(buf)?))),
+            0x7cb34d79 => Ok(Self::UpdateBotChatInviteRequester(Box::new(<crate::types::UpdateBotChatInviteRequester>::deserialize(buf)?))),
             0x1e297bfa => Ok(Self::UpdateMessageReactions(Box::new(<crate::types::UpdateMessageReactions>::deserialize(buf)?))),
             0x17b7a20b => Ok(Self::UpdateAttachMenuBots),
             0x1592b79d => Ok(Self::UpdateWebViewResultSent(Box::new(<crate::types::UpdateWebViewResultSent>::deserialize(buf)?))),
@@ -13429,6 +15192,36 @@ impl crate::Deserializable for Update {
             0xdc58f31e => Ok(Self::UpdateStarGiftAuctionUserState(Box::new(<crate::types::UpdateStarGiftAuctionUserState>::deserialize(buf)?))),
             0xfb9c547a => Ok(Self::UpdateEmojiGameInfo(Box::new(<crate::types::UpdateEmojiGameInfo>::deserialize(buf)?))),
             0xac072444 => Ok(Self::UpdateStarGiftCraftFail),
+            0xbd8367b9 => Ok(Self::UpdateChatParticipantRank(Box::new(<crate::types::UpdateChatParticipantRank>::deserialize(buf)?))),
+            0x4880ed9a => Ok(Self::UpdateManagedBot(Box::new(<crate::types::UpdateManagedBot>::deserialize(buf)?))),
+            0xcdd4093d => Ok(Self::UpdateBotGuestChatQuery(Box::new(<crate::types::UpdateBotGuestChatQuery>::deserialize(buf)?))),
+            0x8c0f91fb => Ok(Self::UpdateAiComposeTones),
+            0xbdac7e70 => Ok(Self::UpdateJoinChatWebViewDecision(Box::new(<crate::types::UpdateJoinChatWebViewDecision>::deserialize(buf)?))),
+            0xb22083a6 => Ok(Self::UpdateNewBotConnection(Box::new(<crate::types::UpdateNewBotConnection>::deserialize(buf)?))),
+            0xc39a2ade => Ok(Self::UpdateWebBrowserSettings(Box::new(<crate::types::UpdateWebBrowserSettings>::deserialize(buf)?))),
+            0x140502d1 => Ok(Self::UpdateWebBrowserException(Box::new(<crate::types::UpdateWebBrowserException>::deserialize(buf)?))),
+            0x20bcbba1 => Ok(Self::UpdateNewEphemeralMessage(Box::new(<crate::types::UpdateNewEphemeralMessage>::deserialize(buf)?))),
+            0x56dbfcf8 => Ok(Self::UpdateDeleteEphemeralMessages(Box::new(<crate::types::UpdateDeleteEphemeralMessages>::deserialize(buf)?))),
+            0x4bbb8f01 => Ok(Self::UpdateEditEphemeralMessage(Box::new(<crate::types::UpdateEditEphemeralMessage>::deserialize(buf)?))),
+            0x7c1079d6 => Ok(Self::UpdateEphemeralBotCallbackQuery(Box::new(<crate::types::UpdateEphemeralBotCallbackQuery>::deserialize(buf)?))),
+            0x6c0d8e23 => Ok(Self::UpdateBotStarsSubscription(Box::new(<crate::types::UpdateBotStarsSubscription>::deserialize(buf)?))),
+            0x6ac3f2aa => Ok(Self::UpdateWalletState(Box::new(<crate::types::UpdateWalletState>::deserialize(buf)?))),
+            0xb1434d4a => Ok(Self::UpdateSentWalletTransaction(Box::new(<crate::types::UpdateSentWalletTransaction>::deserialize(buf)?))),
+            0xa8ae1cac => Ok(Self::UpdateWalletGaslessInfo(Box::new(<crate::types::UpdateWalletGaslessInfo>::deserialize(buf)?))),
+            0x50a38e0e => Ok(Self::UpdateWalletTonConnectSession(Box::new(<crate::types::UpdateWalletTonConnectSession>::deserialize(buf)?))),
+            0xd1ee8199 => Ok(Self::UpdateWalletTonConnectPendingDisconnect(Box::new(<crate::types::UpdateWalletTonConnectPendingDisconnect>::deserialize(buf)?))),
+            0x2366665c => Ok(Self::UpdateEditForumTopic(Box::new(<crate::types::UpdateEditForumTopic>::deserialize(buf)?))),
+            0xb373fe68 => Ok(Self::UpdateBotWidgetQuery(Box::new(<crate::types::UpdateBotWidgetQuery>::deserialize(buf)?))),
+            0xa5f07e08 => Ok(Self::UpdateInlineBotWidgetQuery(Box::new(<crate::types::UpdateInlineBotWidgetQuery>::deserialize(buf)?))),
+            0xfa89bef7 => Ok(Self::UpdateBotWidgetCopyQuery(Box::new(<crate::types::UpdateBotWidgetCopyQuery>::deserialize(buf)?))),
+            0xbbb078dd => Ok(Self::UpdateMessageWidgetData(Box::new(<crate::types::UpdateMessageWidgetData>::deserialize(buf)?))),
+            0x734c2e7b => Ok(Self::UpdateTranscribedAudioFile(Box::new(<crate::types::UpdateTranscribedAudioFile>::deserialize(buf)?))),
+            0xa9e0f526 => Ok(Self::UpdateBotProfileWidgetQuery(Box::new(<crate::types::UpdateBotProfileWidgetQuery>::deserialize(buf)?))),
+            0xe8c61aa8 => Ok(Self::UpdateBotProfileWidgetData(Box::new(<crate::types::UpdateBotProfileWidgetData>::deserialize(buf)?))),
+            0x8ecbfbed => Ok(Self::UpdateBotProfileWidget(Box::new(<crate::types::UpdateBotProfileWidget>::deserialize(buf)?))),
+            0x74585fb1 => Ok(Self::UpdateReadFeed(Box::new(<crate::types::UpdateReadFeed>::deserialize(buf)?))),
+            0xc5adbac5 => Ok(Self::UpdateSimBindState(Box::new(<crate::types::UpdateSimBindState>::deserialize(buf)?))),
+            0xb61725ae => Ok(Self::UpdateForYouSettings(Box::new(<crate::types::UpdateForYouSettings>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -13889,6 +15682,96 @@ impl From<crate::types::UpdateEmojiGameInfo> for Update {
 impl From<crate::types::UpdateStarGiftCraftFail> for Update {
     fn from(_: crate::types::UpdateStarGiftCraftFail) -> Self { Self::UpdateStarGiftCraftFail }
 }
+impl From<crate::types::UpdateChatParticipantRank> for Update {
+    fn from(v: crate::types::UpdateChatParticipantRank) -> Self { Self::UpdateChatParticipantRank(Box::new(v)) }
+}
+impl From<crate::types::UpdateManagedBot> for Update {
+    fn from(v: crate::types::UpdateManagedBot) -> Self { Self::UpdateManagedBot(Box::new(v)) }
+}
+impl From<crate::types::UpdateBotGuestChatQuery> for Update {
+    fn from(v: crate::types::UpdateBotGuestChatQuery) -> Self { Self::UpdateBotGuestChatQuery(Box::new(v)) }
+}
+impl From<crate::types::UpdateAiComposeTones> for Update {
+    fn from(_: crate::types::UpdateAiComposeTones) -> Self { Self::UpdateAiComposeTones }
+}
+impl From<crate::types::UpdateJoinChatWebViewDecision> for Update {
+    fn from(v: crate::types::UpdateJoinChatWebViewDecision) -> Self { Self::UpdateJoinChatWebViewDecision(Box::new(v)) }
+}
+impl From<crate::types::UpdateNewBotConnection> for Update {
+    fn from(v: crate::types::UpdateNewBotConnection) -> Self { Self::UpdateNewBotConnection(Box::new(v)) }
+}
+impl From<crate::types::UpdateWebBrowserSettings> for Update {
+    fn from(v: crate::types::UpdateWebBrowserSettings) -> Self { Self::UpdateWebBrowserSettings(Box::new(v)) }
+}
+impl From<crate::types::UpdateWebBrowserException> for Update {
+    fn from(v: crate::types::UpdateWebBrowserException) -> Self { Self::UpdateWebBrowserException(Box::new(v)) }
+}
+impl From<crate::types::UpdateNewEphemeralMessage> for Update {
+    fn from(v: crate::types::UpdateNewEphemeralMessage) -> Self { Self::UpdateNewEphemeralMessage(Box::new(v)) }
+}
+impl From<crate::types::UpdateDeleteEphemeralMessages> for Update {
+    fn from(v: crate::types::UpdateDeleteEphemeralMessages) -> Self { Self::UpdateDeleteEphemeralMessages(Box::new(v)) }
+}
+impl From<crate::types::UpdateEditEphemeralMessage> for Update {
+    fn from(v: crate::types::UpdateEditEphemeralMessage) -> Self { Self::UpdateEditEphemeralMessage(Box::new(v)) }
+}
+impl From<crate::types::UpdateEphemeralBotCallbackQuery> for Update {
+    fn from(v: crate::types::UpdateEphemeralBotCallbackQuery) -> Self { Self::UpdateEphemeralBotCallbackQuery(Box::new(v)) }
+}
+impl From<crate::types::UpdateBotStarsSubscription> for Update {
+    fn from(v: crate::types::UpdateBotStarsSubscription) -> Self { Self::UpdateBotStarsSubscription(Box::new(v)) }
+}
+impl From<crate::types::UpdateWalletState> for Update {
+    fn from(v: crate::types::UpdateWalletState) -> Self { Self::UpdateWalletState(Box::new(v)) }
+}
+impl From<crate::types::UpdateSentWalletTransaction> for Update {
+    fn from(v: crate::types::UpdateSentWalletTransaction) -> Self { Self::UpdateSentWalletTransaction(Box::new(v)) }
+}
+impl From<crate::types::UpdateWalletGaslessInfo> for Update {
+    fn from(v: crate::types::UpdateWalletGaslessInfo) -> Self { Self::UpdateWalletGaslessInfo(Box::new(v)) }
+}
+impl From<crate::types::UpdateWalletTonConnectSession> for Update {
+    fn from(v: crate::types::UpdateWalletTonConnectSession) -> Self { Self::UpdateWalletTonConnectSession(Box::new(v)) }
+}
+impl From<crate::types::UpdateWalletTonConnectPendingDisconnect> for Update {
+    fn from(v: crate::types::UpdateWalletTonConnectPendingDisconnect) -> Self { Self::UpdateWalletTonConnectPendingDisconnect(Box::new(v)) }
+}
+impl From<crate::types::UpdateEditForumTopic> for Update {
+    fn from(v: crate::types::UpdateEditForumTopic) -> Self { Self::UpdateEditForumTopic(Box::new(v)) }
+}
+impl From<crate::types::UpdateBotWidgetQuery> for Update {
+    fn from(v: crate::types::UpdateBotWidgetQuery) -> Self { Self::UpdateBotWidgetQuery(Box::new(v)) }
+}
+impl From<crate::types::UpdateInlineBotWidgetQuery> for Update {
+    fn from(v: crate::types::UpdateInlineBotWidgetQuery) -> Self { Self::UpdateInlineBotWidgetQuery(Box::new(v)) }
+}
+impl From<crate::types::UpdateBotWidgetCopyQuery> for Update {
+    fn from(v: crate::types::UpdateBotWidgetCopyQuery) -> Self { Self::UpdateBotWidgetCopyQuery(Box::new(v)) }
+}
+impl From<crate::types::UpdateMessageWidgetData> for Update {
+    fn from(v: crate::types::UpdateMessageWidgetData) -> Self { Self::UpdateMessageWidgetData(Box::new(v)) }
+}
+impl From<crate::types::UpdateTranscribedAudioFile> for Update {
+    fn from(v: crate::types::UpdateTranscribedAudioFile) -> Self { Self::UpdateTranscribedAudioFile(Box::new(v)) }
+}
+impl From<crate::types::UpdateBotProfileWidgetQuery> for Update {
+    fn from(v: crate::types::UpdateBotProfileWidgetQuery) -> Self { Self::UpdateBotProfileWidgetQuery(Box::new(v)) }
+}
+impl From<crate::types::UpdateBotProfileWidgetData> for Update {
+    fn from(v: crate::types::UpdateBotProfileWidgetData) -> Self { Self::UpdateBotProfileWidgetData(Box::new(v)) }
+}
+impl From<crate::types::UpdateBotProfileWidget> for Update {
+    fn from(v: crate::types::UpdateBotProfileWidget) -> Self { Self::UpdateBotProfileWidget(Box::new(v)) }
+}
+impl From<crate::types::UpdateReadFeed> for Update {
+    fn from(v: crate::types::UpdateReadFeed) -> Self { Self::UpdateReadFeed(Box::new(v)) }
+}
+impl From<crate::types::UpdateSimBindState> for Update {
+    fn from(v: crate::types::UpdateSimBindState) -> Self { Self::UpdateSimBindState(Box::new(v)) }
+}
+impl From<crate::types::UpdateForYouSettings> for Update {
+    fn from(v: crate::types::UpdateForYouSettings) -> Self { Self::UpdateForYouSettings(Box::new(v)) }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Updates {
@@ -13971,7 +15854,7 @@ impl crate::Deserializable for UrlAuthResult {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0x32fabf1a => Ok(Self::UrlAuthResultRequest(Box::new(<crate::types::UrlAuthResultRequest>::deserialize(buf)?))),
+            0xbdca6167 => Ok(Self::UrlAuthResultRequest(Box::new(<crate::types::UrlAuthResultRequest>::deserialize(buf)?))),
             0x623a8fa0 => Ok(Self::UrlAuthResultAccepted(Box::new(<crate::types::UrlAuthResultAccepted>::deserialize(buf)?))),
             0xa9d6db1f => Ok(Self::UrlAuthResultDefault),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
@@ -14007,7 +15890,7 @@ impl crate::Deserializable for User {
         let id = u32::deserialize(buf)?;
         match id {
             0xd3bc4b7a => Ok(Self::UserEmpty(Box::new(<crate::types::UserEmpty>::deserialize(buf)?))),
-            0x31774388 => Ok(Self::User(Box::new(<crate::types::User>::deserialize(buf)?))),
+            0xb1b8cc83 => Ok(Self::User(Box::new(<crate::types::User>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -14035,7 +15918,7 @@ impl crate::Deserializable for UserFull {
         use crate::Deserializable;
         let id = u32::deserialize(buf)?;
         match id {
-            0xa02bc13e => Ok(Self::UserFull(Box::new(<crate::types::UserFull>::deserialize(buf)?))),
+            0x12c774ad => Ok(Self::UserFull(Box::new(<crate::types::UserFull>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -14131,6 +16014,31 @@ impl From<crate::types::UserStatusLastMonth> for UserStatus {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum UserWallet {
+    UserWallet(Box<crate::types::UserWallet>),
+}
+impl crate::Serializable for UserWallet {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::UserWallet(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for UserWallet {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x454d2737 => Ok(Self::UserWallet(Box::new(<crate::types::UserWallet>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::UserWallet> for UserWallet {
+    fn from(v: crate::types::UserWallet) -> Self { Self::UserWallet(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum Username {
     Username(Box<crate::types::Username>),
 }
@@ -14193,6 +16101,31 @@ impl From<crate::types::VideoSizeStickerMarkup> for VideoSize {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum VoipModel {
+    VoipModel(Box<crate::types::VoipModel>),
+}
+impl crate::Serializable for VoipModel {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::VoipModel(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for VoipModel {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x1736aece => Ok(Self::VoipModel(Box::new(<crate::types::VoipModel>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::VoipModel> for VoipModel {
+    fn from(v: crate::types::VoipModel) -> Self { Self::VoipModel(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum WallPaper {
     WallPaper(Box<crate::types::WallPaper>),
     WallPaperNoFile(Box<crate::types::WallPaperNoFile>),
@@ -14246,6 +16179,283 @@ impl crate::Deserializable for WallPaperSettings {
 }
 impl From<crate::types::WallPaperSettings> for WallPaperSettings {
     fn from(v: crate::types::WallPaperSettings) -> Self { Self::WallPaperSettings(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WalletOnchainGiftAction {
+    WalletOnchainGiftActionBuy,
+    WalletOnchainGiftActionDelist,
+    WalletOnchainGiftActionChangePrice(Box<crate::types::WalletOnchainGiftActionChangePrice>),
+    WalletOnchainGiftActionOfferCreate(Box<crate::types::WalletOnchainGiftActionOfferCreate>),
+    WalletOnchainGiftActionOfferAccept(Box<crate::types::WalletOnchainGiftActionOfferAccept>),
+    WalletOnchainGiftActionOfferCancel(Box<crate::types::WalletOnchainGiftActionOfferCancel>),
+    WalletOnchainGiftActionOfferDecline(Box<crate::types::WalletOnchainGiftActionOfferDecline>),
+    WalletOnchainGiftActionOfferExpire(Box<crate::types::WalletOnchainGiftActionOfferExpire>),
+}
+impl crate::Serializable for WalletOnchainGiftAction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WalletOnchainGiftActionBuy => 0xf932b52du32.serialize(buf),
+            Self::WalletOnchainGiftActionDelist => 0x9a082f8eu32.serialize(buf),
+            Self::WalletOnchainGiftActionChangePrice(v) => v.serialize(buf),
+            Self::WalletOnchainGiftActionOfferCreate(v) => v.serialize(buf),
+            Self::WalletOnchainGiftActionOfferAccept(v) => v.serialize(buf),
+            Self::WalletOnchainGiftActionOfferCancel(v) => v.serialize(buf),
+            Self::WalletOnchainGiftActionOfferDecline(v) => v.serialize(buf),
+            Self::WalletOnchainGiftActionOfferExpire(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WalletOnchainGiftAction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xf932b52d => Ok(Self::WalletOnchainGiftActionBuy),
+            0x9a082f8e => Ok(Self::WalletOnchainGiftActionDelist),
+            0x480a59bd => Ok(Self::WalletOnchainGiftActionChangePrice(Box::new(<crate::types::WalletOnchainGiftActionChangePrice>::deserialize(buf)?))),
+            0xe50fd20e => Ok(Self::WalletOnchainGiftActionOfferCreate(Box::new(<crate::types::WalletOnchainGiftActionOfferCreate>::deserialize(buf)?))),
+            0xf4d60e48 => Ok(Self::WalletOnchainGiftActionOfferAccept(Box::new(<crate::types::WalletOnchainGiftActionOfferAccept>::deserialize(buf)?))),
+            0x65c8b78d => Ok(Self::WalletOnchainGiftActionOfferCancel(Box::new(<crate::types::WalletOnchainGiftActionOfferCancel>::deserialize(buf)?))),
+            0xc5a854ec => Ok(Self::WalletOnchainGiftActionOfferDecline(Box::new(<crate::types::WalletOnchainGiftActionOfferDecline>::deserialize(buf)?))),
+            0xda858ed0 => Ok(Self::WalletOnchainGiftActionOfferExpire(Box::new(<crate::types::WalletOnchainGiftActionOfferExpire>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WalletOnchainGiftActionBuy> for WalletOnchainGiftAction {
+    fn from(_: crate::types::WalletOnchainGiftActionBuy) -> Self { Self::WalletOnchainGiftActionBuy }
+}
+impl From<crate::types::WalletOnchainGiftActionDelist> for WalletOnchainGiftAction {
+    fn from(_: crate::types::WalletOnchainGiftActionDelist) -> Self { Self::WalletOnchainGiftActionDelist }
+}
+impl From<crate::types::WalletOnchainGiftActionChangePrice> for WalletOnchainGiftAction {
+    fn from(v: crate::types::WalletOnchainGiftActionChangePrice) -> Self { Self::WalletOnchainGiftActionChangePrice(Box::new(v)) }
+}
+impl From<crate::types::WalletOnchainGiftActionOfferCreate> for WalletOnchainGiftAction {
+    fn from(v: crate::types::WalletOnchainGiftActionOfferCreate) -> Self { Self::WalletOnchainGiftActionOfferCreate(Box::new(v)) }
+}
+impl From<crate::types::WalletOnchainGiftActionOfferAccept> for WalletOnchainGiftAction {
+    fn from(v: crate::types::WalletOnchainGiftActionOfferAccept) -> Self { Self::WalletOnchainGiftActionOfferAccept(Box::new(v)) }
+}
+impl From<crate::types::WalletOnchainGiftActionOfferCancel> for WalletOnchainGiftAction {
+    fn from(v: crate::types::WalletOnchainGiftActionOfferCancel) -> Self { Self::WalletOnchainGiftActionOfferCancel(Box::new(v)) }
+}
+impl From<crate::types::WalletOnchainGiftActionOfferDecline> for WalletOnchainGiftAction {
+    fn from(v: crate::types::WalletOnchainGiftActionOfferDecline) -> Self { Self::WalletOnchainGiftActionOfferDecline(Box::new(v)) }
+}
+impl From<crate::types::WalletOnchainGiftActionOfferExpire> for WalletOnchainGiftAction {
+    fn from(v: crate::types::WalletOnchainGiftActionOfferExpire) -> Self { Self::WalletOnchainGiftActionOfferExpire(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WalletOwnershipProof {
+    WalletOwnershipProof(Box<crate::types::WalletOwnershipProof>),
+}
+impl crate::Serializable for WalletOwnershipProof {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WalletOwnershipProof(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WalletOwnershipProof {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x60bccb0d => Ok(Self::WalletOwnershipProof(Box::new(<crate::types::WalletOwnershipProof>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WalletOwnershipProof> for WalletOwnershipProof {
+    fn from(v: crate::types::WalletOwnershipProof) -> Self { Self::WalletOwnershipProof(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WalletStakingAction {
+    WalletStakingActionDeposit,
+    WalletStakingActionWithdraw,
+    WalletStakingActionWithdrawPending,
+}
+impl crate::Serializable for WalletStakingAction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WalletStakingActionDeposit => 0x55b9ed3bu32.serialize(buf),
+            Self::WalletStakingActionWithdraw => 0x0f18bd73u32.serialize(buf),
+            Self::WalletStakingActionWithdrawPending => 0x34e46ca8u32.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WalletStakingAction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x55b9ed3b => Ok(Self::WalletStakingActionDeposit),
+            0x0f18bd73 => Ok(Self::WalletStakingActionWithdraw),
+            0x34e46ca8 => Ok(Self::WalletStakingActionWithdrawPending),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WalletStakingActionDeposit> for WalletStakingAction {
+    fn from(_: crate::types::WalletStakingActionDeposit) -> Self { Self::WalletStakingActionDeposit }
+}
+impl From<crate::types::WalletStakingActionWithdraw> for WalletStakingAction {
+    fn from(_: crate::types::WalletStakingActionWithdraw) -> Self { Self::WalletStakingActionWithdraw }
+}
+impl From<crate::types::WalletStakingActionWithdrawPending> for WalletStakingAction {
+    fn from(_: crate::types::WalletStakingActionWithdrawPending) -> Self { Self::WalletStakingActionWithdrawPending }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WalletState {
+    WalletStateEmpty(Box<crate::types::WalletStateEmpty>),
+    WalletState(Box<crate::types::WalletState>),
+}
+impl crate::Serializable for WalletState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WalletStateEmpty(v) => v.serialize(buf),
+            Self::WalletState(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WalletState {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x9cb9b2ec => Ok(Self::WalletStateEmpty(Box::new(<crate::types::WalletStateEmpty>::deserialize(buf)?))),
+            0x95c5346b => Ok(Self::WalletState(Box::new(<crate::types::WalletState>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WalletStateEmpty> for WalletState {
+    fn from(v: crate::types::WalletStateEmpty) -> Self { Self::WalletStateEmpty(Box::new(v)) }
+}
+impl From<crate::types::WalletState> for WalletState {
+    fn from(v: crate::types::WalletState) -> Self { Self::WalletState(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WalletTransaction {
+    WalletTransaction(Box<crate::types::WalletTransaction>),
+}
+impl crate::Serializable for WalletTransaction {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WalletTransaction(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WalletTransaction {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x952dc143 => Ok(Self::WalletTransaction(Box::new(<crate::types::WalletTransaction>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WalletTransaction> for WalletTransaction {
+    fn from(v: crate::types::WalletTransaction) -> Self { Self::WalletTransaction(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WalletTransactionPeer {
+    WalletTransactionPeerUser(Box<crate::types::WalletTransactionPeerUser>),
+    WalletTransactionPeerAddress(Box<crate::types::WalletTransactionPeerAddress>),
+    WalletTransactionPeerOnramp(Box<crate::types::WalletTransactionPeerOnramp>),
+    WalletTransactionPeerUnsupported,
+    WalletTransactionPeerChannel(Box<crate::types::WalletTransactionPeerChannel>),
+    WalletTransactionPeerTelegramGift(Box<crate::types::WalletTransactionPeerTelegramGift>),
+    WalletTransactionPeerOnchainGift(Box<crate::types::WalletTransactionPeerOnchainGift>),
+    WalletTransactionPeerStaking(Box<crate::types::WalletTransactionPeerStaking>),
+}
+impl crate::Serializable for WalletTransactionPeer {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WalletTransactionPeerUser(v) => v.serialize(buf),
+            Self::WalletTransactionPeerAddress(v) => v.serialize(buf),
+            Self::WalletTransactionPeerOnramp(v) => v.serialize(buf),
+            Self::WalletTransactionPeerUnsupported => 0x728bed5au32.serialize(buf),
+            Self::WalletTransactionPeerChannel(v) => v.serialize(buf),
+            Self::WalletTransactionPeerTelegramGift(v) => v.serialize(buf),
+            Self::WalletTransactionPeerOnchainGift(v) => v.serialize(buf),
+            Self::WalletTransactionPeerStaking(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WalletTransactionPeer {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xd4ea706d => Ok(Self::WalletTransactionPeerUser(Box::new(<crate::types::WalletTransactionPeerUser>::deserialize(buf)?))),
+            0x062cc1bc => Ok(Self::WalletTransactionPeerAddress(Box::new(<crate::types::WalletTransactionPeerAddress>::deserialize(buf)?))),
+            0xe595186e => Ok(Self::WalletTransactionPeerOnramp(Box::new(<crate::types::WalletTransactionPeerOnramp>::deserialize(buf)?))),
+            0x728bed5a => Ok(Self::WalletTransactionPeerUnsupported),
+            0x54e70c31 => Ok(Self::WalletTransactionPeerChannel(Box::new(<crate::types::WalletTransactionPeerChannel>::deserialize(buf)?))),
+            0xf4729499 => Ok(Self::WalletTransactionPeerTelegramGift(Box::new(<crate::types::WalletTransactionPeerTelegramGift>::deserialize(buf)?))),
+            0x4af4aff8 => Ok(Self::WalletTransactionPeerOnchainGift(Box::new(<crate::types::WalletTransactionPeerOnchainGift>::deserialize(buf)?))),
+            0x9f7783f7 => Ok(Self::WalletTransactionPeerStaking(Box::new(<crate::types::WalletTransactionPeerStaking>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WalletTransactionPeerUser> for WalletTransactionPeer {
+    fn from(v: crate::types::WalletTransactionPeerUser) -> Self { Self::WalletTransactionPeerUser(Box::new(v)) }
+}
+impl From<crate::types::WalletTransactionPeerAddress> for WalletTransactionPeer {
+    fn from(v: crate::types::WalletTransactionPeerAddress) -> Self { Self::WalletTransactionPeerAddress(Box::new(v)) }
+}
+impl From<crate::types::WalletTransactionPeerOnramp> for WalletTransactionPeer {
+    fn from(v: crate::types::WalletTransactionPeerOnramp) -> Self { Self::WalletTransactionPeerOnramp(Box::new(v)) }
+}
+impl From<crate::types::WalletTransactionPeerUnsupported> for WalletTransactionPeer {
+    fn from(_: crate::types::WalletTransactionPeerUnsupported) -> Self { Self::WalletTransactionPeerUnsupported }
+}
+impl From<crate::types::WalletTransactionPeerChannel> for WalletTransactionPeer {
+    fn from(v: crate::types::WalletTransactionPeerChannel) -> Self { Self::WalletTransactionPeerChannel(Box::new(v)) }
+}
+impl From<crate::types::WalletTransactionPeerTelegramGift> for WalletTransactionPeer {
+    fn from(v: crate::types::WalletTransactionPeerTelegramGift) -> Self { Self::WalletTransactionPeerTelegramGift(Box::new(v)) }
+}
+impl From<crate::types::WalletTransactionPeerOnchainGift> for WalletTransactionPeer {
+    fn from(v: crate::types::WalletTransactionPeerOnchainGift) -> Self { Self::WalletTransactionPeerOnchainGift(Box::new(v)) }
+}
+impl From<crate::types::WalletTransactionPeerStaking> for WalletTransactionPeer {
+    fn from(v: crate::types::WalletTransactionPeerStaking) -> Self { Self::WalletTransactionPeerStaking(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WalletUserAddress {
+    WalletUserAddress(Box<crate::types::WalletUserAddress>),
+}
+impl crate::Serializable for WalletUserAddress {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WalletUserAddress(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WalletUserAddress {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0xfe78eecc => Ok(Self::WalletUserAddress(Box::new(<crate::types::WalletUserAddress>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WalletUserAddress> for WalletUserAddress {
+    fn from(v: crate::types::WalletUserAddress) -> Self { Self::WalletUserAddress(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -14305,6 +16515,31 @@ impl From<crate::types::WebDocumentNoProxy> for WebDocument {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub enum WebDomainException {
+    WebDomainException(Box<crate::types::WebDomainException>),
+}
+impl crate::Serializable for WebDomainException {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WebDomainException(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WebDomainException {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x933ca597 => Ok(Self::WebDomainException(Box::new(<crate::types::WebDomainException>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WebDomainException> for WebDomainException {
+    fn from(v: crate::types::WebDomainException) -> Self { Self::WebDomainException(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum WebPage {
     WebPageEmpty(Box<crate::types::WebPageEmpty>),
     WebPagePending(Box<crate::types::WebPagePending>),
@@ -14355,6 +16590,7 @@ pub enum WebPageAttribute {
     WebPageAttributeUniqueStarGift(Box<crate::types::WebPageAttributeUniqueStarGift>),
     WebPageAttributeStarGiftCollection(Box<crate::types::WebPageAttributeStarGiftCollection>),
     WebPageAttributeStarGiftAuction(Box<crate::types::WebPageAttributeStarGiftAuction>),
+    WebPageAttributeAiComposeTone(Box<crate::types::WebPageAttributeAiComposeTone>),
 }
 impl crate::Serializable for WebPageAttribute {
     fn serialize(&self, buf: &mut Vec<u8>) {
@@ -14365,6 +16601,7 @@ impl crate::Serializable for WebPageAttribute {
             Self::WebPageAttributeUniqueStarGift(v) => v.serialize(buf),
             Self::WebPageAttributeStarGiftCollection(v) => v.serialize(buf),
             Self::WebPageAttributeStarGiftAuction(v) => v.serialize(buf),
+            Self::WebPageAttributeAiComposeTone(v) => v.serialize(buf),
         }
     }
 }
@@ -14379,6 +16616,7 @@ impl crate::Deserializable for WebPageAttribute {
             0xcf6f6db8 => Ok(Self::WebPageAttributeUniqueStarGift(Box::new(<crate::types::WebPageAttributeUniqueStarGift>::deserialize(buf)?))),
             0x31cad303 => Ok(Self::WebPageAttributeStarGiftCollection(Box::new(<crate::types::WebPageAttributeStarGiftCollection>::deserialize(buf)?))),
             0x01c641c2 => Ok(Self::WebPageAttributeStarGiftAuction(Box::new(<crate::types::WebPageAttributeStarGiftAuction>::deserialize(buf)?))),
+            0x7781fe18 => Ok(Self::WebPageAttributeAiComposeTone(Box::new(<crate::types::WebPageAttributeAiComposeTone>::deserialize(buf)?))),
             other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
         }
     }
@@ -14400,6 +16638,9 @@ impl From<crate::types::WebPageAttributeStarGiftCollection> for WebPageAttribute
 }
 impl From<crate::types::WebPageAttributeStarGiftAuction> for WebPageAttribute {
     fn from(v: crate::types::WebPageAttributeStarGiftAuction) -> Self { Self::WebPageAttributeStarGiftAuction(Box::new(v)) }
+}
+impl From<crate::types::WebPageAttributeAiComposeTone> for WebPageAttribute {
+    fn from(v: crate::types::WebPageAttributeAiComposeTone) -> Self { Self::WebPageAttributeAiComposeTone(Box::new(v)) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -14450,5 +16691,42 @@ impl crate::Deserializable for WebViewResult {
 }
 impl From<crate::types::WebViewResultUrl> for WebViewResult {
     fn from(v: crate::types::WebViewResultUrl) -> Self { Self::WebViewResultUrl(Box::new(v)) }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum WidgetQueryType {
+    WidgetQueryTypeData(Box<crate::types::WidgetQueryTypeData>),
+    WidgetQueryTypeSignData(Box<crate::types::WidgetQueryTypeSignData>),
+    WidgetQueryTypeSentTransaction(Box<crate::types::WidgetQueryTypeSentTransaction>),
+}
+impl crate::Serializable for WidgetQueryType {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        match self {
+            Self::WidgetQueryTypeData(v) => v.serialize(buf),
+            Self::WidgetQueryTypeSignData(v) => v.serialize(buf),
+            Self::WidgetQueryTypeSentTransaction(v) => v.serialize(buf),
+        }
+    }
+}
+impl crate::Deserializable for WidgetQueryType {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let id = u32::deserialize(buf)?;
+        match id {
+            0x16d8cf0b => Ok(Self::WidgetQueryTypeData(Box::new(<crate::types::WidgetQueryTypeData>::deserialize(buf)?))),
+            0x192047dc => Ok(Self::WidgetQueryTypeSignData(Box::new(<crate::types::WidgetQueryTypeSignData>::deserialize(buf)?))),
+            0xff3b33b4 => Ok(Self::WidgetQueryTypeSentTransaction(Box::new(<crate::types::WidgetQueryTypeSentTransaction>::deserialize(buf)?))),
+            other => Err(crate::DeserializeError::UnexpectedConstructor(other)),
+        }
+    }
+}
+impl From<crate::types::WidgetQueryTypeData> for WidgetQueryType {
+    fn from(v: crate::types::WidgetQueryTypeData) -> Self { Self::WidgetQueryTypeData(Box::new(v)) }
+}
+impl From<crate::types::WidgetQueryTypeSignData> for WidgetQueryType {
+    fn from(v: crate::types::WidgetQueryTypeSignData) -> Self { Self::WidgetQueryTypeSignData(Box::new(v)) }
+}
+impl From<crate::types::WidgetQueryTypeSentTransaction> for WidgetQueryType {
+    fn from(v: crate::types::WidgetQueryTypeSentTransaction) -> Self { Self::WidgetQueryTypeSentTransaction(Box::new(v)) }
 }
 

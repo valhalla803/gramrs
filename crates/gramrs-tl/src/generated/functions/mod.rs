@@ -1,9 +1,13 @@
 pub mod account;
+pub mod aicompose;
 pub mod auth;
 pub mod bots;
 pub mod channels;
 pub mod chatlists;
+pub mod communities;
 pub mod contacts;
+pub mod ephemeral;
+pub mod feed;
 pub mod folders;
 pub mod fragment;
 pub mod help;
@@ -17,9 +21,11 @@ pub mod smsjobs;
 pub mod stats;
 pub mod stickers;
 pub mod stories;
+pub mod toncenter;
 pub mod updates;
 pub mod upload;
 pub mod users;
+pub mod wallet;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct InvokeAfterMsg {

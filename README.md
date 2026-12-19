@@ -6,7 +6,7 @@
 
 **High-speed Telegram MTProto 2.0 client built from scratch in Rust with a Pyrogram drop-in Python async API, embedded `redb` database, and `rustls` HTTP/2 client.**
 
-<p> <a href="https://valhalla803.github.io/gramrs/"><img src="https://img.shields.io/badge/Docs-Live%20Site-0EA5E9?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Documentation" /></a> <a href="https://pypi.org/project/gramrs/"><img src="https://img.shields.io/pypi/v/gramrs?style=for-the-badge&color=3776AB&logo=pypi&logoColor=white" alt="PyPI" /></a> <a href="https://github.com/valhalla803/gramrs/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-0288D1?style=for-the-badge" alt="License: GPL-3.0" /></a> <img src="https://img.shields.io/badge/Rust-Native-F74C00?style=for-the-badge&logo=rust&logoColor=white" alt="Rust Native" /> <img src="https://img.shields.io/badge/Telegram-Layer%20222-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Layer 222" /> <img src="https://img.shields.io/badge/PyO3-0.29-29B6F6?style=for-the-badge" alt="PyO3 0.29" /> </p>
+<p> <a href="https://valhalla803.github.io/gramrs/"><img src="https://img.shields.io/badge/Docs-Live%20Site-0EA5E9?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Documentation" /></a> <a href="https://pypi.org/project/gramrs/"><img src="https://img.shields.io/pypi/v/gramrs?style=for-the-badge&color=3776AB&logo=pypi&logoColor=white" alt="PyPI" /></a> <a href="https://github.com/valhalla803/gramrs/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-0288D1?style=for-the-badge" alt="License: GPL-3.0" /></a> <img src="https://img.shields.io/badge/Rust-Native-F74C00?style=for-the-badge&logo=rust&logoColor=white" alt="Rust Native" /> <img src="https://img.shields.io/badge/Telegram-Layer%20237-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Layer 237" /> <img src="https://img.shields.io/badge/PyO3-0.29-29B6F6?style=for-the-badge" alt="PyO3 0.29" /> </p>
 
 <p> <a href="https://valhalla803.github.io/gramrs/"><strong>Documentation</strong></a> &nbsp;•&nbsp; <a href="#installation">Install</a> &nbsp;•&nbsp; <a href="#highlights">Highlights</a> &nbsp;•&nbsp; <a href="#benchmarks">Benchmarks</a> &nbsp;•&nbsp; <a href="#feature-coverage">Features</a> &nbsp;•&nbsp; <a href="#quick-start">Quick Start</a> &nbsp;•&nbsp; <a href="#building-from-source">Build</a> </p>
 
@@ -18,11 +18,11 @@
 
 Pure-Python Telegram clients spend heavy CPU time on TL serialization, AES-256-IGE encryption, update filtering, and HTML/Markdown parsing inside the GIL. **GramRs** moves the entire **MTProto 2.0** engine, cryptography, media pipeline, dispatcher, embedded database (`gramrs.db`), and async HTTP/2 client (`gramrs.http`) into native **Rust (`tokio` + `PyO3`)** — with zero dependency on `TDLib`, `grammers-client`, or `OpenSSL` — while keeping a razor-thin **Pyrogram drop-in** Python interface.
 
-* **Full Interactive Documentation & Layer 222 TL Explorer:** [https://valhalla803.github.io/gramrs/](https://www.google.com/search?q=https%3A%2F%2Fvalhalla803.github.io%2Fgramrs%2F)
+* **Full Interactive Documentation & Layer 237 TL Explorer:** [https://valhalla803.github.io/gramrs/](https://www.google.com/search?q=https%3A%2F%2Fvalhalla803.github.io%2Fgramrs%2F)
 
 ## Highlights
 
-<table> <tr> <td width="50%" valign="top"> <h3>From-Scratch Rust MTProto 2.0</h3> Full custom Tokio transport, multi-DC connection pooling, automatic flood-wait &amp; gap recovery (<code>recover_gaps</code>), and complete <strong>Telegram Layer 222</strong> TL codegen (754 RPC functions &amp; 1,541 constructors). </td> <td width="50%" valign="top"> <h3>Turbo Crypto &amp; Native Parsers</h3> Custom <code>gramrs-crypto</code> AES-256-IGE with runtime <code>AES-NI</code> / <code>ARMv8 Crypto</code> detection (&gt;500 MB/s), SRP 2FA, plus Rust-side HTML/Markdown parsing and filter evaluation. </td> </tr> <tr> <td width="50%" valign="top"> <h3>Embedded Rust DB &amp; Async HTTP/2</h3> Built-in <code>gramrs.db</code> (<code>redb</code> ACID B+Tree store) and <code>gramrs.http</code> (<code>reqwest</code> + <code>rustls-tls</code>, zero OpenSSL) with connection pooling, streaming downloads, multipart uploads, and a pure-Rust JSON codec. </td> <td width="50%" valign="top"> <h3>Pre-built Wheels Everywhere (Including Termux)</h3> Zero-config <code>pip install gramrs</code> wheels for Linux (<code>x86_64</code>/<code>aarch64</code>), <code>musllinux</code>, Windows (<code>x64</code>/<code>ARM64</code>), macOS (Intel &amp; Apple Silicon), and <strong>Android ARM64 (Termux)</strong>. </td> </tr> </table>
+<table> <tr> <td width="50%" valign="top"> <h3>From-Scratch Rust MTProto 2.0</h3> Full custom Tokio transport, multi-DC connection pooling, automatic flood-wait &amp; gap recovery (<code>recover_gaps</code>), and complete <strong>Telegram Layer 237</strong> TL codegen (754 RPC functions &amp; 1,541 constructors). </td> <td width="50%" valign="top"> <h3>Turbo Crypto &amp; Native Parsers</h3> Custom <code>gramrs-crypto</code> AES-256-IGE with runtime <code>AES-NI</code> / <code>ARMv8 Crypto</code> detection (&gt;500 MB/s), SRP 2FA, plus Rust-side HTML/Markdown parsing and filter evaluation. </td> </tr> <tr> <td width="50%" valign="top"> <h3>Embedded Rust DB &amp; Async HTTP/2</h3> Built-in <code>gramrs.db</code> (<code>redb</code> ACID B+Tree store) and <code>gramrs.http</code> (<code>reqwest</code> + <code>rustls-tls</code>, zero OpenSSL) with connection pooling, streaming downloads, multipart uploads, and a pure-Rust JSON codec. </td> <td width="50%" valign="top"> <h3>Pre-built Wheels Everywhere (Including Termux)</h3> Zero-config <code>pip install gramrs</code> wheels for Linux (<code>x86_64</code>/<code>aarch64</code>), <code>musllinux</code>, Windows (<code>x64</code>/<code>ARM64</code>), macOS (Intel &amp; Apple Silicon), and <strong>Android ARM64 (Termux)</strong>. </td> </tr> </table>
 
 ## Benchmarks
 
@@ -60,7 +60,7 @@ Verified on **GitHub Actions** (`ubuntu-latest`, `Linux x86_64`, Python `3.13.18
 | **Core MTProto 2.0** | ✓ | Custom `gramrs-crypto`, DC pools, auto-reconnect, `recover_gaps()`, SOCKS5 / HTTP proxy |
 | **Handlers & Filters** | ✓ | 23 handler decorators/classes, multi-group execution, native Rust `filters`, `on_connect` / `on_disconnect` |
 | **Media & Streaming** | ✓ | Concurrent upload/download, `stream_media()`, `StopTransmission`, DC migration & file-ref refresh |
-| **Telegram Layer 222** | ✓ | Full `app.api.<ns>.<method>` raw engine, Checklists, Paid Media, Star Gifts, Stories, Boosts, Business Accounts |
+| **Telegram Layer 237** | ✓ | Full `app.api.<ns>.<method>` raw engine, Checklists, Paid Media, Star Gifts, Stories, Boosts, Business Accounts |
 | **Embedded DB (`gramrs.db`)** | ✓ | Pure-Rust `redb` ACID transactions, MVCC reads, `set_many`/`get_many`, B+Tree range/prefix scans, `MultimapTable`, savepoints |
 | **HTTP Client (`gramrs.http`)** | ✓ | Pure-Rust `reqwest` + `rustls-tls` (zero OpenSSL), HTTP/2, connection pooling, cookies, proxies, multipart, streaming `download()` |
 | **Session Migration** | ✓ | Built-in `import_pyrogram_session()` and `import_telethon_session()` |
@@ -75,7 +75,7 @@ gramrs/
 ├── crates/
 │   ├── gramrs-crypto/src/             # AES-256-IGE (AES-NI / ARMv8), SHA-1/256, RSA, DH, KDF
 │   ├── gramrs-tl-gen/src/             # Build-time TL parser & Rust code generator
-│   ├── gramrs-tl/                     # Telegram Layer 222 schema (tl/api.tl) & generated RPC types
+│   ├── gramrs-tl/                     # Telegram Layer 237 schema (tl/api.tl) & generated RPC types
 │   ├── gramrs-mtproto/src/            # Tokio MTProto 2.0 client, transport, DC pools, SRP 2FA
 │   └── gramrs-py/src/                 # PyO3 0.29 bindings (client, tl_api, db, http, filters, types)
 ├── python/gramrs/
@@ -196,7 +196,7 @@ pip install --upgrade gramrs
 uv add gramrs
 ```
 
-> **Documentation:** Explore the full interactive API reference, `gramrs.db` & `gramrs.http` guides, and complete Telegram Layer 222 TL explorer at **[https://valhalla803.github.io/gramrs/](https://www.google.com/search?q=https%3A%2F%2Fvalhalla803.github.io%2Fgramrs%2F)**.
+> **Documentation:** Explore the full interactive API reference, `gramrs.db` & `gramrs.http` guides, and complete Telegram Layer 237 TL explorer at **[https://valhalla803.github.io/gramrs/](https://www.google.com/search?q=https%3A%2F%2Fvalhalla803.github.io%2Fgramrs%2F)**.
 
 ## Building from Source
 

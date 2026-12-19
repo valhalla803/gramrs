@@ -140,9 +140,11 @@ impl TelegramClient {
                 enums::InputMedia::InputMediaUploadedPhoto(Box::new(
                     types::InputMediaUploadedPhoto {
                         spoiler: false,
+                        live_photo: false,
                         file: uploaded.input_file,
                         stickers: None,
                         ttl_seconds: None,
+                        video: None,
                     },
                 ))
             }
@@ -176,6 +178,7 @@ impl TelegramClient {
                 fwd_from_id: None,
                 fwd_from_story: None,
                 albums,
+                music: None,
             })
             .await?;
         self.ingest_updates_entities(&updates).await;
@@ -212,6 +215,7 @@ impl TelegramClient {
                 caption: Some(plain),
                 entities: ents,
                 privacy_rules: None,
+                music: None,
             })
             .await?;
         self.ingest_updates_entities(&updates).await;

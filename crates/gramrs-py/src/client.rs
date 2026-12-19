@@ -4,7 +4,8 @@ use std::time::Duration;
 
 use gramrs_mtproto::{
     BirthdayInfo, FilterExpr, PeerRef, ProxyConfig, ReactionInput, SendMediaOptions,
-    SendMessageOptions, ShippingOptionInput, TelegramClient, WaiterKind, WaiterSpec,
+    RichMessageInput, SendMessageOptions, ShippingOptionInput, TelegramClient, WaiterKind,
+    WaiterSpec,
 };
 use pyo3::exceptions::PyTypeError;
 use pyo3::prelude::*;
@@ -821,6 +822,408 @@ impl Client {
                 .await
                 .map_err(to_py_err)?;
             Ok(Message::sent_stub(c, cid, msg_id, text, "private".to_string(), reply_to_message_id, message_thread_id))
+        })
+    }
+
+    /// Sends a Telegram Rich Message (Markdown or HTML parsed server-side into structured blocks).
+    #[pyo3(signature = (
+        chat_id,
+        markdown=None,
+        html=None,
+        *,
+        files=None,
+        rtl=false,
+        noautolink=false,
+        reply_to_message_id=None,
+        message_thread_id=None,
+        quote_text=None,
+        reply_markup=None,
+        buttons=None,
+        disable_web_page_preview=false,
+        disable_notification=false,
+        silent=false,
+        protect_content=false,
+        invert_media=false,
+        schedule_date=None,
+        effect_id=None
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    pub fn send_rich_message<'py>(
+        &self,
+        py: Python<'py>,
+        chat_id: &Bound<'_, PyAny>,
+        markdown: Option<String>,
+        html: Option<String>,
+        files: Option<std::collections::HashMap<String, String>>,
+        rtl: bool,
+        noautolink: bool,
+        reply_to_message_id: Option<i32>,
+        message_thread_id: Option<i32>,
+        quote_text: Option<String>,
+        reply_markup: Option<&Bound<'_, PyAny>>,
+        buttons: Option<&Bound<'_, PyAny>>,
+        disable_web_page_preview: bool,
+        disable_notification: bool,
+        silent: bool,
+        protect_content: bool,
+        invert_media: bool,
+        schedule_date: Option<i32>,
+        effect_id: Option<i64>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
+        let rich = match (markdown, html) {
+            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
+            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
+            (Some(_), Some(_)) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Provide either 'markdown' or 'html', not both",
+                ));
+            }
+            (None, None) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Either 'markdown' or 'html' is required for send_rich_message",
+                ));
+            }
+        };
+        let preview = rich.raw_text().to_string();
+        let peer = extract_peer_ref(chat_id)?;
+        let cid = peer_ref_chat_id(&peer);
+        let markup = extract_reply_markup(reply_markup, buttons)?;
+        let is_silent = silent || disable_notification;
+        let c = Arc::clone(&self.inner);
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let msg_id = c
+                .send_rich_message(
+                    &peer,
+                    rich,
+                    SendMessageOptions {
+                        reply_to_message_id,
+                        message_thread_id,
+                        quote_text,
+                        parse_mode: None,
+                        reply_markup: markup,
+                        disable_web_page_preview,
+                        silent: is_silent,
+                        protect_content,
+                        invert_media,
+                        schedule_date,
+                        effect_id,
+                    },
+                )
+                .await
+                .map_err(to_py_err)?;
+            Ok(Message::sent_stub(c, cid, msg_id, preview, "private".to_string(), reply_to_message_id, message_thread_id))
+        })
+    }
+
+    /// Edits an existing message with new Rich Message content (Markdown or HTML).
+    #[pyo3(signature = (
+        chat_id,
+        message_id,
+        markdown=None,
+        html=None,
+        *,
+        files=None,
+        rtl=false,
+        noautolink=false,
+        reply_markup=None,
+        buttons=None
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    pub fn edit_rich_message<'py>(
+        &self,
+        py: Python<'py>,
+        chat_id: &Bound<'_, PyAny>,
+        message_id: i32,
+        markdown: Option<String>,
+        html: Option<String>,
+        files: Option<std::collections::HashMap<String, String>>,
+        rtl: bool,
+        noautolink: bool,
+        reply_markup: Option<&Bound<'_, PyAny>>,
+        buttons: Option<&Bound<'_, PyAny>>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
+        let rich = match (markdown, html) {
+            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
+            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
+            (Some(_), Some(_)) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Provide either 'markdown' or 'html', not both",
+                ));
+            }
+            (None, None) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Either 'markdown' or 'html' is required for edit_rich_message",
+                ));
+            }
+        };
+        let preview = rich.raw_text().to_string();
+        let peer = extract_peer_ref(chat_id)?;
+        let cid = peer_ref_chat_id(&peer);
+        let markup = extract_reply_markup(reply_markup, buttons)?;
+        let c = Arc::clone(&self.inner);
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let edited_id = c
+                .edit_rich_message(&peer, message_id, rich, markup)
+                .await
+                .map_err(to_py_err)?;
+            Ok(Message::sent_stub(c, cid, edited_id, preview, "private".to_string(), None, None))
+        })
+    }
+
+    /// Streams a live Rich Message draft (e.g. incremental AI response streaming).
+    #[pyo3(signature = (
+        chat_id,
+        random_id,
+        markdown=None,
+        html=None,
+        *,
+        files=None,
+        rtl=false,
+        noautolink=false,
+        can_stop=false,
+        keep_on_stop=true,
+        message_thread_id=None
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    pub fn send_rich_message_draft<'py>(
+        &self,
+        py: Python<'py>,
+        chat_id: &Bound<'_, PyAny>,
+        random_id: i64,
+        markdown: Option<String>,
+        html: Option<String>,
+        files: Option<std::collections::HashMap<String, String>>,
+        rtl: bool,
+        noautolink: bool,
+        can_stop: bool,
+        keep_on_stop: bool,
+        message_thread_id: Option<i32>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
+        let rich = match (markdown, html) {
+            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
+            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
+            (Some(_), Some(_)) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Provide either 'markdown' or 'html', not both",
+                ));
+            }
+            (None, None) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Either 'markdown' or 'html' is required for send_rich_message_draft",
+                ));
+            }
+        };
+        let peer = extract_peer_ref(chat_id)?;
+        let c = Arc::clone(&self.inner);
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            c.send_rich_message_draft(&peer, random_id, rich, can_stop, keep_on_stop, message_thread_id)
+                .await
+                .map_err(to_py_err)
+        })
+    }
+
+    /// Sends an ephemeral message visible only to `user_id` inside `chat_id` (plain text or Rich Message).
+    #[pyo3(signature = (
+        chat_id,
+        user_id,
+        text=None,
+        *,
+        markdown=None,
+        html=None,
+        files=None,
+        rtl=false,
+        noautolink=false,
+        parse_mode=None,
+        reply_to_message_id=None,
+        reply_markup=None,
+        buttons=None,
+        protect_content=false,
+        invert_media=false
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    pub fn send_ephemeral_message<'py>(
+        &self,
+        py: Python<'py>,
+        chat_id: &Bound<'_, PyAny>,
+        user_id: &Bound<'_, PyAny>,
+        text: Option<String>,
+        markdown: Option<String>,
+        html: Option<String>,
+        files: Option<std::collections::HashMap<String, String>>,
+        rtl: bool,
+        noautolink: bool,
+        parse_mode: Option<String>,
+        reply_to_message_id: Option<i32>,
+        reply_markup: Option<&Bound<'_, PyAny>>,
+        buttons: Option<&Bound<'_, PyAny>>,
+        protect_content: bool,
+        invert_media: bool,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
+        let rich = match (markdown, html) {
+            (Some(md), None) => Some(RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs }),
+            (None, Some(h)) => Some(RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs }),
+            (Some(_), Some(_)) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Provide either 'markdown' or 'html', not both",
+                ));
+            }
+            (None, None) => None,
+        };
+        if rich.is_none() && text.is_none() {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "Provide 'text', 'markdown', or 'html' for send_ephemeral_message",
+            ));
+        }
+        let preview = rich
+            .as_ref()
+            .map(|r| r.raw_text().to_string())
+            .or_else(|| text.clone())
+            .unwrap_or_default();
+        let peer = extract_peer_ref(chat_id)?;
+        let receiver = extract_peer_ref(user_id)?;
+        let cid = peer_ref_chat_id(&peer);
+        let markup = extract_reply_markup(reply_markup, buttons)?;
+        let c = Arc::clone(&self.inner);
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let msg_id = c
+                .send_ephemeral_message(
+                    &peer,
+                    &receiver,
+                    text.as_deref(),
+                    parse_mode.as_deref(),
+                    rich,
+                    reply_to_message_id,
+                    markup,
+                    protect_content,
+                    invert_media,
+                )
+                .await
+                .map_err(to_py_err)?;
+            Ok(Message::sent_stub(c, cid, msg_id, preview, "group".to_string(), reply_to_message_id, None))
+        })
+    }
+
+    /// Edits an ephemeral message visible only to `user_id` inside `chat_id` (plain text or Rich Message).
+    #[pyo3(signature = (
+        chat_id,
+        user_id,
+        message_id,
+        text=None,
+        *,
+        markdown=None,
+        html=None,
+        files=None,
+        rtl=false,
+        noautolink=false,
+        parse_mode=None,
+        reply_markup=None,
+        buttons=None
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    pub fn edit_ephemeral_message<'py>(
+        &self,
+        py: Python<'py>,
+        chat_id: &Bound<'_, PyAny>,
+        user_id: &Bound<'_, PyAny>,
+        message_id: i32,
+        text: Option<String>,
+        markdown: Option<String>,
+        html: Option<String>,
+        files: Option<std::collections::HashMap<String, String>>,
+        rtl: bool,
+        noautolink: bool,
+        parse_mode: Option<String>,
+        reply_markup: Option<&Bound<'_, PyAny>>,
+        buttons: Option<&Bound<'_, PyAny>>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
+        let rich = match (markdown, html) {
+            (Some(md), None) => Some(RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs }),
+            (None, Some(h)) => Some(RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs }),
+            (Some(_), Some(_)) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Provide either 'markdown' or 'html', not both",
+                ));
+            }
+            (None, None) => None,
+        };
+        let preview = rich
+            .as_ref()
+            .map(|r| r.raw_text().to_string())
+            .or_else(|| text.clone())
+            .unwrap_or_default();
+        let peer = extract_peer_ref(chat_id)?;
+        let receiver = extract_peer_ref(user_id)?;
+        let cid = peer_ref_chat_id(&peer);
+        let markup = extract_reply_markup(reply_markup, buttons)?;
+        let c = Arc::clone(&self.inner);
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let edited_id = c
+                .edit_ephemeral_message(
+                    &peer,
+                    &receiver,
+                    message_id,
+                    text.as_deref(),
+                    parse_mode.as_deref(),
+                    rich,
+                    markup,
+                )
+                .await
+                .map_err(to_py_err)?;
+            Ok(Message::sent_stub(c, cid, edited_id, preview, "group".to_string(), None, None))
+        })
+    }
+
+    /// Edits an inline bot message with Rich Message content (Markdown or HTML).
+    #[pyo3(signature = (
+        inline_message_id,
+        markdown=None,
+        html=None,
+        *,
+        files=None,
+        rtl=false,
+        noautolink=false,
+        reply_markup=None,
+        buttons=None
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    pub fn edit_inline_rich_message<'py>(
+        &self,
+        py: Python<'py>,
+        inline_message_id: Vec<u8>,
+        markdown: Option<String>,
+        html: Option<String>,
+        files: Option<std::collections::HashMap<String, String>>,
+        rtl: bool,
+        noautolink: bool,
+        reply_markup: Option<&Bound<'_, PyAny>>,
+        buttons: Option<&Bound<'_, PyAny>>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let file_pairs: Vec<(String, String)> = files.unwrap_or_default().into_iter().collect();
+        let rich = match (markdown, html) {
+            (Some(md), None) => RichMessageInput::Markdown { text: md, rtl, noautolink, files: file_pairs },
+            (None, Some(h)) => RichMessageInput::Html { text: h, rtl, noautolink, files: file_pairs },
+            (Some(_), Some(_)) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Provide either 'markdown' or 'html', not both",
+                ));
+            }
+            (None, None) => {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "Either 'markdown' or 'html' is required for edit_inline_rich_message",
+                ));
+            }
+        };
+        let markup = extract_reply_markup(reply_markup, buttons)?;
+        let c = Arc::clone(&self.inner);
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            c.edit_inline_rich_message(&inline_message_id, rich, markup)
+                .await
+                .map_err(to_py_err)
         })
     }
 

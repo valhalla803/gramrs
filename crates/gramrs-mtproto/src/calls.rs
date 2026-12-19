@@ -41,6 +41,7 @@ impl TelegramClient {
                 let call_opt = match &cf.full_chat {
                     enums::ChatFull::ChannelFull(full) => full.call.as_ref(),
                     enums::ChatFull::ChatFull(full) => full.call.as_ref(),
+                    _ => None,
                 };
                 let igc = call_opt.ok_or_else(|| {
                     GramError::Protocol(
@@ -61,6 +62,7 @@ impl TelegramClient {
                 let call_opt = match &cf.full_chat {
                     enums::ChatFull::ChatFull(full) => full.call.as_ref(),
                     enums::ChatFull::ChannelFull(full) => full.call.as_ref(),
+                    _ => None,
                 };
                 let igc = call_opt.ok_or_else(|| {
                     GramError::Protocol(

@@ -1444,3 +1444,270 @@ impl crate::Deserializable for StarGiftUpgradeAttributes {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct CurrencyRates {
+    pub rates: Vec<crate::enums::CurrencyRate>,
+}
+impl crate::Identifiable for CurrencyRates {
+    const CONSTRUCTOR_ID: u32 = 0xbbcce4c2;
+}
+impl crate::Serializable for CurrencyRates {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.rates.serialize(buf);
+    }
+}
+impl crate::Deserializable for CurrencyRates {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let rates = <Vec<crate::enums::CurrencyRate>>::deserialize(buf)?;
+        Ok(Self {
+            rates,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct StarGiftDepositPayload {
+    pub nft_address: String,
+    pub payload: Vec<u8>,
+    pub amount: i64,
+}
+impl crate::Identifiable for StarGiftDepositPayload {
+    const CONSTRUCTOR_ID: u32 = 0x725bb4eb;
+}
+impl crate::Serializable for StarGiftDepositPayload {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.nft_address.serialize(buf);
+        self.payload.serialize(buf);
+        self.amount.serialize(buf);
+    }
+}
+impl crate::Deserializable for StarGiftDepositPayload {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let nft_address = <String>::deserialize(buf)?;
+        let payload = <Vec<u8>>::deserialize(buf)?;
+        let amount = <i64>::deserialize(buf)?;
+        Ok(Self {
+            nft_address,
+            payload,
+            amount,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct StarGiftOnchainSalePayload {
+    pub gasless_available: bool,
+    pub nft_address: String,
+    pub amount: i64,
+    pub payload: Vec<u8>,
+}
+impl crate::Identifiable for StarGiftOnchainSalePayload {
+    const CONSTRUCTOR_ID: u32 = 0x3d1356f0;
+}
+impl crate::Serializable for StarGiftOnchainSalePayload {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.gasless_available { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.nft_address.serialize(buf);
+        self.amount.serialize(buf);
+        self.payload.serialize(buf);
+    }
+}
+impl crate::Deserializable for StarGiftOnchainSalePayload {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let gasless_available = (_flag_flags & (1 << 0)) != 0;
+        let nft_address = <String>::deserialize(buf)?;
+        let amount = <i64>::deserialize(buf)?;
+        let payload = <Vec<u8>>::deserialize(buf)?;
+        Ok(Self {
+            gasless_available,
+            nft_address,
+            amount,
+            payload,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct StarGiftOnchainFixedSalePayload {
+    pub sale_address: String,
+    pub messages: Vec<crate::enums::payments::StarGiftOnchainOfferTxMessage>,
+    pub gasless_messages: Option<Vec<crate::enums::payments::StarGiftOnchainOfferTxMessage>>,
+}
+impl crate::Identifiable for StarGiftOnchainFixedSalePayload {
+    const CONSTRUCTOR_ID: u32 = 0x82f9c2b7;
+}
+impl crate::Serializable for StarGiftOnchainFixedSalePayload {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.gasless_messages.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.sale_address.serialize(buf);
+        self.messages.serialize(buf);
+        if let Some(ref v) = self.gasless_messages { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for StarGiftOnchainFixedSalePayload {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let sale_address = <String>::deserialize(buf)?;
+        let messages = <Vec<crate::enums::payments::StarGiftOnchainOfferTxMessage>>::deserialize(buf)?;
+        let gasless_messages = if (_flag_flags & (1 << 0)) != 0 { Some(<Vec<crate::enums::payments::StarGiftOnchainOfferTxMessage>>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            sale_address,
+            messages,
+            gasless_messages,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct StarGiftOnchainOfferTxInitState {
+    pub code: Vec<u8>,
+    pub data: Vec<u8>,
+}
+impl crate::Identifiable for StarGiftOnchainOfferTxInitState {
+    const CONSTRUCTOR_ID: u32 = 0x08d6e475;
+}
+impl crate::Serializable for StarGiftOnchainOfferTxInitState {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        self.code.serialize(buf);
+        self.data.serialize(buf);
+    }
+}
+impl crate::Deserializable for StarGiftOnchainOfferTxInitState {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let code = <Vec<u8>>::deserialize(buf)?;
+        let data = <Vec<u8>>::deserialize(buf)?;
+        Ok(Self {
+            code,
+            data,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct StarGiftOnchainOfferTxMessage {
+    pub destination: String,
+    pub value: i64,
+    pub mode: i32,
+    pub body: Vec<u8>,
+    pub init_state: Option<crate::enums::payments::StarGiftOnchainOfferTxInitState>,
+}
+impl crate::Identifiable for StarGiftOnchainOfferTxMessage {
+    const CONSTRUCTOR_ID: u32 = 0x889c8615;
+}
+impl crate::Serializable for StarGiftOnchainOfferTxMessage {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.init_state.is_some() { _flag_flags |= 1 << 0; }
+        (_flag_flags as i32).serialize(buf);
+        self.destination.serialize(buf);
+        self.value.serialize(buf);
+        self.mode.serialize(buf);
+        self.body.serialize(buf);
+        if let Some(ref v) = self.init_state { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for StarGiftOnchainOfferTxMessage {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let destination = <String>::deserialize(buf)?;
+        let value = <i64>::deserialize(buf)?;
+        let mode = <i32>::deserialize(buf)?;
+        let body = <Vec<u8>>::deserialize(buf)?;
+        let init_state = if (_flag_flags & (1 << 0)) != 0 { Some(<crate::enums::payments::StarGiftOnchainOfferTxInitState>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            destination,
+            value,
+            mode,
+            body,
+            init_state,
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct StarGiftOnchainOfferTx {
+    pub offer_id: i64,
+    pub offer_address: String,
+    pub expires_at: i32,
+    pub message: crate::enums::payments::StarGiftOnchainOfferTxMessage,
+    pub gasless_message: Option<crate::enums::payments::StarGiftOnchainOfferTxMessage>,
+    pub rent_budget: Option<i64>,
+    pub execution_allowance: Option<i64>,
+    pub forward_amount: Option<i64>,
+    pub fine: Option<i64>,
+}
+impl crate::Identifiable for StarGiftOnchainOfferTx {
+    const CONSTRUCTOR_ID: u32 = 0xfe5681cf;
+}
+impl crate::Serializable for StarGiftOnchainOfferTx {
+    fn serialize(&self, buf: &mut Vec<u8>) {
+        use crate::{Identifiable, Serializable};
+        Self::CONSTRUCTOR_ID.serialize(buf);
+        let mut _flag_flags: u32 = 0;
+        if self.gasless_message.is_some() { _flag_flags |= 1 << 3; }
+        if self.rent_budget.is_some() { _flag_flags |= 1 << 0; }
+        if self.execution_allowance.is_some() { _flag_flags |= 1 << 0; }
+        if self.forward_amount.is_some() { _flag_flags |= 1 << 1; }
+        if self.fine.is_some() { _flag_flags |= 1 << 2; }
+        (_flag_flags as i32).serialize(buf);
+        self.offer_id.serialize(buf);
+        self.offer_address.serialize(buf);
+        self.expires_at.serialize(buf);
+        self.message.serialize(buf);
+        if let Some(ref v) = self.gasless_message { v.serialize(buf); }
+        if let Some(ref v) = self.rent_budget { v.serialize(buf); }
+        if let Some(ref v) = self.execution_allowance { v.serialize(buf); }
+        if let Some(ref v) = self.forward_amount { v.serialize(buf); }
+        if let Some(ref v) = self.fine { v.serialize(buf); }
+    }
+}
+impl crate::Deserializable for StarGiftOnchainOfferTx {
+    fn deserialize(buf: &mut crate::Cursor<'_>) -> Result<Self, crate::DeserializeError> {
+        use crate::Deserializable;
+        let _flag_flags = i32::deserialize(buf)? as u32;
+        let offer_id = <i64>::deserialize(buf)?;
+        let offer_address = <String>::deserialize(buf)?;
+        let expires_at = <i32>::deserialize(buf)?;
+        let message = <crate::enums::payments::StarGiftOnchainOfferTxMessage>::deserialize(buf)?;
+        let gasless_message = if (_flag_flags & (1 << 3)) != 0 { Some(<crate::enums::payments::StarGiftOnchainOfferTxMessage>::deserialize(buf)?) } else { None };
+        let rent_budget = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let execution_allowance = if (_flag_flags & (1 << 0)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let forward_amount = if (_flag_flags & (1 << 1)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        let fine = if (_flag_flags & (1 << 2)) != 0 { Some(<i64>::deserialize(buf)?) } else { None };
+        Ok(Self {
+            offer_id,
+            offer_address,
+            expires_at,
+            message,
+            gasless_message,
+            rent_budget,
+            execution_allowance,
+            forward_amount,
+            fine,
+        })
+    }
+}
+
