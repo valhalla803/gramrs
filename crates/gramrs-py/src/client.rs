@@ -56,6 +56,7 @@ impl HandlerDecorator {
 pub struct Client {
     pub inner: Arc<TelegramClient>,
     pub dispatcher: Arc<Dispatcher>,
+    pub calls_mgr: Arc<crate::calls::CallRegistry>,
     name: String,
     bot_token: Option<String>,
     phone_number: Option<String>,
@@ -197,6 +198,7 @@ impl Client {
         Ok(Self {
             inner: Arc::new(inner),
             dispatcher: Arc::new(Dispatcher::new()),
+            calls_mgr: Arc::new(crate::calls::CallRegistry::new()),
             name,
             bot_token,
             phone_number,
@@ -386,6 +388,15 @@ impl Client {
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
             c.ping().await.map_err(to_py_err)
         })
+    }
+
+    /// Pure-Rust Group Voice Chat engine (`await app.calls.play(chat_id, path)`).
+    #[getter]
+    pub fn calls(&self) -> crate::calls::CallManager {
+        crate::calls::CallManager {
+            client: Arc::clone(&self.inner),
+            registry: Arc::clone(&self.calls_mgr),
+        }
     }
 
     /// Full Layer 222 high-level Rust API namespace (`await app.api.<namespace>.<method>(**kwargs)`).

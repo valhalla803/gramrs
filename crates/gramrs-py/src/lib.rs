@@ -1,3 +1,4 @@
+pub mod calls;
 pub mod client;
 pub mod db;
 pub mod dispatcher;
@@ -91,6 +92,7 @@ fn gramrs(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     filters::register_filters_submodule(py, m)?;
     db::register_db_submodule(py, m)?;
     http::register_http_submodule(py, m)?;
+    calls::register_calls_submodule(py, m)?;
 
     // Core client & decorator
     m.add_class::<client::Client>()?;

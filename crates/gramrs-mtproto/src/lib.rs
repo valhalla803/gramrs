@@ -1,6 +1,7 @@
 pub mod account;
 pub mod auth;
 pub mod bots;
+pub mod calls;
 pub mod chats;
 pub mod client;
 pub mod connection;
@@ -25,6 +26,7 @@ pub mod users;
 pub mod v4_complete;
 pub mod waiter;
 
+pub use calls::GroupCallRef;
 pub use client::TelegramClient;
 pub use gramrs_tl::enums::MessageEntity;
 pub use connection::{Connection, RpcErrorInfo};

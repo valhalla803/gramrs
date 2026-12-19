@@ -536,6 +536,7 @@ __all__ = [
     "filters",
     "handlers",
     "http",
+    "calls",
     "idle",
     "compose",
     "ChatBoost",
