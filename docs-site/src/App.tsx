@@ -210,6 +210,7 @@ export default function App() {
   const [visibleLimit, setVisibleLimit] = useState(60);
   const [copiedPip, setCopiedPip] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showAllRefs, setShowAllRefs] = useState(false);
 
   const paletteInputRef = useRef<HTMLInputElement>(null);
 
@@ -260,6 +261,7 @@ export default function App() {
     setLocalFilter('');
     setVisibleLimit(60);
     setSidebarOpen(false);
+    setShowAllRefs(false);
     if (next.kind.startsWith('tl-')) setSidebarMode('tl');
     else if (
       next.kind === 'methods' ||
@@ -300,6 +302,53 @@ export default function App() {
       const list = m.get(c.ret) || [];
       list.push(c);
       m.set(c.ret, list);
+    }
+    return m;
+  }, []);
+
+  // Map boxed TL type -> functions returning that type
+  const tlFunctionsByRet = useMemo(() => {
+    const m = new Map<string, TlEntry[]>();
+    for (const fn of tl.functions) {
+      const inner = stripVector(fn.ret);
+      if (PRIMITIVE_TL.has(inner)) continue;
+      const list = m.get(inner) || [];
+      list.push(fn);
+      m.set(inner, list);
+    }
+    return m;
+  }, []);
+
+  // Map boxed TL type -> functions accepting that type as a parameter
+  const tlFunctionsByParam = useMemo(() => {
+    const m = new Map<string, TlEntry[]>();
+    for (const fn of tl.functions) {
+      const seen = new Set<string>();
+      for (const p of fn.params) {
+        const inner = stripVector(p.type);
+        if (PRIMITIVE_TL.has(inner) || seen.has(inner)) continue;
+        seen.add(inner);
+        const list = m.get(inner) || [];
+        list.push(fn);
+        m.set(inner, list);
+      }
+    }
+    return m;
+  }, []);
+
+  // Map boxed TL type -> constructors using that type as a field
+  const tlConstructorsByParam = useMemo(() => {
+    const m = new Map<string, TlEntry[]>();
+    for (const ct of tl.constructors) {
+      const seen = new Set<string>();
+      for (const p of ct.params) {
+        const inner = stripVector(p.type);
+        if (PRIMITIVE_TL.has(inner) || seen.has(inner)) continue;
+        seen.add(inner);
+        const list = m.get(inner) || [];
+        list.push(ct);
+        m.set(inner, list);
+      }
     }
     return m;
   }, []);
@@ -1485,7 +1534,17 @@ app.run()`}
               const pool = view.section === 'fn' ? tl.functions : tl.constructors;
               const entry: TlEntry | undefined = pool.find((x) => x.name === view.name);
               if (!entry) return <p className="guide-p">TL item "{view.name}" not found.</p>;
-              const siblings = tlByBoxedType.get(entry.ret) || [];
+              const retInner = stripVector(entry.ret);
+              const siblings = tlByBoxedType.get(retInner) || [];
+              const returnedByFns = (tlFunctionsByRet.get(retInner) || []).filter(
+                (f) => view.section === 'type' || f.name !== entry.name
+              );
+              const usedInFns = view.section === 'type' ? (tlFunctionsByParam.get(retInner) || []) : [];
+              const usedInCtors =
+                view.section === 'type'
+                  ? (tlConstructorsByParam.get(retInner) || []).filter((c) => c.name !== entry.name)
+                  : [];
+              const refCap = showAllRefs ? 500 : 12;
               const pascalShort = entry.short.charAt(0).toUpperCase() + entry.short.slice(1);
               const rustPath =
                 view.section === 'fn'
@@ -1539,6 +1598,37 @@ app.run()`}
 
                   <CodeCard code={entry.raw} lang="tl" title={`api.tl · Layer ${tl.layer}`} />
 
+                  {view.section === 'fn' && (
+                    <section className="detail-section">
+                      <h2>Returns</h2>
+                      <div className="tl-returns-card">
+                        <div className="tl-returns-type">{renderTlTypeLink(entry.ret)}</div>
+                        {siblings.length > 0 && (
+                          <>
+                            <p className="tl-returns-sub">
+                              This type can be an instance of {siblings.length === 1 ? 'this constructor' : 'either'}:
+                            </p>
+                            <div className="tl-instance-grid">
+                              {siblings.map((inst) => (
+                                <button
+                                  key={inst.id}
+                                  type="button"
+                                  className="tl-instance-chip"
+                                  onClick={() =>
+                                    navigate({ kind: 'tl-detail', section: 'type', name: inst.name })
+                                  }
+                                >
+                                  <span className="tl-instance-name">{inst.name}</span>
+                                  <span className="pill tl-type">{inst.id}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    </section>
+                  )}
+
                   <section className="detail-section">
                     <h2>
                       {view.section === 'fn' ? 'Parameters' : 'Fields'} ({entry.params.length})
@@ -1558,7 +1648,30 @@ app.run()`}
                           {entry.params.map((p) => (
                             <tr key={p.name}>
                               <td className="mono-strong">{p.name}</td>
-                              <td>{renderTlTypeLink(p.type)}</td>
+                              <td>
+                                <div>{renderTlTypeLink(p.type)}</div>
+                                {(() => {
+                                  const pInner = stripVector(p.type);
+                                  const pInsts = tlByBoxedType.get(pInner) || [];
+                                  if (pInsts.length === 0 || pInsts.length > 5) return null;
+                                  return (
+                                    <div className="tl-param-instances">
+                                      {pInsts.map((pi) => (
+                                        <button
+                                          key={pi.id}
+                                          type="button"
+                                          className="tl-mini-link"
+                                          onClick={() =>
+                                            navigate({ kind: 'tl-detail', section: 'type', name: pi.name })
+                                          }
+                                        >
+                                          {pi.name}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  );
+                                })()}
+                              </td>
                               <td>
                                 {p.flag ? (
                                   <span className="pill muted">{p.flag}</span>
@@ -1613,24 +1726,115 @@ app.run()`}
                   {view.section === 'type' && siblings.length > 1 && (
                     <section className="detail-section">
                       <h2>Other Constructors of {entry.ret} ({siblings.length})</h2>
-                      <div className="catalog-list">
+                      <div className="tl-instance-grid">
                         {siblings.map((sib) => (
                           <button
                             key={sib.id}
                             type="button"
-                            className="catalog-row"
+                            className={`tl-instance-chip${sib.name === entry.name ? ' current' : ''}`}
                             onClick={() =>
                               navigate({ kind: 'tl-detail', section: 'type', name: sib.name })
                             }
                           >
-                            <div className="catalog-title-row">
-                              <span className="catalog-name">{sib.name}</span>
-                              <span className="pill tl-type">{sib.id}</span>
-                            </div>
-                            <ChevronRight size={15} style={{ color: 'var(--ink-muted)' }} />
+                            <span className="tl-instance-name">{sib.name}</span>
+                            <span className="pill tl-type">{sib.id}</span>
                           </button>
                         ))}
                       </div>
+                    </section>
+                  )}
+
+                  {returnedByFns.length > 0 && (
+                    <section className="detail-section">
+                      <h2>
+                        {view.section === 'type'
+                          ? `Returned By Functions (${returnedByFns.length})`
+                          : `Other Functions Returning ${retInner} (${returnedByFns.length})`}
+                      </h2>
+                      <div className="tl-instance-grid">
+                        {returnedByFns.slice(0, refCap).map((fn) => (
+                          <button
+                            key={fn.id}
+                            type="button"
+                            className="tl-instance-chip"
+                            onClick={() =>
+                              navigate({ kind: 'tl-detail', section: 'fn', name: fn.name })
+                            }
+                          >
+                            <span className="tl-instance-name">{fn.name}</span>
+                            <span className="pill tl-fn">{fn.id}</span>
+                          </button>
+                        ))}
+                      </div>
+                      {returnedByFns.length > 12 && (
+                        <button
+                          type="button"
+                          className="tl-ref-more-btn"
+                          onClick={() => setShowAllRefs((v) => !v)}
+                        >
+                          {showAllRefs ? 'Show fewer' : `Show all ${returnedByFns.length} functions`}
+                        </button>
+                      )}
+                    </section>
+                  )}
+
+                  {usedInFns.length > 0 && (
+                    <section className="detail-section">
+                      <h2>Used As Parameter In Functions ({usedInFns.length})</h2>
+                      <div className="tl-instance-grid">
+                        {usedInFns.slice(0, refCap).map((fn) => (
+                          <button
+                            key={fn.id}
+                            type="button"
+                            className="tl-instance-chip"
+                            onClick={() =>
+                              navigate({ kind: 'tl-detail', section: 'fn', name: fn.name })
+                            }
+                          >
+                            <span className="tl-instance-name">{fn.name}</span>
+                            <span className="pill tl-fn">{fn.id}</span>
+                          </button>
+                        ))}
+                      </div>
+                      {usedInFns.length > 12 && (
+                        <button
+                          type="button"
+                          className="tl-ref-more-btn"
+                          onClick={() => setShowAllRefs((v) => !v)}
+                        >
+                          {showAllRefs ? 'Show fewer' : `Show all ${usedInFns.length} functions`}
+                        </button>
+                      )}
+                    </section>
+                  )}
+
+                  {usedInCtors.length > 0 && (
+                    <section className="detail-section">
+                      <h2>Used As Field In Constructors ({usedInCtors.length})</h2>
+                      <div className="tl-instance-grid">
+                        {usedInCtors.slice(0, refCap).map((ct) => (
+                          <button
+                            key={ct.id}
+                            type="button"
+                            className="tl-instance-chip"
+                            onClick={() =>
+                              navigate({ kind: 'tl-detail', section: 'type', name: ct.name })
+                            }
+                          >
+                            <span className="tl-instance-name">{ct.name}</span>
+                            <span className="pill tl-type">{ct.id}</span>
+                          </button>
+                        ))}
+                      </div>
+                      {usedInCtors.length > 12 && (
+                        <button
+                          type="button"
+                          className="tl-ref-more-btn"
+                          onClick={() => setShowAllRefs((v) => !v)}
+                        >
+                          {showAllRefs ? 'Show fewer' : `Show all ${usedInCtors.length} constructors`}
+                        </button>
+                      )}
                     </section>
                   )}
                 </>

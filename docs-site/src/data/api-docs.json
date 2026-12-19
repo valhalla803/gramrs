@@ -13,8 +13,8 @@
       "enums": 9,
       "errors": 34,
       "functions": 8,
-      "tl_functions": 754,
-      "tl_constructors": 1541,
+      "tl_functions": 913,
+      "tl_constructors": 1793,
       "db": 114,
       "http": 39
     }

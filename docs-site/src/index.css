@@ -1092,3 +1092,101 @@ button {
     max-height: 82dvh;
   }
 }
+
+/* TL Cross-Reference Cards & Instance Chips */
+.tl-returns-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.tl-returns-type {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.tl-returns-sub {
+  margin: 10px 0 10px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.tl-instance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.tl-instance-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tl-instance-chip:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.tl-instance-chip.current {
+  border-color: var(--accent);
+}
+
+.tl-instance-name {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl-param-instances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.tl-mini-link {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.tl-mini-link:hover {
+  border-color: var(--accent);
+}
+
+.tl-ref-more-btn {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.tl-ref-more-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

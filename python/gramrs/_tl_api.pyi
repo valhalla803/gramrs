@@ -1,4 +1,4 @@
-"""Auto-generated Layer 222 type stubs for `Client.api` (`app.api.<namespace>.<method>`)."""
+"""Auto-generated Layer 237 type stubs for `Client.api` (`app.api.<namespace>.<method>`)."""
 
 from __future__ import annotations
 
@@ -19,1024 +19,1211 @@ class TlObject:
     def __dir__(self) -> list[str]: ...
 
 class TlAccountTypes:
-    """Layer 222 `account.*` TL constructors."""
+    """Layer 237 `account.*` TL constructors."""
     def authorization_form(self, *, required_types: list[TlLike], values: list[TlLike], errors: list[TlLike], users: list[TlLike], privacy_policy_url: str | None = None) -> TlObject:
-        """Layer 222 `account.authorizationForm` (0xad2e1cd8) = `account.AuthorizationForm`."""
+        """Layer 237 `account.authorizationForm` (0xad2e1cd8) = `account.AuthorizationForm`."""
         ...
     def authorizations(self, *, authorization_ttl_days: int, authorizations: list[TlLike]) -> TlObject:
-        """Layer 222 `account.authorizations` (0x4bff8ea0) = `account.Authorizations`."""
+        """Layer 237 `account.authorizations` (0x4bff8ea0) = `account.Authorizations`."""
         ...
     def auto_download_settings(self, *, low: TlLike, medium: TlLike, high: TlLike) -> TlObject:
-        """Layer 222 `account.autoDownloadSettings` (0x63cacf26) = `account.AutoDownloadSettings`."""
+        """Layer 237 `account.autoDownloadSettings` (0x63cacf26) = `account.AutoDownloadSettings`."""
         ...
     def auto_save_settings(self, *, users_settings: TlLike, chats_settings: TlLike, broadcasts_settings: TlLike, exceptions: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `account.autoSaveSettings` (0x4c3e069d) = `account.AutoSaveSettings`."""
+        """Layer 237 `account.autoSaveSettings` (0x4c3e069d) = `account.AutoSaveSettings`."""
         ...
     def business_chat_links(self, *, links: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `account.businessChatLinks` (0xec43a2d1) = `account.BusinessChatLinks`."""
+        """Layer 237 `account.businessChatLinks` (0xec43a2d1) = `account.BusinessChatLinks`."""
         ...
     def chat_themes(self, *, hash: int, themes: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `account.chatThemes` (0xbe098173) = `account.ChatThemes`."""
+        """Layer 237 `account.chatThemes` (0xbe098173) = `account.ChatThemes`."""
         ...
     def chat_themes_not_modified(self) -> TlObject:
-        """Layer 222 `account.chatThemesNotModified` (0xe011e1c4) = `account.ChatThemes`."""
+        """Layer 237 `account.chatThemesNotModified` (0xe011e1c4) = `account.ChatThemes`."""
         ...
     def connected_bots(self, *, connected_bots: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `account.connectedBots` (0x17d7f87b) = `account.ConnectedBots`."""
+        """Layer 237 `account.connectedBots` (0x17d7f87b) = `account.ConnectedBots`."""
         ...
     def content_settings(self, *, sensitive_enabled: bool = False, sensitive_can_change: bool = False) -> TlObject:
-        """Layer 222 `account.contentSettings` (0x57e28221) = `account.ContentSettings`."""
+        """Layer 237 `account.contentSettings` (0x57e28221) = `account.ContentSettings`."""
         ...
     def email_verified(self, *, email: str) -> TlObject:
-        """Layer 222 `account.emailVerified` (0x2b96cd1b) = `account.EmailVerified`."""
+        """Layer 237 `account.emailVerified` (0x2b96cd1b) = `account.EmailVerified`."""
         ...
     def email_verified_login(self, *, email: str, sent_code: TlLike) -> TlObject:
-        """Layer 222 `account.emailVerifiedLogin` (0xe1bb0d61) = `account.EmailVerified`."""
+        """Layer 237 `account.emailVerifiedLogin` (0xe1bb0d61) = `account.EmailVerified`."""
         ...
     def emoji_statuses(self, *, hash: int, statuses: list[TlLike]) -> TlObject:
-        """Layer 222 `account.emojiStatuses` (0x90c467d1) = `account.EmojiStatuses`."""
+        """Layer 237 `account.emojiStatuses` (0x90c467d1) = `account.EmojiStatuses`."""
         ...
     def emoji_statuses_not_modified(self) -> TlObject:
-        """Layer 222 `account.emojiStatusesNotModified` (0xd08ce645) = `account.EmojiStatuses`."""
+        """Layer 237 `account.emojiStatusesNotModified` (0xd08ce645) = `account.EmojiStatuses`."""
         ...
     def paid_messages_revenue(self, *, stars_amount: int) -> TlObject:
-        """Layer 222 `account.paidMessagesRevenue` (0x1e109708) = `account.PaidMessagesRevenue`."""
+        """Layer 237 `account.paidMessagesRevenue` (0x1e109708) = `account.PaidMessagesRevenue`."""
         ...
     def passkey_registration_options(self, *, options: TlLike) -> TlObject:
-        """Layer 222 `account.passkeyRegistrationOptions` (0xe16b5ce1) = `account.PasskeyRegistrationOptions`."""
+        """Layer 237 `account.passkeyRegistrationOptions` (0xe16b5ce1) = `account.PasskeyRegistrationOptions`."""
         ...
     def passkeys(self, *, passkeys: list[TlLike]) -> TlObject:
-        """Layer 222 `account.passkeys` (0xf8e0aa1c) = `account.Passkeys`."""
+        """Layer 237 `account.passkeys` (0xf8e0aa1c) = `account.Passkeys`."""
         ...
     def password(self, *, new_algo: TlLike, new_secure_algo: TlLike, secure_random: bytes, has_recovery: bool = False, has_secure_values: bool = False, has_password: bool = False, current_algo: TlLike | None = None, srp_B: bytes | None = None, srp_id: int | None = None, hint: str | None = None, email_unconfirmed_pattern: str | None = None, pending_reset_date: int | None = None, login_email_pattern: str | None = None) -> TlObject:
-        """Layer 222 `account.password` (0x957b50fb) = `account.Password`."""
+        """Layer 237 `account.password` (0x957b50fb) = `account.Password`."""
         ...
     def password_input_settings(self, *, new_algo: TlLike | None = None, new_password_hash: bytes | None = None, hint: str | None = None, email: str | None = None, new_secure_settings: TlLike | None = None) -> TlObject:
-        """Layer 222 `account.passwordInputSettings` (0xc23727c9) = `account.PasswordInputSettings`."""
+        """Layer 237 `account.passwordInputSettings` (0xc23727c9) = `account.PasswordInputSettings`."""
         ...
     def password_settings(self, *, email: str | None = None, secure_settings: TlLike | None = None) -> TlObject:
-        """Layer 222 `account.passwordSettings` (0x9a5c33e5) = `account.PasswordSettings`."""
+        """Layer 237 `account.passwordSettings` (0x9a5c33e5) = `account.PasswordSettings`."""
         ...
     def privacy_rules(self, *, rules: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `account.privacyRules` (0x50a04e45) = `account.PrivacyRules`."""
+        """Layer 237 `account.privacyRules` (0x50a04e45) = `account.PrivacyRules`."""
         ...
     def reset_password_failed_wait(self, *, retry_date: int) -> TlObject:
-        """Layer 222 `account.resetPasswordFailedWait` (0xe3779861) = `account.ResetPasswordResult`."""
+        """Layer 237 `account.resetPasswordFailedWait` (0xe3779861) = `account.ResetPasswordResult`."""
         ...
     def reset_password_ok(self) -> TlObject:
-        """Layer 222 `account.resetPasswordOk` (0xe926d63e) = `account.ResetPasswordResult`."""
+        """Layer 237 `account.resetPasswordOk` (0xe926d63e) = `account.ResetPasswordResult`."""
         ...
     def reset_password_requested_wait(self, *, until_date: int) -> TlObject:
-        """Layer 222 `account.resetPasswordRequestedWait` (0xe9effc7d) = `account.ResetPasswordResult`."""
+        """Layer 237 `account.resetPasswordRequestedWait` (0xe9effc7d) = `account.ResetPasswordResult`."""
         ...
     def resolved_business_chat_links(self, *, peer: TlLike, message: str, chats: list[TlLike], users: list[TlLike], entities: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `account.resolvedBusinessChatLinks` (0x9a23af21) = `account.ResolvedBusinessChatLinks`."""
+        """Layer 237 `account.resolvedBusinessChatLinks` (0x9a23af21) = `account.ResolvedBusinessChatLinks`."""
         ...
     def saved_music_ids(self, *, ids: list[int]) -> TlObject:
-        """Layer 222 `account.savedMusicIds` (0x998d6636) = `account.SavedMusicIds`."""
+        """Layer 237 `account.savedMusicIds` (0x998d6636) = `account.SavedMusicIds`."""
         ...
     def saved_music_ids_not_modified(self) -> TlObject:
-        """Layer 222 `account.savedMusicIdsNotModified` (0x4fc81d6e) = `account.SavedMusicIds`."""
+        """Layer 237 `account.savedMusicIdsNotModified` (0x4fc81d6e) = `account.SavedMusicIds`."""
         ...
     def saved_ringtone(self) -> TlObject:
-        """Layer 222 `account.savedRingtone` (0xb7263f6d) = `account.SavedRingtone`."""
+        """Layer 237 `account.savedRingtone` (0xb7263f6d) = `account.SavedRingtone`."""
         ...
     def saved_ringtone_converted(self, *, document: TlLike) -> TlObject:
-        """Layer 222 `account.savedRingtoneConverted` (0x1f307eb7) = `account.SavedRingtone`."""
+        """Layer 237 `account.savedRingtoneConverted` (0x1f307eb7) = `account.SavedRingtone`."""
         ...
     def saved_ringtones(self, *, hash: int, ringtones: list[TlLike]) -> TlObject:
-        """Layer 222 `account.savedRingtones` (0xc1e92cc5) = `account.SavedRingtones`."""
+        """Layer 237 `account.savedRingtones` (0xc1e92cc5) = `account.SavedRingtones`."""
         ...
     def saved_ringtones_not_modified(self) -> TlObject:
-        """Layer 222 `account.savedRingtonesNotModified` (0xfbf6e8b1) = `account.SavedRingtones`."""
+        """Layer 237 `account.savedRingtonesNotModified` (0xfbf6e8b1) = `account.SavedRingtones`."""
         ...
     def sent_email_code(self, *, email_pattern: str, length: int) -> TlObject:
-        """Layer 222 `account.sentEmailCode` (0x811f854f) = `account.SentEmailCode`."""
+        """Layer 237 `account.sentEmailCode` (0x811f854f) = `account.SentEmailCode`."""
+        ...
+    def sim_bind_challenge(self, *, token: str, expires: int, numbers: list[str]) -> TlObject:
+        """Layer 237 `account.simBindChallenge` (0x7a0a14f5) = `account.SimBindChallenge`."""
+        ...
+    def sim_bind_state(self, *, bound: bool = False, primary: bool = False, weak: bool = False, required: bool = False, restricted: bool = False, until_date: int | None = None) -> TlObject:
+        """Layer 237 `account.simBindState` (0x0ea80490) = `account.SimBindState`."""
         ...
     def takeout(self, *, id: int) -> TlObject:
-        """Layer 222 `account.takeout` (0x4dba4501) = `account.Takeout`."""
+        """Layer 237 `account.takeout` (0x4dba4501) = `account.Takeout`."""
         ...
     def themes(self, *, hash: int, themes: list[TlLike]) -> TlObject:
-        """Layer 222 `account.themes` (0x9a3d8c6d) = `account.Themes`."""
+        """Layer 237 `account.themes` (0x9a3d8c6d) = `account.Themes`."""
         ...
     def themes_not_modified(self) -> TlObject:
-        """Layer 222 `account.themesNotModified` (0xf41eb622) = `account.Themes`."""
+        """Layer 237 `account.themesNotModified` (0xf41eb622) = `account.Themes`."""
         ...
     def tmp_password(self, *, tmp_password: bytes, valid_until: int) -> TlObject:
-        """Layer 222 `account.tmpPassword` (0xdb64fd34) = `account.TmpPassword`."""
+        """Layer 237 `account.tmpPassword` (0xdb64fd34) = `account.TmpPassword`."""
         ...
     def wall_papers(self, *, hash: int, wallpapers: list[TlLike]) -> TlObject:
-        """Layer 222 `account.wallPapers` (0xcdc3858c) = `account.WallPapers`."""
+        """Layer 237 `account.wallPapers` (0xcdc3858c) = `account.WallPapers`."""
         ...
     def wall_papers_not_modified(self) -> TlObject:
-        """Layer 222 `account.wallPapersNotModified` (0x1c199183) = `account.WallPapers`."""
+        """Layer 237 `account.wallPapersNotModified` (0x1c199183) = `account.WallPapers`."""
         ...
     def web_authorizations(self, *, authorizations: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `account.webAuthorizations` (0xed56c9fc) = `account.WebAuthorizations`."""
+        """Layer 237 `account.webAuthorizations` (0xed56c9fc) = `account.WebAuthorizations`."""
+        ...
+    def web_browser_settings(self, *, external_exceptions: list[TlLike], inapp_exceptions: list[TlLike], hash: int, open_external_browser: bool = False, display_close_button: bool = False) -> TlObject:
+        """Layer 237 `account.webBrowserSettings` (0x79eb8cb3) = `account.WebBrowserSettings`."""
+        ...
+    def web_browser_settings_not_modified(self) -> TlObject:
+        """Layer 237 `account.webBrowserSettingsNotModified` (0xc31c8f4e) = `account.WebBrowserSettings`."""
+        ...
+
+class TlAicomposeTypes:
+    """Layer 237 `aicompose.*` TL constructors."""
+    def tones(self, *, hash: int, tones: list[TlLike], users: list[TlLike]) -> TlObject:
+        """Layer 237 `aicompose.tones` (0x6c9d0efe) = `aicompose.Tones`."""
+        ...
+    def tones_not_modified(self) -> TlObject:
+        """Layer 237 `aicompose.tonesNotModified` (0xc1f46103) = `aicompose.Tones`."""
         ...
 
 class TlAuthTypes:
-    """Layer 222 `auth.*` TL constructors."""
+    """Layer 237 `auth.*` TL constructors."""
     def authorization(self, *, user: TlLike, setup_password_required: bool = False, otherwise_relogin_days: int | None = None, tmp_sessions: int | None = None, future_auth_token: bytes | None = None) -> TlObject:
-        """Layer 222 `auth.authorization` (0x2ea2c0d4) = `auth.Authorization`."""
+        """Layer 237 `auth.authorization` (0x2ea2c0d4) = `auth.Authorization`."""
         ...
     def authorization_sign_up_required(self, *, terms_of_service: TlLike | None = None) -> TlObject:
-        """Layer 222 `auth.authorizationSignUpRequired` (0x44747e9a) = `auth.Authorization`."""
+        """Layer 237 `auth.authorizationSignUpRequired` (0x44747e9a) = `auth.Authorization`."""
         ...
     def code_type_call(self) -> TlObject:
-        """Layer 222 `auth.codeTypeCall` (0x741cd3e3) = `auth.CodeType`."""
+        """Layer 237 `auth.codeTypeCall` (0x741cd3e3) = `auth.CodeType`."""
         ...
     def code_type_flash_call(self) -> TlObject:
-        """Layer 222 `auth.codeTypeFlashCall` (0x226ccefb) = `auth.CodeType`."""
+        """Layer 237 `auth.codeTypeFlashCall` (0x226ccefb) = `auth.CodeType`."""
         ...
     def code_type_fragment_sms(self) -> TlObject:
-        """Layer 222 `auth.codeTypeFragmentSms` (0x06ed998c) = `auth.CodeType`."""
+        """Layer 237 `auth.codeTypeFragmentSms` (0x06ed998c) = `auth.CodeType`."""
         ...
     def code_type_missed_call(self) -> TlObject:
-        """Layer 222 `auth.codeTypeMissedCall` (0xd61ad6ee) = `auth.CodeType`."""
+        """Layer 237 `auth.codeTypeMissedCall` (0xd61ad6ee) = `auth.CodeType`."""
         ...
     def code_type_sms(self) -> TlObject:
-        """Layer 222 `auth.codeTypeSms` (0x72a3158c) = `auth.CodeType`."""
+        """Layer 237 `auth.codeTypeSms` (0x72a3158c) = `auth.CodeType`."""
         ...
     def exported_authorization(self, *, id: int, bytes: bytes) -> TlObject:
-        """Layer 222 `auth.exportedAuthorization` (0xb434e2b8) = `auth.ExportedAuthorization`."""
+        """Layer 237 `auth.exportedAuthorization` (0xb434e2b8) = `auth.ExportedAuthorization`."""
+        ...
+    def firebase_pnv_intent(self, *, nonce: str, digital_credential_payload: str) -> TlObject:
+        """Layer 237 `auth.firebasePnvIntent` (0xdf5ac00c) = `auth.FirebasePnvIntent`."""
         ...
     def logged_out(self, *, future_auth_token: bytes | None = None) -> TlObject:
-        """Layer 222 `auth.loggedOut` (0xc3a2835f) = `auth.LoggedOut`."""
+        """Layer 237 `auth.loggedOut` (0xc3a2835f) = `auth.LoggedOut`."""
         ...
     def login_token(self, *, expires: int, token: bytes) -> TlObject:
-        """Layer 222 `auth.loginToken` (0x629f1980) = `auth.LoginToken`."""
+        """Layer 237 `auth.loginToken` (0x629f1980) = `auth.LoginToken`."""
         ...
     def login_token_migrate_to(self, *, dc_id: int, token: bytes) -> TlObject:
-        """Layer 222 `auth.loginTokenMigrateTo` (0x068e9916) = `auth.LoginToken`."""
+        """Layer 237 `auth.loginTokenMigrateTo` (0x068e9916) = `auth.LoginToken`."""
         ...
     def login_token_success(self, *, authorization: TlLike) -> TlObject:
-        """Layer 222 `auth.loginTokenSuccess` (0x390d5c5e) = `auth.LoginToken`."""
+        """Layer 237 `auth.loginTokenSuccess` (0x390d5c5e) = `auth.LoginToken`."""
         ...
     def passkey_login_options(self, *, options: TlLike) -> TlObject:
-        """Layer 222 `auth.passkeyLoginOptions` (0xe2037789) = `auth.PasskeyLoginOptions`."""
+        """Layer 237 `auth.passkeyLoginOptions` (0xe2037789) = `auth.PasskeyLoginOptions`."""
         ...
     def password_recovery(self, *, email_pattern: str) -> TlObject:
-        """Layer 222 `auth.passwordRecovery` (0x137948a5) = `auth.PasswordRecovery`."""
+        """Layer 237 `auth.passwordRecovery` (0x137948a5) = `auth.PasswordRecovery`."""
         ...
     def sent_code(self, *, type: TlLike, phone_code_hash: str, next_type: TlLike | None = None, timeout: int | None = None) -> TlObject:
-        """Layer 222 `auth.sentCode` (0x5e002502) = `auth.SentCode`."""
+        """Layer 237 `auth.sentCode` (0x5e002502) = `auth.SentCode`."""
         ...
-    def sent_code_payment_required(self, *, store_product: str, phone_code_hash: str, support_email_address: str, support_email_subject: str, currency: str, amount: int) -> TlObject:
-        """Layer 222 `auth.sentCodePaymentRequired` (0xe0955a3c) = `auth.SentCode`."""
+    def sent_code_payment_required(self, *, store_product: str, phone_code_hash: str, support_email_address: str, support_email_subject: str, premium_days: int, currency: str, amount: int) -> TlObject:
+        """Layer 237 `auth.sentCodePaymentRequired` (0xf8827ebf) = `auth.SentCode`."""
         ...
     def sent_code_success(self, *, authorization: TlLike) -> TlObject:
-        """Layer 222 `auth.sentCodeSuccess` (0x2390fe44) = `auth.SentCode`."""
+        """Layer 237 `auth.sentCodeSuccess` (0x2390fe44) = `auth.SentCode`."""
         ...
     def sent_code_type_app(self, *, length: int) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeApp` (0x3dbb5986) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeApp` (0x3dbb5986) = `auth.SentCodeType`."""
         ...
     def sent_code_type_call(self, *, length: int) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeCall` (0x5353e5a7) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeCall` (0x5353e5a7) = `auth.SentCodeType`."""
         ...
     def sent_code_type_email_code(self, *, email_pattern: str, length: int, apple_signin_allowed: bool = False, google_signin_allowed: bool = False, reset_available_period: int | None = None, reset_pending_date: int | None = None) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeEmailCode` (0xf450f59b) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeEmailCode` (0xf450f59b) = `auth.SentCodeType`."""
         ...
     def sent_code_type_firebase_sms(self, *, length: int, nonce: bytes | None = None, play_integrity_project_id: int | None = None, play_integrity_nonce: bytes | None = None, receipt: str | None = None, push_timeout: int | None = None) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeFirebaseSms` (0x009fd736) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeFirebaseSms` (0x009fd736) = `auth.SentCodeType`."""
         ...
     def sent_code_type_flash_call(self, *, pattern: str) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeFlashCall` (0xab03c6d9) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeFlashCall` (0xab03c6d9) = `auth.SentCodeType`."""
         ...
     def sent_code_type_fragment_sms(self, *, url: str, length: int) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeFragmentSms` (0xd9565c39) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeFragmentSms` (0xd9565c39) = `auth.SentCodeType`."""
         ...
     def sent_code_type_missed_call(self, *, prefix: str, length: int) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeMissedCall` (0x82006484) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeMissedCall` (0x82006484) = `auth.SentCodeType`."""
         ...
     def sent_code_type_set_up_email_required(self, *, apple_signin_allowed: bool = False, google_signin_allowed: bool = False) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeSetUpEmailRequired` (0xa5491dea) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeSetUpEmailRequired` (0xa5491dea) = `auth.SentCodeType`."""
         ...
     def sent_code_type_sms(self, *, length: int) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeSms` (0xc000bba2) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeSms` (0xc000bba2) = `auth.SentCodeType`."""
         ...
     def sent_code_type_sms_phrase(self, *, beginning: str | None = None) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeSmsPhrase` (0xb37794af) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeSmsPhrase` (0xb37794af) = `auth.SentCodeType`."""
         ...
     def sent_code_type_sms_word(self, *, beginning: str | None = None) -> TlObject:
-        """Layer 222 `auth.sentCodeTypeSmsWord` (0xa416ac81) = `auth.SentCodeType`."""
+        """Layer 237 `auth.sentCodeTypeSmsWord` (0xa416ac81) = `auth.SentCodeType`."""
         ...
 
 class TlBotsTypes:
-    """Layer 222 `bots.*` TL constructors."""
+    """Layer 237 `bots.*` TL constructors."""
+    def access_settings(self, *, restricted: bool = False, add_users: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `bots.accessSettings` (0xdd1fbf93) = `bots.AccessSettings`."""
+        ...
     def bot_info(self, *, name: str, about: str, description: str) -> TlObject:
-        """Layer 222 `bots.botInfo` (0xe8a775b0) = `bots.BotInfo`."""
+        """Layer 237 `bots.botInfo` (0xe8a775b0) = `bots.BotInfo`."""
+        ...
+    def exported_bot_token(self, *, token: str) -> TlObject:
+        """Layer 237 `bots.exportedBotToken` (0x3c60b621) = `bots.ExportedBotToken`."""
         ...
     def popular_app_bots(self, *, users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `bots.popularAppBots` (0x1991b13b) = `bots.PopularAppBots`."""
+        """Layer 237 `bots.popularAppBots` (0x1991b13b) = `bots.PopularAppBots`."""
         ...
     def preview_info(self, *, media: list[TlLike], lang_codes: list[str]) -> TlObject:
-        """Layer 222 `bots.previewInfo` (0x0ca71d64) = `bots.PreviewInfo`."""
+        """Layer 237 `bots.previewInfo` (0x0ca71d64) = `bots.PreviewInfo`."""
+        ...
+    def requested_button(self, *, webapp_req_id: str) -> TlObject:
+        """Layer 237 `bots.requestedButton` (0xf13bbcd7) = `bots.RequestedButton`."""
         ...
 
 class TlChannelsTypes:
-    """Layer 222 `channels.*` TL constructors."""
+    """Layer 237 `channels.*` TL constructors."""
     def admin_log_results(self, *, events: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `channels.adminLogResults` (0xed8af74d) = `channels.AdminLogResults`."""
+        """Layer 237 `channels.adminLogResults` (0xed8af74d) = `channels.AdminLogResults`."""
         ...
     def channel_participant(self, *, participant: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `channels.channelParticipant` (0xdfb80317) = `channels.ChannelParticipant`."""
+        """Layer 237 `channels.channelParticipant` (0xdfb80317) = `channels.ChannelParticipant`."""
         ...
     def channel_participants(self, *, count: int, participants: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `channels.channelParticipants` (0x9ab0feaf) = `channels.ChannelParticipants`."""
+        """Layer 237 `channels.channelParticipants` (0x9ab0feaf) = `channels.ChannelParticipants`."""
         ...
     def channel_participants_not_modified(self) -> TlObject:
-        """Layer 222 `channels.channelParticipantsNotModified` (0xf0173fe9) = `channels.ChannelParticipants`."""
+        """Layer 237 `channels.channelParticipantsNotModified` (0xf0173fe9) = `channels.ChannelParticipants`."""
         ...
     def send_as_peers(self, *, peers: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `channels.sendAsPeers` (0xf496b0c6) = `channels.SendAsPeers`."""
+        """Layer 237 `channels.sendAsPeers` (0xf496b0c6) = `channels.SendAsPeers`."""
         ...
     def sponsored_message_report_result_ads_hidden(self) -> TlObject:
-        """Layer 222 `channels.sponsoredMessageReportResultAdsHidden` (0x3e3bcf2f) = `channels.SponsoredMessageReportResult`."""
+        """Layer 237 `channels.sponsoredMessageReportResultAdsHidden` (0x3e3bcf2f) = `channels.SponsoredMessageReportResult`."""
         ...
     def sponsored_message_report_result_choose_option(self, *, title: str, options: list[TlLike]) -> TlObject:
-        """Layer 222 `channels.sponsoredMessageReportResultChooseOption` (0x846f9e42) = `channels.SponsoredMessageReportResult`."""
+        """Layer 237 `channels.sponsoredMessageReportResultChooseOption` (0x846f9e42) = `channels.SponsoredMessageReportResult`."""
         ...
     def sponsored_message_report_result_reported(self) -> TlObject:
-        """Layer 222 `channels.sponsoredMessageReportResultReported` (0xad798849) = `channels.SponsoredMessageReportResult`."""
+        """Layer 237 `channels.sponsoredMessageReportResultReported` (0xad798849) = `channels.SponsoredMessageReportResult`."""
         ...
 
 class TlChatlistsTypes:
-    """Layer 222 `chatlists.*` TL constructors."""
+    """Layer 237 `chatlists.*` TL constructors."""
     def chatlist_invite(self, *, title: TlLike, peers: list[TlLike], chats: list[TlLike], users: list[TlLike], title_noanimate: bool = False, emoticon: str | None = None) -> TlObject:
-        """Layer 222 `chatlists.chatlistInvite` (0xf10ece2f) = `chatlists.ChatlistInvite`."""
+        """Layer 237 `chatlists.chatlistInvite` (0xf10ece2f) = `chatlists.ChatlistInvite`."""
         ...
     def chatlist_invite_already(self, *, filter_id: int, missing_peers: list[TlLike], already_peers: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `chatlists.chatlistInviteAlready` (0xfa87f659) = `chatlists.ChatlistInvite`."""
+        """Layer 237 `chatlists.chatlistInviteAlready` (0xfa87f659) = `chatlists.ChatlistInvite`."""
         ...
     def chatlist_updates(self, *, missing_peers: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `chatlists.chatlistUpdates` (0x93bd878d) = `chatlists.ChatlistUpdates`."""
+        """Layer 237 `chatlists.chatlistUpdates` (0x93bd878d) = `chatlists.ChatlistUpdates`."""
         ...
     def exported_chatlist_invite(self, *, filter: TlLike, invite: TlLike) -> TlObject:
-        """Layer 222 `chatlists.exportedChatlistInvite` (0x10e6e3a6) = `chatlists.ExportedChatlistInvite`."""
+        """Layer 237 `chatlists.exportedChatlistInvite` (0x10e6e3a6) = `chatlists.ExportedChatlistInvite`."""
         ...
     def exported_invites(self, *, invites: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `chatlists.exportedInvites` (0x10ab6dc7) = `chatlists.ExportedInvites`."""
+        """Layer 237 `chatlists.exportedInvites` (0x10ab6dc7) = `chatlists.ExportedInvites`."""
+        ...
+
+class TlCommunitiesTypes:
+    """Layer 237 `communities.*` TL constructors."""
+    def participant_joined_chats(self, *, creator_chat_ids: list[int], joined_chat_ids: list[int], chats: list[TlLike], users: list[TlLike]) -> TlObject:
+        """Layer 237 `communities.participantJoinedChats` (0x8d78512a) = `communities.ParticipantJoinedChats`."""
+        ...
+    def peer_link_requests(self, *, total_count: int, requests: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
+        """Layer 237 `communities.peerLinkRequests` (0x2244afad) = `communities.PeerLinkRequests`."""
         ...
 
 class TlContactsTypes:
-    """Layer 222 `contacts.*` TL constructors."""
+    """Layer 237 `contacts.*` TL constructors."""
     def blocked(self, *, blocked: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.blocked` (0x0ade1591) = `contacts.Blocked`."""
+        """Layer 237 `contacts.blocked` (0x0ade1591) = `contacts.Blocked`."""
         ...
     def blocked_slice(self, *, count: int, blocked: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.blockedSlice` (0xe1664194) = `contacts.Blocked`."""
+        """Layer 237 `contacts.blockedSlice` (0xe1664194) = `contacts.Blocked`."""
         ...
     def contact_birthdays(self, *, contacts: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.contactBirthdays` (0x114ff30d) = `contacts.ContactBirthdays`."""
+        """Layer 237 `contacts.contactBirthdays` (0x114ff30d) = `contacts.ContactBirthdays`."""
         ...
     def contacts(self, *, contacts: list[TlLike], saved_count: int, users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.contacts` (0xeae87e42) = `contacts.Contacts`."""
+        """Layer 237 `contacts.contacts` (0xeae87e42) = `contacts.Contacts`."""
         ...
     def contacts_not_modified(self) -> TlObject:
-        """Layer 222 `contacts.contactsNotModified` (0xb74ba9d2) = `contacts.Contacts`."""
+        """Layer 237 `contacts.contactsNotModified` (0xb74ba9d2) = `contacts.Contacts`."""
         ...
     def found(self, *, my_results: list[TlLike], results: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.found` (0xb3134d9d) = `contacts.Found`."""
+        """Layer 237 `contacts.found` (0xb3134d9d) = `contacts.Found`."""
         ...
     def imported_contacts(self, *, imported: list[TlLike], popular_invites: list[TlLike], retry_contacts: list[int], users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.importedContacts` (0x77d01c3b) = `contacts.ImportedContacts`."""
+        """Layer 237 `contacts.importedContacts` (0x77d01c3b) = `contacts.ImportedContacts`."""
         ...
     def resolved_peer(self, *, peer: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.resolvedPeer` (0x7f077ad9) = `contacts.ResolvedPeer`."""
+        """Layer 237 `contacts.resolvedPeer` (0x7f077ad9) = `contacts.ResolvedPeer`."""
         ...
     def sponsored_peers(self, *, peers: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.sponsoredPeers` (0xeb032884) = `contacts.SponsoredPeers`."""
+        """Layer 237 `contacts.sponsoredPeers` (0xeb032884) = `contacts.SponsoredPeers`."""
         ...
     def sponsored_peers_empty(self) -> TlObject:
-        """Layer 222 `contacts.sponsoredPeersEmpty` (0xea32b4b1) = `contacts.SponsoredPeers`."""
+        """Layer 237 `contacts.sponsoredPeersEmpty` (0xea32b4b1) = `contacts.SponsoredPeers`."""
         ...
     def top_peers(self, *, categories: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.topPeers` (0x70b772a8) = `contacts.TopPeers`."""
+        """Layer 237 `contacts.topPeers` (0x70b772a8) = `contacts.TopPeers`."""
         ...
     def top_peers_disabled(self) -> TlObject:
-        """Layer 222 `contacts.topPeersDisabled` (0xb52c939d) = `contacts.TopPeers`."""
+        """Layer 237 `contacts.topPeersDisabled` (0xb52c939d) = `contacts.TopPeers`."""
         ...
     def top_peers_not_modified(self) -> TlObject:
-        """Layer 222 `contacts.topPeersNotModified` (0xde266ef5) = `contacts.TopPeers`."""
+        """Layer 237 `contacts.topPeersNotModified` (0xde266ef5) = `contacts.TopPeers`."""
+        ...
+
+class TlEphemeralTypes:
+    """Layer 237 `ephemeral.*` TL constructors."""
+    def welcome_messages(self, *, hash: int, messages: list[TlLike]) -> TlObject:
+        """Layer 237 `ephemeral.welcomeMessages` (0x104fc872) = `ephemeral.WelcomeMessages`."""
+        ...
+    def welcome_messages_not_modified(self) -> TlObject:
+        """Layer 237 `ephemeral.welcomeMessagesNotModified` (0x59ffdb31) = `ephemeral.WelcomeMessages`."""
+        ...
+
+class TlFeedTypes:
+    """Layer 237 `feed.*` TL constructors."""
+    def feed_messages(self, *, settings: TlLike, messages: list[TlLike], chats: list[TlLike], users: list[TlLike], max_position: TlLike | None = None, min_position: TlLike | None = None, read_max_position: TlLike | None = None) -> TlObject:
+        """Layer 237 `feed.feedMessages` (0xb5704d14) = `feed.FeedMessages`."""
+        ...
+    def feed_messages_not_modified(self, *, settings: TlLike) -> TlObject:
+        """Layer 237 `feed.feedMessagesNotModified` (0xc7a196e2) = `feed.FeedMessages`."""
+        ...
+    def for_you_feed(self, *, items: list[TlLike], chats: list[TlLike], users: list[TlLike], recommendation_id: int | None = None) -> TlObject:
+        """Layer 237 `feed.forYouFeed` (0xbea16ebd) = `feed.ForYouFeed`."""
+        ...
+    def hidden_channel(self, *, peer: TlLike, hidden_at: int) -> TlObject:
+        """Layer 237 `feed.hiddenChannel` (0xb1e5b0c4) = `feed.HiddenChannel`."""
+        ...
+    def hidden_channels(self, *, count: int, items: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str) -> TlObject:
+        """Layer 237 `feed.hiddenChannels` (0x0a5c48fa) = `feed.HiddenChannels`."""
+        ...
+    def interest_categories(self, *, categories: list[TlLike], selected: list[int]) -> TlObject:
+        """Layer 237 `feed.interestCategories` (0xecb62fa0) = `feed.InterestCategories`."""
+        ...
+    def interest_categories_not_modified(self) -> TlObject:
+        """Layer 237 `feed.interestCategoriesNotModified` (0x79cf2195) = `feed.InterestCategories`."""
+        ...
+    def interest_category(self, *, id: int, title: str, emoji: str | None = None, emoji_document_id: int | None = None) -> TlObject:
+        """Layer 237 `feed.interestCategory` (0x6c4666e3) = `feed.InterestCategory`."""
         ...
 
 class TlFragmentTypes:
-    """Layer 222 `fragment.*` TL constructors."""
+    """Layer 237 `fragment.*` TL constructors."""
     def collectible_info(self, *, purchase_date: int, currency: str, amount: int, crypto_currency: str, crypto_amount: int, url: str) -> TlObject:
-        """Layer 222 `fragment.collectibleInfo` (0x6ebdff91) = `fragment.CollectibleInfo`."""
+        """Layer 237 `fragment.collectibleInfo` (0x6ebdff91) = `fragment.CollectibleInfo`."""
         ...
 
 class TlHelpTypes:
-    """Layer 222 `help.*` TL constructors."""
+    """Layer 237 `help.*` TL constructors."""
     def app_config(self, *, hash: int, config: TlLike) -> TlObject:
-        """Layer 222 `help.appConfig` (0xdd18782e) = `help.AppConfig`."""
+        """Layer 237 `help.appConfig` (0xdd18782e) = `help.AppConfig`."""
         ...
     def app_config_not_modified(self) -> TlObject:
-        """Layer 222 `help.appConfigNotModified` (0x7cde641d) = `help.AppConfig`."""
+        """Layer 237 `help.appConfigNotModified` (0x7cde641d) = `help.AppConfig`."""
         ...
     def app_update(self, *, id: int, version: str, text: str, entities: list[TlLike], can_not_skip: bool = False, document: TlLike | None = None, url: str | None = None, sticker: TlLike | None = None) -> TlObject:
-        """Layer 222 `help.appUpdate` (0xccbbce30) = `help.AppUpdate`."""
+        """Layer 237 `help.appUpdate` (0xccbbce30) = `help.AppUpdate`."""
         ...
     def countries_list(self, *, countries: list[TlLike], hash: int) -> TlObject:
-        """Layer 222 `help.countriesList` (0x87d0759e) = `help.CountriesList`."""
+        """Layer 237 `help.countriesList` (0x87d0759e) = `help.CountriesList`."""
         ...
     def countries_list_not_modified(self) -> TlObject:
-        """Layer 222 `help.countriesListNotModified` (0x93cc1f32) = `help.CountriesList`."""
+        """Layer 237 `help.countriesListNotModified` (0x93cc1f32) = `help.CountriesList`."""
         ...
     def country(self, *, iso2: str, default_name: str, country_codes: list[TlLike], hidden: bool = False, name: str | None = None) -> TlObject:
-        """Layer 222 `help.country` (0xc3878e23) = `help.Country`."""
+        """Layer 237 `help.country` (0xc3878e23) = `help.Country`."""
         ...
     def country_code(self, *, country_code: str, prefixes: list[str] | None = None, patterns: list[str] | None = None) -> TlObject:
-        """Layer 222 `help.countryCode` (0x4203c5ef) = `help.CountryCode`."""
+        """Layer 237 `help.countryCode` (0x4203c5ef) = `help.CountryCode`."""
         ...
     def deep_link_info(self, *, message: str, update_app: bool = False, entities: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `help.deepLinkInfo` (0x6a4ee832) = `help.DeepLinkInfo`."""
+        """Layer 237 `help.deepLinkInfo` (0x6a4ee832) = `help.DeepLinkInfo`."""
         ...
     def deep_link_info_empty(self) -> TlObject:
-        """Layer 222 `help.deepLinkInfoEmpty` (0x66afa166) = `help.DeepLinkInfo`."""
+        """Layer 237 `help.deepLinkInfoEmpty` (0x66afa166) = `help.DeepLinkInfo`."""
         ...
     def invite_text(self, *, message: str) -> TlObject:
-        """Layer 222 `help.inviteText` (0x18cb9f78) = `help.InviteText`."""
+        """Layer 237 `help.inviteText` (0x18cb9f78) = `help.InviteText`."""
         ...
     def no_app_update(self) -> TlObject:
-        """Layer 222 `help.noAppUpdate` (0xc45a6536) = `help.AppUpdate`."""
+        """Layer 237 `help.noAppUpdate` (0xc45a6536) = `help.AppUpdate`."""
         ...
     def passport_config(self, *, hash: int, countries_langs: TlLike) -> TlObject:
-        """Layer 222 `help.passportConfig` (0xa098d6af) = `help.PassportConfig`."""
+        """Layer 237 `help.passportConfig` (0xa098d6af) = `help.PassportConfig`."""
         ...
     def passport_config_not_modified(self) -> TlObject:
-        """Layer 222 `help.passportConfigNotModified` (0xbfb9f457) = `help.PassportConfig`."""
+        """Layer 237 `help.passportConfigNotModified` (0xbfb9f457) = `help.PassportConfig`."""
         ...
     def peer_color_option(self, *, color_id: int, hidden: bool = False, colors: TlLike | None = None, dark_colors: TlLike | None = None, channel_min_level: int | None = None, group_min_level: int | None = None) -> TlObject:
-        """Layer 222 `help.peerColorOption` (0xadec6ebe) = `help.PeerColorOption`."""
+        """Layer 237 `help.peerColorOption` (0xadec6ebe) = `help.PeerColorOption`."""
         ...
     def peer_color_profile_set(self, *, palette_colors: list[int], bg_colors: list[int], story_colors: list[int]) -> TlObject:
-        """Layer 222 `help.peerColorProfileSet` (0x767d61eb) = `help.PeerColorSet`."""
+        """Layer 237 `help.peerColorProfileSet` (0x767d61eb) = `help.PeerColorSet`."""
         ...
     def peer_color_set(self, *, colors: list[int]) -> TlObject:
-        """Layer 222 `help.peerColorSet` (0x26219a58) = `help.PeerColorSet`."""
+        """Layer 237 `help.peerColorSet` (0x26219a58) = `help.PeerColorSet`."""
         ...
     def peer_colors(self, *, hash: int, colors: list[TlLike]) -> TlObject:
-        """Layer 222 `help.peerColors` (0x00f8ed08) = `help.PeerColors`."""
+        """Layer 237 `help.peerColors` (0x00f8ed08) = `help.PeerColors`."""
         ...
     def peer_colors_not_modified(self) -> TlObject:
-        """Layer 222 `help.peerColorsNotModified` (0x2ba1f5ce) = `help.PeerColors`."""
+        """Layer 237 `help.peerColorsNotModified` (0x2ba1f5ce) = `help.PeerColors`."""
         ...
     def premium_promo(self, *, status_text: str, status_entities: list[TlLike], video_sections: list[str], videos: list[TlLike], period_options: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `help.premiumPromo` (0x5334759c) = `help.PremiumPromo`."""
+        """Layer 237 `help.premiumPromo` (0x5334759c) = `help.PremiumPromo`."""
         ...
     def promo_data(self, *, expires: int, pending_suggestions: list[str], dismissed_suggestions: list[str], chats: list[TlLike], users: list[TlLike], proxy: bool = False, peer: TlLike | None = None, psa_type: str | None = None, psa_message: str | None = None, custom_pending_suggestion: TlLike | None = None) -> TlObject:
-        """Layer 222 `help.promoData` (0x08a4d87a) = `help.PromoData`."""
+        """Layer 237 `help.promoData` (0x08a4d87a) = `help.PromoData`."""
         ...
     def promo_data_empty(self, *, expires: int) -> TlObject:
-        """Layer 222 `help.promoDataEmpty` (0x98f6ac75) = `help.PromoData`."""
+        """Layer 237 `help.promoDataEmpty` (0x98f6ac75) = `help.PromoData`."""
         ...
     def recent_me_urls(self, *, urls: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `help.recentMeUrls` (0x0e0310d7) = `help.RecentMeUrls`."""
+        """Layer 237 `help.recentMeUrls` (0x0e0310d7) = `help.RecentMeUrls`."""
         ...
     def support(self, *, phone_number: str, user: TlLike) -> TlObject:
-        """Layer 222 `help.support` (0x17c6b5f6) = `help.Support`."""
+        """Layer 237 `help.support` (0x17c6b5f6) = `help.Support`."""
         ...
     def support_name(self, *, name: str) -> TlObject:
-        """Layer 222 `help.supportName` (0x8c05f1c9) = `help.SupportName`."""
+        """Layer 237 `help.supportName` (0x8c05f1c9) = `help.SupportName`."""
         ...
     def terms_of_service(self, *, id: TlLike, text: str, entities: list[TlLike], popup: bool = False, min_age_confirm: int | None = None) -> TlObject:
-        """Layer 222 `help.termsOfService` (0x780a0310) = `help.TermsOfService`."""
+        """Layer 237 `help.termsOfService` (0x780a0310) = `help.TermsOfService`."""
         ...
     def terms_of_service_update(self, *, expires: int, terms_of_service: TlLike) -> TlObject:
-        """Layer 222 `help.termsOfServiceUpdate` (0x28ecf961) = `help.TermsOfServiceUpdate`."""
+        """Layer 237 `help.termsOfServiceUpdate` (0x28ecf961) = `help.TermsOfServiceUpdate`."""
         ...
     def terms_of_service_update_empty(self, *, expires: int) -> TlObject:
-        """Layer 222 `help.termsOfServiceUpdateEmpty` (0xe3309f7f) = `help.TermsOfServiceUpdate`."""
+        """Layer 237 `help.termsOfServiceUpdateEmpty` (0xe3309f7f) = `help.TermsOfServiceUpdate`."""
         ...
     def timezones_list(self, *, timezones: list[TlLike], hash: int) -> TlObject:
-        """Layer 222 `help.timezonesList` (0x7b74ed71) = `help.TimezonesList`."""
+        """Layer 237 `help.timezonesList` (0x7b74ed71) = `help.TimezonesList`."""
         ...
     def timezones_list_not_modified(self) -> TlObject:
-        """Layer 222 `help.timezonesListNotModified` (0x970708cc) = `help.TimezonesList`."""
+        """Layer 237 `help.timezonesListNotModified` (0x970708cc) = `help.TimezonesList`."""
         ...
     def user_info(self, *, message: str, entities: list[TlLike], author: str, date: int) -> TlObject:
-        """Layer 222 `help.userInfo` (0x01eb3758) = `help.UserInfo`."""
+        """Layer 237 `help.userInfo` (0x01eb3758) = `help.UserInfo`."""
         ...
     def user_info_empty(self) -> TlObject:
-        """Layer 222 `help.userInfoEmpty` (0xf3ae2eed) = `help.UserInfo`."""
+        """Layer 237 `help.userInfoEmpty` (0xf3ae2eed) = `help.UserInfo`."""
         ...
 
 class TlMessagesTypes:
-    """Layer 222 `messages.*` TL constructors."""
+    """Layer 237 `messages.*` TL constructors."""
     def affected_found_messages(self, *, pts: int, pts_count: int, offset: int, messages: list[int]) -> TlObject:
-        """Layer 222 `messages.affectedFoundMessages` (0xef8d3e6c) = `messages.AffectedFoundMessages`."""
+        """Layer 237 `messages.affectedFoundMessages` (0xef8d3e6c) = `messages.AffectedFoundMessages`."""
         ...
     def affected_history(self, *, pts: int, pts_count: int, offset: int) -> TlObject:
-        """Layer 222 `messages.affectedHistory` (0xb45c69d1) = `messages.AffectedHistory`."""
+        """Layer 237 `messages.affectedHistory` (0xb45c69d1) = `messages.AffectedHistory`."""
         ...
     def affected_messages(self, *, pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `messages.affectedMessages` (0x84d19185) = `messages.AffectedMessages`."""
+        """Layer 237 `messages.affectedMessages` (0x84d19185) = `messages.AffectedMessages`."""
         ...
     def all_stickers(self, *, hash: int, sets: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.allStickers` (0xcdbbcebb) = `messages.AllStickers`."""
+        """Layer 237 `messages.allStickers` (0xcdbbcebb) = `messages.AllStickers`."""
         ...
     def all_stickers_not_modified(self) -> TlObject:
-        """Layer 222 `messages.allStickersNotModified` (0xe86602c3) = `messages.AllStickers`."""
+        """Layer 237 `messages.allStickersNotModified` (0xe86602c3) = `messages.AllStickers`."""
         ...
     def archived_stickers(self, *, count: int, sets: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.archivedStickers` (0x4fcba9c8) = `messages.ArchivedStickers`."""
+        """Layer 237 `messages.archivedStickers` (0x4fcba9c8) = `messages.ArchivedStickers`."""
         ...
     def available_effects(self, *, hash: int, effects: list[TlLike], documents: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.availableEffects` (0xbddb616e) = `messages.AvailableEffects`."""
+        """Layer 237 `messages.availableEffects` (0xbddb616e) = `messages.AvailableEffects`."""
         ...
     def available_effects_not_modified(self) -> TlObject:
-        """Layer 222 `messages.availableEffectsNotModified` (0xd1ed9a5b) = `messages.AvailableEffects`."""
+        """Layer 237 `messages.availableEffectsNotModified` (0xd1ed9a5b) = `messages.AvailableEffects`."""
         ...
     def available_reactions(self, *, hash: int, reactions: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.availableReactions` (0x768e3aad) = `messages.AvailableReactions`."""
+        """Layer 237 `messages.availableReactions` (0x768e3aad) = `messages.AvailableReactions`."""
         ...
     def available_reactions_not_modified(self) -> TlObject:
-        """Layer 222 `messages.availableReactionsNotModified` (0x9f071957) = `messages.AvailableReactions`."""
+        """Layer 237 `messages.availableReactionsNotModified` (0x9f071957) = `messages.AvailableReactions`."""
         ...
     def bot_app(self, *, app: TlLike, inactive: bool = False, request_write_access: bool = False, has_settings: bool = False) -> TlObject:
-        """Layer 222 `messages.botApp` (0xeb50adf5) = `messages.BotApp`."""
+        """Layer 237 `messages.botApp` (0xeb50adf5) = `messages.BotApp`."""
         ...
     def bot_callback_answer(self, *, cache_time: int, alert: bool = False, has_url: bool = False, native_ui: bool = False, message: str | None = None, url: str | None = None) -> TlObject:
-        """Layer 222 `messages.botCallbackAnswer` (0x36585ea4) = `messages.BotCallbackAnswer`."""
+        """Layer 237 `messages.botCallbackAnswer` (0x36585ea4) = `messages.BotCallbackAnswer`."""
         ...
     def bot_prepared_inline_message(self, *, id: str, expire_date: int) -> TlObject:
-        """Layer 222 `messages.botPreparedInlineMessage` (0x8ecf0511) = `messages.BotPreparedInlineMessage`."""
+        """Layer 237 `messages.botPreparedInlineMessage` (0x8ecf0511) = `messages.BotPreparedInlineMessage`."""
         ...
     def bot_results(self, *, query_id: int, results: list[TlLike], cache_time: int, users: list[TlLike], gallery: bool = False, next_offset: str | None = None, switch_pm: TlLike | None = None, switch_webview: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.botResults` (0xe021f2f6) = `messages.BotResults`."""
+        """Layer 237 `messages.botResults` (0xe021f2f6) = `messages.BotResults`."""
+        ...
+    def bot_widget_query_answer(self, *, result: str | None = None) -> TlObject:
+        """Layer 237 `messages.botWidgetQueryAnswer` (0x95b73023) = `messages.BotWidgetQueryAnswer`."""
         ...
     def channel_messages(self, *, pts: int, count: int, messages: list[TlLike], topics: list[TlLike], chats: list[TlLike], users: list[TlLike], inexact: bool = False, offset_id_offset: int | None = None) -> TlObject:
-        """Layer 222 `messages.channelMessages` (0xc776ba4e) = `messages.Messages`."""
+        """Layer 237 `messages.channelMessages` (0xc776ba4e) = `messages.Messages`."""
         ...
     def chat_admins_with_invites(self, *, admins: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.chatAdminsWithInvites` (0xb69b72d7) = `messages.ChatAdminsWithInvites`."""
+        """Layer 237 `messages.chatAdminsWithInvites` (0xb69b72d7) = `messages.ChatAdminsWithInvites`."""
         ...
     def chat_full(self, *, full_chat: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.chatFull` (0xe5d7d19c) = `messages.ChatFull`."""
+        """Layer 237 `messages.chatFull` (0xe5d7d19c) = `messages.ChatFull`."""
         ...
     def chat_invite_importers(self, *, count: int, importers: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.chatInviteImporters` (0x81b6b00a) = `messages.ChatInviteImporters`."""
+        """Layer 237 `messages.chatInviteImporters` (0x81b6b00a) = `messages.ChatInviteImporters`."""
+        ...
+    def chat_invite_join_result_ok(self, *, updates: TlLike) -> TlObject:
+        """Layer 237 `messages.chatInviteJoinResultOk` (0x445663a7) = `messages.ChatInviteJoinResult`."""
+        ...
+    def chat_invite_join_result_web_view(self, *, bot_id: int, query_id: int, users: list[TlLike]) -> TlObject:
+        """Layer 237 `messages.chatInviteJoinResultWebView` (0x61ca29d3) = `messages.ChatInviteJoinResult`."""
         ...
     def chats(self, *, chats: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.chats` (0x64ff9fd5) = `messages.Chats`."""
+        """Layer 237 `messages.chats` (0x64ff9fd5) = `messages.Chats`."""
         ...
     def chats_slice(self, *, count: int, chats: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.chatsSlice` (0x9cd81144) = `messages.Chats`."""
+        """Layer 237 `messages.chatsSlice` (0x9cd81144) = `messages.Chats`."""
         ...
     def checked_history_import_peer(self, *, confirm_text: str) -> TlObject:
-        """Layer 222 `messages.checkedHistoryImportPeer` (0xa24de717) = `messages.CheckedHistoryImportPeer`."""
+        """Layer 237 `messages.checkedHistoryImportPeer` (0xa24de717) = `messages.CheckedHistoryImportPeer`."""
+        ...
+    def composed_message_with_ai(self, *, result_text: TlLike, diff_text: TlLike | None = None) -> TlObject:
+        """Layer 237 `messages.composedMessageWithAI` (0x90d7adfa) = `messages.ComposedMessageWithAI`."""
+        ...
+    def composed_rich_message_with_ai(self, *, result: TlLike) -> TlObject:
+        """Layer 237 `messages.composedRichMessageWithAI` (0x4c4537c8) = `messages.ComposedRichMessageWithAI`."""
         ...
     def dh_config(self, *, g: int, p: bytes, version: int, random: bytes) -> TlObject:
-        """Layer 222 `messages.dhConfig` (0x2c221edd) = `messages.DhConfig`."""
+        """Layer 237 `messages.dhConfig` (0x2c221edd) = `messages.DhConfig`."""
         ...
     def dh_config_not_modified(self, *, random: bytes) -> TlObject:
-        """Layer 222 `messages.dhConfigNotModified` (0xc0e24635) = `messages.DhConfig`."""
+        """Layer 237 `messages.dhConfigNotModified` (0xc0e24635) = `messages.DhConfig`."""
         ...
     def dialog_filters(self, *, filters: list[TlLike], tags_enabled: bool = False) -> TlObject:
-        """Layer 222 `messages.dialogFilters` (0x2ad93719) = `messages.DialogFilters`."""
+        """Layer 237 `messages.dialogFilters` (0x2ad93719) = `messages.DialogFilters`."""
         ...
-    def dialogs(self, *, dialogs: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.dialogs` (0x15ba6c40) = `messages.Dialogs`."""
+    def dialogs(self, *, dialogs: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike], topics: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `messages.dialogs` (0x2dfdd993) = `messages.Dialogs`."""
         ...
     def dialogs_not_modified(self, *, count: int) -> TlObject:
-        """Layer 222 `messages.dialogsNotModified` (0xf0e3e596) = `messages.Dialogs`."""
+        """Layer 237 `messages.dialogsNotModified` (0xf0e3e596) = `messages.Dialogs`."""
         ...
-    def dialogs_slice(self, *, count: int, dialogs: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.dialogsSlice` (0x71e094f3) = `messages.Dialogs`."""
+    def dialogs_slice(self, *, count: int, dialogs: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike], topics: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `messages.dialogsSlice` (0xd1747044) = `messages.Dialogs`."""
         ...
     def discussion_message(self, *, messages: list[TlLike], unread_count: int, chats: list[TlLike], users: list[TlLike], max_id: int | None = None, read_inbox_max_id: int | None = None, read_outbox_max_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.discussionMessage` (0xa6341782) = `messages.DiscussionMessage`."""
+        """Layer 237 `messages.discussionMessage` (0xa6341782) = `messages.DiscussionMessage`."""
         ...
     def emoji_game_dice_info(self, *, game_hash: str, prev_stake: int, current_streak: int, params: list[int], plays_left: int | None = None) -> TlObject:
-        """Layer 222 `messages.emojiGameDiceInfo` (0x44e56023) = `messages.EmojiGameInfo`."""
+        """Layer 237 `messages.emojiGameDiceInfo` (0x44e56023) = `messages.EmojiGameInfo`."""
         ...
     def emoji_game_outcome(self, *, seed: bytes, stake_ton_amount: int, ton_amount: int) -> TlObject:
-        """Layer 222 `messages.emojiGameOutcome` (0xda2ad647) = `messages.EmojiGameOutcome`."""
+        """Layer 237 `messages.emojiGameOutcome` (0xda2ad647) = `messages.EmojiGameOutcome`."""
         ...
     def emoji_game_unavailable(self) -> TlObject:
-        """Layer 222 `messages.emojiGameUnavailable` (0x59e65335) = `messages.EmojiGameInfo`."""
+        """Layer 237 `messages.emojiGameUnavailable` (0x59e65335) = `messages.EmojiGameInfo`."""
         ...
     def emoji_groups(self, *, hash: int, groups: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.emojiGroups` (0x881fb94b) = `messages.EmojiGroups`."""
+        """Layer 237 `messages.emojiGroups` (0x881fb94b) = `messages.EmojiGroups`."""
         ...
     def emoji_groups_not_modified(self) -> TlObject:
-        """Layer 222 `messages.emojiGroupsNotModified` (0x6fb4ad87) = `messages.EmojiGroups`."""
+        """Layer 237 `messages.emojiGroupsNotModified` (0x6fb4ad87) = `messages.EmojiGroups`."""
         ...
     def exported_chat_invite(self, *, invite: TlLike, users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.exportedChatInvite` (0x1871be50) = `messages.ExportedChatInvite`."""
+        """Layer 237 `messages.exportedChatInvite` (0x1871be50) = `messages.ExportedChatInvite`."""
         ...
     def exported_chat_invite_replaced(self, *, invite: TlLike, new_invite: TlLike, users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.exportedChatInviteReplaced` (0x222600ef) = `messages.ExportedChatInvite`."""
+        """Layer 237 `messages.exportedChatInviteReplaced` (0x222600ef) = `messages.ExportedChatInvite`."""
         ...
     def exported_chat_invites(self, *, count: int, invites: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.exportedChatInvites` (0xbdc62dcc) = `messages.ExportedChatInvites`."""
+        """Layer 237 `messages.exportedChatInvites` (0xbdc62dcc) = `messages.ExportedChatInvites`."""
         ...
     def faved_stickers(self, *, hash: int, packs: list[TlLike], stickers: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.favedStickers` (0x2cb51097) = `messages.FavedStickers`."""
+        """Layer 237 `messages.favedStickers` (0x2cb51097) = `messages.FavedStickers`."""
         ...
     def faved_stickers_not_modified(self) -> TlObject:
-        """Layer 222 `messages.favedStickersNotModified` (0x9e8fa6d3) = `messages.FavedStickers`."""
+        """Layer 237 `messages.favedStickersNotModified` (0x9e8fa6d3) = `messages.FavedStickers`."""
         ...
     def featured_stickers(self, *, hash: int, count: int, sets: list[TlLike], unread: list[int], premium: bool = False) -> TlObject:
-        """Layer 222 `messages.featuredStickers` (0xbe382906) = `messages.FeaturedStickers`."""
+        """Layer 237 `messages.featuredStickers` (0xbe382906) = `messages.FeaturedStickers`."""
         ...
     def featured_stickers_not_modified(self, *, count: int) -> TlObject:
-        """Layer 222 `messages.featuredStickersNotModified` (0xc6dc0c66) = `messages.FeaturedStickers`."""
+        """Layer 237 `messages.featuredStickersNotModified` (0xc6dc0c66) = `messages.FeaturedStickers`."""
         ...
-    def forum_topics(self, *, count: int, topics: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike], pts: int, order_by_create_date: bool = False) -> TlObject:
-        """Layer 222 `messages.forumTopics` (0x367617d3) = `messages.ForumTopics`."""
+    def forum_topics(self, *, count: int, topics: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike], pts: int, order_by_create_date: bool = False, top_icons: list[int] | None = None) -> TlObject:
+        """Layer 237 `messages.forumTopics` (0xa9ce6e95) = `messages.ForumTopics`."""
         ...
     def found_sticker_sets(self, *, hash: int, sets: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.foundStickerSets` (0x8af09dd2) = `messages.FoundStickerSets`."""
+        """Layer 237 `messages.foundStickerSets` (0x8af09dd2) = `messages.FoundStickerSets`."""
         ...
     def found_sticker_sets_not_modified(self) -> TlObject:
-        """Layer 222 `messages.foundStickerSetsNotModified` (0x0d54b65d) = `messages.FoundStickerSets`."""
+        """Layer 237 `messages.foundStickerSetsNotModified` (0x0d54b65d) = `messages.FoundStickerSets`."""
         ...
     def found_stickers(self, *, hash: int, stickers: list[TlLike], next_offset: int | None = None) -> TlObject:
-        """Layer 222 `messages.foundStickers` (0x82c9e290) = `messages.FoundStickers`."""
+        """Layer 237 `messages.foundStickers` (0x82c9e290) = `messages.FoundStickers`."""
         ...
     def found_stickers_not_modified(self, *, next_offset: int | None = None) -> TlObject:
-        """Layer 222 `messages.foundStickersNotModified` (0x6010c534) = `messages.FoundStickers`."""
+        """Layer 237 `messages.foundStickersNotModified` (0x6010c534) = `messages.FoundStickers`."""
         ...
     def high_scores(self, *, scores: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.highScores` (0x9a3bfd99) = `messages.HighScores`."""
+        """Layer 237 `messages.highScores` (0x9a3bfd99) = `messages.HighScores`."""
         ...
     def history_import(self, *, id: int) -> TlObject:
-        """Layer 222 `messages.historyImport` (0x1662af0b) = `messages.HistoryImport`."""
+        """Layer 237 `messages.historyImport` (0x1662af0b) = `messages.HistoryImport`."""
         ...
     def history_import_parsed(self, *, pm: bool = False, group: bool = False, title: str | None = None) -> TlObject:
-        """Layer 222 `messages.historyImportParsed` (0x5e0fb7b9) = `messages.HistoryImportParsed`."""
+        """Layer 237 `messages.historyImportParsed` (0x5e0fb7b9) = `messages.HistoryImportParsed`."""
         ...
     def inactive_chats(self, *, dates: list[int], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.inactiveChats` (0xa927fec5) = `messages.InactiveChats`."""
+        """Layer 237 `messages.inactiveChats` (0xa927fec5) = `messages.InactiveChats`."""
         ...
     def invited_users(self, *, updates: TlLike, missing_invitees: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.invitedUsers` (0x7f5defa6) = `messages.InvitedUsers`."""
+        """Layer 237 `messages.invitedUsers` (0x7f5defa6) = `messages.InvitedUsers`."""
         ...
     def message_edit_data(self, *, caption: bool = False) -> TlObject:
-        """Layer 222 `messages.messageEditData` (0x26b5dde6) = `messages.MessageEditData`."""
+        """Layer 237 `messages.messageEditData` (0x26b5dde6) = `messages.MessageEditData`."""
         ...
     def message_reactions_list(self, *, count: int, reactions: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `messages.messageReactionsList` (0x31bd492d) = `messages.MessageReactionsList`."""
+        """Layer 237 `messages.messageReactionsList` (0x31bd492d) = `messages.MessageReactionsList`."""
         ...
     def message_views(self, *, views: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.messageViews` (0xb6c4f543) = `messages.MessageViews`."""
+        """Layer 237 `messages.messageViews` (0xb6c4f543) = `messages.MessageViews`."""
         ...
     def messages(self, *, messages: list[TlLike], topics: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.messages` (0x1d73e7ea) = `messages.Messages`."""
+        """Layer 237 `messages.messages` (0x1d73e7ea) = `messages.Messages`."""
         ...
     def messages_not_modified(self, *, count: int) -> TlObject:
-        """Layer 222 `messages.messagesNotModified` (0x74535f21) = `messages.Messages`."""
+        """Layer 237 `messages.messagesNotModified` (0x74535f21) = `messages.Messages`."""
         ...
     def messages_slice(self, *, count: int, messages: list[TlLike], topics: list[TlLike], chats: list[TlLike], users: list[TlLike], inexact: bool = False, next_rate: int | None = None, offset_id_offset: int | None = None, search_flood: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.messagesSlice` (0x5f206716) = `messages.Messages`."""
+        """Layer 237 `messages.messagesSlice` (0x5f206716) = `messages.Messages`."""
         ...
     def my_stickers(self, *, count: int, sets: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.myStickers` (0xfaff629d) = `messages.MyStickers`."""
+        """Layer 237 `messages.myStickers` (0xfaff629d) = `messages.MyStickers`."""
         ...
-    def peer_dialogs(self, *, dialogs: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike], state: TlLike) -> TlObject:
-        """Layer 222 `messages.peerDialogs` (0x3371c354) = `messages.PeerDialogs`."""
+    def peer_dialogs(self, *, dialogs: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike], state: TlLike, topics: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `messages.peerDialogs` (0xa749f3e5) = `messages.PeerDialogs`."""
         ...
     def peer_settings(self, *, settings: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.peerSettings` (0x6880b94d) = `messages.PeerSettings`."""
+        """Layer 237 `messages.peerSettings` (0x6880b94d) = `messages.PeerSettings`."""
         ...
     def prepared_inline_message(self, *, query_id: int, result: TlLike, peer_types: list[TlLike], cache_time: int, users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.preparedInlineMessage` (0xff57708d) = `messages.PreparedInlineMessage`."""
+        """Layer 237 `messages.preparedInlineMessage` (0xff57708d) = `messages.PreparedInlineMessage`."""
         ...
     def quick_replies(self, *, quick_replies: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.quickReplies` (0xc68d6695) = `messages.QuickReplies`."""
+        """Layer 237 `messages.quickReplies` (0xc68d6695) = `messages.QuickReplies`."""
         ...
     def quick_replies_not_modified(self) -> TlObject:
-        """Layer 222 `messages.quickRepliesNotModified` (0x5f91eb5b) = `messages.QuickReplies`."""
+        """Layer 237 `messages.quickRepliesNotModified` (0x5f91eb5b) = `messages.QuickReplies`."""
         ...
     def reactions(self, *, hash: int, reactions: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.reactions` (0xeafdf716) = `messages.Reactions`."""
+        """Layer 237 `messages.reactions` (0xeafdf716) = `messages.Reactions`."""
         ...
     def reactions_not_modified(self) -> TlObject:
-        """Layer 222 `messages.reactionsNotModified` (0xb06fdbdf) = `messages.Reactions`."""
+        """Layer 237 `messages.reactionsNotModified` (0xb06fdbdf) = `messages.Reactions`."""
         ...
     def recent_stickers(self, *, hash: int, packs: list[TlLike], stickers: list[TlLike], dates: list[int]) -> TlObject:
-        """Layer 222 `messages.recentStickers` (0x88d37c56) = `messages.RecentStickers`."""
+        """Layer 237 `messages.recentStickers` (0x88d37c56) = `messages.RecentStickers`."""
         ...
     def recent_stickers_not_modified(self) -> TlObject:
-        """Layer 222 `messages.recentStickersNotModified` (0x0b17f890) = `messages.RecentStickers`."""
+        """Layer 237 `messages.recentStickersNotModified` (0x0b17f890) = `messages.RecentStickers`."""
         ...
     def saved_dialogs(self, *, dialogs: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.savedDialogs` (0xf83ae221) = `messages.SavedDialogs`."""
+        """Layer 237 `messages.savedDialogs` (0xf83ae221) = `messages.SavedDialogs`."""
         ...
     def saved_dialogs_not_modified(self, *, count: int) -> TlObject:
-        """Layer 222 `messages.savedDialogsNotModified` (0xc01f6fe8) = `messages.SavedDialogs`."""
+        """Layer 237 `messages.savedDialogsNotModified` (0xc01f6fe8) = `messages.SavedDialogs`."""
         ...
     def saved_dialogs_slice(self, *, count: int, dialogs: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.savedDialogsSlice` (0x44ba9dd9) = `messages.SavedDialogs`."""
+        """Layer 237 `messages.savedDialogsSlice` (0x44ba9dd9) = `messages.SavedDialogs`."""
         ...
     def saved_gifs(self, *, hash: int, gifs: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.savedGifs` (0x84a02a0d) = `messages.SavedGifs`."""
+        """Layer 237 `messages.savedGifs` (0x84a02a0d) = `messages.SavedGifs`."""
         ...
     def saved_gifs_not_modified(self) -> TlObject:
-        """Layer 222 `messages.savedGifsNotModified` (0xe8025ca2) = `messages.SavedGifs`."""
+        """Layer 237 `messages.savedGifsNotModified` (0xe8025ca2) = `messages.SavedGifs`."""
         ...
     def saved_reaction_tags(self, *, tags: list[TlLike], hash: int) -> TlObject:
-        """Layer 222 `messages.savedReactionTags` (0x3259950a) = `messages.SavedReactionTags`."""
+        """Layer 237 `messages.savedReactionTags` (0x3259950a) = `messages.SavedReactionTags`."""
         ...
     def saved_reaction_tags_not_modified(self) -> TlObject:
-        """Layer 222 `messages.savedReactionTagsNotModified` (0x889b59ef) = `messages.SavedReactionTags`."""
+        """Layer 237 `messages.savedReactionTagsNotModified` (0x889b59ef) = `messages.SavedReactionTags`."""
         ...
     def search_counter(self, *, filter: TlLike, count: int, inexact: bool = False) -> TlObject:
-        """Layer 222 `messages.searchCounter` (0xe844ebff) = `messages.SearchCounter`."""
+        """Layer 237 `messages.searchCounter` (0xe844ebff) = `messages.SearchCounter`."""
         ...
     def search_results_calendar(self, *, count: int, min_date: int, min_msg_id: int, periods: list[TlLike], messages: list[TlLike], chats: list[TlLike], users: list[TlLike], inexact: bool = False, offset_id_offset: int | None = None) -> TlObject:
-        """Layer 222 `messages.searchResultsCalendar` (0x147ee23c) = `messages.SearchResultsCalendar`."""
+        """Layer 237 `messages.searchResultsCalendar` (0x147ee23c) = `messages.SearchResultsCalendar`."""
         ...
     def search_results_positions(self, *, count: int, positions: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.searchResultsPositions` (0x53b22baf) = `messages.SearchResultsPositions`."""
+        """Layer 237 `messages.searchResultsPositions` (0x53b22baf) = `messages.SearchResultsPositions`."""
         ...
     def sent_encrypted_file(self, *, date: int, file: TlLike) -> TlObject:
-        """Layer 222 `messages.sentEncryptedFile` (0x9493ff32) = `messages.SentEncryptedMessage`."""
+        """Layer 237 `messages.sentEncryptedFile` (0x9493ff32) = `messages.SentEncryptedMessage`."""
         ...
     def sent_encrypted_message(self, *, date: int) -> TlObject:
-        """Layer 222 `messages.sentEncryptedMessage` (0x560f8935) = `messages.SentEncryptedMessage`."""
+        """Layer 237 `messages.sentEncryptedMessage` (0x560f8935) = `messages.SentEncryptedMessage`."""
         ...
-    def sponsored_messages(self, *, messages: list[TlLike], chats: list[TlLike], users: list[TlLike], posts_between: int | None = None, start_delay: int | None = None, between_delay: int | None = None) -> TlObject:
-        """Layer 222 `messages.sponsoredMessages` (0xffda656d) = `messages.SponsoredMessages`."""
+    def sponsored_messages(self, *, messages: list[TlLike], chats: list[TlLike], users: list[TlLike], posts_between: int | None = None, start_delay: int | None = None, between_delay: int | None = None, first_after_posts: int | None = None) -> TlObject:
+        """Layer 237 `messages.sponsoredMessages` (0x9aa4ce9f) = `messages.SponsoredMessages`."""
         ...
     def sponsored_messages_empty(self) -> TlObject:
-        """Layer 222 `messages.sponsoredMessagesEmpty` (0x1839490f) = `messages.SponsoredMessages`."""
+        """Layer 237 `messages.sponsoredMessagesEmpty` (0x1839490f) = `messages.SponsoredMessages`."""
         ...
     def sticker_set(self, *, set: TlLike, packs: list[TlLike], keywords: list[TlLike], documents: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.stickerSet` (0x6e153f16) = `messages.StickerSet`."""
+        """Layer 237 `messages.stickerSet` (0x6e153f16) = `messages.StickerSet`."""
         ...
     def sticker_set_install_result_archive(self, *, sets: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.stickerSetInstallResultArchive` (0x35e410a8) = `messages.StickerSetInstallResult`."""
+        """Layer 237 `messages.stickerSetInstallResultArchive` (0x35e410a8) = `messages.StickerSetInstallResult`."""
         ...
     def sticker_set_install_result_success(self) -> TlObject:
-        """Layer 222 `messages.stickerSetInstallResultSuccess` (0x38641628) = `messages.StickerSetInstallResult`."""
+        """Layer 237 `messages.stickerSetInstallResultSuccess` (0x38641628) = `messages.StickerSetInstallResult`."""
         ...
     def sticker_set_not_modified(self) -> TlObject:
-        """Layer 222 `messages.stickerSetNotModified` (0xd3f924eb) = `messages.StickerSet`."""
+        """Layer 237 `messages.stickerSetNotModified` (0xd3f924eb) = `messages.StickerSet`."""
         ...
     def stickers(self, *, hash: int, stickers: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.stickers` (0x30a6ec7e) = `messages.Stickers`."""
+        """Layer 237 `messages.stickers` (0x30a6ec7e) = `messages.Stickers`."""
         ...
     def stickers_not_modified(self) -> TlObject:
-        """Layer 222 `messages.stickersNotModified` (0xf1749a22) = `messages.Stickers`."""
+        """Layer 237 `messages.stickersNotModified` (0xf1749a22) = `messages.Stickers`."""
         ...
     def transcribed_audio(self, *, transcription_id: int, text: str, pending: bool = False, trial_remains_num: int | None = None, trial_remains_until_date: int | None = None) -> TlObject:
-        """Layer 222 `messages.transcribedAudio` (0xcfb9d957) = `messages.TranscribedAudio`."""
+        """Layer 237 `messages.transcribedAudio` (0xcfb9d957) = `messages.TranscribedAudio`."""
         ...
     def translate_result(self, *, result: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.translateResult` (0x33db32f8) = `messages.TranslatedText`."""
+        """Layer 237 `messages.translateResult` (0x33db32f8) = `messages.TranslatedText`."""
+        ...
+    def translated_rich_message(self, *, result: list[TlLike]) -> TlObject:
+        """Layer 237 `messages.translatedRichMessage` (0x4203998f) = `messages.TranslatedRichMessage`."""
         ...
     def votes_list(self, *, count: int, votes: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `messages.votesList` (0x4899484e) = `messages.VotesList`."""
+        """Layer 237 `messages.votesList` (0x4899484e) = `messages.VotesList`."""
         ...
     def web_page(self, *, webpage: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.webPage` (0xfd5e12bd) = `messages.WebPage`."""
+        """Layer 237 `messages.webPage` (0xfd5e12bd) = `messages.WebPage`."""
         ...
     def web_page_preview(self, *, media: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.webPagePreview` (0x8c9a88ac) = `messages.WebPagePreview`."""
+        """Layer 237 `messages.webPagePreview` (0x8c9a88ac) = `messages.WebPagePreview`."""
+        ...
+    def widget_public_data(self, *, hash: int, data: str, period: int) -> TlObject:
+        """Layer 237 `messages.widgetPublicData` (0x04493bff) = `messages.WidgetPublicData`."""
+        ...
+    def widget_public_data_not_modified(self, *, period: int) -> TlObject:
+        """Layer 237 `messages.widgetPublicDataNotModified` (0xb9196e57) = `messages.WidgetPublicData`."""
         ...
 
 class TlPaymentsTypes:
-    """Layer 222 `payments.*` TL constructors."""
+    """Layer 237 `payments.*` TL constructors."""
     def bank_card_data(self, *, title: str, open_urls: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.bankCardData` (0x3e24e573) = `payments.BankCardData`."""
+        """Layer 237 `payments.bankCardData` (0x3e24e573) = `payments.BankCardData`."""
         ...
     def check_can_send_gift_result_fail(self, *, reason: TlLike) -> TlObject:
-        """Layer 222 `payments.checkCanSendGiftResultFail` (0xd5e58274) = `payments.CheckCanSendGiftResult`."""
+        """Layer 237 `payments.checkCanSendGiftResultFail` (0xd5e58274) = `payments.CheckCanSendGiftResult`."""
         ...
     def check_can_send_gift_result_ok(self) -> TlObject:
-        """Layer 222 `payments.checkCanSendGiftResultOk` (0x374fa7ad) = `payments.CheckCanSendGiftResult`."""
+        """Layer 237 `payments.checkCanSendGiftResultOk` (0x374fa7ad) = `payments.CheckCanSendGiftResult`."""
         ...
     def checked_gift_code(self, *, date: int, days: int, chats: list[TlLike], users: list[TlLike], via_giveaway: bool = False, from_id: TlLike | None = None, giveaway_msg_id: int | None = None, to_id: int | None = None, used_date: int | None = None) -> TlObject:
-        """Layer 222 `payments.checkedGiftCode` (0xeb983f8f) = `payments.CheckedGiftCode`."""
+        """Layer 237 `payments.checkedGiftCode` (0xeb983f8f) = `payments.CheckedGiftCode`."""
         ...
     def connected_star_ref_bots(self, *, count: int, connected_bots: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.connectedStarRefBots` (0x98d5ea1d) = `payments.ConnectedStarRefBots`."""
+        """Layer 237 `payments.connectedStarRefBots` (0x98d5ea1d) = `payments.ConnectedStarRefBots`."""
+        ...
+    def currency_rates(self, *, rates: list[TlLike]) -> TlObject:
+        """Layer 237 `payments.currencyRates` (0xbbcce4c2) = `payments.CurrencyRates`."""
         ...
     def exported_invoice(self, *, url: str) -> TlObject:
-        """Layer 222 `payments.exportedInvoice` (0xaed0cbd9) = `payments.ExportedInvoice`."""
+        """Layer 237 `payments.exportedInvoice` (0xaed0cbd9) = `payments.ExportedInvoice`."""
         ...
     def giveaway_info(self, *, start_date: int, participating: bool = False, preparing_results: bool = False, joined_too_early_date: int | None = None, admin_disallowed_chat_id: int | None = None, disallowed_country: str | None = None) -> TlObject:
-        """Layer 222 `payments.giveawayInfo` (0x4367daa0) = `payments.GiveawayInfo`."""
+        """Layer 237 `payments.giveawayInfo` (0x4367daa0) = `payments.GiveawayInfo`."""
         ...
     def giveaway_info_results(self, *, start_date: int, finish_date: int, winners_count: int, winner: bool = False, refunded: bool = False, gift_code_slug: str | None = None, stars_prize: int | None = None, activated_count: int | None = None) -> TlObject:
-        """Layer 222 `payments.giveawayInfoResults` (0xe175e66f) = `payments.GiveawayInfo`."""
+        """Layer 237 `payments.giveawayInfoResults` (0xe175e66f) = `payments.GiveawayInfo`."""
         ...
     def payment_form(self, *, form_id: int, bot_id: int, title: str, description: str, invoice: TlLike, provider_id: int, url: str, users: list[TlLike], can_save_credentials: bool = False, password_missing: bool = False, photo: TlLike | None = None, native_provider: str | None = None, native_params: TlLike | None = None, additional_methods: list[TlLike] | None = None, saved_info: TlLike | None = None, saved_credentials: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `payments.paymentForm` (0xa0058751) = `payments.PaymentForm`."""
+        """Layer 237 `payments.paymentForm` (0xa0058751) = `payments.PaymentForm`."""
         ...
     def payment_form_star_gift(self, *, form_id: int, invoice: TlLike) -> TlObject:
-        """Layer 222 `payments.paymentFormStarGift` (0xb425cfe1) = `payments.PaymentForm`."""
+        """Layer 237 `payments.paymentFormStarGift` (0xb425cfe1) = `payments.PaymentForm`."""
         ...
     def payment_form_stars(self, *, form_id: int, bot_id: int, title: str, description: str, invoice: TlLike, users: list[TlLike], photo: TlLike | None = None) -> TlObject:
-        """Layer 222 `payments.paymentFormStars` (0x7bf6b15c) = `payments.PaymentForm`."""
+        """Layer 237 `payments.paymentFormStars` (0x7bf6b15c) = `payments.PaymentForm`."""
         ...
     def payment_receipt(self, *, date: int, bot_id: int, provider_id: int, title: str, description: str, invoice: TlLike, currency: str, total_amount: int, credentials_title: str, users: list[TlLike], photo: TlLike | None = None, info: TlLike | None = None, shipping: TlLike | None = None, tip_amount: int | None = None) -> TlObject:
-        """Layer 222 `payments.paymentReceipt` (0x70c4fe03) = `payments.PaymentReceipt`."""
+        """Layer 237 `payments.paymentReceipt` (0x70c4fe03) = `payments.PaymentReceipt`."""
         ...
     def payment_receipt_stars(self, *, date: int, bot_id: int, title: str, description: str, invoice: TlLike, currency: str, total_amount: int, transaction_id: str, users: list[TlLike], photo: TlLike | None = None) -> TlObject:
-        """Layer 222 `payments.paymentReceiptStars` (0xdabbf83a) = `payments.PaymentReceipt`."""
+        """Layer 237 `payments.paymentReceiptStars` (0xdabbf83a) = `payments.PaymentReceipt`."""
         ...
     def payment_result(self, *, updates: TlLike) -> TlObject:
-        """Layer 222 `payments.paymentResult` (0x4e5f810d) = `payments.PaymentResult`."""
+        """Layer 237 `payments.paymentResult` (0x4e5f810d) = `payments.PaymentResult`."""
         ...
     def payment_verification_needed(self, *, url: str) -> TlObject:
-        """Layer 222 `payments.paymentVerificationNeeded` (0xd8411139) = `payments.PaymentResult`."""
+        """Layer 237 `payments.paymentVerificationNeeded` (0xd8411139) = `payments.PaymentResult`."""
         ...
     def resale_star_gifts(self, *, count: int, gifts: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None, attributes: list[TlLike] | None = None, attributes_hash: int | None = None, counters: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `payments.resaleStarGifts` (0x947a12df) = `payments.ResaleStarGifts`."""
+        """Layer 237 `payments.resaleStarGifts` (0x947a12df) = `payments.ResaleStarGifts`."""
         ...
     def saved_info(self, *, has_saved_credentials: bool = False, saved_info: TlLike | None = None) -> TlObject:
-        """Layer 222 `payments.savedInfo` (0xfb8fe43c) = `payments.SavedInfo`."""
+        """Layer 237 `payments.savedInfo` (0xfb8fe43c) = `payments.SavedInfo`."""
         ...
     def saved_star_gifts(self, *, count: int, gifts: list[TlLike], chats: list[TlLike], users: list[TlLike], chat_notifications_enabled: bool | None = None, next_offset: str | None = None) -> TlObject:
-        """Layer 222 `payments.savedStarGifts` (0x95f389b1) = `payments.SavedStarGifts`."""
+        """Layer 237 `payments.savedStarGifts` (0x95f389b1) = `payments.SavedStarGifts`."""
         ...
     def star_gift_active_auctions(self, *, auctions: list[TlLike], users: list[TlLike], chats: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.starGiftActiveAuctions` (0xaef6abbc) = `payments.StarGiftActiveAuctions`."""
+        """Layer 237 `payments.starGiftActiveAuctions` (0xaef6abbc) = `payments.StarGiftActiveAuctions`."""
         ...
     def star_gift_active_auctions_not_modified(self) -> TlObject:
-        """Layer 222 `payments.starGiftActiveAuctionsNotModified` (0xdb33dad0) = `payments.StarGiftActiveAuctions`."""
+        """Layer 237 `payments.starGiftActiveAuctionsNotModified` (0xdb33dad0) = `payments.StarGiftActiveAuctions`."""
         ...
     def star_gift_auction_acquired_gifts(self, *, gifts: list[TlLike], users: list[TlLike], chats: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.starGiftAuctionAcquiredGifts` (0x7d5bd1f0) = `payments.StarGiftAuctionAcquiredGifts`."""
+        """Layer 237 `payments.starGiftAuctionAcquiredGifts` (0x7d5bd1f0) = `payments.StarGiftAuctionAcquiredGifts`."""
         ...
     def star_gift_auction_state(self, *, gift: TlLike, state: TlLike, user_state: TlLike, timeout: int, users: list[TlLike], chats: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.starGiftAuctionState` (0x6b39f4ec) = `payments.StarGiftAuctionState`."""
+        """Layer 237 `payments.starGiftAuctionState` (0x6b39f4ec) = `payments.StarGiftAuctionState`."""
         ...
     def star_gift_collections(self, *, collections: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.starGiftCollections` (0x8a2932f3) = `payments.StarGiftCollections`."""
+        """Layer 237 `payments.starGiftCollections` (0x8a2932f3) = `payments.StarGiftCollections`."""
         ...
     def star_gift_collections_not_modified(self) -> TlObject:
-        """Layer 222 `payments.starGiftCollectionsNotModified` (0xa0ba4f17) = `payments.StarGiftCollections`."""
+        """Layer 237 `payments.starGiftCollectionsNotModified` (0xa0ba4f17) = `payments.StarGiftCollections`."""
+        ...
+    def star_gift_deposit_payload(self, *, nft_address: str, payload: bytes, amount: int) -> TlObject:
+        """Layer 237 `payments.starGiftDepositPayload` (0x725bb4eb) = `payments.StarGiftDepositPayload`."""
+        ...
+    def star_gift_onchain_fixed_sale_payload(self, *, sale_address: str, messages: list[TlLike], gasless_messages: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `payments.starGiftOnchainFixedSalePayload` (0x82f9c2b7) = `payments.StarGiftOnchainSalePayload`."""
+        ...
+    def star_gift_onchain_offer_tx(self, *, offer_id: int, offer_address: str, expires_at: int, message: TlLike, gasless_message: TlLike | None = None, rent_budget: int | None = None, execution_allowance: int | None = None, forward_amount: int | None = None, fine: int | None = None) -> TlObject:
+        """Layer 237 `payments.starGiftOnchainOfferTx` (0xfe5681cf) = `payments.StarGiftOnchainOfferTx`."""
+        ...
+    def star_gift_onchain_offer_tx_init_state(self, *, code: bytes, data: bytes) -> TlObject:
+        """Layer 237 `payments.starGiftOnchainOfferTxInitState` (0x08d6e475) = `payments.StarGiftOnchainOfferTxInitState`."""
+        ...
+    def star_gift_onchain_offer_tx_message(self, *, destination: str, value: int, mode: int, body: bytes, init_state: TlLike | None = None) -> TlObject:
+        """Layer 237 `payments.starGiftOnchainOfferTxMessage` (0x889c8615) = `payments.StarGiftOnchainOfferTxMessage`."""
+        ...
+    def star_gift_onchain_sale_payload(self, *, nft_address: str, amount: int, payload: bytes, gasless_available: bool = False) -> TlObject:
+        """Layer 237 `payments.starGiftOnchainSalePayload` (0x3d1356f0) = `payments.StarGiftOnchainSalePayload`."""
         ...
     def star_gift_upgrade_attributes(self, *, attributes: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.starGiftUpgradeAttributes` (0x46c6e36f) = `payments.StarGiftUpgradeAttributes`."""
+        """Layer 237 `payments.starGiftUpgradeAttributes` (0x46c6e36f) = `payments.StarGiftUpgradeAttributes`."""
         ...
     def star_gift_upgrade_preview(self, *, sample_attributes: list[TlLike], prices: list[TlLike], next_prices: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.starGiftUpgradePreview` (0x3de1dfed) = `payments.StarGiftUpgradePreview`."""
+        """Layer 237 `payments.starGiftUpgradePreview` (0x3de1dfed) = `payments.StarGiftUpgradePreview`."""
         ...
     def star_gift_withdrawal_url(self, *, url: str) -> TlObject:
-        """Layer 222 `payments.starGiftWithdrawalUrl` (0x84aa3a9c) = `payments.StarGiftWithdrawalUrl`."""
+        """Layer 237 `payments.starGiftWithdrawalUrl` (0x84aa3a9c) = `payments.StarGiftWithdrawalUrl`."""
         ...
     def star_gifts(self, *, hash: int, gifts: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.starGifts` (0x2ed82995) = `payments.StarGifts`."""
+        """Layer 237 `payments.starGifts` (0x2ed82995) = `payments.StarGifts`."""
         ...
     def star_gifts_not_modified(self) -> TlObject:
-        """Layer 222 `payments.starGiftsNotModified` (0xa388a368) = `payments.StarGifts`."""
+        """Layer 237 `payments.starGiftsNotModified` (0xa388a368) = `payments.StarGifts`."""
         ...
     def stars_revenue_ads_account_url(self, *, url: str) -> TlObject:
-        """Layer 222 `payments.starsRevenueAdsAccountUrl` (0x394e7f21) = `payments.StarsRevenueAdsAccountUrl`."""
+        """Layer 237 `payments.starsRevenueAdsAccountUrl` (0x394e7f21) = `payments.StarsRevenueAdsAccountUrl`."""
         ...
     def stars_revenue_stats(self, *, revenue_graph: TlLike, status: TlLike, usd_rate: float, top_hours_graph: TlLike | None = None) -> TlObject:
-        """Layer 222 `payments.starsRevenueStats` (0x6c207376) = `payments.StarsRevenueStats`."""
+        """Layer 237 `payments.starsRevenueStats` (0x6c207376) = `payments.StarsRevenueStats`."""
         ...
     def stars_revenue_withdrawal_url(self, *, url: str) -> TlObject:
-        """Layer 222 `payments.starsRevenueWithdrawalUrl` (0x1dab80b7) = `payments.StarsRevenueWithdrawalUrl`."""
+        """Layer 237 `payments.starsRevenueWithdrawalUrl` (0x1dab80b7) = `payments.StarsRevenueWithdrawalUrl`."""
         ...
     def stars_status(self, *, balance: TlLike, chats: list[TlLike], users: list[TlLike], subscriptions: list[TlLike] | None = None, subscriptions_next_offset: str | None = None, subscriptions_missing_balance: int | None = None, history: list[TlLike] | None = None, next_offset: str | None = None) -> TlObject:
-        """Layer 222 `payments.starsStatus` (0x6c9ce8ed) = `payments.StarsStatus`."""
+        """Layer 237 `payments.starsStatus` (0x6c9ce8ed) = `payments.StarsStatus`."""
         ...
     def suggested_star_ref_bots(self, *, count: int, suggested_bots: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `payments.suggestedStarRefBots` (0xb4d5d859) = `payments.SuggestedStarRefBots`."""
+        """Layer 237 `payments.suggestedStarRefBots` (0xb4d5d859) = `payments.SuggestedStarRefBots`."""
         ...
     def unique_star_gift(self, *, gift: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.uniqueStarGift` (0x416c56e8) = `payments.UniqueStarGift`."""
+        """Layer 237 `payments.uniqueStarGift` (0x416c56e8) = `payments.UniqueStarGift`."""
         ...
     def unique_star_gift_value_info(self, *, currency: str, value: int, initial_sale_date: int, initial_sale_stars: int, initial_sale_price: int, last_sale_on_fragment: bool = False, value_is_average: bool = False, last_sale_date: int | None = None, last_sale_price: int | None = None, floor_price: int | None = None, average_price: int | None = None, listed_count: int | None = None, fragment_listed_count: int | None = None, fragment_listed_url: str | None = None) -> TlObject:
-        """Layer 222 `payments.uniqueStarGiftValueInfo` (0x512fe446) = `payments.UniqueStarGiftValueInfo`."""
+        """Layer 237 `payments.uniqueStarGiftValueInfo` (0x512fe446) = `payments.UniqueStarGiftValueInfo`."""
         ...
     def validated_requested_info(self, *, id: str | None = None, shipping_options: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `payments.validatedRequestedInfo` (0xd1451883) = `payments.ValidatedRequestedInfo`."""
+        """Layer 237 `payments.validatedRequestedInfo` (0xd1451883) = `payments.ValidatedRequestedInfo`."""
         ...
 
 class TlPhoneTypes:
-    """Layer 222 `phone.*` TL constructors."""
+    """Layer 237 `phone.*` TL constructors."""
     def exported_group_call_invite(self, *, link: str) -> TlObject:
-        """Layer 222 `phone.exportedGroupCallInvite` (0x204bd158) = `phone.ExportedGroupCallInvite`."""
+        """Layer 237 `phone.exportedGroupCallInvite` (0x204bd158) = `phone.ExportedGroupCallInvite`."""
         ...
     def group_call(self, *, call: TlLike, participants: list[TlLike], participants_next_offset: str, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `phone.groupCall` (0x9e727aad) = `phone.GroupCall`."""
+        """Layer 237 `phone.groupCall` (0x9e727aad) = `phone.GroupCall`."""
         ...
     def group_call_stars(self, *, total_stars: int, top_donors: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `phone.groupCallStars` (0x9d1dbd26) = `phone.GroupCallStars`."""
+        """Layer 237 `phone.groupCallStars` (0x9d1dbd26) = `phone.GroupCallStars`."""
         ...
     def group_call_stream_channels(self, *, channels: list[TlLike]) -> TlObject:
-        """Layer 222 `phone.groupCallStreamChannels` (0xd0e482b2) = `phone.GroupCallStreamChannels`."""
+        """Layer 237 `phone.groupCallStreamChannels` (0xd0e482b2) = `phone.GroupCallStreamChannels`."""
         ...
     def group_call_stream_rtmp_url(self, *, url: str, key: str) -> TlObject:
-        """Layer 222 `phone.groupCallStreamRtmpUrl` (0x2dbf3432) = `phone.GroupCallStreamRtmpUrl`."""
+        """Layer 237 `phone.groupCallStreamRtmpUrl` (0x2dbf3432) = `phone.GroupCallStreamRtmpUrl`."""
         ...
     def group_participants(self, *, count: int, participants: list[TlLike], next_offset: str, chats: list[TlLike], users: list[TlLike], version: int) -> TlObject:
-        """Layer 222 `phone.groupParticipants` (0xf47751b6) = `phone.GroupParticipants`."""
+        """Layer 237 `phone.groupParticipants` (0xf47751b6) = `phone.GroupParticipants`."""
         ...
     def join_as_peers(self, *, peers: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `phone.joinAsPeers` (0xafe5623f) = `phone.JoinAsPeers`."""
+        """Layer 237 `phone.joinAsPeers` (0xafe5623f) = `phone.JoinAsPeers`."""
         ...
     def phone_call(self, *, phone_call: TlLike, users: list[TlLike]) -> TlObject:
-        """Layer 222 `phone.phoneCall` (0xec82e140) = `phone.PhoneCall`."""
+        """Layer 237 `phone.phoneCall` (0xec82e140) = `phone.PhoneCall`."""
         ...
 
 class TlPhotosTypes:
-    """Layer 222 `photos.*` TL constructors."""
+    """Layer 237 `photos.*` TL constructors."""
     def photo(self, *, photo: TlLike, users: list[TlLike]) -> TlObject:
-        """Layer 222 `photos.photo` (0x20212ca8) = `photos.Photo`."""
+        """Layer 237 `photos.photo` (0x20212ca8) = `photos.Photo`."""
         ...
     def photos(self, *, photos: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `photos.photos` (0x8dca6aa5) = `photos.Photos`."""
+        """Layer 237 `photos.photos` (0x8dca6aa5) = `photos.Photos`."""
         ...
     def photos_slice(self, *, count: int, photos: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `photos.photosSlice` (0x15051f54) = `photos.Photos`."""
+        """Layer 237 `photos.photosSlice` (0x15051f54) = `photos.Photos`."""
         ...
 
 class TlPremiumTypes:
-    """Layer 222 `premium.*` TL constructors."""
+    """Layer 237 `premium.*` TL constructors."""
     def boosts_list(self, *, count: int, boosts: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `premium.boostsList` (0x86f8613c) = `premium.BoostsList`."""
+        """Layer 237 `premium.boostsList` (0x86f8613c) = `premium.BoostsList`."""
         ...
     def boosts_status(self, *, level: int, current_level_boosts: int, boosts: int, boost_url: str, my_boost: bool = False, gift_boosts: int | None = None, next_level_boosts: int | None = None, premium_audience: TlLike | None = None, prepaid_giveaways: list[TlLike] | None = None, my_boost_slots: list[int] | None = None) -> TlObject:
-        """Layer 222 `premium.boostsStatus` (0x4959427a) = `premium.BoostsStatus`."""
+        """Layer 237 `premium.boostsStatus` (0x4959427a) = `premium.BoostsStatus`."""
         ...
     def my_boosts(self, *, my_boosts: list[TlLike], chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `premium.myBoosts` (0x9ae228e2) = `premium.MyBoosts`."""
+        """Layer 237 `premium.myBoosts` (0x9ae228e2) = `premium.MyBoosts`."""
         ...
 
 class TlSmsjobsTypes:
-    """Layer 222 `smsjobs.*` TL constructors."""
+    """Layer 237 `smsjobs.*` TL constructors."""
     def eligible_to_join(self, *, terms_url: str, monthly_sent_sms: int) -> TlObject:
-        """Layer 222 `smsjobs.eligibleToJoin` (0xdc8b44cf) = `smsjobs.EligibilityToJoin`."""
+        """Layer 237 `smsjobs.eligibleToJoin` (0xdc8b44cf) = `smsjobs.EligibilityToJoin`."""
         ...
     def status(self, *, recent_sent: int, recent_since: int, recent_remains: int, total_sent: int, total_since: int, terms_url: str, allow_international: bool = False, last_gift_slug: str | None = None) -> TlObject:
-        """Layer 222 `smsjobs.status` (0x2aee9191) = `smsjobs.Status`."""
+        """Layer 237 `smsjobs.status` (0x2aee9191) = `smsjobs.Status`."""
         ...
 
 class TlStatsTypes:
-    """Layer 222 `stats.*` TL constructors."""
+    """Layer 237 `stats.*` TL constructors."""
     def broadcast_stats(self, *, period: TlLike, followers: TlLike, views_per_post: TlLike, shares_per_post: TlLike, reactions_per_post: TlLike, views_per_story: TlLike, shares_per_story: TlLike, reactions_per_story: TlLike, enabled_notifications: TlLike, growth_graph: TlLike, followers_graph: TlLike, mute_graph: TlLike, top_hours_graph: TlLike, interactions_graph: TlLike, iv_interactions_graph: TlLike, views_by_source_graph: TlLike, new_followers_by_source_graph: TlLike, languages_graph: TlLike, reactions_by_emotion_graph: TlLike, story_interactions_graph: TlLike, story_reactions_by_emotion_graph: TlLike, recent_posts_interactions: list[TlLike]) -> TlObject:
-        """Layer 222 `stats.broadcastStats` (0x396ca5fc) = `stats.BroadcastStats`."""
+        """Layer 237 `stats.broadcastStats` (0x396ca5fc) = `stats.BroadcastStats`."""
         ...
     def megagroup_stats(self, *, period: TlLike, members: TlLike, messages: TlLike, viewers: TlLike, posters: TlLike, growth_graph: TlLike, members_graph: TlLike, new_members_by_source_graph: TlLike, languages_graph: TlLike, messages_graph: TlLike, actions_graph: TlLike, top_hours_graph: TlLike, weekdays_graph: TlLike, top_posters: list[TlLike], top_admins: list[TlLike], top_inviters: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `stats.megagroupStats` (0xef7ff916) = `stats.MegagroupStats`."""
+        """Layer 237 `stats.megagroupStats` (0xef7ff916) = `stats.MegagroupStats`."""
         ...
     def message_stats(self, *, views_graph: TlLike, reactions_by_emotion_graph: TlLike) -> TlObject:
-        """Layer 222 `stats.messageStats` (0x7fe91c14) = `stats.MessageStats`."""
+        """Layer 237 `stats.messageStats` (0x7fe91c14) = `stats.MessageStats`."""
+        ...
+    def poll_stats(self, *, votes_graph: TlLike) -> TlObject:
+        """Layer 237 `stats.pollStats` (0x2999beed) = `stats.PollStats`."""
         ...
     def public_forwards(self, *, count: int, forwards: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `stats.publicForwards` (0x93037e20) = `stats.PublicForwards`."""
+        """Layer 237 `stats.publicForwards` (0x93037e20) = `stats.PublicForwards`."""
         ...
     def story_stats(self, *, views_graph: TlLike, reactions_by_emotion_graph: TlLike) -> TlObject:
-        """Layer 222 `stats.storyStats` (0x50cd067c) = `stats.StoryStats`."""
+        """Layer 237 `stats.storyStats` (0x50cd067c) = `stats.StoryStats`."""
         ...
 
 class TlStickersTypes:
-    """Layer 222 `stickers.*` TL constructors."""
+    """Layer 237 `stickers.*` TL constructors."""
     def suggested_short_name(self, *, short_name: str) -> TlObject:
-        """Layer 222 `stickers.suggestedShortName` (0x85fea03f) = `stickers.SuggestedShortName`."""
+        """Layer 237 `stickers.suggestedShortName` (0x85fea03f) = `stickers.SuggestedShortName`."""
         ...
 
 class TlStorageTypes:
-    """Layer 222 `storage.*` TL constructors."""
+    """Layer 237 `storage.*` TL constructors."""
     def file_gif(self) -> TlObject:
-        """Layer 222 `storage.fileGif` (0xcae1aadf) = `storage.FileType`."""
+        """Layer 237 `storage.fileGif` (0xcae1aadf) = `storage.FileType`."""
         ...
     def file_jpeg(self) -> TlObject:
-        """Layer 222 `storage.fileJpeg` (0x007efe0e) = `storage.FileType`."""
+        """Layer 237 `storage.fileJpeg` (0x007efe0e) = `storage.FileType`."""
         ...
     def file_mov(self) -> TlObject:
-        """Layer 222 `storage.fileMov` (0x4b09ebbc) = `storage.FileType`."""
+        """Layer 237 `storage.fileMov` (0x4b09ebbc) = `storage.FileType`."""
         ...
     def file_mp3(self) -> TlObject:
-        """Layer 222 `storage.fileMp3` (0x528a0677) = `storage.FileType`."""
+        """Layer 237 `storage.fileMp3` (0x528a0677) = `storage.FileType`."""
         ...
     def file_mp4(self) -> TlObject:
-        """Layer 222 `storage.fileMp4` (0xb3cea0e4) = `storage.FileType`."""
+        """Layer 237 `storage.fileMp4` (0xb3cea0e4) = `storage.FileType`."""
         ...
     def file_partial(self) -> TlObject:
-        """Layer 222 `storage.filePartial` (0x40bc6f52) = `storage.FileType`."""
+        """Layer 237 `storage.filePartial` (0x40bc6f52) = `storage.FileType`."""
         ...
     def file_pdf(self) -> TlObject:
-        """Layer 222 `storage.filePdf` (0xae1e508d) = `storage.FileType`."""
+        """Layer 237 `storage.filePdf` (0xae1e508d) = `storage.FileType`."""
         ...
     def file_png(self) -> TlObject:
-        """Layer 222 `storage.filePng` (0x0a4f63c0) = `storage.FileType`."""
+        """Layer 237 `storage.filePng` (0x0a4f63c0) = `storage.FileType`."""
         ...
     def file_unknown(self) -> TlObject:
-        """Layer 222 `storage.fileUnknown` (0xaa963b05) = `storage.FileType`."""
+        """Layer 237 `storage.fileUnknown` (0xaa963b05) = `storage.FileType`."""
         ...
     def file_webp(self) -> TlObject:
-        """Layer 222 `storage.fileWebp` (0x1081464c) = `storage.FileType`."""
+        """Layer 237 `storage.fileWebp` (0x1081464c) = `storage.FileType`."""
         ...
 
 class TlStoriesTypes:
-    """Layer 222 `stories.*` TL constructors."""
+    """Layer 237 `stories.*` TL constructors."""
     def albums(self, *, hash: int, albums: list[TlLike]) -> TlObject:
-        """Layer 222 `stories.albums` (0xc3987a3a) = `stories.Albums`."""
+        """Layer 237 `stories.albums` (0xc3987a3a) = `stories.Albums`."""
         ...
     def albums_not_modified(self) -> TlObject:
-        """Layer 222 `stories.albumsNotModified` (0x564edaeb) = `stories.Albums`."""
+        """Layer 237 `stories.albumsNotModified` (0x564edaeb) = `stories.Albums`."""
         ...
     def all_stories(self, *, count: int, state: str, peer_stories: list[TlLike], chats: list[TlLike], users: list[TlLike], stealth_mode: TlLike, has_more: bool = False) -> TlObject:
-        """Layer 222 `stories.allStories` (0x6efc5e81) = `stories.AllStories`."""
+        """Layer 237 `stories.allStories` (0x6efc5e81) = `stories.AllStories`."""
         ...
     def all_stories_not_modified(self, *, state: str, stealth_mode: TlLike) -> TlObject:
-        """Layer 222 `stories.allStoriesNotModified` (0x1158fe3e) = `stories.AllStories`."""
+        """Layer 237 `stories.allStoriesNotModified` (0x1158fe3e) = `stories.AllStories`."""
         ...
     def can_send_story_count(self, *, count_remains: int) -> TlObject:
-        """Layer 222 `stories.canSendStoryCount` (0xc387c04e) = `stories.CanSendStoryCount`."""
+        """Layer 237 `stories.canSendStoryCount` (0xc387c04e) = `stories.CanSendStoryCount`."""
         ...
     def found_stories(self, *, count: int, stories: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `stories.foundStories` (0xe2de7737) = `stories.FoundStories`."""
+        """Layer 237 `stories.foundStories` (0xe2de7737) = `stories.FoundStories`."""
         ...
     def peer_stories(self, *, stories: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `stories.peerStories` (0xcae68768) = `stories.PeerStories`."""
+        """Layer 237 `stories.peerStories` (0xcae68768) = `stories.PeerStories`."""
         ...
     def stories(self, *, count: int, stories: list[TlLike], chats: list[TlLike], users: list[TlLike], pinned_to_top: list[int] | None = None) -> TlObject:
-        """Layer 222 `stories.stories` (0x63c3dd0a) = `stories.Stories`."""
+        """Layer 237 `stories.stories` (0x63c3dd0a) = `stories.Stories`."""
         ...
     def story_reactions_list(self, *, count: int, reactions: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `stories.storyReactionsList` (0xaa5f789c) = `stories.StoryReactionsList`."""
+        """Layer 237 `stories.storyReactionsList` (0xaa5f789c) = `stories.StoryReactionsList`."""
         ...
     def story_views(self, *, views: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `stories.storyViews` (0xde9eed1d) = `stories.StoryViews`."""
+        """Layer 237 `stories.storyViews` (0xde9eed1d) = `stories.StoryViews`."""
         ...
     def story_views_list(self, *, count: int, views_count: int, forwards_count: int, reactions_count: int, views: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
-        """Layer 222 `stories.storyViewsList` (0x59d78fc5) = `stories.StoryViewsList`."""
+        """Layer 237 `stories.storyViewsList` (0x59d78fc5) = `stories.StoryViewsList`."""
+        ...
+
+class TlToncenterTypes:
+    """Layer 237 `toncenter.*` TL constructors."""
+    def api_response(self, *, response: TlLike) -> TlObject:
+        """Layer 237 `toncenter.apiResponse` (0xac8dfe19) = `toncenter.ApiResponse`."""
+        ...
+    def streaming_url(self, *, url: str, expires: int) -> TlObject:
+        """Layer 237 `toncenter.streamingUrl` (0x19887601) = `toncenter.StreamingUrl`."""
         ...
 
 class TlUpdatesTypes:
-    """Layer 222 `updates.*` TL constructors."""
-    def channel_difference(self, *, pts: int, new_messages: list[TlLike], other_updates: list[TlLike], chats: list[TlLike], users: list[TlLike], final: bool = False, timeout: int | None = None) -> TlObject:
-        """Layer 222 `updates.channelDifference` (0x2064674e) = `updates.ChannelDifference`."""
+    """Layer 237 `updates.*` TL constructors."""
+    def channel_difference(self, *, pts: int, new_messages: list[TlLike], other_updates: list[TlLike], chats: list[TlLike], users: list[TlLike], final: bool = False, timeout: int | None = None, topics: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `updates.channelDifference` (0xd29de13d) = `updates.ChannelDifference`."""
         ...
     def channel_difference_empty(self, *, pts: int, final: bool = False, timeout: int | None = None) -> TlObject:
-        """Layer 222 `updates.channelDifferenceEmpty` (0x3e11affb) = `updates.ChannelDifference`."""
+        """Layer 237 `updates.channelDifferenceEmpty` (0x3e11affb) = `updates.ChannelDifference`."""
         ...
-    def channel_difference_too_long(self, *, dialog: TlLike, messages: list[TlLike], chats: list[TlLike], users: list[TlLike], final: bool = False, timeout: int | None = None) -> TlObject:
-        """Layer 222 `updates.channelDifferenceTooLong` (0xa4bcc6fe) = `updates.ChannelDifference`."""
+    def channel_difference_too_long(self, *, dialog: TlLike, messages: list[TlLike], chats: list[TlLike], users: list[TlLike], final: bool = False, timeout: int | None = None, topics: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `updates.channelDifferenceTooLong` (0x15b37781) = `updates.ChannelDifference`."""
         ...
-    def difference(self, *, new_messages: list[TlLike], new_encrypted_messages: list[TlLike], other_updates: list[TlLike], chats: list[TlLike], users: list[TlLike], state: TlLike) -> TlObject:
-        """Layer 222 `updates.difference` (0x00f49ca0) = `updates.Difference`."""
+    def difference(self, *, new_messages: list[TlLike], new_encrypted_messages: list[TlLike], other_updates: list[TlLike], chats: list[TlLike], users: list[TlLike], state: TlLike, topics: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `updates.difference` (0xb78fca40) = `updates.Difference`."""
         ...
     def difference_empty(self, *, date: int, seq: int) -> TlObject:
-        """Layer 222 `updates.differenceEmpty` (0x5d75a138) = `updates.Difference`."""
+        """Layer 237 `updates.differenceEmpty` (0x5d75a138) = `updates.Difference`."""
         ...
-    def difference_slice(self, *, new_messages: list[TlLike], new_encrypted_messages: list[TlLike], other_updates: list[TlLike], chats: list[TlLike], users: list[TlLike], intermediate_state: TlLike) -> TlObject:
-        """Layer 222 `updates.differenceSlice` (0xa8fb1981) = `updates.Difference`."""
+    def difference_slice(self, *, new_messages: list[TlLike], new_encrypted_messages: list[TlLike], other_updates: list[TlLike], chats: list[TlLike], users: list[TlLike], intermediate_state: TlLike, topics: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `updates.differenceSlice` (0x07c52f53) = `updates.Difference`."""
         ...
     def difference_too_long(self, *, pts: int) -> TlObject:
-        """Layer 222 `updates.differenceTooLong` (0x4afe8f6d) = `updates.Difference`."""
+        """Layer 237 `updates.differenceTooLong` (0x4afe8f6d) = `updates.Difference`."""
         ...
     def state(self, *, pts: int, qts: int, date: int, seq: int, unread_count: int) -> TlObject:
-        """Layer 222 `updates.state` (0xa56c2a3e) = `updates.State`."""
+        """Layer 237 `updates.state` (0xa56c2a3e) = `updates.State`."""
         ...
 
 class TlUploadTypes:
-    """Layer 222 `upload.*` TL constructors."""
+    """Layer 237 `upload.*` TL constructors."""
     def cdn_file(self, *, bytes: bytes) -> TlObject:
-        """Layer 222 `upload.cdnFile` (0xa99fca4f) = `upload.CdnFile`."""
+        """Layer 237 `upload.cdnFile` (0xa99fca4f) = `upload.CdnFile`."""
         ...
     def cdn_file_reupload_needed(self, *, request_token: bytes) -> TlObject:
-        """Layer 222 `upload.cdnFileReuploadNeeded` (0xeea8e46e) = `upload.CdnFile`."""
+        """Layer 237 `upload.cdnFileReuploadNeeded` (0xeea8e46e) = `upload.CdnFile`."""
         ...
     def file(self, *, type: TlLike, mtime: int, bytes: bytes) -> TlObject:
-        """Layer 222 `upload.file` (0x096a18d5) = `upload.File`."""
+        """Layer 237 `upload.file` (0x096a18d5) = `upload.File`."""
         ...
     def file_cdn_redirect(self, *, dc_id: int, file_token: bytes, encryption_key: bytes, encryption_iv: bytes, file_hashes: list[TlLike]) -> TlObject:
-        """Layer 222 `upload.fileCdnRedirect` (0xf18cda44) = `upload.File`."""
+        """Layer 237 `upload.fileCdnRedirect` (0xf18cda44) = `upload.File`."""
         ...
     def web_file(self, *, size: int, mime_type: str, file_type: TlLike, mtime: int, bytes: bytes) -> TlObject:
-        """Layer 222 `upload.webFile` (0x21e753bc) = `upload.WebFile`."""
+        """Layer 237 `upload.webFile` (0x21e753bc) = `upload.WebFile`."""
         ...
 
 class TlUsersTypes:
-    """Layer 222 `users.*` TL constructors."""
+    """Layer 237 `users.*` TL constructors."""
     def saved_music(self, *, count: int, documents: list[TlLike]) -> TlObject:
-        """Layer 222 `users.savedMusic` (0x34a2f297) = `users.SavedMusic`."""
+        """Layer 237 `users.savedMusic` (0x34a2f297) = `users.SavedMusic`."""
         ...
     def saved_music_not_modified(self, *, count: int) -> TlObject:
-        """Layer 222 `users.savedMusicNotModified` (0xe3878aa4) = `users.SavedMusic`."""
+        """Layer 237 `users.savedMusicNotModified` (0xe3878aa4) = `users.SavedMusic`."""
         ...
     def user_full(self, *, full_user: TlLike, chats: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `users.userFull` (0x3b6d152e) = `users.UserFull`."""
+        """Layer 237 `users.userFull` (0x3b6d152e) = `users.UserFull`."""
         ...
     def users(self, *, users: list[TlLike]) -> TlObject:
-        """Layer 222 `users.users` (0x62d706b8) = `users.Users`."""
+        """Layer 237 `users.users` (0x62d706b8) = `users.Users`."""
         ...
     def users_slice(self, *, count: int, users: list[TlLike]) -> TlObject:
-        """Layer 222 `users.usersSlice` (0x315a4974) = `users.Users`."""
+        """Layer 237 `users.usersSlice` (0x315a4974) = `users.Users`."""
+        ...
+
+class TlWalletTypes:
+    """Layer 237 `wallet.*` TL constructors."""
+    def card(self, *, address: str, balance: int, stickers: list[TlLike] | None = None, bg_nft_item: TlLike | None = None) -> TlObject:
+        """Layer 237 `wallet.card` (0x8ed043b1) = `wallet.Card`."""
+        ...
+    def card_sticker(self, *, coordinates: TlLike, nft: TlLike) -> TlObject:
+        """Layer 237 `wallet.cardSticker` (0xf3010cba) = `wallet.CardSticker`."""
+        ...
+    def encrypted_secret_phrase_part(self, *, data: bytes) -> TlObject:
+        """Layer 237 `wallet.encryptedSecretPhrasePart` (0x18e82537) = `wallet.EncryptedSecretPhrasePart`."""
+        ...
+    def existing_balance(self, *, url: str, has_balance: bool = False) -> TlObject:
+        """Layer 237 `wallet.existingBalance` (0xbde90a8d) = `wallet.ExistingBalance`."""
+        ...
+    def holder_dc(self, *, dc: int, public_key: bytes) -> TlObject:
+        """Layer 237 `wallet.holderDc` (0xf9d612ef) = `wallet.HolderDc`."""
+        ...
+    def nft_attribute(self, *, trait_type: str, value: str) -> TlObject:
+        """Layer 237 `wallet.nftAttribute` (0x4c1ef10e) = `wallet.NftAttribute`."""
+        ...
+    def nft_item(self, *, address: str, owner_address: str, index: str, collection_address: str | None = None, name: str | None = None, description: str | None = None, image: TlLike | None = None, image_small: TlLike | None = None, content_url: TlLike | None = None, lottie: TlLike | None = None, attributes: list[TlLike] | None = None, extra: TlLike | None = None, gift: TlLike | None = None) -> TlObject:
+        """Layer 237 `wallet.nftItem` (0x173dfaf3) = `wallet.NftItem`."""
+        ...
+    def nft_items(self, *, items: list[TlLike], next_offset: str | None = None) -> TlObject:
+        """Layer 237 `wallet.nftItems` (0x794d486f) = `wallet.NftItems`."""
+        ...
+    def proof_challenge(self, *, payload: str, expires: int, domain: str) -> TlObject:
+        """Layer 237 `wallet.proofChallenge` (0x99e41707) = `wallet.ProofChallenge`."""
+        ...
+    def secret_phrase_parts(self, *, token: str, dcs: list[int]) -> TlObject:
+        """Layer 237 `wallet.secretPhraseParts` (0xe6d0ef01) = `wallet.SecretPhraseParts`."""
+        ...
+    def ton_connect_challenge(self, *, challenge: bytes, event_id: int) -> TlObject:
+        """Layer 237 `wallet.tonConnectChallenge` (0x4bc89693) = `wallet.TonConnectChallenge`."""
+        ...
+    def ton_connect_pending(self, *, session: TlLike, requests: list[TlLike]) -> TlObject:
+        """Layer 237 `wallet.tonConnectPending` (0x85c0f124) = `wallet.TonConnectPending`."""
+        ...
+    def ton_connect_sessions(self, *, sessions: list[TlLike]) -> TlObject:
+        """Layer 237 `wallet.tonConnectSessions` (0x0e1f6896) = `wallet.TonConnectSessions`."""
+        ...
+    def transactions(self, *, balance: int, transactions: list[TlLike], chats: list[TlLike], users: list[TlLike], next_offset: str | None = None) -> TlObject:
+        """Layer 237 `wallet.transactions` (0x4322d5a5) = `wallet.Transactions`."""
+        ...
+    def user_addresses(self, *, addresses: list[TlLike], users: list[TlLike]) -> TlObject:
+        """Layer 237 `wallet.userAddresses` (0x928e7b55) = `wallet.UserAddresses`."""
         ...
 
 class TlTypes:
-    """All 1537 Layer 222 TL constructors (`app.api.types.<name>`)."""
+    """All 1789 Layer 237 TL constructors (`app.api.types.<name>`)."""
     account: TlAccountTypes
+    aicompose: TlAicomposeTypes
     auth: TlAuthTypes
     bots: TlBotsTypes
     channels: TlChannelsTypes
     chatlists: TlChatlistsTypes
+    communities: TlCommunitiesTypes
     contacts: TlContactsTypes
+    ephemeral: TlEphemeralTypes
+    feed: TlFeedTypes
     fragment: TlFragmentTypes
     help: TlHelpTypes
     messages: TlMessagesTypes
@@ -1049,6041 +1236,7139 @@ class TlTypes:
     stickers: TlStickersTypes
     storage: TlStorageTypes
     stories: TlStoriesTypes
+    toncenter: TlToncenterTypes
     updates: TlUpdatesTypes
     upload: TlUploadTypes
     users: TlUsersTypes
+    wallet: TlWalletTypes
     def account_days_ttl(self, *, days: int) -> TlObject:
-        """Layer 222 `accountDaysTTL` (0xb8d0afdf) = `AccountDaysTTL`."""
+        """Layer 237 `accountDaysTTL` (0xb8d0afdf) = `AccountDaysTTL`."""
+        ...
+    def ai_compose_tone(self, *, id: int, access_hash: int, slug: str, title: str, creator: bool = False, emoji_id: int | None = None, prompt: str | None = None, installs_count: int | None = None, author_id: int | None = None, example_english: TlLike | None = None) -> TlObject:
+        """Layer 237 `aiComposeTone` (0xcff63ea9) = `AiComposeTone`."""
+        ...
+    def ai_compose_tone_default(self, *, tone: str, emoji_id: int, title: str) -> TlObject:
+        """Layer 237 `aiComposeToneDefault` (0x9bad6414) = `AiComposeTone`."""
+        ...
+    def ai_compose_tone_example(self, **kwargs: Any) -> TlObject:
+        """Layer 237 `aiComposeToneExample` (0xf1d628ec) = `AiComposeToneExample`."""
         ...
     def attach_menu_bot(self, *, bot_id: int, short_name: str, icons: list[TlLike], inactive: bool = False, has_settings: bool = False, request_write_access: bool = False, show_in_attach_menu: bool = False, show_in_side_menu: bool = False, side_menu_disclaimer_needed: bool = False, peer_types: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `attachMenuBot` (0xd90d8dfe) = `AttachMenuBot`."""
+        """Layer 237 `attachMenuBot` (0xd90d8dfe) = `AttachMenuBot`."""
         ...
     def attach_menu_bot_icon(self, *, name: str, icon: TlLike, colors: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `attachMenuBotIcon` (0xb2a7386b) = `AttachMenuBotIcon`."""
+        """Layer 237 `attachMenuBotIcon` (0xb2a7386b) = `AttachMenuBotIcon`."""
         ...
     def attach_menu_bot_icon_color(self, *, name: str, color: int) -> TlObject:
-        """Layer 222 `attachMenuBotIconColor` (0x4576f3f0) = `AttachMenuBotIconColor`."""
+        """Layer 237 `attachMenuBotIconColor` (0x4576f3f0) = `AttachMenuBotIconColor`."""
         ...
     def attach_menu_bots(self, *, hash: int, bots: list[TlLike], users: list[TlLike]) -> TlObject:
-        """Layer 222 `attachMenuBots` (0x3c4301c0) = `AttachMenuBots`."""
+        """Layer 237 `attachMenuBots` (0x3c4301c0) = `AttachMenuBots`."""
         ...
     def attach_menu_bots_bot(self, *, bot: TlLike, users: list[TlLike]) -> TlObject:
-        """Layer 222 `attachMenuBotsBot` (0x93bf667f) = `AttachMenuBotsBot`."""
+        """Layer 237 `attachMenuBotsBot` (0x93bf667f) = `AttachMenuBotsBot`."""
         ...
     def attach_menu_bots_not_modified(self) -> TlObject:
-        """Layer 222 `attachMenuBotsNotModified` (0xf1d88a5c) = `AttachMenuBots`."""
+        """Layer 237 `attachMenuBotsNotModified` (0xf1d88a5c) = `AttachMenuBots`."""
         ...
     def attach_menu_peer_type_bot_pm(self) -> TlObject:
-        """Layer 222 `attachMenuPeerTypeBotPM` (0xc32bfa1a) = `AttachMenuPeerType`."""
+        """Layer 237 `attachMenuPeerTypeBotPM` (0xc32bfa1a) = `AttachMenuPeerType`."""
         ...
     def attach_menu_peer_type_broadcast(self) -> TlObject:
-        """Layer 222 `attachMenuPeerTypeBroadcast` (0x7bfbdefc) = `AttachMenuPeerType`."""
+        """Layer 237 `attachMenuPeerTypeBroadcast` (0x7bfbdefc) = `AttachMenuPeerType`."""
         ...
     def attach_menu_peer_type_chat(self) -> TlObject:
-        """Layer 222 `attachMenuPeerTypeChat` (0x0509113f) = `AttachMenuPeerType`."""
+        """Layer 237 `attachMenuPeerTypeChat` (0x0509113f) = `AttachMenuPeerType`."""
         ...
     def attach_menu_peer_type_pm(self) -> TlObject:
-        """Layer 222 `attachMenuPeerTypePM` (0xf146d31f) = `AttachMenuPeerType`."""
+        """Layer 237 `attachMenuPeerTypePM` (0xf146d31f) = `AttachMenuPeerType`."""
         ...
     def attach_menu_peer_type_same_bot_pm(self) -> TlObject:
-        """Layer 222 `attachMenuPeerTypeSameBotPM` (0x7d6be90e) = `AttachMenuPeerType`."""
+        """Layer 237 `attachMenuPeerTypeSameBotPM` (0x7d6be90e) = `AttachMenuPeerType`."""
         ...
     def auction_bid_level(self, *, pos: int, amount: int, date: int) -> TlObject:
-        """Layer 222 `auctionBidLevel` (0x310240cc) = `AuctionBidLevel`."""
+        """Layer 237 `auctionBidLevel` (0x310240cc) = `AuctionBidLevel`."""
         ...
-    def authorization(self, *, hash: int, device_model: str, platform: str, system_version: str, api_id: int, app_name: str, app_version: str, date_created: int, date_active: int, ip: str, country: str, region: str, current: bool = False, official_app: bool = False, password_pending: bool = False, encrypted_requests_disabled: bool = False, call_requests_disabled: bool = False, unconfirmed: bool = False) -> TlObject:
-        """Layer 222 `authorization` (0xad01d61d) = `Authorization`."""
+    def authorization(self, *, hash: int, device_model: str, platform: str, system_version: str, api_id: int, app_name: str, app_version: str, date_created: int, date_active: int, ip: str, country: str, region: str, current: bool = False, official_app: bool = False, password_pending: bool = False, encrypted_requests_disabled: bool = False, call_requests_disabled: bool = False, unconfirmed: bool = False, sim_bind_primary: bool = False) -> TlObject:
+        """Layer 237 `authorization` (0xad01d61d) = `Authorization`."""
         ...
     def auto_download_settings(self, *, photo_size_max: int, video_size_max: int, file_size_max: int, video_upload_maxbitrate: int, small_queue_active_operations_max: int, large_queue_active_operations_max: int, disabled: bool = False, video_preload_large: bool = False, audio_preload_next: bool = False, phonecalls_less_data: bool = False, stories_preload: bool = False) -> TlObject:
-        """Layer 222 `autoDownloadSettings` (0xbaa57628) = `AutoDownloadSettings`."""
+        """Layer 237 `autoDownloadSettings` (0xbaa57628) = `AutoDownloadSettings`."""
         ...
     def auto_save_exception(self, *, peer: TlLike, settings: TlLike) -> TlObject:
-        """Layer 222 `autoSaveException` (0x81602d47) = `AutoSaveException`."""
+        """Layer 237 `autoSaveException` (0x81602d47) = `AutoSaveException`."""
         ...
     def auto_save_settings(self, *, photos: bool = False, videos: bool = False, video_max_size: int | None = None) -> TlObject:
-        """Layer 222 `autoSaveSettings` (0xc84834ce) = `AutoSaveSettings`."""
+        """Layer 237 `autoSaveSettings` (0xc84834ce) = `AutoSaveSettings`."""
         ...
     def available_effect(self, *, id: int, emoticon: str, effect_sticker_id: int, premium_required: bool = False, static_icon_id: int | None = None, effect_animation_id: int | None = None) -> TlObject:
-        """Layer 222 `availableEffect` (0x93c3e27e) = `AvailableEffect`."""
+        """Layer 237 `availableEffect` (0x93c3e27e) = `AvailableEffect`."""
         ...
     def available_reaction(self, *, reaction: str, title: str, static_icon: TlLike, appear_animation: TlLike, select_animation: TlLike, activate_animation: TlLike, effect_animation: TlLike, inactive: bool = False, premium: bool = False, around_animation: TlLike | None = None, center_icon: TlLike | None = None) -> TlObject:
-        """Layer 222 `availableReaction` (0xc077ec01) = `AvailableReaction`."""
+        """Layer 237 `availableReaction` (0xc077ec01) = `AvailableReaction`."""
         ...
     def bank_card_open_url(self, *, url: str, name: str) -> TlObject:
-        """Layer 222 `bankCardOpenUrl` (0xf568028a) = `BankCardOpenUrl`."""
+        """Layer 237 `bankCardOpenUrl` (0xf568028a) = `BankCardOpenUrl`."""
         ...
     def base_theme_arctic(self) -> TlObject:
-        """Layer 222 `baseThemeArctic` (0x5b11125a) = `BaseTheme`."""
+        """Layer 237 `baseThemeArctic` (0x5b11125a) = `BaseTheme`."""
         ...
     def base_theme_classic(self) -> TlObject:
-        """Layer 222 `baseThemeClassic` (0xc3a12462) = `BaseTheme`."""
+        """Layer 237 `baseThemeClassic` (0xc3a12462) = `BaseTheme`."""
         ...
     def base_theme_day(self) -> TlObject:
-        """Layer 222 `baseThemeDay` (0xfbd81688) = `BaseTheme`."""
+        """Layer 237 `baseThemeDay` (0xfbd81688) = `BaseTheme`."""
         ...
     def base_theme_night(self) -> TlObject:
-        """Layer 222 `baseThemeNight` (0xb7b31ea8) = `BaseTheme`."""
+        """Layer 237 `baseThemeNight` (0xb7b31ea8) = `BaseTheme`."""
         ...
     def base_theme_tinted(self) -> TlObject:
-        """Layer 222 `baseThemeTinted` (0x6d5f77ee) = `BaseTheme`."""
+        """Layer 237 `baseThemeTinted` (0x6d5f77ee) = `BaseTheme`."""
         ...
     def birthday(self, *, day: int, month: int, year: int | None = None) -> TlObject:
-        """Layer 222 `birthday` (0x6c8e1e06) = `Birthday`."""
+        """Layer 237 `birthday` (0x6c8e1e06) = `Birthday`."""
         ...
     def boost(self, *, id: str, date: int, expires: int, gift: bool = False, giveaway: bool = False, unclaimed: bool = False, user_id: int | None = None, giveaway_msg_id: int | None = None, used_gift_slug: str | None = None, multiplier: int | None = None, stars: int | None = None) -> TlObject:
-        """Layer 222 `boost` (0x4b3e14d6) = `Boost`."""
+        """Layer 237 `boost` (0x4b3e14d6) = `Boost`."""
         ...
     def bot_app(self, *, id: int, access_hash: int, short_name: str, title: str, description: str, photo: TlLike, hash: int, document: TlLike | None = None) -> TlObject:
-        """Layer 222 `botApp` (0x95fcd1d6) = `BotApp`."""
+        """Layer 237 `botApp` (0x95fcd1d6) = `BotApp`."""
         ...
     def bot_app_not_modified(self) -> TlObject:
-        """Layer 222 `botAppNotModified` (0x5da674b7) = `BotApp`."""
+        """Layer 237 `botAppNotModified` (0x5da674b7) = `BotApp`."""
         ...
     def bot_app_settings(self, *, placeholder_path: bytes | None = None, background_color: int | None = None, background_dark_color: int | None = None, header_color: int | None = None, header_dark_color: int | None = None) -> TlObject:
-        """Layer 222 `botAppSettings` (0xc99b1950) = `BotAppSettings`."""
+        """Layer 237 `botAppSettings` (0xc99b1950) = `BotAppSettings`."""
         ...
     def bot_business_connection(self, *, connection_id: str, user_id: int, dc_id: int, date: int, disabled: bool = False, rights: TlLike | None = None) -> TlObject:
-        """Layer 222 `botBusinessConnection` (0x8f34b2f5) = `BotBusinessConnection`."""
+        """Layer 237 `botBusinessConnection` (0x8f34b2f5) = `BotBusinessConnection`."""
         ...
-    def bot_command(self, *, command: str, description: str) -> TlObject:
-        """Layer 222 `botCommand` (0xc27ac8c7) = `BotCommand`."""
+    def bot_command(self, *, command: str, description: str, ephemeral: bool = False) -> TlObject:
+        """Layer 237 `botCommand` (0x9852d6d2) = `BotCommand`."""
         ...
     def bot_command_scope_chat_admins(self) -> TlObject:
-        """Layer 222 `botCommandScopeChatAdmins` (0xb9aa606a) = `BotCommandScope`."""
+        """Layer 237 `botCommandScopeChatAdmins` (0xb9aa606a) = `BotCommandScope`."""
         ...
     def bot_command_scope_chats(self) -> TlObject:
-        """Layer 222 `botCommandScopeChats` (0x6fe1a881) = `BotCommandScope`."""
+        """Layer 237 `botCommandScopeChats` (0x6fe1a881) = `BotCommandScope`."""
         ...
     def bot_command_scope_default(self) -> TlObject:
-        """Layer 222 `botCommandScopeDefault` (0x2f6cb2ab) = `BotCommandScope`."""
+        """Layer 237 `botCommandScopeDefault` (0x2f6cb2ab) = `BotCommandScope`."""
         ...
     def bot_command_scope_peer(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `botCommandScopePeer` (0xdb9d897d) = `BotCommandScope`."""
+        """Layer 237 `botCommandScopePeer` (0xdb9d897d) = `BotCommandScope`."""
         ...
     def bot_command_scope_peer_admins(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `botCommandScopePeerAdmins` (0x3fd863d1) = `BotCommandScope`."""
+        """Layer 237 `botCommandScopePeerAdmins` (0x3fd863d1) = `BotCommandScope`."""
         ...
     def bot_command_scope_peer_user(self, *, peer: PeerLike, user_id: PeerLike) -> TlObject:
-        """Layer 222 `botCommandScopePeerUser` (0x0a1321f3) = `BotCommandScope`."""
+        """Layer 237 `botCommandScopePeerUser` (0x0a1321f3) = `BotCommandScope`."""
         ...
     def bot_command_scope_users(self) -> TlObject:
-        """Layer 222 `botCommandScopeUsers` (0x3c4f04d8) = `BotCommandScope`."""
+        """Layer 237 `botCommandScopeUsers` (0x3c4f04d8) = `BotCommandScope`."""
         ...
     def bot_info(self, *, has_preview_medias: bool = False, user_id: int | None = None, description: str | None = None, description_photo: TlLike | None = None, description_document: TlLike | None = None, commands: list[TlLike] | None = None, menu_button: TlLike | None = None, privacy_policy_url: str | None = None, app_settings: TlLike | None = None, verifier_settings: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInfo` (0x4d8a0299) = `BotInfo`."""
+        """Layer 237 `botInfo` (0x4d8a0299) = `BotInfo`."""
         ...
     def bot_inline_media_result(self, *, id: str, type: str, send_message: TlLike, photo: TlLike | None = None, document: TlLike | None = None, title: str | None = None, description: str | None = None) -> TlObject:
-        """Layer 222 `botInlineMediaResult` (0x17db940b) = `BotInlineResult`."""
+        """Layer 237 `botInlineMediaResult` (0x17db940b) = `BotInlineResult`."""
         ...
     def bot_inline_message_media_auto(self, *, message: str, invert_media: bool = False, entities: list[TlLike] | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInlineMessageMediaAuto` (0x764cf810) = `BotInlineMessage`."""
+        """Layer 237 `botInlineMessageMediaAuto` (0x764cf810) = `BotInlineMessage`."""
         ...
     def bot_inline_message_media_contact(self, *, phone_number: str, first_name: str, last_name: str, vcard: str, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInlineMessageMediaContact` (0x18d1cdc2) = `BotInlineMessage`."""
+        """Layer 237 `botInlineMessageMediaContact` (0x18d1cdc2) = `BotInlineMessage`."""
         ...
     def bot_inline_message_media_geo(self, *, geo: TlLike, heading: int | None = None, period: int | None = None, proximity_notification_radius: int | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInlineMessageMediaGeo` (0x051846fd) = `BotInlineMessage`."""
+        """Layer 237 `botInlineMessageMediaGeo` (0x051846fd) = `BotInlineMessage`."""
         ...
     def bot_inline_message_media_invoice(self, *, title: str, description: str, currency: str, total_amount: int, shipping_address_requested: bool = False, test: bool = False, photo: TlLike | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInlineMessageMediaInvoice` (0x354a9b09) = `BotInlineMessage`."""
+        """Layer 237 `botInlineMessageMediaInvoice` (0x354a9b09) = `BotInlineMessage`."""
         ...
     def bot_inline_message_media_venue(self, *, geo: TlLike, title: str, address: str, provider: str, venue_id: str, venue_type: str, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInlineMessageMediaVenue` (0x8a86659c) = `BotInlineMessage`."""
+        """Layer 237 `botInlineMessageMediaVenue` (0x8a86659c) = `BotInlineMessage`."""
         ...
     def bot_inline_message_media_web_page(self, *, message: str, url: str, invert_media: bool = False, force_large_media: bool = False, force_small_media: bool = False, manual: bool = False, safe: bool = False, entities: list[TlLike] | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInlineMessageMediaWebPage` (0x809ad9a6) = `BotInlineMessage`."""
+        """Layer 237 `botInlineMessageMediaWebPage` (0x809ad9a6) = `BotInlineMessage`."""
+        ...
+    def bot_inline_message_rich_message(self, *, rich_message: TlLike, reply_markup: TlLike | None = None) -> TlObject:
+        """Layer 237 `botInlineMessageRichMessage` (0x0a617e7b) = `BotInlineMessage`."""
         ...
     def bot_inline_message_text(self, *, message: str, no_webpage: bool = False, invert_media: bool = False, entities: list[TlLike] | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInlineMessageText` (0x8c7f65e2) = `BotInlineMessage`."""
+        """Layer 237 `botInlineMessageText` (0x8c7f65e2) = `BotInlineMessage`."""
+        ...
+    def bot_inline_message_widget(self, *, width: int, height: int, payload: bytes, message: str, invert_media: bool = False, public_data: str | None = None, public_data_hash: int | None = None, chat_data: str | None = None, reply_markup: TlLike | None = None, widget_id: int | None = None, entities: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `botInlineMessageWidget` (0xbaa17834) = `BotInlineMessage`."""
         ...
     def bot_inline_result(self, *, id: str, type: str, send_message: TlLike, title: str | None = None, description: str | None = None, url: str | None = None, thumb: TlLike | None = None, content: TlLike | None = None) -> TlObject:
-        """Layer 222 `botInlineResult` (0x11965f3a) = `BotInlineResult`."""
+        """Layer 237 `botInlineResult` (0x11965f3a) = `BotInlineResult`."""
         ...
     def bot_menu_button(self, *, text: str, url: str) -> TlObject:
-        """Layer 222 `botMenuButton` (0xc7b57ce6) = `BotMenuButton`."""
+        """Layer 237 `botMenuButton` (0xc7b57ce6) = `BotMenuButton`."""
         ...
     def bot_menu_button_commands(self) -> TlObject:
-        """Layer 222 `botMenuButtonCommands` (0x4258c205) = `BotMenuButton`."""
+        """Layer 237 `botMenuButtonCommands` (0x4258c205) = `BotMenuButton`."""
         ...
     def bot_menu_button_default(self) -> TlObject:
-        """Layer 222 `botMenuButtonDefault` (0x7533a588) = `BotMenuButton`."""
+        """Layer 237 `botMenuButtonDefault` (0x7533a588) = `BotMenuButton`."""
         ...
     def bot_preview_media(self, *, date: int, media: TlLike) -> TlObject:
-        """Layer 222 `botPreviewMedia` (0x23e91ba3) = `BotPreviewMedia`."""
+        """Layer 237 `botPreviewMedia` (0x23e91ba3) = `BotPreviewMedia`."""
         ...
-    def bot_verification(self, *, bot_id: int, icon: int, description: str) -> TlObject:
-        """Layer 222 `botVerification` (0xf93cd45c) = `BotVerification`."""
+    def bot_profile_widget(self, *, payload: bytes, can_query: bool = False, background_query: bool = False, public_data: str | None = None, public_data_hash: int | None = None, chat_data: str | None = None) -> TlObject:
+        """Layer 237 `botProfileWidget` (0x7c1a8022) = `BotProfileWidget`."""
         ...
-    def bot_verifier_settings(self, *, icon: int, company: str, can_modify_custom_description: bool = False, custom_description: str | None = None) -> TlObject:
-        """Layer 222 `botVerifierSettings` (0xb0cd6617) = `BotVerifierSettings`."""
+    def bot_verification(self, *, bot_id: int, icon: int, description: TlLike) -> TlObject:
+        """Layer 237 `botVerification` (0xf72e0ed9) = `BotVerification`."""
+        ...
+    def bot_verifier_settings(self, *, icon: int, company: str, can_modify_custom_description: bool = False, custom_description: TlLike | None = None) -> TlObject:
+        """Layer 237 `botVerifierSettings` (0xa12aefff) = `BotVerifierSettings`."""
         ...
     def business_away_message(self, *, shortcut_id: int, schedule: TlLike, recipients: TlLike, offline_only: bool = False) -> TlObject:
-        """Layer 222 `businessAwayMessage` (0xef156a5c) = `BusinessAwayMessage`."""
+        """Layer 237 `businessAwayMessage` (0xef156a5c) = `BusinessAwayMessage`."""
         ...
     def business_away_message_schedule_always(self) -> TlObject:
-        """Layer 222 `businessAwayMessageScheduleAlways` (0xc9b9e2b9) = `BusinessAwayMessageSchedule`."""
+        """Layer 237 `businessAwayMessageScheduleAlways` (0xc9b9e2b9) = `BusinessAwayMessageSchedule`."""
         ...
     def business_away_message_schedule_custom(self, *, start_date: int, end_date: int) -> TlObject:
-        """Layer 222 `businessAwayMessageScheduleCustom` (0xcc4d9ecc) = `BusinessAwayMessageSchedule`."""
+        """Layer 237 `businessAwayMessageScheduleCustom` (0xcc4d9ecc) = `BusinessAwayMessageSchedule`."""
         ...
     def business_away_message_schedule_outside_work_hours(self) -> TlObject:
-        """Layer 222 `businessAwayMessageScheduleOutsideWorkHours` (0xc3f2f501) = `BusinessAwayMessageSchedule`."""
+        """Layer 237 `businessAwayMessageScheduleOutsideWorkHours` (0xc3f2f501) = `BusinessAwayMessageSchedule`."""
         ...
     def business_bot_recipients(self, *, existing_chats: bool = False, new_chats: bool = False, contacts: bool = False, non_contacts: bool = False, exclude_selected: bool = False, users: list[int] | None = None, exclude_users: list[int] | None = None) -> TlObject:
-        """Layer 222 `businessBotRecipients` (0xb88cf373) = `BusinessBotRecipients`."""
+        """Layer 237 `businessBotRecipients` (0xb88cf373) = `BusinessBotRecipients`."""
         ...
     def business_bot_rights(self, *, reply: bool = False, read_messages: bool = False, delete_sent_messages: bool = False, delete_received_messages: bool = False, edit_name: bool = False, edit_bio: bool = False, edit_profile_photo: bool = False, edit_username: bool = False, view_gifts: bool = False, sell_gifts: bool = False, change_gift_settings: bool = False, transfer_and_upgrade_gifts: bool = False, transfer_stars: bool = False, manage_stories: bool = False) -> TlObject:
-        """Layer 222 `businessBotRights` (0xa0624cf7) = `BusinessBotRights`."""
+        """Layer 237 `businessBotRights` (0xa0624cf7) = `BusinessBotRights`."""
         ...
     def business_chat_link(self, *, link: str, message: str, views: int, entities: list[TlLike] | None = None, title: str | None = None) -> TlObject:
-        """Layer 222 `businessChatLink` (0xb4ae666f) = `BusinessChatLink`."""
+        """Layer 237 `businessChatLink` (0xb4ae666f) = `BusinessChatLink`."""
         ...
     def business_greeting_message(self, *, shortcut_id: int, recipients: TlLike, no_activity_days: int) -> TlObject:
-        """Layer 222 `businessGreetingMessage` (0xe519abab) = `BusinessGreetingMessage`."""
+        """Layer 237 `businessGreetingMessage` (0xe519abab) = `BusinessGreetingMessage`."""
         ...
     def business_intro(self, *, title: str, description: str, sticker: TlLike | None = None) -> TlObject:
-        """Layer 222 `businessIntro` (0x5a0a066d) = `BusinessIntro`."""
+        """Layer 237 `businessIntro` (0x5a0a066d) = `BusinessIntro`."""
         ...
     def business_location(self, *, address: str, geo_point: TlLike | None = None) -> TlObject:
-        """Layer 222 `businessLocation` (0xac5c1af7) = `BusinessLocation`."""
+        """Layer 237 `businessLocation` (0xac5c1af7) = `BusinessLocation`."""
         ...
     def business_recipients(self, *, existing_chats: bool = False, new_chats: bool = False, contacts: bool = False, non_contacts: bool = False, exclude_selected: bool = False, users: list[int] | None = None) -> TlObject:
-        """Layer 222 `businessRecipients` (0x21108ff7) = `BusinessRecipients`."""
+        """Layer 237 `businessRecipients` (0x21108ff7) = `BusinessRecipients`."""
         ...
     def business_weekly_open(self, *, start_minute: int, end_minute: int) -> TlObject:
-        """Layer 222 `businessWeeklyOpen` (0x120b1ab9) = `BusinessWeeklyOpen`."""
+        """Layer 237 `businessWeeklyOpen` (0x120b1ab9) = `BusinessWeeklyOpen`."""
         ...
     def business_work_hours(self, *, timezone_id: str, weekly_open: list[TlLike], open_now: bool = False) -> TlObject:
-        """Layer 222 `businessWorkHours` (0x8c92b098) = `BusinessWorkHours`."""
+        """Layer 237 `businessWorkHours` (0x8c92b098) = `BusinessWorkHours`."""
+        ...
+    def button_type_default(self) -> TlObject:
+        """Layer 237 `buttonTypeDefault` (0xc9dd90e9) = `ButtonType`."""
+        ...
+    def button_type_request_geo_location(self) -> TlObject:
+        """Layer 237 `buttonTypeRequestGeoLocation` (0x9beee140) = `ButtonType`."""
+        ...
+    def button_type_request_peer(self, *, button_id: int, peer_type: TlLike, max_quantity: int) -> TlObject:
+        """Layer 237 `buttonTypeRequestPeer` (0x4f58a237) = `ButtonType`."""
+        ...
+    def button_type_request_phone(self) -> TlObject:
+        """Layer 237 `buttonTypeRequestPhone` (0xdf3d36f9) = `ButtonType`."""
+        ...
+    def button_type_request_poll(self, *, quiz: bool | None = None) -> TlObject:
+        """Layer 237 `buttonTypeRequestPoll` (0xaacfff84) = `ButtonType`."""
+        ...
+    def button_type_simple_web_view(self, *, url: str) -> TlObject:
+        """Layer 237 `buttonTypeSimpleWebView` (0xc01a597a) = `ButtonType`."""
         ...
     def cdn_config(self, *, public_keys: list[TlLike]) -> TlObject:
-        """Layer 222 `cdnConfig` (0x5725e40a) = `CdnConfig`."""
+        """Layer 237 `cdnConfig` (0x5725e40a) = `CdnConfig`."""
         ...
     def cdn_public_key(self, *, dc_id: int, public_key: str) -> TlObject:
-        """Layer 222 `cdnPublicKey` (0xc982eaba) = `CdnPublicKey`."""
+        """Layer 237 `cdnPublicKey` (0xc982eaba) = `CdnPublicKey`."""
         ...
-    def channel(self, *, id: int, title: str, photo: TlLike, date: int, creator: bool = False, left: bool = False, broadcast: bool = False, verified: bool = False, megagroup: bool = False, restricted: bool = False, signatures: bool = False, min: bool = False, scam: bool = False, has_link: bool = False, has_geo: bool = False, slowmode_enabled: bool = False, call_active: bool = False, call_not_empty: bool = False, fake: bool = False, gigagroup: bool = False, noforwards: bool = False, join_to_send: bool = False, join_request: bool = False, forum: bool = False, stories_hidden: bool = False, stories_hidden_min: bool = False, stories_unavailable: bool = False, signature_profiles: bool = False, autotranslation: bool = False, broadcast_messages_allowed: bool = False, monoforum: bool = False, forum_tabs: bool = False, access_hash: int | None = None, username: str | None = None, restriction_reason: list[TlLike] | None = None, admin_rights: TlLike | None = None, banned_rights: TlLike | None = None, default_banned_rights: TlLike | None = None, participants_count: int | None = None, usernames: list[TlLike] | None = None, stories_max_id: TlLike | None = None, color: TlLike | None = None, profile_color: TlLike | None = None, emoji_status: TlLike | None = None, level: int | None = None, subscription_until_date: int | None = None, bot_verification_icon: int | None = None, send_paid_messages_stars: int | None = None, linked_monoforum_id: int | None = None) -> TlObject:
-        """Layer 222 `channel` (0x1c32b11c) = `Chat`."""
+    def channel(self, *, id: int, title: str, photo: TlLike, date: int, creator: bool = False, left: bool = False, broadcast: bool = False, verified: bool = False, megagroup: bool = False, restricted: bool = False, signatures: bool = False, min: bool = False, scam: bool = False, has_link: bool = False, has_geo: bool = False, slowmode_enabled: bool = False, call_active: bool = False, call_not_empty: bool = False, fake: bool = False, gigagroup: bool = False, noforwards: bool = False, join_to_send: bool = False, join_request: bool = False, forum: bool = False, stories_hidden: bool = False, stories_hidden_min: bool = False, stories_unavailable: bool = False, signature_profiles: bool = False, autotranslation: bool = False, broadcast_messages_allowed: bool = False, monoforum: bool = False, forum_tabs: bool = False, in_news: bool = False, forum_sidebar: bool = False, access_hash: int | None = None, username: str | None = None, restriction_reason: list[TlLike] | None = None, admin_rights: TlLike | None = None, banned_rights: TlLike | None = None, default_banned_rights: TlLike | None = None, participants_count: int | None = None, usernames: list[TlLike] | None = None, stories_max_id: TlLike | None = None, color: TlLike | None = None, profile_color: TlLike | None = None, emoji_status: TlLike | None = None, level: int | None = None, subscription_until_date: int | None = None, bot_verification_icon: int | None = None, send_paid_messages_stars: int | None = None, linked_monoforum_id: int | None = None, linked_community_id: int | None = None, pinned_msg_id: int | None = None) -> TlObject:
+        """Layer 237 `channel` (0x7ad15240) = `Chat`."""
         ...
     def channel_admin_log_event(self, *, id: int, date: int, user_id: int, action: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEvent` (0x1fad68cd) = `ChannelAdminLogEvent`."""
+        """Layer 237 `channelAdminLogEvent` (0x1fad68cd) = `ChannelAdminLogEvent`."""
         ...
     def channel_admin_log_event_action_change_about(self, *, prev_value: str, new_value: str) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeAbout` (0x55188a2e) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeAbout` (0x55188a2e) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_available_reactions(self, *, prev_value: TlLike, new_value: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeAvailableReactions` (0xbe4e0ef8) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeAvailableReactions` (0xbe4e0ef8) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_emoji_status(self, *, prev_value: TlLike, new_value: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeEmojiStatus` (0x3ea9feb1) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeEmojiStatus` (0x3ea9feb1) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_emoji_sticker_set(self, *, prev_stickerset: TlLike, new_stickerset: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeEmojiStickerSet` (0x46d840ab) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeEmojiStickerSet` (0x46d840ab) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_history_ttl(self, *, prev_value: int, new_value: int) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeHistoryTTL` (0x6e941a38) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeHistoryTTL` (0x6e941a38) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_linked_chat(self, *, prev_value: int, new_value: int) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeLinkedChat` (0x050c7ac8) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeLinkedChat` (0x050c7ac8) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_location(self, *, prev_value: TlLike, new_value: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeLocation` (0x0e6b76ae) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeLocation` (0x0e6b76ae) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_peer_color(self, *, prev_value: TlLike, new_value: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangePeerColor` (0x5796e780) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangePeerColor` (0x5796e780) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_photo(self, *, prev_photo: TlLike, new_photo: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangePhoto` (0x434bd2af) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangePhoto` (0x434bd2af) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_profile_peer_color(self, *, prev_value: TlLike, new_value: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeProfilePeerColor` (0x5e477b25) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeProfilePeerColor` (0x5e477b25) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_sticker_set(self, *, prev_stickerset: TlLike, new_stickerset: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeStickerSet` (0xb1c3caa7) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeStickerSet` (0xb1c3caa7) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_title(self, *, prev_value: str, new_value: str) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeTitle` (0xe6dfb825) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeTitle` (0xe6dfb825) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_username(self, *, prev_value: str, new_value: str) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeUsername` (0x6a4afc38) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeUsername` (0x6a4afc38) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_usernames(self, *, prev_value: list[str], new_value: list[str]) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeUsernames` (0xf04fb3a9) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeUsernames` (0xf04fb3a9) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_change_wallpaper(self, *, prev_value: TlLike, new_value: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionChangeWallpaper` (0x31bb5d52) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionChangeWallpaper` (0x31bb5d52) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_create_topic(self, *, topic: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionCreateTopic` (0x58707d28) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionCreateTopic` (0x58707d28) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_default_banned_rights(self, *, prev_banned_rights: TlLike, new_banned_rights: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionDefaultBannedRights` (0x2df5fc0a) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionDefaultBannedRights` (0x2df5fc0a) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_delete_message(self, *, message: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionDeleteMessage` (0x42e047bb) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionDeleteMessage` (0x42e047bb) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_delete_topic(self, *, topic: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionDeleteTopic` (0xae168909) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionDeleteTopic` (0xae168909) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_discard_group_call(self, *, call: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionDiscardGroupCall` (0xdb9f9140) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionDiscardGroupCall` (0xdb9f9140) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_edit_message(self, *, prev_message: TlLike, new_message: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionEditMessage` (0x709b2405) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionEditMessage` (0x709b2405) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_edit_topic(self, *, prev_topic: TlLike, new_topic: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionEditTopic` (0xf06fe208) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionEditTopic` (0xf06fe208) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_exported_invite_delete(self, *, invite: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionExportedInviteDelete` (0x5a50fca4) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionExportedInviteDelete` (0x5a50fca4) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_exported_invite_edit(self, *, prev_invite: TlLike, new_invite: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionExportedInviteEdit` (0xe90ebb59) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionExportedInviteEdit` (0xe90ebb59) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_exported_invite_revoke(self, *, invite: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionExportedInviteRevoke` (0x410a134e) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionExportedInviteRevoke` (0x410a134e) = `ChannelAdminLogEventAction`."""
+        ...
+    def channel_admin_log_event_action_participant_edit_rank(self, *, user_id: int, prev_rank: str, new_rank: str) -> TlObject:
+        """Layer 237 `channelAdminLogEventActionParticipantEditRank` (0x5806b4ec) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_invite(self, *, participant: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantInvite` (0xe31c34d8) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantInvite` (0xe31c34d8) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_join(self) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantJoin` (0x183040d3) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantJoin` (0x183040d3) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_join_by_invite(self, *, invite: TlLike, via_chatlist: bool = False) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantJoinByInvite` (0xfe9fc158) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantJoinByInvite` (0xfe9fc158) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_join_by_request(self, *, invite: TlLike, approved_by: int) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantJoinByRequest` (0xafb6144a) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantJoinByRequest` (0xafb6144a) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_leave(self) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantLeave` (0xf89777f2) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantLeave` (0xf89777f2) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_mute(self, *, participant: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantMute` (0xf92424d2) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantMute` (0xf92424d2) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_sub_extend(self, *, prev_participant: TlLike, new_participant: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantSubExtend` (0x64642db3) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantSubExtend` (0x64642db3) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_toggle_admin(self, *, prev_participant: TlLike, new_participant: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantToggleAdmin` (0xd5676710) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantToggleAdmin` (0xd5676710) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_toggle_ban(self, *, prev_participant: TlLike, new_participant: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantToggleBan` (0xe6d83d7e) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantToggleBan` (0xe6d83d7e) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_unmute(self, *, participant: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantUnmute` (0xe64429c0) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantUnmute` (0xe64429c0) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_participant_volume(self, *, participant: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionParticipantVolume` (0x3e7f6847) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionParticipantVolume` (0x3e7f6847) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_pin_topic(self, *, prev_topic: TlLike | None = None, new_topic: TlLike | None = None) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionPinTopic` (0x5d8d353b) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionPinTopic` (0x5d8d353b) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_send_message(self, *, message: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionSendMessage` (0x278f2868) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionSendMessage` (0x278f2868) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_start_group_call(self, *, call: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionStartGroupCall` (0x23209745) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionStartGroupCall` (0x23209745) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_stop_poll(self, *, message: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionStopPoll` (0x8f079643) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionStopPoll` (0x8f079643) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_anti_spam(self, *, new_value: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleAntiSpam` (0x64f36dfc) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleAntiSpam` (0x64f36dfc) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_autotranslation(self, *, new_value: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleAutotranslation` (0xc517f77e) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleAutotranslation` (0xc517f77e) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_forum(self, *, new_value: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleForum` (0x02cc6383) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleForum` (0x02cc6383) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_group_call_setting(self, *, join_muted: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleGroupCallSetting` (0x56d6a247) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleGroupCallSetting` (0x56d6a247) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_invites(self, *, new_value: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleInvites` (0x1b7907ae) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleInvites` (0x1b7907ae) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_no_forwards(self, *, new_value: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleNoForwards` (0xcb2ac766) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleNoForwards` (0xcb2ac766) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_pre_history_hidden(self, *, new_value: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionTogglePreHistoryHidden` (0x5f5c95f1) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionTogglePreHistoryHidden` (0x5f5c95f1) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_signature_profiles(self, *, new_value: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleSignatureProfiles` (0x60a79c79) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleSignatureProfiles` (0x60a79c79) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_signatures(self, *, new_value: bool) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleSignatures` (0x26ae0971) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleSignatures` (0x26ae0971) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_toggle_slow_mode(self, *, prev_value: int, new_value: int) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionToggleSlowMode` (0x53909779) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionToggleSlowMode` (0x53909779) = `ChannelAdminLogEventAction`."""
         ...
     def channel_admin_log_event_action_update_pinned(self, *, message: TlLike) -> TlObject:
-        """Layer 222 `channelAdminLogEventActionUpdatePinned` (0xe9e82c18) = `ChannelAdminLogEventAction`."""
+        """Layer 237 `channelAdminLogEventActionUpdatePinned` (0xe9e82c18) = `ChannelAdminLogEventAction`."""
         ...
-    def channel_admin_log_events_filter(self, *, join: bool = False, leave: bool = False, invite: bool = False, ban: bool = False, unban: bool = False, kick: bool = False, unkick: bool = False, promote: bool = False, demote: bool = False, info: bool = False, settings: bool = False, pinned: bool = False, edit: bool = False, delete: bool = False, group_call: bool = False, invites: bool = False, send: bool = False, forums: bool = False, sub_extend: bool = False) -> TlObject:
-        """Layer 222 `channelAdminLogEventsFilter` (0xea107ae4) = `ChannelAdminLogEventsFilter`."""
+    def channel_admin_log_events_filter(self, *, join: bool = False, leave: bool = False, invite: bool = False, ban: bool = False, unban: bool = False, kick: bool = False, unkick: bool = False, promote: bool = False, demote: bool = False, info: bool = False, settings: bool = False, pinned: bool = False, edit: bool = False, delete: bool = False, group_call: bool = False, invites: bool = False, send: bool = False, forums: bool = False, sub_extend: bool = False, edit_rank: bool = False) -> TlObject:
+        """Layer 237 `channelAdminLogEventsFilter` (0xea107ae4) = `ChannelAdminLogEventsFilter`."""
         ...
     def channel_forbidden(self, *, id: int, access_hash: int, title: str, broadcast: bool = False, megagroup: bool = False, monoforum: bool = False, until_date: int | None = None) -> TlObject:
-        """Layer 222 `channelForbidden` (0x17d493d5) = `Chat`."""
+        """Layer 237 `channelForbidden` (0x17d493d5) = `Chat`."""
         ...
-    def channel_full(self, *, id: int, about: str, read_inbox_max_id: int, read_outbox_max_id: int, unread_count: int, chat_photo: TlLike, notify_settings: TlLike, bot_info: list[TlLike], pts: int, can_view_participants: bool = False, can_set_username: bool = False, can_set_stickers: bool = False, hidden_prehistory: bool = False, can_set_location: bool = False, has_scheduled: bool = False, can_view_stats: bool = False, blocked: bool = False, can_delete_channel: bool = False, antispam: bool = False, participants_hidden: bool = False, translations_disabled: bool = False, stories_pinned_available: bool = False, view_forum_as_messages: bool = False, restricted_sponsored: bool = False, can_view_revenue: bool = False, paid_media_allowed: bool = False, can_view_stars_revenue: bool = False, paid_reactions_available: bool = False, stargifts_available: bool = False, paid_messages_available: bool = False, participants_count: int | None = None, admins_count: int | None = None, kicked_count: int | None = None, banned_count: int | None = None, online_count: int | None = None, exported_invite: TlLike | None = None, migrated_from_chat_id: int | None = None, migrated_from_max_id: int | None = None, pinned_msg_id: int | None = None, stickerset: TlLike | None = None, available_min_id: int | None = None, folder_id: int | None = None, linked_chat_id: int | None = None, location: TlLike | None = None, slowmode_seconds: int | None = None, slowmode_next_send_date: int | None = None, stats_dc: int | None = None, call: TlLike | None = None, ttl_period: int | None = None, pending_suggestions: list[str] | None = None, groupcall_default_join_as: TlLike | None = None, theme_emoticon: str | None = None, requests_pending: int | None = None, recent_requesters: list[int] | None = None, default_send_as: TlLike | None = None, available_reactions: TlLike | None = None, reactions_limit: int | None = None, stories: TlLike | None = None, wallpaper: TlLike | None = None, boosts_applied: int | None = None, boosts_unrestrict: int | None = None, emojiset: TlLike | None = None, bot_verification: TlLike | None = None, stargifts_count: int | None = None, send_paid_messages_stars: int | None = None, main_tab: TlLike | None = None) -> TlObject:
-        """Layer 222 `channelFull` (0xe4e0b29d) = `ChatFull`."""
+    def channel_full(self, *, id: int, about: str, read_inbox_max_id: int, read_outbox_max_id: int, unread_count: int, chat_photo: TlLike, notify_settings: TlLike, bot_info: list[TlLike], pts: int, can_view_participants: bool = False, can_set_username: bool = False, can_set_stickers: bool = False, hidden_prehistory: bool = False, can_set_location: bool = False, has_scheduled: bool = False, can_view_stats: bool = False, blocked: bool = False, can_delete_channel: bool = False, antispam: bool = False, participants_hidden: bool = False, translations_disabled: bool = False, stories_pinned_available: bool = False, view_forum_as_messages: bool = False, restricted_sponsored: bool = False, can_view_revenue: bool = False, paid_media_allowed: bool = False, can_view_stars_revenue: bool = False, paid_reactions_available: bool = False, stargifts_available: bool = False, paid_messages_available: bool = False, has_welcome_messages: bool = False, participants_count: int | None = None, admins_count: int | None = None, kicked_count: int | None = None, banned_count: int | None = None, online_count: int | None = None, exported_invite: TlLike | None = None, migrated_from_chat_id: int | None = None, migrated_from_max_id: int | None = None, pinned_msg_id: int | None = None, stickerset: TlLike | None = None, available_min_id: int | None = None, folder_id: int | None = None, linked_chat_id: int | None = None, location: TlLike | None = None, slowmode_seconds: int | None = None, slowmode_next_send_date: int | None = None, stats_dc: int | None = None, call: TlLike | None = None, ttl_period: int | None = None, pending_suggestions: list[str] | None = None, groupcall_default_join_as: TlLike | None = None, theme_emoticon: str | None = None, requests_pending: int | None = None, recent_requesters: list[int] | None = None, default_send_as: TlLike | None = None, available_reactions: TlLike | None = None, reactions_limit: int | None = None, stories: TlLike | None = None, wallpaper: TlLike | None = None, boosts_applied: int | None = None, boosts_unrestrict: int | None = None, emojiset: TlLike | None = None, bot_verification: TlLike | None = None, stargifts_count: int | None = None, send_paid_messages_stars: int | None = None, main_tab: TlLike | None = None, guard_bot_id: int | None = None, share_theme: TlLike | None = None) -> TlObject:
+        """Layer 237 `channelFull` (0xc4c4dd40) = `ChatFull`."""
         ...
     def channel_location(self, *, geo_point: TlLike, address: str) -> TlObject:
-        """Layer 222 `channelLocation` (0x209b82db) = `ChannelLocation`."""
+        """Layer 237 `channelLocation` (0x209b82db) = `ChannelLocation`."""
         ...
     def channel_location_empty(self) -> TlObject:
-        """Layer 222 `channelLocationEmpty` (0xbfb5ad8b) = `ChannelLocation`."""
+        """Layer 237 `channelLocationEmpty` (0xbfb5ad8b) = `ChannelLocation`."""
         ...
     def channel_messages_filter(self, *, ranges: list[TlLike], exclude_new_messages: bool = False) -> TlObject:
-        """Layer 222 `channelMessagesFilter` (0xcd77d957) = `ChannelMessagesFilter`."""
+        """Layer 237 `channelMessagesFilter` (0xcd77d957) = `ChannelMessagesFilter`."""
         ...
     def channel_messages_filter_empty(self) -> TlObject:
-        """Layer 222 `channelMessagesFilterEmpty` (0x94d42ee7) = `ChannelMessagesFilter`."""
+        """Layer 237 `channelMessagesFilterEmpty` (0x94d42ee7) = `ChannelMessagesFilter`."""
         ...
-    def channel_participant(self, *, user_id: int, date: int, subscription_until_date: int | None = None) -> TlObject:
-        """Layer 222 `channelParticipant` (0xcb397619) = `ChannelParticipant`."""
+    def channel_participant(self, *, user_id: int, date: int, subscription_until_date: int | None = None, rank: str | None = None) -> TlObject:
+        """Layer 237 `channelParticipant` (0x1bd54456) = `ChannelParticipant`."""
         ...
     def channel_participant_admin(self, *, user_id: int, promoted_by: int, date: int, admin_rights: TlLike, can_edit: bool = False, self: bool = False, inviter_id: int | None = None, rank: str | None = None) -> TlObject:
-        """Layer 222 `channelParticipantAdmin` (0x34c3bb53) = `ChannelParticipant`."""
+        """Layer 237 `channelParticipantAdmin` (0x34c3bb53) = `ChannelParticipant`."""
         ...
-    def channel_participant_banned(self, *, peer: TlLike, kicked_by: int, date: int, banned_rights: TlLike, left: bool = False) -> TlObject:
-        """Layer 222 `channelParticipantBanned` (0x6df8014e) = `ChannelParticipant`."""
+    def channel_participant_banned(self, *, peer: TlLike, kicked_by: int, date: int, banned_rights: TlLike, left: bool = False, rank: str | None = None) -> TlObject:
+        """Layer 237 `channelParticipantBanned` (0xd5f0ad91) = `ChannelParticipant`."""
         ...
     def channel_participant_creator(self, *, user_id: int, admin_rights: TlLike, rank: str | None = None) -> TlObject:
-        """Layer 222 `channelParticipantCreator` (0x2fe601d3) = `ChannelParticipant`."""
+        """Layer 237 `channelParticipantCreator` (0x2fe601d3) = `ChannelParticipant`."""
         ...
     def channel_participant_left(self, *, peer: TlLike) -> TlObject:
-        """Layer 222 `channelParticipantLeft` (0x1b03f006) = `ChannelParticipant`."""
+        """Layer 237 `channelParticipantLeft` (0x1b03f006) = `ChannelParticipant`."""
         ...
-    def channel_participant_self(self, *, user_id: int, inviter_id: int, date: int, via_request: bool = False, subscription_until_date: int | None = None) -> TlObject:
-        """Layer 222 `channelParticipantSelf` (0x4f607bef) = `ChannelParticipant`."""
+    def channel_participant_self(self, *, user_id: int, inviter_id: int, date: int, via_request: bool = False, subscription_until_date: int | None = None, rank: str | None = None) -> TlObject:
+        """Layer 237 `channelParticipantSelf` (0xa9478a1a) = `ChannelParticipant`."""
         ...
     def channel_participants_admins(self) -> TlObject:
-        """Layer 222 `channelParticipantsAdmins` (0xb4608969) = `ChannelParticipantsFilter`."""
+        """Layer 237 `channelParticipantsAdmins` (0xb4608969) = `ChannelParticipantsFilter`."""
         ...
     def channel_participants_banned(self, *, q: str) -> TlObject:
-        """Layer 222 `channelParticipantsBanned` (0x1427a5e1) = `ChannelParticipantsFilter`."""
+        """Layer 237 `channelParticipantsBanned` (0x1427a5e1) = `ChannelParticipantsFilter`."""
         ...
     def channel_participants_bots(self) -> TlObject:
-        """Layer 222 `channelParticipantsBots` (0xb0d1865b) = `ChannelParticipantsFilter`."""
+        """Layer 237 `channelParticipantsBots` (0xb0d1865b) = `ChannelParticipantsFilter`."""
         ...
     def channel_participants_contacts(self, *, q: str) -> TlObject:
-        """Layer 222 `channelParticipantsContacts` (0xbb6ae88d) = `ChannelParticipantsFilter`."""
+        """Layer 237 `channelParticipantsContacts` (0xbb6ae88d) = `ChannelParticipantsFilter`."""
         ...
     def channel_participants_kicked(self, *, q: str) -> TlObject:
-        """Layer 222 `channelParticipantsKicked` (0xa3b54985) = `ChannelParticipantsFilter`."""
+        """Layer 237 `channelParticipantsKicked` (0xa3b54985) = `ChannelParticipantsFilter`."""
         ...
     def channel_participants_mentions(self, *, q: str | None = None, top_msg_id: int | None = None) -> TlObject:
-        """Layer 222 `channelParticipantsMentions` (0xe04b5ceb) = `ChannelParticipantsFilter`."""
+        """Layer 237 `channelParticipantsMentions` (0xe04b5ceb) = `ChannelParticipantsFilter`."""
         ...
     def channel_participants_recent(self) -> TlObject:
-        """Layer 222 `channelParticipantsRecent` (0xde3f3c79) = `ChannelParticipantsFilter`."""
+        """Layer 237 `channelParticipantsRecent` (0xde3f3c79) = `ChannelParticipantsFilter`."""
         ...
     def channel_participants_search(self, *, q: str) -> TlObject:
-        """Layer 222 `channelParticipantsSearch` (0x0656ac4b) = `ChannelParticipantsFilter`."""
+        """Layer 237 `channelParticipantsSearch` (0x0656ac4b) = `ChannelParticipantsFilter`."""
         ...
     def chat(self, *, id: int, title: str, photo: TlLike, participants_count: int, date: int, version: int, creator: bool = False, left: bool = False, deactivated: bool = False, call_active: bool = False, call_not_empty: bool = False, noforwards: bool = False, migrated_to: PeerLike | None = None, admin_rights: TlLike | None = None, default_banned_rights: TlLike | None = None) -> TlObject:
-        """Layer 222 `chat` (0x41cbf256) = `Chat`."""
+        """Layer 237 `chat` (0x41cbf256) = `Chat`."""
         ...
-    def chat_admin_rights(self, *, change_info: bool = False, post_messages: bool = False, edit_messages: bool = False, delete_messages: bool = False, ban_users: bool = False, invite_users: bool = False, pin_messages: bool = False, add_admins: bool = False, anonymous: bool = False, manage_call: bool = False, other: bool = False, manage_topics: bool = False, post_stories: bool = False, edit_stories: bool = False, delete_stories: bool = False, manage_direct_messages: bool = False) -> TlObject:
-        """Layer 222 `chatAdminRights` (0x5fb224d5) = `ChatAdminRights`."""
+    def chat_admin_rights(self, *, change_info: bool = False, post_messages: bool = False, edit_messages: bool = False, delete_messages: bool = False, ban_users: bool = False, invite_users: bool = False, pin_messages: bool = False, add_admins: bool = False, anonymous: bool = False, manage_call: bool = False, other: bool = False, manage_topics: bool = False, post_stories: bool = False, edit_stories: bool = False, delete_stories: bool = False, manage_direct_messages: bool = False, manage_ranks: bool = False, manage_linked_peers: bool = False, manage_welcome_messages: bool = False) -> TlObject:
+        """Layer 237 `chatAdminRights` (0x5fb224d5) = `ChatAdminRights`."""
         ...
     def chat_admin_with_invites(self, *, admin_id: int, invites_count: int, revoked_invites_count: int) -> TlObject:
-        """Layer 222 `chatAdminWithInvites` (0xf2ecef23) = `ChatAdminWithInvites`."""
+        """Layer 237 `chatAdminWithInvites` (0xf2ecef23) = `ChatAdminWithInvites`."""
         ...
-    def chat_banned_rights(self, *, until_date: int, view_messages: bool = False, send_messages: bool = False, send_media: bool = False, send_stickers: bool = False, send_gifs: bool = False, send_games: bool = False, send_inline: bool = False, embed_links: bool = False, send_polls: bool = False, change_info: bool = False, invite_users: bool = False, pin_messages: bool = False, manage_topics: bool = False, send_photos: bool = False, send_videos: bool = False, send_roundvideos: bool = False, send_audios: bool = False, send_voices: bool = False, send_docs: bool = False, send_plain: bool = False) -> TlObject:
-        """Layer 222 `chatBannedRights` (0x9f120418) = `ChatBannedRights`."""
+    def chat_banned_rights(self, *, until_date: int, view_messages: bool = False, send_messages: bool = False, send_media: bool = False, send_stickers: bool = False, send_gifs: bool = False, send_games: bool = False, send_inline: bool = False, embed_links: bool = False, send_polls: bool = False, change_info: bool = False, invite_users: bool = False, pin_messages: bool = False, manage_topics: bool = False, send_photos: bool = False, send_videos: bool = False, send_roundvideos: bool = False, send_audios: bool = False, send_voices: bool = False, send_docs: bool = False, send_plain: bool = False, edit_rank: bool = False, send_reactions: bool = False, manage_linked_peers: bool = False) -> TlObject:
+        """Layer 237 `chatBannedRights` (0x9f120418) = `ChatBannedRights`."""
         ...
     def chat_empty(self, *, id: int) -> TlObject:
-        """Layer 222 `chatEmpty` (0x29562865) = `Chat`."""
+        """Layer 237 `chatEmpty` (0x29562865) = `Chat`."""
         ...
     def chat_forbidden(self, *, id: int, title: str) -> TlObject:
-        """Layer 222 `chatForbidden` (0x6592a1a7) = `Chat`."""
+        """Layer 237 `chatForbidden` (0x6592a1a7) = `Chat`."""
         ...
-    def chat_full(self, *, id: int, about: str, participants: TlLike, notify_settings: TlLike, can_set_username: bool = False, has_scheduled: bool = False, translations_disabled: bool = False, chat_photo: TlLike | None = None, exported_invite: TlLike | None = None, bot_info: list[TlLike] | None = None, pinned_msg_id: int | None = None, folder_id: int | None = None, call: TlLike | None = None, ttl_period: int | None = None, groupcall_default_join_as: TlLike | None = None, theme_emoticon: str | None = None, requests_pending: int | None = None, recent_requesters: list[int] | None = None, available_reactions: TlLike | None = None, reactions_limit: int | None = None) -> TlObject:
-        """Layer 222 `chatFull` (0x2633421b) = `ChatFull`."""
+    def chat_full(self, *, id: int, about: str, participants: TlLike, notify_settings: TlLike, can_set_username: bool = False, has_scheduled: bool = False, translations_disabled: bool = False, has_welcome_messages: bool = False, chat_photo: TlLike | None = None, exported_invite: TlLike | None = None, bot_info: list[TlLike] | None = None, pinned_msg_id: int | None = None, folder_id: int | None = None, call: TlLike | None = None, ttl_period: int | None = None, groupcall_default_join_as: TlLike | None = None, theme_emoticon: str | None = None, requests_pending: int | None = None, recent_requesters: list[int] | None = None, available_reactions: TlLike | None = None, reactions_limit: int | None = None) -> TlObject:
+        """Layer 237 `chatFull` (0x2633421b) = `ChatFull`."""
         ...
     def chat_invite(self, *, title: str, photo: TlLike, participants_count: int, color: int, channel: bool = False, broadcast: bool = False, public: bool = False, megagroup: bool = False, request_needed: bool = False, verified: bool = False, scam: bool = False, fake: bool = False, can_refulfill_subscription: bool = False, about: str | None = None, participants: list[TlLike] | None = None, subscription_pricing: TlLike | None = None, subscription_form_id: int | None = None, bot_verification: TlLike | None = None) -> TlObject:
-        """Layer 222 `chatInvite` (0x5c9d3702) = `ChatInvite`."""
+        """Layer 237 `chatInvite` (0x5c9d3702) = `ChatInvite`."""
         ...
     def chat_invite_already(self, *, chat: TlLike) -> TlObject:
-        """Layer 222 `chatInviteAlready` (0x5a686d7c) = `ChatInvite`."""
+        """Layer 237 `chatInviteAlready` (0x5a686d7c) = `ChatInvite`."""
         ...
     def chat_invite_exported(self, *, link: str, admin_id: int, date: int, revoked: bool = False, permanent: bool = False, request_needed: bool = False, start_date: int | None = None, expire_date: int | None = None, usage_limit: int | None = None, usage: int | None = None, requested: int | None = None, subscription_expired: int | None = None, title: str | None = None, subscription_pricing: TlLike | None = None) -> TlObject:
-        """Layer 222 `chatInviteExported` (0xa22cbd96) = `ExportedChatInvite`."""
+        """Layer 237 `chatInviteExported` (0xa22cbd96) = `ExportedChatInvite`."""
         ...
     def chat_invite_importer(self, *, user_id: int, date: int, requested: bool = False, via_chatlist: bool = False, about: str | None = None, approved_by: int | None = None) -> TlObject:
-        """Layer 222 `chatInviteImporter` (0x8c5adfd9) = `ChatInviteImporter`."""
+        """Layer 237 `chatInviteImporter` (0x8c5adfd9) = `ChatInviteImporter`."""
         ...
     def chat_invite_peek(self, *, chat: TlLike, expires: int) -> TlObject:
-        """Layer 222 `chatInvitePeek` (0x61695cb0) = `ChatInvite`."""
+        """Layer 237 `chatInvitePeek` (0x61695cb0) = `ChatInvite`."""
         ...
     def chat_invite_public_join_requests(self) -> TlObject:
-        """Layer 222 `chatInvitePublicJoinRequests` (0xed107ab7) = `ExportedChatInvite`."""
+        """Layer 237 `chatInvitePublicJoinRequests` (0xed107ab7) = `ExportedChatInvite`."""
         ...
     def chat_onlines(self, *, onlines: int) -> TlObject:
-        """Layer 222 `chatOnlines` (0xf041e250) = `ChatOnlines`."""
+        """Layer 237 `chatOnlines` (0xf041e250) = `ChatOnlines`."""
         ...
-    def chat_participant(self, *, user_id: int, inviter_id: int, date: int) -> TlObject:
-        """Layer 222 `chatParticipant` (0xc02d4007) = `ChatParticipant`."""
+    def chat_participant(self, *, user_id: int, inviter_id: int, date: int, rank: str | None = None) -> TlObject:
+        """Layer 237 `chatParticipant` (0x38e79fde) = `ChatParticipant`."""
         ...
-    def chat_participant_admin(self, *, user_id: int, inviter_id: int, date: int) -> TlObject:
-        """Layer 222 `chatParticipantAdmin` (0xa0933f5b) = `ChatParticipant`."""
+    def chat_participant_admin(self, *, user_id: int, inviter_id: int, date: int, rank: str | None = None) -> TlObject:
+        """Layer 237 `chatParticipantAdmin` (0x0360d5d2) = `ChatParticipant`."""
         ...
-    def chat_participant_creator(self, *, user_id: int) -> TlObject:
-        """Layer 222 `chatParticipantCreator` (0xe46bcee4) = `ChatParticipant`."""
+    def chat_participant_creator(self, *, user_id: int, rank: str | None = None) -> TlObject:
+        """Layer 237 `chatParticipantCreator` (0xe1f867b8) = `ChatParticipant`."""
         ...
     def chat_participants(self, *, chat_id: int, participants: list[TlLike], version: int) -> TlObject:
-        """Layer 222 `chatParticipants` (0x3cbc93f8) = `ChatParticipants`."""
+        """Layer 237 `chatParticipants` (0x3cbc93f8) = `ChatParticipants`."""
         ...
     def chat_participants_forbidden(self, *, chat_id: int, self_participant: TlLike | None = None) -> TlObject:
-        """Layer 222 `chatParticipantsForbidden` (0x8763d3e1) = `ChatParticipants`."""
+        """Layer 237 `chatParticipantsForbidden` (0x8763d3e1) = `ChatParticipants`."""
         ...
     def chat_photo(self, *, photo_id: int, dc_id: int, has_video: bool = False, stripped_thumb: bytes | None = None) -> TlObject:
-        """Layer 222 `chatPhoto` (0x1c6e1c11) = `ChatPhoto`."""
+        """Layer 237 `chatPhoto` (0x1c6e1c11) = `ChatPhoto`."""
         ...
     def chat_photo_empty(self) -> TlObject:
-        """Layer 222 `chatPhotoEmpty` (0x37c1011c) = `ChatPhoto`."""
+        """Layer 237 `chatPhotoEmpty` (0x37c1011c) = `ChatPhoto`."""
         ...
     def chat_reactions_all(self, *, allow_custom: bool = False) -> TlObject:
-        """Layer 222 `chatReactionsAll` (0x52928bca) = `ChatReactions`."""
+        """Layer 237 `chatReactionsAll` (0x52928bca) = `ChatReactions`."""
         ...
     def chat_reactions_none(self) -> TlObject:
-        """Layer 222 `chatReactionsNone` (0xeafc32bc) = `ChatReactions`."""
+        """Layer 237 `chatReactionsNone` (0xeafc32bc) = `ChatReactions`."""
         ...
     def chat_reactions_some(self, *, reactions: list[TlLike]) -> TlObject:
-        """Layer 222 `chatReactionsSome` (0x661d4037) = `ChatReactions`."""
+        """Layer 237 `chatReactionsSome` (0x661d4037) = `ChatReactions`."""
         ...
     def chat_theme(self, *, emoticon: str) -> TlObject:
-        """Layer 222 `chatTheme` (0xc3dffc04) = `ChatTheme`."""
+        """Layer 237 `chatTheme` (0xc3dffc04) = `ChatTheme`."""
         ...
     def chat_theme_unique_gift(self, *, gift: TlLike, theme_settings: list[TlLike]) -> TlObject:
-        """Layer 222 `chatThemeUniqueGift` (0x3458f9c8) = `ChatTheme`."""
+        """Layer 237 `chatThemeUniqueGift` (0x3458f9c8) = `ChatTheme`."""
         ...
     def code_settings(self, *, allow_flashcall: bool = False, current_number: bool = False, allow_app_hash: bool = False, allow_missed_call: bool = False, allow_firebase: bool = False, unknown_number: bool = False, logout_tokens: list[bytes] | None = None, token: str | None = None, app_sandbox: bool | None = None) -> TlObject:
-        """Layer 222 `codeSettings` (0xad253d78) = `CodeSettings`."""
+        """Layer 237 `codeSettings` (0xad253d78) = `CodeSettings`."""
         ...
-    def config(self, *, date: int, expires: int, test_mode: bool, this_dc: int, dc_options: list[TlLike], dc_txt_domain_name: str, chat_size_max: int, megagroup_size_max: int, forwarded_count_max: int, online_update_period_ms: int, offline_blur_timeout_ms: int, offline_idle_timeout_ms: int, online_cloud_timeout_ms: int, notify_cloud_delay_ms: int, notify_default_delay_ms: int, push_chat_period_ms: int, push_chat_limit: int, edit_time_limit: int, revoke_time_limit: int, revoke_pm_time_limit: int, rating_e_decay: int, stickers_recent_limit: int, channels_read_media_period: int, call_receive_timeout_ms: int, call_ring_timeout_ms: int, call_connect_timeout_ms: int, call_packet_timeout_ms: int, me_url_prefix: str, caption_length_max: int, message_length_max: int, webfile_dc_id: int, default_p2p_contacts: bool = False, preload_featured_stickers: bool = False, revoke_pm_inbox: bool = False, blocked_mode: bool = False, force_try_ipv6: bool = False, tmp_sessions: int | None = None, autoupdate_url_prefix: str | None = None, gif_search_username: str | None = None, venue_search_username: str | None = None, img_search_username: str | None = None, static_maps_provider: str | None = None, suggested_lang_code: str | None = None, lang_pack_version: int | None = None, base_lang_pack_version: int | None = None, reactions_default: TlLike | None = None, autologin_token: str | None = None) -> TlObject:
-        """Layer 222 `config` (0xcc1a241e) = `Config`."""
+    def community(self, *, id: int, title: str, photo: TlLike, date: int, creator: bool = False, left: bool = False, min: bool = False, collapsed_in_dialogs: bool = False, access_hash: int | None = None, admin_rights: TlLike | None = None, default_banned_rights: TlLike | None = None) -> TlObject:
+        """Layer 237 `community` (0x65efe954) = `Chat`."""
         ...
-    def connected_bot(self, *, bot_id: int, recipients: TlLike, rights: TlLike) -> TlObject:
-        """Layer 222 `connectedBot` (0xcd64636c) = `ConnectedBot`."""
+    def community_forbidden(self, *, id: int, title: str, access_hash: int | None = None) -> TlObject:
+        """Layer 237 `communityForbidden` (0xfd3cdab8) = `Chat`."""
+        ...
+    def community_full(self, *, id: int, about: str, chat_photo: TlLike, linked_peers: list[TlLike], notify_settings: TlLike | None = None, admins_count: int | None = None, kicked_count: int | None = None, peer_link_requests_pending: int | None = None) -> TlObject:
+        """Layer 237 `communityFull` (0x706702fb) = `ChatFull`."""
+        ...
+    def community_peer(self, *, peer: TlLike, can_view_history: bool = False, visible: bool | None = None) -> TlObject:
+        """Layer 237 `communityPeer` (0x76141ebd) = `CommunityPeer`."""
+        ...
+    def community_peer_request(self, *, peer: TlLike, requested_by: int, date: int, visible: bool = False) -> TlObject:
+        """Layer 237 `communityPeerRequest` (0x7beafa85) = `CommunityPeerRequest`."""
+        ...
+    def config(self, *, date: int, expires: int, test_mode: bool, this_dc: int, dc_options: list[TlLike], dc_txt_domain_name: str, chat_size_max: int, megagroup_size_max: int, forwarded_count_max: int, online_update_period_ms: int, offline_blur_timeout_ms: int, offline_idle_timeout_ms: int, online_cloud_timeout_ms: int, notify_cloud_delay_ms: int, notify_default_delay_ms: int, push_chat_period_ms: int, push_chat_limit: int, edit_time_limit: int, revoke_time_limit: int, revoke_pm_time_limit: int, rating_e_decay: int, stickers_recent_limit: int, channels_read_media_period: int, call_receive_timeout_ms: int, call_ring_timeout_ms: int, call_connect_timeout_ms: int, call_packet_timeout_ms: int, me_url_prefix: str, caption_length_max: int, message_length_max: int, webfile_dc_id: int, default_p2p_contacts: bool = False, preload_featured_stickers: bool = False, revoke_pm_inbox: bool = False, blocked_mode: bool = False, force_try_ipv6: bool = False, fpnv_allowed: bool = False, tmp_sessions: int | None = None, autoupdate_url_prefix: str | None = None, gif_search_username: str | None = None, venue_search_username: str | None = None, img_search_username: str | None = None, static_maps_provider: str | None = None, suggested_lang_code: str | None = None, lang_pack_version: int | None = None, base_lang_pack_version: int | None = None, reactions_default: TlLike | None = None, autologin_token: str | None = None) -> TlObject:
+        """Layer 237 `config` (0xcc1a241e) = `Config`."""
+        ...
+    def connected_bot(self, *, bot_id: int, recipients: TlLike, rights: TlLike, device: str | None = None, date: int | None = None, location: str | None = None) -> TlObject:
+        """Layer 237 `connectedBot` (0x033ed001) = `ConnectedBot`."""
         ...
     def connected_bot_star_ref(self, *, url: str, date: int, bot_id: int, commission_permille: int, participants: int, revenue: int, revoked: bool = False, duration_months: int | None = None) -> TlObject:
-        """Layer 222 `connectedBotStarRef` (0x19a13f71) = `ConnectedBotStarRef`."""
+        """Layer 237 `connectedBotStarRef` (0x19a13f71) = `ConnectedBotStarRef`."""
         ...
     def contact(self, *, user_id: int, mutual: bool) -> TlObject:
-        """Layer 222 `contact` (0x145ade0b) = `Contact`."""
+        """Layer 237 `contact` (0x145ade0b) = `Contact`."""
         ...
     def contact_birthday(self, *, contact_id: int, birthday: TlLike) -> TlObject:
-        """Layer 222 `contactBirthday` (0x1d998733) = `ContactBirthday`."""
+        """Layer 237 `contactBirthday` (0x1d998733) = `ContactBirthday`."""
         ...
     def contact_status(self, *, user_id: int, status: TlLike) -> TlObject:
-        """Layer 222 `contactStatus` (0x16d9703b) = `ContactStatus`."""
+        """Layer 237 `contactStatus` (0x16d9703b) = `ContactStatus`."""
+        ...
+    def currency_rate(self, *, currency: str, rate: float) -> TlObject:
+        """Layer 237 `currencyRate` (0x30d9743c) = `CurrencyRate`."""
         ...
     def data_json(self, *, data: str) -> TlObject:
-        """Layer 222 `dataJSON` (0x7d748d04) = `DataJSON`."""
+        """Layer 237 `dataJSON` (0x7d748d04) = `DataJSON`."""
         ...
     def dc_option(self, *, id: int, ip_address: str, port: int, ipv6: bool = False, media_only: bool = False, tcpo_only: bool = False, cdn: bool = False, static: bool = False, this_port_only: bool = False, secret: bytes | None = None) -> TlObject:
-        """Layer 222 `dcOption` (0x18b7a10d) = `DcOption`."""
+        """Layer 237 `dcOption` (0x18b7a10d) = `DcOption`."""
         ...
     def default_history_ttl(self, *, period: int) -> TlObject:
-        """Layer 222 `defaultHistoryTTL` (0x43b46b20) = `DefaultHistoryTTL`."""
+        """Layer 237 `defaultHistoryTTL` (0x43b46b20) = `DefaultHistoryTTL`."""
         ...
-    def dialog(self, *, peer: TlLike, top_message: int, read_inbox_max_id: int, read_outbox_max_id: int, unread_count: int, unread_mentions_count: int, unread_reactions_count: int, notify_settings: TlLike, pinned: bool = False, unread_mark: bool = False, view_forum_as_messages: bool = False, pts: int | None = None, draft: TlLike | None = None, folder_id: int | None = None, ttl_period: int | None = None) -> TlObject:
-        """Layer 222 `dialog` (0xd58a08c6) = `Dialog`."""
+    def dialog(self, *, peer: TlLike, top_message: int, read_inbox_max_id: int, read_outbox_max_id: int, unread_count: int, unread_mentions_count: int, unread_reactions_count: int, unread_poll_votes_count: int, notify_settings: TlLike, pinned: bool = False, unread_mark: bool = False, view_forum_as_messages: bool = False, spam: bool = False, pts: int | None = None, draft: TlLike | None = None, folder_id: int | None = None, ttl_period: int | None = None) -> TlObject:
+        """Layer 237 `dialog` (0xfc89f7f3) = `Dialog`."""
+        ...
+    def dialog_community(self, *, community_id: int, notify_settings: TlLike, pinned: bool = False) -> TlObject:
+        """Layer 237 `dialogCommunity` (0xf78a0973) = `Dialog`."""
         ...
     def dialog_filter(self, *, id: int, title: TlLike, pinned_peers: list[PeerLike], include_peers: list[PeerLike], exclude_peers: list[PeerLike], contacts: bool = False, non_contacts: bool = False, groups: bool = False, broadcasts: bool = False, bots: bool = False, exclude_muted: bool = False, exclude_read: bool = False, exclude_archived: bool = False, title_noanimate: bool = False, emoticon: str | None = None, color: int | None = None) -> TlObject:
-        """Layer 222 `dialogFilter` (0xaa472651) = `DialogFilter`."""
+        """Layer 237 `dialogFilter` (0xaa472651) = `DialogFilter`."""
         ...
     def dialog_filter_chatlist(self, *, id: int, title: TlLike, pinned_peers: list[PeerLike], include_peers: list[PeerLike], has_my_invites: bool = False, title_noanimate: bool = False, emoticon: str | None = None, color: int | None = None) -> TlObject:
-        """Layer 222 `dialogFilterChatlist` (0x96537bd7) = `DialogFilter`."""
+        """Layer 237 `dialogFilterChatlist` (0x96537bd7) = `DialogFilter`."""
         ...
     def dialog_filter_default(self) -> TlObject:
-        """Layer 222 `dialogFilterDefault` (0x363293ae) = `DialogFilter`."""
+        """Layer 237 `dialogFilterDefault` (0x363293ae) = `DialogFilter`."""
         ...
     def dialog_filter_suggested(self, *, filter: TlLike, description: str) -> TlObject:
-        """Layer 222 `dialogFilterSuggested` (0x77744d4a) = `DialogFilterSuggested`."""
+        """Layer 237 `dialogFilterSuggested` (0x77744d4a) = `DialogFilterSuggested`."""
         ...
     def dialog_folder(self, *, folder: TlLike, peer: TlLike, top_message: int, unread_muted_peers_count: int, unread_unmuted_peers_count: int, unread_muted_messages_count: int, unread_unmuted_messages_count: int, pinned: bool = False) -> TlObject:
-        """Layer 222 `dialogFolder` (0x71bd134c) = `Dialog`."""
+        """Layer 237 `dialogFolder` (0x71bd134c) = `Dialog`."""
         ...
     def dialog_peer(self, *, peer: TlLike) -> TlObject:
-        """Layer 222 `dialogPeer` (0xe56dbf05) = `DialogPeer`."""
+        """Layer 237 `dialogPeer` (0xe56dbf05) = `DialogPeer`."""
+        ...
+    def dialog_peer_community(self, *, community_id: int) -> TlObject:
+        """Layer 237 `dialogPeerCommunity` (0x2f65c8e4) = `DialogPeer`."""
         ...
     def dialog_peer_folder(self, *, folder_id: int) -> TlObject:
-        """Layer 222 `dialogPeerFolder` (0x514519e2) = `DialogPeer`."""
+        """Layer 237 `dialogPeerFolder` (0x514519e2) = `DialogPeer`."""
         ...
     def disallowed_gifts_settings(self, *, disallow_unlimited_stargifts: bool = False, disallow_limited_stargifts: bool = False, disallow_unique_stargifts: bool = False, disallow_premium_gifts: bool = False, disallow_stargifts_from_channels: bool = False) -> TlObject:
-        """Layer 222 `disallowedGiftsSettings` (0x71f276c4) = `DisallowedGiftsSettings`."""
+        """Layer 237 `disallowedGiftsSettings` (0x71f276c4) = `DisallowedGiftsSettings`."""
         ...
     def document(self, *, id: int, access_hash: int, file_reference: bytes, date: int, mime_type: str, size: int, dc_id: int, attributes: list[TlLike], thumbs: list[TlLike] | None = None, video_thumbs: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `document` (0x8fd4c4d8) = `Document`."""
+        """Layer 237 `document` (0x8fd4c4d8) = `Document`."""
         ...
     def document_attribute_animated(self) -> TlObject:
-        """Layer 222 `documentAttributeAnimated` (0x11b58939) = `DocumentAttribute`."""
+        """Layer 237 `documentAttributeAnimated` (0x11b58939) = `DocumentAttribute`."""
         ...
     def document_attribute_audio(self, *, duration: int, voice: bool = False, title: str | None = None, performer: str | None = None, waveform: bytes | None = None) -> TlObject:
-        """Layer 222 `documentAttributeAudio` (0x9852f9c6) = `DocumentAttribute`."""
+        """Layer 237 `documentAttributeAudio` (0x9852f9c6) = `DocumentAttribute`."""
         ...
     def document_attribute_custom_emoji(self, *, alt: str, stickerset: TlLike, free: bool = False, text_color: bool = False) -> TlObject:
-        """Layer 222 `documentAttributeCustomEmoji` (0xfd149899) = `DocumentAttribute`."""
+        """Layer 237 `documentAttributeCustomEmoji` (0xfd149899) = `DocumentAttribute`."""
         ...
     def document_attribute_filename(self, *, file_name: str) -> TlObject:
-        """Layer 222 `documentAttributeFilename` (0x15590068) = `DocumentAttribute`."""
+        """Layer 237 `documentAttributeFilename` (0x15590068) = `DocumentAttribute`."""
         ...
     def document_attribute_has_stickers(self) -> TlObject:
-        """Layer 222 `documentAttributeHasStickers` (0x9801d2f7) = `DocumentAttribute`."""
+        """Layer 237 `documentAttributeHasStickers` (0x9801d2f7) = `DocumentAttribute`."""
         ...
     def document_attribute_image_size(self, *, w: int, h: int) -> TlObject:
-        """Layer 222 `documentAttributeImageSize` (0x6c37c15c) = `DocumentAttribute`."""
+        """Layer 237 `documentAttributeImageSize` (0x6c37c15c) = `DocumentAttribute`."""
         ...
     def document_attribute_sticker(self, *, alt: str, stickerset: TlLike, mask: bool = False, mask_coords: TlLike | None = None) -> TlObject:
-        """Layer 222 `documentAttributeSticker` (0x6319d612) = `DocumentAttribute`."""
+        """Layer 237 `documentAttributeSticker` (0x6319d612) = `DocumentAttribute`."""
         ...
     def document_attribute_video(self, *, duration: float, w: int, h: int, round_message: bool = False, supports_streaming: bool = False, nosound: bool = False, preload_prefix_size: int | None = None, video_start_ts: float | None = None, video_codec: str | None = None) -> TlObject:
-        """Layer 222 `documentAttributeVideo` (0x43c57c48) = `DocumentAttribute`."""
+        """Layer 237 `documentAttributeVideo` (0x43c57c48) = `DocumentAttribute`."""
         ...
     def document_empty(self, *, id: int) -> TlObject:
-        """Layer 222 `documentEmpty` (0x36f8c871) = `Document`."""
+        """Layer 237 `documentEmpty` (0x36f8c871) = `Document`."""
         ...
-    def draft_message(self, *, message: str, date: int, no_webpage: bool = False, invert_media: bool = False, reply_to: TlLike | None = None, entities: list[TlLike] | None = None, media: TlLike | None = None, effect: int | None = None, suggested_post: TlLike | None = None) -> TlObject:
-        """Layer 222 `draftMessage` (0x96eaa5eb) = `DraftMessage`."""
+    def draft_message(self, *, message: str, date: int, no_webpage: bool = False, invert_media: bool = False, reply_to: TlLike | None = None, entities: list[TlLike] | None = None, media: TlLike | None = None, effect: int | None = None, suggested_post: TlLike | None = None, rich_message: TlLike | None = None, ai_style: TlLike | None = None) -> TlObject:
+        """Layer 237 `draftMessage` (0x9cb1d4fa) = `DraftMessage`."""
         ...
-    def draft_message_empty(self, *, date: int | None = None) -> TlObject:
-        """Layer 222 `draftMessageEmpty` (0x1b0c841a) = `DraftMessage`."""
+    def draft_message_empty(self, *, date: int | None = None, ai_style: TlLike | None = None) -> TlObject:
+        """Layer 237 `draftMessageEmpty` (0x22c44bc8) = `DraftMessage`."""
         ...
     def email_verification_apple(self, *, token: str) -> TlObject:
-        """Layer 222 `emailVerificationApple` (0x96d074fd) = `EmailVerification`."""
+        """Layer 237 `emailVerificationApple` (0x96d074fd) = `EmailVerification`."""
         ...
     def email_verification_code(self, *, code: str) -> TlObject:
-        """Layer 222 `emailVerificationCode` (0x922e55a9) = `EmailVerification`."""
+        """Layer 237 `emailVerificationCode` (0x922e55a9) = `EmailVerification`."""
         ...
     def email_verification_google(self, *, token: str) -> TlObject:
-        """Layer 222 `emailVerificationGoogle` (0xdb909ec2) = `EmailVerification`."""
+        """Layer 237 `emailVerificationGoogle` (0xdb909ec2) = `EmailVerification`."""
         ...
     def email_verify_purpose_login_change(self) -> TlObject:
-        """Layer 222 `emailVerifyPurposeLoginChange` (0x527d22eb) = `EmailVerifyPurpose`."""
+        """Layer 237 `emailVerifyPurposeLoginChange` (0x527d22eb) = `EmailVerifyPurpose`."""
         ...
     def email_verify_purpose_login_setup(self, *, phone_number: str, phone_code_hash: str) -> TlObject:
-        """Layer 222 `emailVerifyPurposeLoginSetup` (0x4345be73) = `EmailVerifyPurpose`."""
+        """Layer 237 `emailVerifyPurposeLoginSetup` (0x4345be73) = `EmailVerifyPurpose`."""
         ...
     def email_verify_purpose_passport(self) -> TlObject:
-        """Layer 222 `emailVerifyPurposePassport` (0xbbf51685) = `EmailVerifyPurpose`."""
+        """Layer 237 `emailVerifyPurposePassport` (0xbbf51685) = `EmailVerifyPurpose`."""
         ...
     def emoji_group(self, *, title: str, icon_emoji_id: int, emoticons: list[str]) -> TlObject:
-        """Layer 222 `emojiGroup` (0x7a9abda9) = `EmojiGroup`."""
+        """Layer 237 `emojiGroup` (0x7a9abda9) = `EmojiGroup`."""
         ...
     def emoji_group_greeting(self, *, title: str, icon_emoji_id: int, emoticons: list[str]) -> TlObject:
-        """Layer 222 `emojiGroupGreeting` (0x80d26cc7) = `EmojiGroup`."""
+        """Layer 237 `emojiGroupGreeting` (0x80d26cc7) = `EmojiGroup`."""
         ...
     def emoji_group_premium(self, *, title: str, icon_emoji_id: int) -> TlObject:
-        """Layer 222 `emojiGroupPremium` (0x093bcf34) = `EmojiGroup`."""
+        """Layer 237 `emojiGroupPremium` (0x093bcf34) = `EmojiGroup`."""
         ...
     def emoji_keyword(self, *, keyword: str, emoticons: list[str]) -> TlObject:
-        """Layer 222 `emojiKeyword` (0xd5b3b9f9) = `EmojiKeyword`."""
+        """Layer 237 `emojiKeyword` (0xd5b3b9f9) = `EmojiKeyword`."""
         ...
     def emoji_keyword_deleted(self, *, keyword: str, emoticons: list[str]) -> TlObject:
-        """Layer 222 `emojiKeywordDeleted` (0x236df622) = `EmojiKeyword`."""
+        """Layer 237 `emojiKeywordDeleted` (0x236df622) = `EmojiKeyword`."""
         ...
     def emoji_keywords_difference(self, *, lang_code: str, from_version: int, version: int, keywords: list[TlLike]) -> TlObject:
-        """Layer 222 `emojiKeywordsDifference` (0x5cc761bd) = `EmojiKeywordsDifference`."""
+        """Layer 237 `emojiKeywordsDifference` (0x5cc761bd) = `EmojiKeywordsDifference`."""
         ...
     def emoji_language(self, *, lang_code: str) -> TlObject:
-        """Layer 222 `emojiLanguage` (0xb3fb5361) = `EmojiLanguage`."""
+        """Layer 237 `emojiLanguage` (0xb3fb5361) = `EmojiLanguage`."""
         ...
     def emoji_list(self, *, hash: int, document_id: list[int]) -> TlObject:
-        """Layer 222 `emojiList` (0x7a1e11d1) = `EmojiList`."""
+        """Layer 237 `emojiList` (0x7a1e11d1) = `EmojiList`."""
         ...
     def emoji_list_not_modified(self) -> TlObject:
-        """Layer 222 `emojiListNotModified` (0x481eadfa) = `EmojiList`."""
+        """Layer 237 `emojiListNotModified` (0x481eadfa) = `EmojiList`."""
         ...
     def emoji_status(self, *, document_id: int, until: int | None = None) -> TlObject:
-        """Layer 222 `emojiStatus` (0xe7ff068a) = `EmojiStatus`."""
+        """Layer 237 `emojiStatus` (0xe7ff068a) = `EmojiStatus`."""
         ...
     def emoji_status_collectible(self, *, collectible_id: int, document_id: int, title: str, slug: str, pattern_document_id: int, center_color: int, edge_color: int, pattern_color: int, text_color: int, until: int | None = None) -> TlObject:
-        """Layer 222 `emojiStatusCollectible` (0x7184603b) = `EmojiStatus`."""
+        """Layer 237 `emojiStatusCollectible` (0x7184603b) = `EmojiStatus`."""
         ...
     def emoji_status_empty(self) -> TlObject:
-        """Layer 222 `emojiStatusEmpty` (0x2de11aae) = `EmojiStatus`."""
+        """Layer 237 `emojiStatusEmpty` (0x2de11aae) = `EmojiStatus`."""
         ...
     def emoji_url(self, *, url: str) -> TlObject:
-        """Layer 222 `emojiURL` (0xa575739d) = `EmojiURL`."""
+        """Layer 237 `emojiURL` (0xa575739d) = `EmojiURL`."""
         ...
     def encrypted_chat(self, *, id: int, access_hash: int, date: int, admin_id: int, participant_id: int, g_a_or_b: bytes, key_fingerprint: int) -> TlObject:
-        """Layer 222 `encryptedChat` (0x61f0d4c7) = `EncryptedChat`."""
+        """Layer 237 `encryptedChat` (0x61f0d4c7) = `EncryptedChat`."""
         ...
     def encrypted_chat_discarded(self, *, id: int, history_deleted: bool = False) -> TlObject:
-        """Layer 222 `encryptedChatDiscarded` (0x1e1c7c45) = `EncryptedChat`."""
+        """Layer 237 `encryptedChatDiscarded` (0x1e1c7c45) = `EncryptedChat`."""
         ...
     def encrypted_chat_empty(self, *, id: int) -> TlObject:
-        """Layer 222 `encryptedChatEmpty` (0xab7ec0a0) = `EncryptedChat`."""
+        """Layer 237 `encryptedChatEmpty` (0xab7ec0a0) = `EncryptedChat`."""
         ...
     def encrypted_chat_requested(self, *, id: int, access_hash: int, date: int, admin_id: int, participant_id: int, g_a: bytes, folder_id: int | None = None) -> TlObject:
-        """Layer 222 `encryptedChatRequested` (0x48f1d94c) = `EncryptedChat`."""
+        """Layer 237 `encryptedChatRequested` (0x48f1d94c) = `EncryptedChat`."""
         ...
     def encrypted_chat_waiting(self, *, id: int, access_hash: int, date: int, admin_id: int, participant_id: int) -> TlObject:
-        """Layer 222 `encryptedChatWaiting` (0x66b25953) = `EncryptedChat`."""
+        """Layer 237 `encryptedChatWaiting` (0x66b25953) = `EncryptedChat`."""
         ...
     def encrypted_file(self, *, id: int, access_hash: int, size: int, dc_id: int, key_fingerprint: int) -> TlObject:
-        """Layer 222 `encryptedFile` (0xa8008cd8) = `EncryptedFile`."""
+        """Layer 237 `encryptedFile` (0xa8008cd8) = `EncryptedFile`."""
         ...
     def encrypted_file_empty(self) -> TlObject:
-        """Layer 222 `encryptedFileEmpty` (0xc21f497e) = `EncryptedFile`."""
+        """Layer 237 `encryptedFileEmpty` (0xc21f497e) = `EncryptedFile`."""
         ...
     def encrypted_message(self, *, chat_id: int, date: int, bytes: bytes, file: TlLike, random_id: int | None = None) -> TlObject:
-        """Layer 222 `encryptedMessage` (0xed18c118) = `EncryptedMessage`."""
+        """Layer 237 `encryptedMessage` (0xed18c118) = `EncryptedMessage`."""
         ...
     def encrypted_message_service(self, *, chat_id: int, date: int, bytes: bytes, random_id: int | None = None) -> TlObject:
-        """Layer 222 `encryptedMessageService` (0x23734b06) = `EncryptedMessage`."""
+        """Layer 237 `encryptedMessageService` (0x23734b06) = `EncryptedMessage`."""
+        ...
+    def ephemeral_message(self, *, id: int, from_id: TlLike, receiver_id: int, date: int, message: str, out: bool = False, welcome_template: bool = False, invert_media: bool = False, noforwards: bool = False, peer_id: TlLike | None = None, top_msg_id: int | None = None, entities: list[TlLike] | None = None, media: TlLike | None = None, reply_markup: TlLike | None = None, reply_to: TlLike | None = None, rich_message: TlLike | None = None, chat_instance: int | None = None, anchor_msg_id: int | None = None) -> TlObject:
+        """Layer 237 `ephemeralMessage` (0xdd27bee9) = `EphemeralMessage`."""
         ...
     def error(self, *, code: int, text: str) -> TlObject:
-        """Layer 222 `error` (0xc4b9f9bb) = `Error`."""
+        """Layer 237 `error` (0xc4b9f9bb) = `Error`."""
         ...
     def exported_chatlist_invite(self, *, title: str, url: str, peers: list[TlLike]) -> TlObject:
-        """Layer 222 `exportedChatlistInvite` (0x0c5181ac) = `ExportedChatlistInvite`."""
+        """Layer 237 `exportedChatlistInvite` (0x0c5181ac) = `ExportedChatlistInvite`."""
         ...
     def exported_contact_token(self, *, url: str, expires: int) -> TlObject:
-        """Layer 222 `exportedContactToken` (0x41bf109b) = `ExportedContactToken`."""
+        """Layer 237 `exportedContactToken` (0x41bf109b) = `ExportedContactToken`."""
         ...
     def exported_message_link(self, *, link: str, html: str) -> TlObject:
-        """Layer 222 `exportedMessageLink` (0x5dab1af4) = `ExportedMessageLink`."""
+        """Layer 237 `exportedMessageLink` (0x5dab1af4) = `ExportedMessageLink`."""
+        ...
+    def exported_no_paid_messages_token(self, *, token: str, url: str, expires: int | None = None) -> TlObject:
+        """Layer 237 `exportedNoPaidMessagesToken` (0x695dd042) = `ExportedNoPaidMessagesToken`."""
         ...
     def exported_story_link(self, *, link: str) -> TlObject:
-        """Layer 222 `exportedStoryLink` (0x3fc9053b) = `ExportedStoryLink`."""
+        """Layer 237 `exportedStoryLink` (0x3fc9053b) = `ExportedStoryLink`."""
         ...
     def fact_check(self, *, hash: int, need_check: bool = False, country: str | None = None, text: TlLike | None = None) -> TlObject:
-        """Layer 222 `factCheck` (0xb89bfccf) = `FactCheck`."""
+        """Layer 237 `factCheck` (0xb89bfccf) = `FactCheck`."""
+        ...
+    def feed_item_interest_categories(self) -> TlObject:
+        """Layer 237 `feedItemInterestCategories` (0x6be7187b) = `FeedItem`."""
+        ...
+    def feed_item_message(self, *, message: TlLike) -> TlObject:
+        """Layer 237 `feedItemMessage` (0x7e73b3a5) = `FeedItem`."""
+        ...
+    def feed_item_message_group(self, *, messages: list[TlLike]) -> TlObject:
+        """Layer 237 `feedItemMessageGroup` (0x652f4c71) = `FeedItem`."""
+        ...
+    def feed_position(self, *, date: int, peer: TlLike, id: int) -> TlObject:
+        """Layer 237 `feedPosition` (0x5059dc73) = `FeedPosition`."""
+        ...
+    def feed_settings(self, *, filter_ids: list[int], exclude_archive: bool = False, open_added: bool = False, expanded_view: bool = False, for_you_translate_to_lang: str | None = None, for_you_do_not_translate_langs: list[str] | None = None) -> TlObject:
+        """Layer 237 `feedSettings` (0x721251fe) = `FeedSettings`."""
+        ...
+    def feed_sources_settings(self, *, exclude_archive: bool = False, filter_ids: list[int] | None = None) -> TlObject:
+        """Layer 237 `feedSourcesSettings` (0x13e71cbc) = `FeedSourcesSettings`."""
         ...
     def file_hash(self, *, offset: int, limit: int, hash: bytes) -> TlObject:
-        """Layer 222 `fileHash` (0xf39b035c) = `FileHash`."""
+        """Layer 237 `fileHash` (0xf39b035c) = `FileHash`."""
         ...
     def folder(self, *, id: int, title: str, autofill_new_broadcasts: bool = False, autofill_public_groups: bool = False, autofill_new_correspondents: bool = False, photo: TlLike | None = None) -> TlObject:
-        """Layer 222 `folder` (0xff544e65) = `Folder`."""
+        """Layer 237 `folder` (0xff544e65) = `Folder`."""
         ...
     def folder_peer(self, *, peer: TlLike, folder_id: int) -> TlObject:
-        """Layer 222 `folderPeer` (0xe9baa668) = `FolderPeer`."""
+        """Layer 237 `folderPeer` (0xe9baa668) = `FolderPeer`."""
         ...
-    def forum_topic(self, *, id: int, date: int, peer: TlLike, title: str, icon_color: int, top_message: int, read_inbox_max_id: int, read_outbox_max_id: int, unread_count: int, unread_mentions_count: int, unread_reactions_count: int, from_id: TlLike, notify_settings: TlLike, my: bool = False, closed: bool = False, pinned: bool = False, short: bool = False, hidden: bool = False, title_missing: bool = False, icon_emoji_id: int | None = None, draft: TlLike | None = None) -> TlObject:
-        """Layer 222 `forumTopic` (0xcdff0eca) = `ForumTopic`."""
+    def forum_topic(self, *, id: int, date: int, peer: TlLike, title: str, icon_color: int, top_message: int, read_inbox_max_id: int, read_outbox_max_id: int, unread_count: int, unread_mentions_count: int, unread_reactions_count: int, unread_poll_votes_count: int, from_id: TlLike, notify_settings: TlLike, my: bool = False, closed: bool = False, pinned: bool = False, short: bool = False, hidden: bool = False, title_missing: bool = False, icon_emoji_id: int | None = None, draft: TlLike | None = None) -> TlObject:
+        """Layer 237 `forumTopic` (0xfcdad815) = `ForumTopic`."""
         ...
     def forum_topic_deleted(self, *, id: int) -> TlObject:
-        """Layer 222 `forumTopicDeleted` (0x023f109b) = `ForumTopic`."""
+        """Layer 237 `forumTopicDeleted` (0x023f109b) = `ForumTopic`."""
         ...
     def found_story(self, *, peer: TlLike, story: TlLike) -> TlObject:
-        """Layer 222 `foundStory` (0xe87acbc0) = `FoundStory`."""
+        """Layer 237 `foundStory` (0xe87acbc0) = `FoundStory`."""
         ...
     def game(self, *, id: int, access_hash: int, short_name: str, title: str, description: str, photo: TlLike, document: TlLike | None = None) -> TlObject:
-        """Layer 222 `game` (0xbdf9653b) = `Game`."""
+        """Layer 237 `game` (0xbdf9653b) = `Game`."""
         ...
     def geo_point(self, *, long: float, lat: float, access_hash: int, accuracy_radius: int | None = None) -> TlObject:
-        """Layer 222 `geoPoint` (0xb2a2f663) = `GeoPoint`."""
+        """Layer 237 `geoPoint` (0xb2a2f663) = `GeoPoint`."""
         ...
     def geo_point_address(self, *, country_iso2: str, state: str | None = None, city: str | None = None, street: str | None = None) -> TlObject:
-        """Layer 222 `geoPointAddress` (0xde4c5d93) = `GeoPointAddress`."""
+        """Layer 237 `geoPointAddress` (0xde4c5d93) = `GeoPointAddress`."""
         ...
     def geo_point_empty(self) -> TlObject:
-        """Layer 222 `geoPointEmpty` (0x1117dd5f) = `GeoPoint`."""
+        """Layer 237 `geoPointEmpty` (0x1117dd5f) = `GeoPoint`."""
         ...
     def global_privacy_settings(self, *, archive_and_mute_new_noncontact_peers: bool = False, keep_archived_unmuted: bool = False, keep_archived_folders: bool = False, hide_read_marks: bool = False, new_noncontact_peers_require_premium: bool = False, display_gifts_button: bool = False, noncontact_peers_paid_stars: int | None = None, disallowed_gifts: TlLike | None = None) -> TlObject:
-        """Layer 222 `globalPrivacySettings` (0xfe41b34f) = `GlobalPrivacySettings`."""
+        """Layer 237 `globalPrivacySettings` (0xfe41b34f) = `GlobalPrivacySettings`."""
         ...
     def group_call(self, *, id: int, access_hash: int, participants_count: int, unmuted_video_limit: int, version: int, join_muted: bool = False, can_change_join_muted: bool = False, join_date_asc: bool = False, schedule_start_subscribed: bool = False, can_start_video: bool = False, record_video_active: bool = False, rtmp_stream: bool = False, listeners_hidden: bool = False, conference: bool = False, creator: bool = False, messages_enabled: bool = False, can_change_messages_enabled: bool = False, min: bool = False, title: str | None = None, stream_dc_id: int | None = None, record_start_date: int | None = None, schedule_date: int | None = None, unmuted_video_count: int | None = None, invite_link: str | None = None, send_paid_messages_stars: int | None = None, default_send_as: TlLike | None = None) -> TlObject:
-        """Layer 222 `groupCall` (0xefb2b617) = `GroupCall`."""
+        """Layer 237 `groupCall` (0xefb2b617) = `GroupCall`."""
         ...
     def group_call_discarded(self, *, id: int, access_hash: int, duration: int) -> TlObject:
-        """Layer 222 `groupCallDiscarded` (0x7780bcb4) = `GroupCall`."""
+        """Layer 237 `groupCallDiscarded` (0x7780bcb4) = `GroupCall`."""
         ...
     def group_call_donor(self, *, stars: int, top: bool = False, my: bool = False, peer_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `groupCallDonor` (0xee430c85) = `GroupCallDonor`."""
+        """Layer 237 `groupCallDonor` (0xee430c85) = `GroupCallDonor`."""
         ...
     def group_call_message(self, *, id: int, from_id: TlLike, date: int, message: TlLike, from_admin: bool = False, paid_message_stars: int | None = None) -> TlObject:
-        """Layer 222 `groupCallMessage` (0x1a8afc7e) = `GroupCallMessage`."""
+        """Layer 237 `groupCallMessage` (0x1a8afc7e) = `GroupCallMessage`."""
         ...
     def group_call_participant(self, *, peer: TlLike, date: int, source: int, muted: bool = False, left: bool = False, can_self_unmute: bool = False, just_joined: bool = False, versioned: bool = False, min: bool = False, muted_by_you: bool = False, volume_by_admin: bool = False, self: bool = False, video_joined: bool = False, active_date: int | None = None, volume: int | None = None, about: str | None = None, raise_hand_rating: int | None = None, video: TlLike | None = None, presentation: TlLike | None = None, paid_stars_total: int | None = None) -> TlObject:
-        """Layer 222 `groupCallParticipant` (0x2a3dc7ac) = `GroupCallParticipant`."""
+        """Layer 237 `groupCallParticipant` (0x2a3dc7ac) = `GroupCallParticipant`."""
         ...
     def group_call_participant_video(self, *, endpoint: str, source_groups: list[TlLike], paused: bool = False, audio_source: int | None = None) -> TlObject:
-        """Layer 222 `groupCallParticipantVideo` (0x67753ac8) = `GroupCallParticipantVideo`."""
+        """Layer 237 `groupCallParticipantVideo` (0x67753ac8) = `GroupCallParticipantVideo`."""
         ...
     def group_call_participant_video_source_group(self, *, semantics: str, sources: list[int]) -> TlObject:
-        """Layer 222 `groupCallParticipantVideoSourceGroup` (0xdcb118b7) = `GroupCallParticipantVideoSourceGroup`."""
+        """Layer 237 `groupCallParticipantVideoSourceGroup` (0xdcb118b7) = `GroupCallParticipantVideoSourceGroup`."""
         ...
     def group_call_stream_channel(self, *, channel: int, scale: int, last_timestamp_ms: int) -> TlObject:
-        """Layer 222 `groupCallStreamChannel` (0x80eb48af) = `GroupCallStreamChannel`."""
+        """Layer 237 `groupCallStreamChannel` (0x80eb48af) = `GroupCallStreamChannel`."""
         ...
     def high_score(self, *, pos: int, user_id: int, score: int) -> TlObject:
-        """Layer 222 `highScore` (0x73a379eb) = `HighScore`."""
+        """Layer 237 `highScore` (0x73a379eb) = `HighScore`."""
         ...
     def imported_contact(self, *, user_id: int, client_id: int) -> TlObject:
-        """Layer 222 `importedContact` (0xc13e3c50) = `ImportedContact`."""
+        """Layer 237 `importedContact` (0xc13e3c50) = `ImportedContact`."""
         ...
     def inline_bot_switch_pm(self, *, text: str, start_param: str) -> TlObject:
-        """Layer 222 `inlineBotSwitchPM` (0x3c20629f) = `InlineBotSwitchPM`."""
+        """Layer 237 `inlineBotSwitchPM` (0x3c20629f) = `InlineBotSwitchPM`."""
         ...
     def inline_bot_web_view(self, *, text: str, url: str) -> TlObject:
-        """Layer 222 `inlineBotWebView` (0xb57295d5) = `InlineBotWebView`."""
+        """Layer 237 `inlineBotWebView` (0xb57295d5) = `InlineBotWebView`."""
+        ...
+    def inline_button_type_buy(self) -> TlObject:
+        """Layer 237 `inlineButtonTypeBuy` (0x48bad7a5) = `InlineButtonType`."""
+        ...
+    def inline_button_type_callback(self, *, data: bytes, requires_password: bool = False) -> TlObject:
+        """Layer 237 `inlineButtonTypeCallback` (0x2955bc38) = `InlineButtonType`."""
+        ...
+    def inline_button_type_copy(self, *, copy_text: str) -> TlObject:
+        """Layer 237 `inlineButtonTypeCopy` (0xb41d3272) = `InlineButtonType`."""
+        ...
+    def inline_button_type_disabled(self) -> TlObject:
+        """Layer 237 `inlineButtonTypeDisabled` (0xa438619d) = `InlineButtonType`."""
+        ...
+    def inline_button_type_game(self) -> TlObject:
+        """Layer 237 `inlineButtonTypeGame` (0x5cd3709d) = `InlineButtonType`."""
+        ...
+    def inline_button_type_switch_inline(self, *, query: str, same_peer: bool = False, peer_types: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `inlineButtonTypeSwitchInline` (0x93773ff5) = `InlineButtonType`."""
+        ...
+    def inline_button_type_url(self, *, url: str) -> TlObject:
+        """Layer 237 `inlineButtonTypeUrl` (0xeca4f8d4) = `InlineButtonType`."""
+        ...
+    def inline_button_type_url_auth(self, *, url: str, button_id: int, fwd_text: str | None = None) -> TlObject:
+        """Layer 237 `inlineButtonTypeUrlAuth` (0xbfd02da2) = `InlineButtonType`."""
+        ...
+    def inline_button_type_user_profile(self, *, user_id: int) -> TlObject:
+        """Layer 237 `inlineButtonTypeUserProfile` (0x3fa33fcf) = `InlineButtonType`."""
+        ...
+    def inline_button_type_web_view(self, *, url: str) -> TlObject:
+        """Layer 237 `inlineButtonTypeWebView` (0x3bcab5b4) = `InlineButtonType`."""
         ...
     def inline_query_peer_type_bot_pm(self) -> TlObject:
-        """Layer 222 `inlineQueryPeerTypeBotPM` (0x0e3b2d0c) = `InlineQueryPeerType`."""
+        """Layer 237 `inlineQueryPeerTypeBotPM` (0x0e3b2d0c) = `InlineQueryPeerType`."""
         ...
     def inline_query_peer_type_broadcast(self) -> TlObject:
-        """Layer 222 `inlineQueryPeerTypeBroadcast` (0x6334ee9a) = `InlineQueryPeerType`."""
+        """Layer 237 `inlineQueryPeerTypeBroadcast` (0x6334ee9a) = `InlineQueryPeerType`."""
         ...
     def inline_query_peer_type_chat(self) -> TlObject:
-        """Layer 222 `inlineQueryPeerTypeChat` (0xd766c50a) = `InlineQueryPeerType`."""
+        """Layer 237 `inlineQueryPeerTypeChat` (0xd766c50a) = `InlineQueryPeerType`."""
         ...
     def inline_query_peer_type_megagroup(self) -> TlObject:
-        """Layer 222 `inlineQueryPeerTypeMegagroup` (0x5ec4be43) = `InlineQueryPeerType`."""
+        """Layer 237 `inlineQueryPeerTypeMegagroup` (0x5ec4be43) = `InlineQueryPeerType`."""
         ...
     def inline_query_peer_type_pm(self) -> TlObject:
-        """Layer 222 `inlineQueryPeerTypePM` (0x833c0fac) = `InlineQueryPeerType`."""
+        """Layer 237 `inlineQueryPeerTypePM` (0x833c0fac) = `InlineQueryPeerType`."""
         ...
     def inline_query_peer_type_same_bot_pm(self) -> TlObject:
-        """Layer 222 `inlineQueryPeerTypeSameBotPM` (0x3081ed9d) = `InlineQueryPeerType`."""
+        """Layer 237 `inlineQueryPeerTypeSameBotPM` (0x3081ed9d) = `InlineQueryPeerType`."""
+        ...
+    def input_ai_compose_style(self, *, emojify: bool = False, proofread: bool = False, tone: TlLike | None = None, to_lang: str | None = None) -> TlObject:
+        """Layer 237 `inputAiComposeStyle` (0xa82101f0) = `InputAiComposeStyle`."""
+        ...
+    def input_ai_compose_tone_default(self, *, tone: str) -> TlObject:
+        """Layer 237 `inputAiComposeToneDefault` (0x1fe9a9bf) = `InputAiComposeTone`."""
+        ...
+    def input_ai_compose_tone_id(self, *, id: int, access_hash: int) -> TlObject:
+        """Layer 237 `inputAiComposeToneID` (0x0773c080) = `InputAiComposeTone`."""
+        ...
+    def input_ai_compose_tone_single_use(self, *, custom_prompt: str) -> TlObject:
+        """Layer 237 `inputAiComposeToneSingleUse` (0x0e0c35af) = `InputAiComposeTone`."""
+        ...
+    def input_ai_compose_tone_slug(self, *, slug: str) -> TlObject:
+        """Layer 237 `inputAiComposeToneSlug` (0x1fa01357) = `InputAiComposeTone`."""
         ...
     def input_app_event(self, *, time: float, type: str, peer: int, data: TlLike) -> TlObject:
-        """Layer 222 `inputAppEvent` (0x1d1b1245) = `InputAppEvent`."""
+        """Layer 237 `inputAppEvent` (0x1d1b1245) = `InputAppEvent`."""
         ...
     def input_bot_app_id(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputBotAppID` (0xa920bd7a) = `InputBotApp`."""
+        """Layer 237 `inputBotAppID` (0xa920bd7a) = `InputBotApp`."""
         ...
     def input_bot_app_short_name(self, *, bot_id: PeerLike, short_name: str) -> TlObject:
-        """Layer 222 `inputBotAppShortName` (0x908c0407) = `InputBotApp`."""
+        """Layer 237 `inputBotAppShortName` (0x908c0407) = `InputBotApp`."""
         ...
     def input_bot_inline_message_game(self, *, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineMessageGame` (0x4b425864) = `InputBotInlineMessage`."""
+        """Layer 237 `inputBotInlineMessageGame` (0x4b425864) = `InputBotInlineMessage`."""
         ...
     def input_bot_inline_message_id(self, *, dc_id: int, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputBotInlineMessageID` (0x890c3d89) = `InputBotInlineMessageID`."""
+        """Layer 237 `inputBotInlineMessageID` (0x890c3d89) = `InputBotInlineMessageID`."""
         ...
     def input_bot_inline_message_id64(self, *, dc_id: int, owner_id: int, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputBotInlineMessageID64` (0xb6d915d7) = `InputBotInlineMessageID`."""
+        """Layer 237 `inputBotInlineMessageID64` (0xb6d915d7) = `InputBotInlineMessageID`."""
         ...
     def input_bot_inline_message_media_auto(self, *, message: str, invert_media: bool = False, entities: list[TlLike] | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineMessageMediaAuto` (0x3380c786) = `InputBotInlineMessage`."""
+        """Layer 237 `inputBotInlineMessageMediaAuto` (0x3380c786) = `InputBotInlineMessage`."""
         ...
     def input_bot_inline_message_media_contact(self, *, phone_number: str, first_name: str, last_name: str, vcard: str, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineMessageMediaContact` (0xa6edbffd) = `InputBotInlineMessage`."""
+        """Layer 237 `inputBotInlineMessageMediaContact` (0xa6edbffd) = `InputBotInlineMessage`."""
         ...
     def input_bot_inline_message_media_geo(self, *, geo_point: TlLike, heading: int | None = None, period: int | None = None, proximity_notification_radius: int | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineMessageMediaGeo` (0x96929a85) = `InputBotInlineMessage`."""
+        """Layer 237 `inputBotInlineMessageMediaGeo` (0x96929a85) = `InputBotInlineMessage`."""
         ...
     def input_bot_inline_message_media_invoice(self, *, title: str, description: str, invoice: TlLike, payload: bytes, provider: str, provider_data: TlLike, photo: TlLike | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineMessageMediaInvoice` (0xd7e78225) = `InputBotInlineMessage`."""
+        """Layer 237 `inputBotInlineMessageMediaInvoice` (0xd7e78225) = `InputBotInlineMessage`."""
         ...
     def input_bot_inline_message_media_venue(self, *, geo_point: TlLike, title: str, address: str, provider: str, venue_id: str, venue_type: str, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineMessageMediaVenue` (0x417bbf11) = `InputBotInlineMessage`."""
+        """Layer 237 `inputBotInlineMessageMediaVenue` (0x417bbf11) = `InputBotInlineMessage`."""
         ...
     def input_bot_inline_message_media_web_page(self, *, message: str, url: str, invert_media: bool = False, force_large_media: bool = False, force_small_media: bool = False, optional: bool = False, entities: list[TlLike] | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineMessageMediaWebPage` (0xbddcc510) = `InputBotInlineMessage`."""
+        """Layer 237 `inputBotInlineMessageMediaWebPage` (0xbddcc510) = `InputBotInlineMessage`."""
+        ...
+    def input_bot_inline_message_rich_message(self, *, rich_message: TlLike, reply_markup: TlLike | None = None) -> TlObject:
+        """Layer 237 `inputBotInlineMessageRichMessage` (0xb43df56c) = `InputBotInlineMessage`."""
         ...
     def input_bot_inline_message_text(self, *, message: str, no_webpage: bool = False, invert_media: bool = False, entities: list[TlLike] | None = None, reply_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineMessageText` (0x3dcd7a87) = `InputBotInlineMessage`."""
+        """Layer 237 `inputBotInlineMessageText` (0x3dcd7a87) = `InputBotInlineMessage`."""
+        ...
+    def input_bot_inline_message_widget(self, *, width: int, height: int, html: str, message: str, allow_queries: bool = False, shared_widget: bool = False, invert_media: bool = False, public_data: str | None = None, chat_data: str | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `inputBotInlineMessageWidget` (0xf597a3f0) = `InputBotInlineMessage`."""
+        ...
+    def input_bot_inline_message_widget_id(self, *, widget_id: int, message: str, invert_media: bool = False, chat_data: str | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `inputBotInlineMessageWidgetId` (0xfe8b792b) = `InputBotInlineMessage`."""
         ...
     def input_bot_inline_result(self, *, id: str, type: str, send_message: TlLike, title: str | None = None, description: str | None = None, url: str | None = None, thumb: TlLike | None = None, content: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineResult` (0x88bf9319) = `InputBotInlineResult`."""
+        """Layer 237 `inputBotInlineResult` (0x88bf9319) = `InputBotInlineResult`."""
         ...
     def input_bot_inline_result_document(self, *, id: str, type: str, document: TlLike, send_message: TlLike, title: str | None = None, description: str | None = None) -> TlObject:
-        """Layer 222 `inputBotInlineResultDocument` (0xfff8fdc4) = `InputBotInlineResult`."""
+        """Layer 237 `inputBotInlineResultDocument` (0xfff8fdc4) = `InputBotInlineResult`."""
         ...
     def input_bot_inline_result_game(self, *, id: str, short_name: str, send_message: TlLike) -> TlObject:
-        """Layer 222 `inputBotInlineResultGame` (0x4fa417f2) = `InputBotInlineResult`."""
+        """Layer 237 `inputBotInlineResultGame` (0x4fa417f2) = `InputBotInlineResult`."""
         ...
     def input_bot_inline_result_photo(self, *, id: str, type: str, photo: TlLike, send_message: TlLike) -> TlObject:
-        """Layer 222 `inputBotInlineResultPhoto` (0xa8d864a7) = `InputBotInlineResult`."""
+        """Layer 237 `inputBotInlineResultPhoto` (0xa8d864a7) = `InputBotInlineResult`."""
         ...
     def input_business_away_message(self, *, shortcut_id: int, schedule: TlLike, recipients: TlLike, offline_only: bool = False) -> TlObject:
-        """Layer 222 `inputBusinessAwayMessage` (0x832175e0) = `InputBusinessAwayMessage`."""
+        """Layer 237 `inputBusinessAwayMessage` (0x832175e0) = `InputBusinessAwayMessage`."""
         ...
     def input_business_bot_recipients(self, *, existing_chats: bool = False, new_chats: bool = False, contacts: bool = False, non_contacts: bool = False, exclude_selected: bool = False, users: list[PeerLike] | None = None, exclude_users: list[PeerLike] | None = None) -> TlObject:
-        """Layer 222 `inputBusinessBotRecipients` (0xc4e5921e) = `InputBusinessBotRecipients`."""
+        """Layer 237 `inputBusinessBotRecipients` (0xc4e5921e) = `InputBusinessBotRecipients`."""
         ...
     def input_business_chat_link(self, *, message: str, entities: list[TlLike] | None = None, title: str | None = None) -> TlObject:
-        """Layer 222 `inputBusinessChatLink` (0x11679fa7) = `InputBusinessChatLink`."""
+        """Layer 237 `inputBusinessChatLink` (0x11679fa7) = `InputBusinessChatLink`."""
         ...
     def input_business_greeting_message(self, *, shortcut_id: int, recipients: TlLike, no_activity_days: int) -> TlObject:
-        """Layer 222 `inputBusinessGreetingMessage` (0x0194cb3b) = `InputBusinessGreetingMessage`."""
+        """Layer 237 `inputBusinessGreetingMessage` (0x0194cb3b) = `InputBusinessGreetingMessage`."""
         ...
     def input_business_intro(self, *, title: str, description: str, sticker: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputBusinessIntro` (0x09c469cd) = `InputBusinessIntro`."""
+        """Layer 237 `inputBusinessIntro` (0x09c469cd) = `InputBusinessIntro`."""
         ...
     def input_business_recipients(self, *, existing_chats: bool = False, new_chats: bool = False, contacts: bool = False, non_contacts: bool = False, exclude_selected: bool = False, users: list[PeerLike] | None = None) -> TlObject:
-        """Layer 222 `inputBusinessRecipients` (0x6f8b32aa) = `InputBusinessRecipients`."""
+        """Layer 237 `inputBusinessRecipients` (0x6f8b32aa) = `InputBusinessRecipients`."""
+        ...
+    def input_button_type_request_peer(self, *, button_id: int, peer_type: TlLike, max_quantity: int, name_requested: bool = False, username_requested: bool = False, photo_requested: bool = False) -> TlObject:
+        """Layer 237 `inputButtonTypeRequestPeer` (0x3fe268fe) = `ButtonType`."""
         ...
     def input_channel(self, *, channel_id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputChannel` (0xf35aec28) = `InputChannel`."""
+        """Layer 237 `inputChannel` (0xf35aec28) = `InputChannel`."""
         ...
     def input_channel_empty(self) -> TlObject:
-        """Layer 222 `inputChannelEmpty` (0xee8c1e86) = `InputChannel`."""
+        """Layer 237 `inputChannelEmpty` (0xee8c1e86) = `InputChannel`."""
         ...
     def input_channel_from_message(self, *, peer: PeerLike, msg_id: int, channel_id: int) -> TlObject:
-        """Layer 222 `inputChannelFromMessage` (0x5b934f9d) = `InputChannel`."""
+        """Layer 237 `inputChannelFromMessage` (0x5b934f9d) = `InputChannel`."""
         ...
     def input_chat_photo(self, *, id: TlLike) -> TlObject:
-        """Layer 222 `inputChatPhoto` (0x8953ad37) = `InputChatPhoto`."""
+        """Layer 237 `inputChatPhoto` (0x8953ad37) = `InputChatPhoto`."""
         ...
     def input_chat_photo_empty(self) -> TlObject:
-        """Layer 222 `inputChatPhotoEmpty` (0x1ca48f57) = `InputChatPhoto`."""
+        """Layer 237 `inputChatPhotoEmpty` (0x1ca48f57) = `InputChatPhoto`."""
         ...
     def input_chat_theme(self, *, emoticon: str) -> TlObject:
-        """Layer 222 `inputChatTheme` (0xc93de95c) = `InputChatTheme`."""
+        """Layer 237 `inputChatTheme` (0xc93de95c) = `InputChatTheme`."""
         ...
     def input_chat_theme_empty(self) -> TlObject:
-        """Layer 222 `inputChatThemeEmpty` (0x83268483) = `InputChatTheme`."""
+        """Layer 237 `inputChatThemeEmpty` (0x83268483) = `InputChatTheme`."""
         ...
     def input_chat_theme_unique_gift(self, *, slug: str) -> TlObject:
-        """Layer 222 `inputChatThemeUniqueGift` (0x87e5dfe4) = `InputChatTheme`."""
+        """Layer 237 `inputChatThemeUniqueGift` (0x87e5dfe4) = `InputChatTheme`."""
         ...
     def input_chat_uploaded_photo(self, *, file: TlLike | None = None, video: TlLike | None = None, video_start_ts: float | None = None, video_emoji_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputChatUploadedPhoto` (0xbdcdaec0) = `InputChatPhoto`."""
+        """Layer 237 `inputChatUploadedPhoto` (0xbdcdaec0) = `InputChatPhoto`."""
         ...
     def input_chatlist_dialog_filter(self, *, filter_id: int) -> TlObject:
-        """Layer 222 `inputChatlistDialogFilter` (0xf3e0da33) = `InputChatlist`."""
+        """Layer 237 `inputChatlistDialogFilter` (0xf3e0da33) = `InputChatlist`."""
         ...
     def input_check_password_empty(self) -> TlObject:
-        """Layer 222 `inputCheckPasswordEmpty` (0x9880f658) = `InputCheckPasswordSRP`."""
+        """Layer 237 `inputCheckPasswordEmpty` (0x9880f658) = `InputCheckPasswordSRP`."""
         ...
     def input_check_password_srp(self, *, srp_id: int, A: bytes, M1: bytes) -> TlObject:
-        """Layer 222 `inputCheckPasswordSRP` (0xd27ff082) = `InputCheckPasswordSRP`."""
+        """Layer 237 `inputCheckPasswordSRP` (0xd27ff082) = `InputCheckPasswordSRP`."""
         ...
     def input_client_proxy(self, *, address: str, port: int) -> TlObject:
-        """Layer 222 `inputClientProxy` (0x75588b3f) = `InputClientProxy`."""
+        """Layer 237 `inputClientProxy` (0x75588b3f) = `InputClientProxy`."""
         ...
     def input_collectible_phone(self, *, phone: str) -> TlObject:
-        """Layer 222 `inputCollectiblePhone` (0xa2e214a4) = `InputCollectible`."""
+        """Layer 237 `inputCollectiblePhone` (0xa2e214a4) = `InputCollectible`."""
         ...
     def input_collectible_username(self, *, username: str) -> TlObject:
-        """Layer 222 `inputCollectibleUsername` (0xe39460a9) = `InputCollectible`."""
+        """Layer 237 `inputCollectibleUsername` (0xe39460a9) = `InputCollectible`."""
         ...
     def input_dialog_peer(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `inputDialogPeer` (0xfcaafeb7) = `InputDialogPeer`."""
+        """Layer 237 `inputDialogPeer` (0xfcaafeb7) = `InputDialogPeer`."""
+        ...
+    def input_dialog_peer_community(self, *, community: PeerLike) -> TlObject:
+        """Layer 237 `inputDialogPeerCommunity` (0x69ef72c4) = `InputDialogPeer`."""
         ...
     def input_dialog_peer_folder(self, *, folder_id: int) -> TlObject:
-        """Layer 222 `inputDialogPeerFolder` (0x64600527) = `InputDialogPeer`."""
+        """Layer 237 `inputDialogPeerFolder` (0x64600527) = `InputDialogPeer`."""
         ...
     def input_document(self, *, id: int, access_hash: int, file_reference: bytes) -> TlObject:
-        """Layer 222 `inputDocument` (0x1abfb575) = `InputDocument`."""
+        """Layer 237 `inputDocument` (0x1abfb575) = `InputDocument`."""
         ...
     def input_document_empty(self) -> TlObject:
-        """Layer 222 `inputDocumentEmpty` (0x72f0eaae) = `InputDocument`."""
+        """Layer 237 `inputDocumentEmpty` (0x72f0eaae) = `InputDocument`."""
         ...
     def input_document_file_location(self, *, id: int, access_hash: int, file_reference: bytes, thumb_size: str) -> TlObject:
-        """Layer 222 `inputDocumentFileLocation` (0xbad07584) = `InputFileLocation`."""
+        """Layer 237 `inputDocumentFileLocation` (0xbad07584) = `InputFileLocation`."""
         ...
     def input_emoji_status_collectible(self, *, collectible_id: int, until: int | None = None) -> TlObject:
-        """Layer 222 `inputEmojiStatusCollectible` (0x07141dbf) = `EmojiStatus`."""
+        """Layer 237 `inputEmojiStatusCollectible` (0x07141dbf) = `EmojiStatus`."""
         ...
     def input_encrypted_chat(self, *, chat_id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputEncryptedChat` (0xf141b5e1) = `InputEncryptedChat`."""
+        """Layer 237 `inputEncryptedChat` (0xf141b5e1) = `InputEncryptedChat`."""
         ...
     def input_encrypted_file(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputEncryptedFile` (0x5a17b5e5) = `InputEncryptedFile`."""
+        """Layer 237 `inputEncryptedFile` (0x5a17b5e5) = `InputEncryptedFile`."""
         ...
     def input_encrypted_file_big_uploaded(self, *, id: int, parts: int, key_fingerprint: int) -> TlObject:
-        """Layer 222 `inputEncryptedFileBigUploaded` (0x2dc173c8) = `InputEncryptedFile`."""
+        """Layer 237 `inputEncryptedFileBigUploaded` (0x2dc173c8) = `InputEncryptedFile`."""
         ...
     def input_encrypted_file_empty(self) -> TlObject:
-        """Layer 222 `inputEncryptedFileEmpty` (0x1837c364) = `InputEncryptedFile`."""
+        """Layer 237 `inputEncryptedFileEmpty` (0x1837c364) = `InputEncryptedFile`."""
         ...
     def input_encrypted_file_location(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputEncryptedFileLocation` (0xf5235d55) = `InputFileLocation`."""
+        """Layer 237 `inputEncryptedFileLocation` (0xf5235d55) = `InputFileLocation`."""
         ...
     def input_encrypted_file_uploaded(self, *, id: int, parts: int, md5_checksum: str, key_fingerprint: int) -> TlObject:
-        """Layer 222 `inputEncryptedFileUploaded` (0x64bd0306) = `InputEncryptedFile`."""
+        """Layer 237 `inputEncryptedFileUploaded` (0x64bd0306) = `InputEncryptedFile`."""
+        ...
+    def input_feed_event(self, *, peer: PeerLike, msg_id: int, action: str, surface: str, recommendation_id: int | None = None, recommendation_rank: int | None = None, recommendation_role: str | None = None, kind: str | None = None, duration_ms: int | None = None, event_time: int | None = None, random_id: int | None = None) -> TlObject:
+        """Layer 237 `inputFeedEvent` (0x6f89170e) = `InputFeedEvent`."""
+        ...
+    def input_feed_post(self, *, peer: PeerLike, msg_id: int) -> TlObject:
+        """Layer 237 `inputFeedPost` (0x86083459) = `InputFeedPost`."""
+        ...
+    def input_feed_post_text(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `inputFeedPostText` (0xebbccfce) = `InputFeedPost`."""
         ...
     def input_file(self, *, id: int, parts: int, name: str, md5_checksum: str) -> TlObject:
-        """Layer 222 `inputFile` (0xf52ff27f) = `InputFile`."""
+        """Layer 237 `inputFile` (0xf52ff27f) = `InputFile`."""
         ...
     def input_file_big(self, *, id: int, parts: int, name: str) -> TlObject:
-        """Layer 222 `inputFileBig` (0xfa4f0bb5) = `InputFile`."""
+        """Layer 237 `inputFileBig` (0xfa4f0bb5) = `InputFile`."""
         ...
     def input_file_location(self, *, volume_id: int, local_id: int, secret: int, file_reference: bytes) -> TlObject:
-        """Layer 222 `inputFileLocation` (0xdfdaabe1) = `InputFileLocation`."""
+        """Layer 237 `inputFileLocation` (0xdfdaabe1) = `InputFileLocation`."""
         ...
     def input_file_story_document(self, *, id: TlLike) -> TlObject:
-        """Layer 222 `inputFileStoryDocument` (0x62dc8b48) = `InputFile`."""
+        """Layer 237 `inputFileStoryDocument` (0x62dc8b48) = `InputFile`."""
         ...
     def input_folder_peer(self, *, peer: PeerLike, folder_id: int) -> TlObject:
-        """Layer 222 `inputFolderPeer` (0xfbd2c296) = `InputFolderPeer`."""
+        """Layer 237 `inputFolderPeer` (0xfbd2c296) = `InputFolderPeer`."""
         ...
     def input_game_id(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputGameID` (0x032c3e77) = `InputGame`."""
+        """Layer 237 `inputGameID` (0x032c3e77) = `InputGame`."""
         ...
     def input_game_short_name(self, *, bot_id: PeerLike, short_name: str) -> TlObject:
-        """Layer 222 `inputGameShortName` (0xc331e80a) = `InputGame`."""
+        """Layer 237 `inputGameShortName` (0xc331e80a) = `InputGame`."""
         ...
     def input_geo_point(self, *, lat: float, long: float, accuracy_radius: int | None = None) -> TlObject:
-        """Layer 222 `inputGeoPoint` (0x48222faf) = `InputGeoPoint`."""
+        """Layer 237 `inputGeoPoint` (0x48222faf) = `InputGeoPoint`."""
         ...
     def input_geo_point_empty(self) -> TlObject:
-        """Layer 222 `inputGeoPointEmpty` (0xe4c123d6) = `InputGeoPoint`."""
+        """Layer 237 `inputGeoPointEmpty` (0xe4c123d6) = `InputGeoPoint`."""
         ...
     def input_group_call(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputGroupCall` (0xd8aa840f) = `InputGroupCall`."""
+        """Layer 237 `inputGroupCall` (0xd8aa840f) = `InputGroupCall`."""
         ...
     def input_group_call_invite_message(self, *, msg_id: int) -> TlObject:
-        """Layer 222 `inputGroupCallInviteMessage` (0x8c10603f) = `InputGroupCall`."""
+        """Layer 237 `inputGroupCallInviteMessage` (0x8c10603f) = `InputGroupCall`."""
         ...
     def input_group_call_slug(self, *, slug: str) -> TlObject:
-        """Layer 222 `inputGroupCallSlug` (0xfe06823f) = `InputGroupCall`."""
+        """Layer 237 `inputGroupCallSlug` (0xfe06823f) = `InputGroupCall`."""
         ...
     def input_group_call_stream(self, *, call: TlLike, time_ms: int, scale: int, video_channel: int | None = None, video_quality: int | None = None) -> TlObject:
-        """Layer 222 `inputGroupCallStream` (0x0598a92a) = `InputFileLocation`."""
+        """Layer 237 `inputGroupCallStream` (0x0598a92a) = `InputFileLocation`."""
+        ...
+    def input_inline_button_type_url_auth(self, *, url: str, request_write_access: bool = False, fwd_text: str | None = None, bot: PeerLike | None = None) -> TlObject:
+        """Layer 237 `inputInlineButtonTypeUrlAuth` (0x9961bcb4) = `InlineButtonType`."""
+        ...
+    def input_inline_button_type_user_profile(self, *, user_id: PeerLike) -> TlObject:
+        """Layer 237 `inputInlineButtonTypeUserProfile` (0x53f3ce5a) = `InlineButtonType`."""
         ...
     def input_invoice_business_bot_transfer_stars(self, *, bot: PeerLike, stars: int) -> TlObject:
-        """Layer 222 `inputInvoiceBusinessBotTransferStars` (0xf4997e42) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceBusinessBotTransferStars` (0xf4997e42) = `InputInvoice`."""
         ...
     def input_invoice_chat_invite_subscription(self, *, hash: str) -> TlObject:
-        """Layer 222 `inputInvoiceChatInviteSubscription` (0x34e793f1) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceChatInviteSubscription` (0x34e793f1) = `InputInvoice`."""
         ...
     def input_invoice_message(self, *, peer: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `inputInvoiceMessage` (0xc5b56859) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceMessage` (0xc5b56859) = `InputInvoice`."""
         ...
     def input_invoice_premium_auth_code(self, *, purpose: TlLike) -> TlObject:
-        """Layer 222 `inputInvoicePremiumAuthCode` (0x3e77f614) = `InputInvoice`."""
+        """Layer 237 `inputInvoicePremiumAuthCode` (0x3e77f614) = `InputInvoice`."""
         ...
     def input_invoice_premium_gift_code(self, *, purpose: TlLike, option: TlLike) -> TlObject:
-        """Layer 222 `inputInvoicePremiumGiftCode` (0x98986c0d) = `InputInvoice`."""
+        """Layer 237 `inputInvoicePremiumGiftCode` (0x98986c0d) = `InputInvoice`."""
         ...
     def input_invoice_premium_gift_stars(self, *, user_id: PeerLike, months: int, message: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputInvoicePremiumGiftStars` (0xdabab2ef) = `InputInvoice`."""
+        """Layer 237 `inputInvoicePremiumGiftStars` (0xdabab2ef) = `InputInvoice`."""
         ...
     def input_invoice_slug(self, *, slug: str) -> TlObject:
-        """Layer 222 `inputInvoiceSlug` (0xc326caef) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceSlug` (0xc326caef) = `InputInvoice`."""
         ...
     def input_invoice_star_gift(self, *, peer: PeerLike, gift_id: int, hide_name: bool = False, include_upgrade: bool = False, message: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputInvoiceStarGift` (0xe8625e92) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceStarGift` (0xe8625e92) = `InputInvoice`."""
         ...
     def input_invoice_star_gift_auction_bid(self, *, gift_id: int, bid_amount: int, hide_name: bool = False, update_bid: bool = False, peer: PeerLike | None = None, message: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputInvoiceStarGiftAuctionBid` (0x1ecafa10) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceStarGiftAuctionBid` (0x1ecafa10) = `InputInvoice`."""
         ...
     def input_invoice_star_gift_drop_original_details(self, *, stargift: TlLike) -> TlObject:
-        """Layer 222 `inputInvoiceStarGiftDropOriginalDetails` (0x0923d8d1) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceStarGiftDropOriginalDetails` (0x0923d8d1) = `InputInvoice`."""
         ...
     def input_invoice_star_gift_prepaid_upgrade(self, *, peer: PeerLike, hash: str) -> TlObject:
-        """Layer 222 `inputInvoiceStarGiftPrepaidUpgrade` (0x9a0b48b8) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceStarGiftPrepaidUpgrade` (0x9a0b48b8) = `InputInvoice`."""
         ...
-    def input_invoice_star_gift_resale(self, *, slug: str, to_id: PeerLike, ton: bool = False) -> TlObject:
-        """Layer 222 `inputInvoiceStarGiftResale` (0xc39f5324) = `InputInvoice`."""
+    def input_invoice_star_gift_resale(self, *, slug: str, to_id: PeerLike, ton: bool = False, show_name: bool = False, message: TlLike | None = None) -> TlObject:
+        """Layer 237 `inputInvoiceStarGiftResale` (0xe9b0c658) = `InputInvoice`."""
         ...
     def input_invoice_star_gift_transfer(self, *, stargift: TlLike, to_id: PeerLike) -> TlObject:
-        """Layer 222 `inputInvoiceStarGiftTransfer` (0x4a5f5bd9) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceStarGiftTransfer` (0x4a5f5bd9) = `InputInvoice`."""
         ...
     def input_invoice_star_gift_upgrade(self, *, stargift: TlLike, keep_original_details: bool = False) -> TlObject:
-        """Layer 222 `inputInvoiceStarGiftUpgrade` (0x4d818d5d) = `InputInvoice`."""
+        """Layer 237 `inputInvoiceStarGiftUpgrade` (0x4d818d5d) = `InputInvoice`."""
         ...
     def input_invoice_stars(self, *, purpose: TlLike) -> TlObject:
-        """Layer 222 `inputInvoiceStars` (0x65f00ce3) = `InputInvoice`."""
-        ...
-    def input_keyboard_button_request_peer(self, *, text: str, button_id: int, peer_type: TlLike, max_quantity: int, name_requested: bool = False, username_requested: bool = False, photo_requested: bool = False, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputKeyboardButtonRequestPeer` (0x02b78156) = `KeyboardButton`."""
-        ...
-    def input_keyboard_button_url_auth(self, *, text: str, url: str, bot: PeerLike, request_write_access: bool = False, style: TlLike | None = None, fwd_text: str | None = None) -> TlObject:
-        """Layer 222 `inputKeyboardButtonUrlAuth` (0x68013e72) = `KeyboardButton`."""
-        ...
-    def input_keyboard_button_user_profile(self, *, text: str, user_id: PeerLike, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputKeyboardButtonUserProfile` (0x7d5e07c7) = `KeyboardButton`."""
+        """Layer 237 `inputInvoiceStars` (0x65f00ce3) = `InputInvoice`."""
         ...
     def input_media_area_channel_post(self, *, coordinates: TlLike, channel: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `inputMediaAreaChannelPost` (0x2271f2bf) = `MediaArea`."""
+        """Layer 237 `inputMediaAreaChannelPost` (0x2271f2bf) = `MediaArea`."""
         ...
     def input_media_area_venue(self, *, coordinates: TlLike, query_id: int, result_id: str) -> TlObject:
-        """Layer 222 `inputMediaAreaVenue` (0xb282217f) = `MediaArea`."""
+        """Layer 237 `inputMediaAreaVenue` (0xb282217f) = `MediaArea`."""
         ...
     def input_media_contact(self, *, phone_number: str, first_name: str, last_name: str, vcard: str) -> TlObject:
-        """Layer 222 `inputMediaContact` (0xf8ab7dfb) = `InputMedia`."""
+        """Layer 237 `inputMediaContact` (0xf8ab7dfb) = `InputMedia`."""
         ...
     def input_media_dice(self, *, emoticon: str) -> TlObject:
-        """Layer 222 `inputMediaDice` (0xe66fbf7b) = `InputMedia`."""
+        """Layer 237 `inputMediaDice` (0xe66fbf7b) = `InputMedia`."""
         ...
     def input_media_document(self, *, id: TlLike, spoiler: bool = False, video_cover: TlLike | None = None, video_timestamp: int | None = None, ttl_seconds: int | None = None, query: str | None = None) -> TlObject:
-        """Layer 222 `inputMediaDocument` (0xa8763ab5) = `InputMedia`."""
+        """Layer 237 `inputMediaDocument` (0xa8763ab5) = `InputMedia`."""
         ...
     def input_media_document_external(self, *, url: str, spoiler: bool = False, ttl_seconds: int | None = None, video_cover: TlLike | None = None, video_timestamp: int | None = None) -> TlObject:
-        """Layer 222 `inputMediaDocumentExternal` (0x779600f9) = `InputMedia`."""
+        """Layer 237 `inputMediaDocumentExternal` (0x779600f9) = `InputMedia`."""
         ...
     def input_media_empty(self) -> TlObject:
-        """Layer 222 `inputMediaEmpty` (0x9664f57f) = `InputMedia`."""
+        """Layer 237 `inputMediaEmpty` (0x9664f57f) = `InputMedia`."""
         ...
     def input_media_game(self, *, id: TlLike) -> TlObject:
-        """Layer 222 `inputMediaGame` (0xd33f43f3) = `InputMedia`."""
+        """Layer 237 `inputMediaGame` (0xd33f43f3) = `InputMedia`."""
         ...
     def input_media_geo_live(self, *, geo_point: TlLike, stopped: bool = False, heading: int | None = None, period: int | None = None, proximity_notification_radius: int | None = None) -> TlObject:
-        """Layer 222 `inputMediaGeoLive` (0x971fa843) = `InputMedia`."""
+        """Layer 237 `inputMediaGeoLive` (0x971fa843) = `InputMedia`."""
         ...
     def input_media_geo_point(self, *, geo_point: TlLike) -> TlObject:
-        """Layer 222 `inputMediaGeoPoint` (0xf9c44144) = `InputMedia`."""
+        """Layer 237 `inputMediaGeoPoint` (0xf9c44144) = `InputMedia`."""
         ...
     def input_media_invoice(self, *, title: str, description: str, invoice: TlLike, payload: bytes, provider_data: TlLike, photo: TlLike | None = None, provider: str | None = None, start_param: str | None = None, extended_media: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputMediaInvoice` (0x405fef0d) = `InputMedia`."""
+        """Layer 237 `inputMediaInvoice` (0x405fef0d) = `InputMedia`."""
         ...
     def input_media_paid_media(self, *, stars_amount: int, extended_media: list[TlLike], payload: str | None = None) -> TlObject:
-        """Layer 222 `inputMediaPaidMedia` (0xc4103386) = `InputMedia`."""
+        """Layer 237 `inputMediaPaidMedia` (0xc4103386) = `InputMedia`."""
         ...
-    def input_media_photo(self, *, id: TlLike, spoiler: bool = False, ttl_seconds: int | None = None) -> TlObject:
-        """Layer 222 `inputMediaPhoto` (0xb3ba0635) = `InputMedia`."""
+    def input_media_photo(self, *, id: TlLike, spoiler: bool = False, live_photo: bool = False, ttl_seconds: int | None = None, video: TlLike | None = None) -> TlObject:
+        """Layer 237 `inputMediaPhoto` (0xe3af4434) = `InputMedia`."""
         ...
     def input_media_photo_external(self, *, url: str, spoiler: bool = False, ttl_seconds: int | None = None) -> TlObject:
-        """Layer 222 `inputMediaPhotoExternal` (0xe5bbfe1a) = `InputMedia`."""
+        """Layer 237 `inputMediaPhotoExternal` (0xe5bbfe1a) = `InputMedia`."""
         ...
-    def input_media_poll(self, *, poll: TlLike, correct_answers: list[bytes] | None = None, solution: str | None = None, solution_entities: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `inputMediaPoll` (0x0f94e5f1) = `InputMedia`."""
+    def input_media_poll(self, *, poll: TlLike, correct_answers: list[int] | None = None, attached_media: TlLike | None = None, solution: str | None = None, solution_entities: list[TlLike] | None = None, solution_media: TlLike | None = None) -> TlObject:
+        """Layer 237 `inputMediaPoll` (0x883a4108) = `InputMedia`."""
         ...
     def input_media_stake_dice(self, *, game_hash: str, ton_amount: int, client_seed: bytes) -> TlObject:
-        """Layer 222 `inputMediaStakeDice` (0xf3a9244a) = `InputMedia`."""
+        """Layer 237 `inputMediaStakeDice` (0xf3a9244a) = `InputMedia`."""
         ...
     def input_media_story(self, *, peer: PeerLike, id: int) -> TlObject:
-        """Layer 222 `inputMediaStory` (0x89fdd778) = `InputMedia`."""
+        """Layer 237 `inputMediaStory` (0x89fdd778) = `InputMedia`."""
         ...
     def input_media_todo(self, *, todo: TlLike) -> TlObject:
-        """Layer 222 `inputMediaTodo` (0x9fc55fde) = `InputMedia`."""
+        """Layer 237 `inputMediaTodo` (0x9fc55fde) = `InputMedia`."""
         ...
     def input_media_uploaded_document(self, *, file: TlLike, mime_type: str, attributes: list[TlLike], nosound_video: bool = False, force_file: bool = False, spoiler: bool = False, thumb: TlLike | None = None, stickers: list[TlLike] | None = None, video_cover: TlLike | None = None, video_timestamp: int | None = None, ttl_seconds: int | None = None) -> TlObject:
-        """Layer 222 `inputMediaUploadedDocument` (0x037c9330) = `InputMedia`."""
+        """Layer 237 `inputMediaUploadedDocument` (0x037c9330) = `InputMedia`."""
         ...
-    def input_media_uploaded_photo(self, *, file: TlLike, spoiler: bool = False, stickers: list[TlLike] | None = None, ttl_seconds: int | None = None) -> TlObject:
-        """Layer 222 `inputMediaUploadedPhoto` (0x1e287d04) = `InputMedia`."""
+    def input_media_uploaded_photo(self, *, file: TlLike, spoiler: bool = False, live_photo: bool = False, stickers: list[TlLike] | None = None, ttl_seconds: int | None = None, video: TlLike | None = None) -> TlObject:
+        """Layer 237 `inputMediaUploadedPhoto` (0x7d8375da) = `InputMedia`."""
         ...
     def input_media_venue(self, *, geo_point: TlLike, title: str, address: str, provider: str, venue_id: str, venue_type: str) -> TlObject:
-        """Layer 222 `inputMediaVenue` (0xc13d1c11) = `InputMedia`."""
+        """Layer 237 `inputMediaVenue` (0xc13d1c11) = `InputMedia`."""
         ...
     def input_media_web_page(self, *, url: str, force_large_media: bool = False, force_small_media: bool = False, optional: bool = False) -> TlObject:
-        """Layer 222 `inputMediaWebPage` (0xc21b8849) = `InputMedia`."""
+        """Layer 237 `inputMediaWebPage` (0xc21b8849) = `InputMedia`."""
+        ...
+    def input_media_widget(self, *, width: int, height: int, html: str, allow_queries: bool = False, shared_widget: bool = False, public_data: str | None = None, chat_data: str | None = None) -> TlObject:
+        """Layer 237 `inputMediaWidget` (0x44f6c04e) = `InputMedia`."""
+        ...
+    def input_media_widget_id(self, *, widget_id: int, chat_data: str | None = None) -> TlObject:
+        """Layer 237 `inputMediaWidgetId` (0x7c855cb5) = `InputMedia`."""
         ...
     def input_message_callback_query(self, *, id: int, query_id: int) -> TlObject:
-        """Layer 222 `inputMessageCallbackQuery` (0xacfa1a7e) = `InputMessage`."""
+        """Layer 237 `inputMessageCallbackQuery` (0xacfa1a7e) = `InputMessage`."""
         ...
     def input_message_entity_mention_name(self, *, offset: int, length: int, user_id: PeerLike) -> TlObject:
-        """Layer 222 `inputMessageEntityMentionName` (0x208e68c9) = `MessageEntity`."""
+        """Layer 237 `inputMessageEntityMentionName` (0x208e68c9) = `MessageEntity`."""
         ...
     def input_message_id(self, *, id: int) -> TlObject:
-        """Layer 222 `inputMessageID` (0xa676a322) = `InputMessage`."""
+        """Layer 237 `inputMessageID` (0xa676a322) = `InputMessage`."""
         ...
     def input_message_pinned(self) -> TlObject:
-        """Layer 222 `inputMessagePinned` (0x86872538) = `InputMessage`."""
+        """Layer 237 `inputMessagePinned` (0x86872538) = `InputMessage`."""
+        ...
+    def input_message_read_metric(self, *, msg_id: int, view_id: int, time_in_view_ms: int, active_time_in_view_ms: int, height_to_viewport_ratio_permille: int, seen_range_ratio_permille: int, recommendation_id: int | None = None, recommendation_rank: int | None = None, recommendation_role: str | None = None, surface: str | None = None, event_time: int | None = None) -> TlObject:
+        """Layer 237 `inputMessageReadMetric` (0xea8fc40d) = `InputMessageReadMetric`."""
         ...
     def input_message_reply_to(self, *, id: int) -> TlObject:
-        """Layer 222 `inputMessageReplyTo` (0xbad88395) = `InputMessage`."""
+        """Layer 237 `inputMessageReplyTo` (0xbad88395) = `InputMessage`."""
         ...
     def input_messages_filter_chat_photos(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterChatPhotos` (0x3a20ecb8) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterChatPhotos` (0x3a20ecb8) = `MessagesFilter`."""
         ...
     def input_messages_filter_contacts(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterContacts` (0xe062db83) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterContacts` (0xe062db83) = `MessagesFilter`."""
         ...
     def input_messages_filter_document(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterDocument` (0x9eddf188) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterDocument` (0x9eddf188) = `MessagesFilter`."""
         ...
     def input_messages_filter_empty(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterEmpty` (0x57e2f66c) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterEmpty` (0x57e2f66c) = `MessagesFilter`."""
         ...
     def input_messages_filter_geo(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterGeo` (0xe7026d0d) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterGeo` (0xe7026d0d) = `MessagesFilter`."""
         ...
     def input_messages_filter_gif(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterGif` (0xffc86587) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterGif` (0xffc86587) = `MessagesFilter`."""
         ...
     def input_messages_filter_music(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterMusic` (0x3751b49e) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterMusic` (0x3751b49e) = `MessagesFilter`."""
         ...
     def input_messages_filter_my_mentions(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterMyMentions` (0xc1f8e69a) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterMyMentions` (0xc1f8e69a) = `MessagesFilter`."""
         ...
     def input_messages_filter_phone_calls(self, *, missed: bool = False) -> TlObject:
-        """Layer 222 `inputMessagesFilterPhoneCalls` (0x80c99768) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterPhoneCalls` (0x80c99768) = `MessagesFilter`."""
         ...
     def input_messages_filter_photo_video(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterPhotoVideo` (0x56e9f0e4) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterPhotoVideo` (0x56e9f0e4) = `MessagesFilter`."""
         ...
     def input_messages_filter_photos(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterPhotos` (0x9609a51c) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterPhotos` (0x9609a51c) = `MessagesFilter`."""
         ...
     def input_messages_filter_pinned(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterPinned` (0x1bb00451) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterPinned` (0x1bb00451) = `MessagesFilter`."""
+        ...
+    def input_messages_filter_poll(self) -> TlObject:
+        """Layer 237 `inputMessagesFilterPoll` (0xfa2bc90a) = `MessagesFilter`."""
         ...
     def input_messages_filter_round_video(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterRoundVideo` (0xb549da53) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterRoundVideo` (0xb549da53) = `MessagesFilter`."""
         ...
     def input_messages_filter_round_voice(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterRoundVoice` (0x7a7c17a4) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterRoundVoice` (0x7a7c17a4) = `MessagesFilter`."""
         ...
     def input_messages_filter_url(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterUrl` (0x7ef0dd87) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterUrl` (0x7ef0dd87) = `MessagesFilter`."""
         ...
     def input_messages_filter_video(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterVideo` (0x9fc00e65) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterVideo` (0x9fc00e65) = `MessagesFilter`."""
         ...
     def input_messages_filter_voice(self) -> TlObject:
-        """Layer 222 `inputMessagesFilterVoice` (0x50f5c392) = `MessagesFilter`."""
+        """Layer 237 `inputMessagesFilterVoice` (0x50f5c392) = `MessagesFilter`."""
         ...
     def input_notify_broadcasts(self) -> TlObject:
-        """Layer 222 `inputNotifyBroadcasts` (0xb1db7c7e) = `InputNotifyPeer`."""
+        """Layer 237 `inputNotifyBroadcasts` (0xb1db7c7e) = `InputNotifyPeer`."""
         ...
     def input_notify_chats(self) -> TlObject:
-        """Layer 222 `inputNotifyChats` (0x4a95e84e) = `InputNotifyPeer`."""
+        """Layer 237 `inputNotifyChats` (0x4a95e84e) = `InputNotifyPeer`."""
+        ...
+    def input_notify_community(self, *, community: PeerLike) -> TlObject:
+        """Layer 237 `inputNotifyCommunity` (0x27bb1adc) = `InputNotifyPeer`."""
         ...
     def input_notify_forum_topic(self, *, peer: PeerLike, top_msg_id: int) -> TlObject:
-        """Layer 222 `inputNotifyForumTopic` (0x5c467992) = `InputNotifyPeer`."""
+        """Layer 237 `inputNotifyForumTopic` (0x5c467992) = `InputNotifyPeer`."""
         ...
     def input_notify_peer(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `inputNotifyPeer` (0xb8bc5b0c) = `InputNotifyPeer`."""
+        """Layer 237 `inputNotifyPeer` (0xb8bc5b0c) = `InputNotifyPeer`."""
         ...
     def input_notify_users(self) -> TlObject:
-        """Layer 222 `inputNotifyUsers` (0x193b4417) = `InputNotifyPeer`."""
+        """Layer 237 `inputNotifyUsers` (0x193b4417) = `InputNotifyPeer`."""
         ...
-    def input_passkey_credential_firebase_pnv(self, *, pnv_token: str) -> TlObject:
-        """Layer 222 `inputPasskeyCredentialFirebasePNV` (0x5b1ccb28) = `InputPasskeyCredential`."""
+    def input_page_block_map(self, *, geo: TlLike, zoom: int, w: int, h: int, caption: TlLike) -> TlObject:
+        """Layer 237 `inputPageBlockMap` (0x574b617f) = `PageBlock`."""
         ...
     def input_passkey_credential_public_key(self, *, id: str, raw_id: str, response: TlLike) -> TlObject:
-        """Layer 222 `inputPasskeyCredentialPublicKey` (0x3c27b78f) = `InputPasskeyCredential`."""
+        """Layer 237 `inputPasskeyCredentialPublicKey` (0x3c27b78f) = `InputPasskeyCredential`."""
         ...
     def input_passkey_response_login(self, *, client_data: TlLike, authenticator_data: bytes, signature: bytes, user_handle: str) -> TlObject:
-        """Layer 222 `inputPasskeyResponseLogin` (0xc31fc14a) = `InputPasskeyResponse`."""
+        """Layer 237 `inputPasskeyResponseLogin` (0xc31fc14a) = `InputPasskeyResponse`."""
         ...
     def input_passkey_response_register(self, *, client_data: TlLike, attestation_data: bytes) -> TlObject:
-        """Layer 222 `inputPasskeyResponseRegister` (0x3e63935c) = `InputPasskeyResponse`."""
+        """Layer 237 `inputPasskeyResponseRegister` (0x3e63935c) = `InputPasskeyResponse`."""
         ...
     def input_payment_credentials(self, *, data: TlLike, save: bool = False) -> TlObject:
-        """Layer 222 `inputPaymentCredentials` (0x3417d728) = `InputPaymentCredentials`."""
+        """Layer 237 `inputPaymentCredentials` (0x3417d728) = `InputPaymentCredentials`."""
         ...
     def input_payment_credentials_apple_pay(self, *, payment_data: TlLike) -> TlObject:
-        """Layer 222 `inputPaymentCredentialsApplePay` (0x0aa1c39f) = `InputPaymentCredentials`."""
+        """Layer 237 `inputPaymentCredentialsApplePay` (0x0aa1c39f) = `InputPaymentCredentials`."""
         ...
     def input_payment_credentials_google_pay(self, *, payment_token: TlLike) -> TlObject:
-        """Layer 222 `inputPaymentCredentialsGooglePay` (0x8ac32801) = `InputPaymentCredentials`."""
+        """Layer 237 `inputPaymentCredentialsGooglePay` (0x8ac32801) = `InputPaymentCredentials`."""
         ...
     def input_payment_credentials_saved(self, *, id: str, tmp_password: bytes) -> TlObject:
-        """Layer 222 `inputPaymentCredentialsSaved` (0xc10eb2cf) = `InputPaymentCredentials`."""
+        """Layer 237 `inputPaymentCredentialsSaved` (0xc10eb2cf) = `InputPaymentCredentials`."""
         ...
     def input_peer_channel(self, *, channel_id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputPeerChannel` (0x27bcbbfc) = `InputPeer`."""
+        """Layer 237 `inputPeerChannel` (0x27bcbbfc) = `InputPeer`."""
         ...
     def input_peer_channel_from_message(self, *, peer: PeerLike, msg_id: int, channel_id: int) -> TlObject:
-        """Layer 222 `inputPeerChannelFromMessage` (0xbd2a0840) = `InputPeer`."""
+        """Layer 237 `inputPeerChannelFromMessage` (0xbd2a0840) = `InputPeer`."""
         ...
     def input_peer_chat(self, *, chat_id: int) -> TlObject:
-        """Layer 222 `inputPeerChat` (0x35a95cb9) = `InputPeer`."""
+        """Layer 237 `inputPeerChat` (0x35a95cb9) = `InputPeer`."""
         ...
     def input_peer_color_collectible(self, *, collectible_id: int) -> TlObject:
-        """Layer 222 `inputPeerColorCollectible` (0xb8ea86a9) = `PeerColor`."""
+        """Layer 237 `inputPeerColorCollectible` (0xb8ea86a9) = `PeerColor`."""
         ...
     def input_peer_empty(self) -> TlObject:
-        """Layer 222 `inputPeerEmpty` (0x7f3b18ea) = `InputPeer`."""
+        """Layer 237 `inputPeerEmpty` (0x7f3b18ea) = `InputPeer`."""
         ...
     def input_peer_notify_settings(self, *, show_previews: bool | None = None, silent: bool | None = None, mute_until: int | None = None, sound: TlLike | None = None, stories_muted: bool | None = None, stories_hide_sender: bool | None = None, stories_sound: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputPeerNotifySettings` (0xcacb6ae2) = `InputPeerNotifySettings`."""
+        """Layer 237 `inputPeerNotifySettings` (0xcacb6ae2) = `InputPeerNotifySettings`."""
         ...
     def input_peer_photo_file_location(self, *, peer: PeerLike, photo_id: int, big: bool = False) -> TlObject:
-        """Layer 222 `inputPeerPhotoFileLocation` (0x37257e99) = `InputFileLocation`."""
+        """Layer 237 `inputPeerPhotoFileLocation` (0x37257e99) = `InputFileLocation`."""
         ...
     def input_peer_self(self) -> TlObject:
-        """Layer 222 `inputPeerSelf` (0x7da07ec9) = `InputPeer`."""
+        """Layer 237 `inputPeerSelf` (0x7da07ec9) = `InputPeer`."""
         ...
     def input_peer_user(self, *, user_id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputPeerUser` (0xdde8a54c) = `InputPeer`."""
+        """Layer 237 `inputPeerUser` (0xdde8a54c) = `InputPeer`."""
         ...
     def input_peer_user_from_message(self, *, peer: PeerLike, msg_id: int, user_id: int) -> TlObject:
-        """Layer 222 `inputPeerUserFromMessage` (0xa87b0a1c) = `InputPeer`."""
+        """Layer 237 `inputPeerUserFromMessage` (0xa87b0a1c) = `InputPeer`."""
         ...
     def input_phone_call(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputPhoneCall` (0x1e36fded) = `InputPhoneCall`."""
+        """Layer 237 `inputPhoneCall` (0x1e36fded) = `InputPhoneCall`."""
         ...
     def input_phone_contact(self, *, client_id: int, phone: str, first_name: str, last_name: str, note: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputPhoneContact` (0x6a1dc4be) = `InputContact`."""
+        """Layer 237 `inputPhoneContact` (0x6a1dc4be) = `InputContact`."""
         ...
     def input_photo(self, *, id: int, access_hash: int, file_reference: bytes) -> TlObject:
-        """Layer 222 `inputPhoto` (0x3bb3b94a) = `InputPhoto`."""
+        """Layer 237 `inputPhoto` (0x3bb3b94a) = `InputPhoto`."""
         ...
     def input_photo_empty(self) -> TlObject:
-        """Layer 222 `inputPhotoEmpty` (0x1cd7bf0d) = `InputPhoto`."""
+        """Layer 237 `inputPhotoEmpty` (0x1cd7bf0d) = `InputPhoto`."""
         ...
     def input_photo_file_location(self, *, id: int, access_hash: int, file_reference: bytes, thumb_size: str) -> TlObject:
-        """Layer 222 `inputPhotoFileLocation` (0x40181ffe) = `InputFileLocation`."""
+        """Layer 237 `inputPhotoFileLocation` (0x40181ffe) = `InputFileLocation`."""
         ...
     def input_photo_legacy_file_location(self, *, id: int, access_hash: int, file_reference: bytes, volume_id: int, local_id: int, secret: int) -> TlObject:
-        """Layer 222 `inputPhotoLegacyFileLocation` (0xd83466f3) = `InputFileLocation`."""
+        """Layer 237 `inputPhotoLegacyFileLocation` (0xd83466f3) = `InputFileLocation`."""
+        ...
+    def input_poll_answer(self, *, text: TlLike, media: TlLike | None = None) -> TlObject:
+        """Layer 237 `inputPollAnswer` (0x199fed96) = `PollAnswer`."""
         ...
     def input_privacy_key_about(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyAbout` (0x3823cc40) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyAbout` (0x3823cc40) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_added_by_phone(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyAddedByPhone` (0xd1219bdd) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyAddedByPhone` (0xd1219bdd) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_birthday(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyBirthday` (0xd65a11cc) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyBirthday` (0xd65a11cc) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_chat_invite(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyChatInvite` (0xbdfb0426) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyChatInvite` (0xbdfb0426) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_forwards(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyForwards` (0xa4dd4c08) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyForwards` (0xa4dd4c08) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_no_paid_messages(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyNoPaidMessages` (0xbdc597b4) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyNoPaidMessages` (0xbdc597b4) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_phone_call(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyPhoneCall` (0xfabadc5f) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyPhoneCall` (0xfabadc5f) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_phone_number(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyPhoneNumber` (0x0352dafa) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyPhoneNumber` (0x0352dafa) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_phone_p2_p(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyPhoneP2P` (0xdb9e70d2) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyPhoneP2P` (0xdb9e70d2) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_profile_photo(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyProfilePhoto` (0x5719bacc) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyProfilePhoto` (0x5719bacc) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_saved_music(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeySavedMusic` (0x4dbe9226) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeySavedMusic` (0x4dbe9226) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_star_gifts_auto_save(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyStarGiftsAutoSave` (0xe1732341) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyStarGiftsAutoSave` (0xe1732341) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_status_timestamp(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyStatusTimestamp` (0x4f96cb18) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyStatusTimestamp` (0x4f96cb18) = `InputPrivacyKey`."""
         ...
     def input_privacy_key_voice_messages(self) -> TlObject:
-        """Layer 222 `inputPrivacyKeyVoiceMessages` (0xaee69d68) = `InputPrivacyKey`."""
+        """Layer 237 `inputPrivacyKeyVoiceMessages` (0xaee69d68) = `InputPrivacyKey`."""
         ...
     def input_privacy_value_allow_all(self) -> TlObject:
-        """Layer 222 `inputPrivacyValueAllowAll` (0x184b35ce) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueAllowAll` (0x184b35ce) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_allow_bots(self) -> TlObject:
-        """Layer 222 `inputPrivacyValueAllowBots` (0x5a4fcce5) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueAllowBots` (0x5a4fcce5) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_allow_chat_participants(self, *, chats: list[int]) -> TlObject:
-        """Layer 222 `inputPrivacyValueAllowChatParticipants` (0x840649cf) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueAllowChatParticipants` (0x840649cf) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_allow_close_friends(self) -> TlObject:
-        """Layer 222 `inputPrivacyValueAllowCloseFriends` (0x2f453e49) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueAllowCloseFriends` (0x2f453e49) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_allow_contacts(self) -> TlObject:
-        """Layer 222 `inputPrivacyValueAllowContacts` (0x0d09e07b) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueAllowContacts` (0x0d09e07b) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_allow_premium(self) -> TlObject:
-        """Layer 222 `inputPrivacyValueAllowPremium` (0x77cdc9f1) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueAllowPremium` (0x77cdc9f1) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_allow_users(self, *, users: list[PeerLike]) -> TlObject:
-        """Layer 222 `inputPrivacyValueAllowUsers` (0x131cc67f) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueAllowUsers` (0x131cc67f) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_disallow_all(self) -> TlObject:
-        """Layer 222 `inputPrivacyValueDisallowAll` (0xd66b66c9) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueDisallowAll` (0xd66b66c9) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_disallow_bots(self) -> TlObject:
-        """Layer 222 `inputPrivacyValueDisallowBots` (0xc4e57915) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueDisallowBots` (0xc4e57915) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_disallow_chat_participants(self, *, chats: list[int]) -> TlObject:
-        """Layer 222 `inputPrivacyValueDisallowChatParticipants` (0xe94f0f86) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueDisallowChatParticipants` (0xe94f0f86) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_disallow_contacts(self) -> TlObject:
-        """Layer 222 `inputPrivacyValueDisallowContacts` (0x0ba52007) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueDisallowContacts` (0x0ba52007) = `InputPrivacyRule`."""
         ...
     def input_privacy_value_disallow_users(self, *, users: list[PeerLike]) -> TlObject:
-        """Layer 222 `inputPrivacyValueDisallowUsers` (0x90110467) = `InputPrivacyRule`."""
+        """Layer 237 `inputPrivacyValueDisallowUsers` (0x90110467) = `InputPrivacyRule`."""
         ...
     def input_quick_reply_shortcut(self, *, shortcut: str) -> TlObject:
-        """Layer 222 `inputQuickReplyShortcut` (0x24596d41) = `InputQuickReplyShortcut`."""
+        """Layer 237 `inputQuickReplyShortcut` (0x24596d41) = `InputQuickReplyShortcut`."""
         ...
     def input_quick_reply_shortcut_id(self, *, shortcut_id: int) -> TlObject:
-        """Layer 222 `inputQuickReplyShortcutId` (0x01190cf1) = `InputQuickReplyShortcut`."""
+        """Layer 237 `inputQuickReplyShortcutId` (0x01190cf1) = `InputQuickReplyShortcut`."""
         ...
-    def input_reply_to_message(self, *, reply_to_msg_id: int, top_msg_id: int | None = None, reply_to_peer_id: PeerLike | None = None, quote_text: str | None = None, quote_entities: list[TlLike] | None = None, quote_offset: int | None = None, monoforum_peer_id: PeerLike | None = None, todo_item_id: int | None = None) -> TlObject:
-        """Layer 222 `inputReplyToMessage` (0x869fbe10) = `InputReplyTo`."""
+    def input_reply_to_ephemeral_message(self, *, id: int) -> TlObject:
+        """Layer 237 `inputReplyToEphemeralMessage` (0x4119b95e) = `InputReplyTo`."""
+        ...
+    def input_reply_to_message(self, *, reply_to_msg_id: int, top_msg_id: int | None = None, reply_to_peer_id: PeerLike | None = None, quote_text: str | None = None, quote_entities: list[TlLike] | None = None, quote_offset: int | None = None, monoforum_peer_id: PeerLike | None = None, todo_item_id: int | None = None, poll_option: bytes | None = None, quote_rich: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `inputReplyToMessage` (0x75c1ad70) = `InputReplyTo`."""
         ...
     def input_reply_to_mono_forum(self, *, monoforum_peer_id: PeerLike) -> TlObject:
-        """Layer 222 `inputReplyToMonoForum` (0x69d66c45) = `InputReplyTo`."""
+        """Layer 237 `inputReplyToMonoForum` (0x69d66c45) = `InputReplyTo`."""
         ...
     def input_reply_to_story(self, *, peer: PeerLike, story_id: int) -> TlObject:
-        """Layer 222 `inputReplyToStory` (0x5881323a) = `InputReplyTo`."""
+        """Layer 237 `inputReplyToStory` (0x5881323a) = `InputReplyTo`."""
         ...
     def input_report_reason_child_abuse(self) -> TlObject:
-        """Layer 222 `inputReportReasonChildAbuse` (0xadf44ee3) = `ReportReason`."""
+        """Layer 237 `inputReportReasonChildAbuse` (0xadf44ee3) = `ReportReason`."""
         ...
     def input_report_reason_copyright(self) -> TlObject:
-        """Layer 222 `inputReportReasonCopyright` (0x9b89f93a) = `ReportReason`."""
+        """Layer 237 `inputReportReasonCopyright` (0x9b89f93a) = `ReportReason`."""
         ...
     def input_report_reason_fake(self) -> TlObject:
-        """Layer 222 `inputReportReasonFake` (0xf5ddd6e7) = `ReportReason`."""
+        """Layer 237 `inputReportReasonFake` (0xf5ddd6e7) = `ReportReason`."""
         ...
     def input_report_reason_geo_irrelevant(self) -> TlObject:
-        """Layer 222 `inputReportReasonGeoIrrelevant` (0xdbd4feed) = `ReportReason`."""
+        """Layer 237 `inputReportReasonGeoIrrelevant` (0xdbd4feed) = `ReportReason`."""
         ...
     def input_report_reason_illegal_drugs(self) -> TlObject:
-        """Layer 222 `inputReportReasonIllegalDrugs` (0x0a8eb2be) = `ReportReason`."""
+        """Layer 237 `inputReportReasonIllegalDrugs` (0x0a8eb2be) = `ReportReason`."""
         ...
     def input_report_reason_other(self) -> TlObject:
-        """Layer 222 `inputReportReasonOther` (0xc1e4a2b1) = `ReportReason`."""
+        """Layer 237 `inputReportReasonOther` (0xc1e4a2b1) = `ReportReason`."""
         ...
     def input_report_reason_personal_details(self) -> TlObject:
-        """Layer 222 `inputReportReasonPersonalDetails` (0x9ec7863d) = `ReportReason`."""
+        """Layer 237 `inputReportReasonPersonalDetails` (0x9ec7863d) = `ReportReason`."""
         ...
     def input_report_reason_pornography(self) -> TlObject:
-        """Layer 222 `inputReportReasonPornography` (0x2e59d922) = `ReportReason`."""
+        """Layer 237 `inputReportReasonPornography` (0x2e59d922) = `ReportReason`."""
         ...
     def input_report_reason_spam(self) -> TlObject:
-        """Layer 222 `inputReportReasonSpam` (0x58dbcab8) = `ReportReason`."""
+        """Layer 237 `inputReportReasonSpam` (0x58dbcab8) = `ReportReason`."""
         ...
     def input_report_reason_violence(self) -> TlObject:
-        """Layer 222 `inputReportReasonViolence` (0x1e22c78d) = `ReportReason`."""
+        """Layer 237 `inputReportReasonViolence` (0x1e22c78d) = `ReportReason`."""
+        ...
+    def input_rich_file_document(self, *, id: str, document: TlLike) -> TlObject:
+        """Layer 237 `inputRichFileDocument` (0x83281dbd) = `InputRichFile`."""
+        ...
+    def input_rich_file_photo(self, *, id: str, photo: TlLike) -> TlObject:
+        """Layer 237 `inputRichFilePhoto` (0x9b00622b) = `InputRichFile`."""
+        ...
+    def input_rich_message(self, *, blocks: list[TlLike], rtl: bool = False, noautolink: bool = False, photos: list[TlLike] | None = None, documents: list[TlLike] | None = None, users: list[PeerLike] | None = None) -> TlObject:
+        """Layer 237 `inputRichMessage` (0xe4c449fc) = `InputRichMessage`."""
+        ...
+    def input_rich_message_html(self, *, html: str, rtl: bool = False, noautolink: bool = False, files: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `inputRichMessageHTML` (0xdacb836a) = `InputRichMessage`."""
+        ...
+    def input_rich_message_markdown(self, *, markdown: str, rtl: bool = False, noautolink: bool = False, files: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `inputRichMessageMarkdown` (0x004b572c) = `InputRichMessage`."""
         ...
     def input_saved_star_gift_chat(self, *, peer: PeerLike, saved_id: int) -> TlObject:
-        """Layer 222 `inputSavedStarGiftChat` (0xf101aa7f) = `InputSavedStarGift`."""
+        """Layer 237 `inputSavedStarGiftChat` (0xf101aa7f) = `InputSavedStarGift`."""
         ...
     def input_saved_star_gift_slug(self, *, slug: str) -> TlObject:
-        """Layer 222 `inputSavedStarGiftSlug` (0x2085c238) = `InputSavedStarGift`."""
+        """Layer 237 `inputSavedStarGiftSlug` (0x2085c238) = `InputSavedStarGift`."""
         ...
     def input_saved_star_gift_user(self, *, msg_id: int) -> TlObject:
-        """Layer 222 `inputSavedStarGiftUser` (0x69279795) = `InputSavedStarGift`."""
+        """Layer 237 `inputSavedStarGiftUser` (0x69279795) = `InputSavedStarGift`."""
         ...
     def input_secure_file(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputSecureFile` (0x5367e5be) = `InputSecureFile`."""
+        """Layer 237 `inputSecureFile` (0x5367e5be) = `InputSecureFile`."""
         ...
     def input_secure_file_location(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputSecureFileLocation` (0xcbc7ee28) = `InputFileLocation`."""
+        """Layer 237 `inputSecureFileLocation` (0xcbc7ee28) = `InputFileLocation`."""
         ...
     def input_secure_file_uploaded(self, *, id: int, parts: int, md5_checksum: str, file_hash: bytes, secret: bytes) -> TlObject:
-        """Layer 222 `inputSecureFileUploaded` (0x3334b0f0) = `InputSecureFile`."""
+        """Layer 237 `inputSecureFileUploaded` (0x3334b0f0) = `InputSecureFile`."""
         ...
     def input_secure_value(self, *, type: TlLike, data: TlLike | None = None, front_side: TlLike | None = None, reverse_side: TlLike | None = None, selfie: TlLike | None = None, translation: list[TlLike] | None = None, files: list[TlLike] | None = None, plain_data: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputSecureValue` (0xdb21d0a7) = `InputSecureValue`."""
+        """Layer 237 `inputSecureValue` (0xdb21d0a7) = `InputSecureValue`."""
+        ...
+    def input_send_message_rich_message_draft_action(self, *, rich_message: TlLike, can_stop: bool = False, keep_on_stop: bool = False, random_id: int | None = None) -> TlObject:
+        """Layer 237 `inputSendMessageRichMessageDraftAction` (0xa937c7be) = `SendMessageAction`."""
+        ...
+    def input_share_theme_gift(self, *, stargift: TlLike) -> TlObject:
+        """Layer 237 `inputShareThemeGift` (0x3fb92b5b) = `ShareTheme`."""
+        ...
+    def input_sim_bind_diagnostic_event(self, *, event_id: str, trigger: str, network: str, client_date: int, sim_present: bool = False, sim_changed: bool = False, correlation_id: str | None = None, subscriptions: list[TlLike] | None = None, active_subscription_count: int | None = None, background_seconds: int | None = None, check_duration_ms: int | None = None, reason: str | None = None, ui_event: str | None = None, local_bound_subscription_id: int | None = None, code_entry: str | None = None, retriever_result: str | None = None, retriever_error: str | None = None, cached_state_age_seconds: int | None = None, last_server_outcome: str | None = None, sim: TlLike | None = None) -> TlObject:
+        """Layer 237 `inputSimBindDiagnosticEvent` (0xca57b6f6) = `InputSimBindDiagnosticEvent`."""
+        ...
+    def input_sim_bind_diagnostic_subscription(self, *, subscription_id: int, slot_index: int | None = None, sim_state: int | None = None, home_mcc_mnc: str | None = None) -> TlObject:
+        """Layer 237 `inputSimBindDiagnosticSubscription` (0x24ece61c) = `InputSimBindDiagnosticSubscription`."""
+        ...
+    def input_sim_info(self, *, ambiguous: bool = False, subscription_id: int | None = None, carrier: str | None = None, ios_token: str | None = None) -> TlObject:
+        """Layer 237 `inputSimInfo` (0xaa73cfff) = `InputSimInfo`."""
         ...
     def input_single_media(self, *, media: TlLike, message: str, random_id: int | None = None, entities: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `inputSingleMedia` (0x1cc6e91f) = `InputSingleMedia`."""
+        """Layer 237 `inputSingleMedia` (0x1cc6e91f) = `InputSingleMedia`."""
         ...
     def input_star_gift_auction(self, *, gift_id: int) -> TlObject:
-        """Layer 222 `inputStarGiftAuction` (0x02e16c98) = `InputStarGiftAuction`."""
+        """Layer 237 `inputStarGiftAuction` (0x02e16c98) = `InputStarGiftAuction`."""
         ...
     def input_star_gift_auction_slug(self, *, slug: str) -> TlObject:
-        """Layer 222 `inputStarGiftAuctionSlug` (0x7ab58308) = `InputStarGiftAuction`."""
+        """Layer 237 `inputStarGiftAuctionSlug` (0x7ab58308) = `InputStarGiftAuction`."""
         ...
     def input_stars_transaction(self, *, id: str, refund: bool = False) -> TlObject:
-        """Layer 222 `inputStarsTransaction` (0x206ae6d1) = `InputStarsTransaction`."""
+        """Layer 237 `inputStarsTransaction` (0x206ae6d1) = `InputStarsTransaction`."""
         ...
     def input_sticker_set_animated_emoji(self) -> TlObject:
-        """Layer 222 `inputStickerSetAnimatedEmoji` (0x028703c8) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetAnimatedEmoji` (0x028703c8) = `InputStickerSet`."""
         ...
     def input_sticker_set_animated_emoji_animations(self) -> TlObject:
-        """Layer 222 `inputStickerSetAnimatedEmojiAnimations` (0x0cde3739) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetAnimatedEmojiAnimations` (0x0cde3739) = `InputStickerSet`."""
         ...
     def input_sticker_set_dice(self, *, emoticon: str) -> TlObject:
-        """Layer 222 `inputStickerSetDice` (0xe67f520e) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetDice` (0xe67f520e) = `InputStickerSet`."""
         ...
     def input_sticker_set_emoji_channel_default_statuses(self) -> TlObject:
-        """Layer 222 `inputStickerSetEmojiChannelDefaultStatuses` (0x49748553) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetEmojiChannelDefaultStatuses` (0x49748553) = `InputStickerSet`."""
         ...
     def input_sticker_set_emoji_default_statuses(self) -> TlObject:
-        """Layer 222 `inputStickerSetEmojiDefaultStatuses` (0x29d0f5ee) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetEmojiDefaultStatuses` (0x29d0f5ee) = `InputStickerSet`."""
         ...
     def input_sticker_set_emoji_default_topic_icons(self) -> TlObject:
-        """Layer 222 `inputStickerSetEmojiDefaultTopicIcons` (0x44c1f8e9) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetEmojiDefaultTopicIcons` (0x44c1f8e9) = `InputStickerSet`."""
         ...
     def input_sticker_set_emoji_generic_animations(self) -> TlObject:
-        """Layer 222 `inputStickerSetEmojiGenericAnimations` (0x04c4d4ce) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetEmojiGenericAnimations` (0x04c4d4ce) = `InputStickerSet`."""
         ...
     def input_sticker_set_empty(self) -> TlObject:
-        """Layer 222 `inputStickerSetEmpty` (0xffb62b95) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetEmpty` (0xffb62b95) = `InputStickerSet`."""
         ...
     def input_sticker_set_id(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputStickerSetID` (0x9de7a269) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetID` (0x9de7a269) = `InputStickerSet`."""
         ...
     def input_sticker_set_item(self, *, document: TlLike, emoji: str, mask_coords: TlLike | None = None, keywords: str | None = None) -> TlObject:
-        """Layer 222 `inputStickerSetItem` (0x32da9e9c) = `InputStickerSetItem`."""
+        """Layer 237 `inputStickerSetItem` (0x32da9e9c) = `InputStickerSetItem`."""
         ...
     def input_sticker_set_premium_gifts(self) -> TlObject:
-        """Layer 222 `inputStickerSetPremiumGifts` (0xc88b3b02) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetPremiumGifts` (0xc88b3b02) = `InputStickerSet`."""
         ...
     def input_sticker_set_short_name(self, *, short_name: str) -> TlObject:
-        """Layer 222 `inputStickerSetShortName` (0x861cc8a0) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetShortName` (0x861cc8a0) = `InputStickerSet`."""
         ...
     def input_sticker_set_thumb(self, *, stickerset: TlLike, thumb_version: int) -> TlObject:
-        """Layer 222 `inputStickerSetThumb` (0x9d84f3db) = `InputFileLocation`."""
+        """Layer 237 `inputStickerSetThumb` (0x9d84f3db) = `InputFileLocation`."""
         ...
     def input_sticker_set_ton_gifts(self) -> TlObject:
-        """Layer 222 `inputStickerSetTonGifts` (0x1cf671a0) = `InputStickerSet`."""
+        """Layer 237 `inputStickerSetTonGifts` (0x1cf671a0) = `InputStickerSet`."""
         ...
     def input_stickered_media_document(self, *, id: TlLike) -> TlObject:
-        """Layer 222 `inputStickeredMediaDocument` (0x0438865b) = `InputStickeredMedia`."""
+        """Layer 237 `inputStickeredMediaDocument` (0x0438865b) = `InputStickeredMedia`."""
         ...
     def input_stickered_media_photo(self, *, id: TlLike) -> TlObject:
-        """Layer 222 `inputStickeredMediaPhoto` (0x4a992157) = `InputStickeredMedia`."""
+        """Layer 237 `inputStickeredMediaPhoto` (0x4a992157) = `InputStickeredMedia`."""
         ...
-    def input_store_payment_auth_code(self, *, phone_number: str, phone_code_hash: str, currency: str, amount: int, restore: bool = False) -> TlObject:
-        """Layer 222 `inputStorePaymentAuthCode` (0x9bb2636d) = `InputStorePaymentPurpose`."""
+    def input_store_payment_auth_code(self, *, phone_number: str, phone_code_hash: str, premium_days: int, currency: str, amount: int, restore: bool = False) -> TlObject:
+        """Layer 237 `inputStorePaymentAuthCode` (0x3fc18057) = `InputStorePaymentPurpose`."""
         ...
     def input_store_payment_gift_premium(self, *, user_id: PeerLike, currency: str, amount: int) -> TlObject:
-        """Layer 222 `inputStorePaymentGiftPremium` (0x616f7fe8) = `InputStorePaymentPurpose`."""
+        """Layer 237 `inputStorePaymentGiftPremium` (0x616f7fe8) = `InputStorePaymentPurpose`."""
         ...
     def input_store_payment_premium_gift_code(self, *, users: list[PeerLike], currency: str, amount: int, boost_peer: PeerLike | None = None, message: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputStorePaymentPremiumGiftCode` (0xfb790393) = `InputStorePaymentPurpose`."""
+        """Layer 237 `inputStorePaymentPremiumGiftCode` (0xfb790393) = `InputStorePaymentPurpose`."""
         ...
     def input_store_payment_premium_giveaway(self, *, boost_peer: PeerLike, until_date: int, currency: str, amount: int, only_new_subscribers: bool = False, winners_are_visible: bool = False, additional_peers: list[PeerLike] | None = None, countries_iso2: list[str] | None = None, prize_description: str | None = None, random_id: int | None = None) -> TlObject:
-        """Layer 222 `inputStorePaymentPremiumGiveaway` (0x160544ca) = `InputStorePaymentPurpose`."""
+        """Layer 237 `inputStorePaymentPremiumGiveaway` (0x160544ca) = `InputStorePaymentPurpose`."""
         ...
     def input_store_payment_premium_subscription(self, *, restore: bool = False, upgrade: bool = False) -> TlObject:
-        """Layer 222 `inputStorePaymentPremiumSubscription` (0xa6751e66) = `InputStorePaymentPurpose`."""
+        """Layer 237 `inputStorePaymentPremiumSubscription` (0xa6751e66) = `InputStorePaymentPurpose`."""
         ...
     def input_store_payment_stars_gift(self, *, user_id: PeerLike, stars: int, currency: str, amount: int) -> TlObject:
-        """Layer 222 `inputStorePaymentStarsGift` (0x1d741ef7) = `InputStorePaymentPurpose`."""
+        """Layer 237 `inputStorePaymentStarsGift` (0x1d741ef7) = `InputStorePaymentPurpose`."""
         ...
     def input_store_payment_stars_giveaway(self, *, stars: int, boost_peer: PeerLike, until_date: int, currency: str, amount: int, users: int, only_new_subscribers: bool = False, winners_are_visible: bool = False, additional_peers: list[PeerLike] | None = None, countries_iso2: list[str] | None = None, prize_description: str | None = None, random_id: int | None = None) -> TlObject:
-        """Layer 222 `inputStorePaymentStarsGiveaway` (0x751f08fa) = `InputStorePaymentPurpose`."""
+        """Layer 237 `inputStorePaymentStarsGiveaway` (0x751f08fa) = `InputStorePaymentPurpose`."""
         ...
     def input_store_payment_stars_topup(self, *, stars: int, currency: str, amount: int, spend_purpose_peer: PeerLike | None = None) -> TlObject:
-        """Layer 222 `inputStorePaymentStarsTopup` (0xf9a2a6cb) = `InputStorePaymentPurpose`."""
+        """Layer 237 `inputStorePaymentStarsTopup` (0xf9a2a6cb) = `InputStorePaymentPurpose`."""
         ...
     def input_takeout_file_location(self) -> TlObject:
-        """Layer 222 `inputTakeoutFileLocation` (0x29be5899) = `InputFileLocation`."""
+        """Layer 237 `inputTakeoutFileLocation` (0x29be5899) = `InputFileLocation`."""
         ...
     def input_theme(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputTheme` (0x3c5693e9) = `InputTheme`."""
+        """Layer 237 `inputTheme` (0x3c5693e9) = `InputTheme`."""
         ...
     def input_theme_settings(self, *, base_theme: TlLike, accent_color: int, message_colors_animated: bool = False, outbox_accent_color: int | None = None, message_colors: list[int] | None = None, wallpaper: TlLike | None = None, wallpaper_settings: TlLike | None = None) -> TlObject:
-        """Layer 222 `inputThemeSettings` (0x8fde504f) = `InputThemeSettings`."""
+        """Layer 237 `inputThemeSettings` (0x8fde504f) = `InputThemeSettings`."""
         ...
     def input_theme_slug(self, *, slug: str) -> TlObject:
-        """Layer 222 `inputThemeSlug` (0xf5890df1) = `InputTheme`."""
+        """Layer 237 `inputThemeSlug` (0xf5890df1) = `InputTheme`."""
+        ...
+    def input_ton_connect_oauth_session(self, *, session_id: int, challenge_answer: bytes, body: bytes, proof: TlLike) -> TlObject:
+        """Layer 237 `inputTonConnectOauthSession` (0x629f66ce) = `InputTonConnectOauthSession`."""
         ...
     def input_user(self, *, user_id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputUser` (0xf21158c6) = `InputUser`."""
+        """Layer 237 `inputUser` (0xf21158c6) = `InputUser`."""
         ...
     def input_user_empty(self) -> TlObject:
-        """Layer 222 `inputUserEmpty` (0xb98886cf) = `InputUser`."""
+        """Layer 237 `inputUserEmpty` (0xb98886cf) = `InputUser`."""
         ...
     def input_user_from_message(self, *, peer: PeerLike, msg_id: int, user_id: int) -> TlObject:
-        """Layer 222 `inputUserFromMessage` (0x1da448e2) = `InputUser`."""
+        """Layer 237 `inputUserFromMessage` (0x1da448e2) = `InputUser`."""
         ...
     def input_user_self(self) -> TlObject:
-        """Layer 222 `inputUserSelf` (0xf7c1b13f) = `InputUser`."""
+        """Layer 237 `inputUserSelf` (0xf7c1b13f) = `InputUser`."""
         ...
     def input_wall_paper(self, *, id: int, access_hash: int) -> TlObject:
-        """Layer 222 `inputWallPaper` (0xe630b979) = `InputWallPaper`."""
+        """Layer 237 `inputWallPaper` (0xe630b979) = `InputWallPaper`."""
         ...
     def input_wall_paper_no_file(self, *, id: int) -> TlObject:
-        """Layer 222 `inputWallPaperNoFile` (0x967a462e) = `InputWallPaper`."""
+        """Layer 237 `inputWallPaperNoFile` (0x967a462e) = `InputWallPaper`."""
         ...
     def input_wall_paper_slug(self, *, slug: str) -> TlObject:
-        """Layer 222 `inputWallPaperSlug` (0x72091c80) = `InputWallPaper`."""
+        """Layer 237 `inputWallPaperSlug` (0x72091c80) = `InputWallPaper`."""
+        ...
+    def input_wallet_card_sticker(self, *, coordinates: TlLike, nft_address: str) -> TlObject:
+        """Layer 237 `inputWalletCardSticker` (0x57df45a7) = `InputWalletCardSticker`."""
+        ...
+    def input_wallet_imported(self, *, public_key: bytes, proof: TlLike, anchor_public_key: bytes | None = None) -> TlObject:
+        """Layer 237 `inputWalletImported` (0x66a66a3b) = `InputWalletReplacement`."""
+        ...
+    def input_wallet_new(self) -> TlObject:
+        """Layer 237 `inputWalletNew` (0x63a440dc) = `InputWalletReplacement`."""
         ...
     def input_web_document(self, *, url: str, size: int, mime_type: str, attributes: list[TlLike]) -> TlObject:
-        """Layer 222 `inputWebDocument` (0x9bed434d) = `InputWebDocument`."""
+        """Layer 237 `inputWebDocument` (0x9bed434d) = `InputWebDocument`."""
         ...
     def input_web_file_audio_album_thumb_location(self, *, small: bool = False, document: TlLike | None = None, title: str | None = None, performer: str | None = None) -> TlObject:
-        """Layer 222 `inputWebFileAudioAlbumThumbLocation` (0xf46fe924) = `InputWebFileLocation`."""
+        """Layer 237 `inputWebFileAudioAlbumThumbLocation` (0xf46fe924) = `InputWebFileLocation`."""
         ...
     def input_web_file_geo_point_location(self, *, geo_point: TlLike, access_hash: int, w: int, h: int, zoom: int, scale: int) -> TlObject:
-        """Layer 222 `inputWebFileGeoPointLocation` (0x9f2221c9) = `InputWebFileLocation`."""
+        """Layer 237 `inputWebFileGeoPointLocation` (0x9f2221c9) = `InputWebFileLocation`."""
         ...
     def input_web_file_location(self, *, url: str, access_hash: int) -> TlObject:
-        """Layer 222 `inputWebFileLocation` (0xc239d686) = `InputWebFileLocation`."""
+        """Layer 237 `inputWebFileLocation` (0xc239d686) = `InputWebFileLocation`."""
         ...
     def invoice(self, *, currency: str, prices: list[TlLike], test: bool = False, name_requested: bool = False, phone_requested: bool = False, email_requested: bool = False, shipping_address_requested: bool = False, flexible: bool = False, phone_to_provider: bool = False, email_to_provider: bool = False, recurring: bool = False, max_tip_amount: int | None = None, suggested_tip_amounts: list[int] | None = None, terms_url: str | None = None, subscription_period: int | None = None) -> TlObject:
-        """Layer 222 `invoice` (0x049ee584) = `Invoice`."""
+        """Layer 237 `invoice` (0x049ee584) = `Invoice`."""
+        ...
+    def join_chat_bot_result_approved(self) -> TlObject:
+        """Layer 237 `joinChatBotResultApproved` (0xae152a69) = `JoinChatBotResult`."""
+        ...
+    def join_chat_bot_result_declined(self) -> TlObject:
+        """Layer 237 `joinChatBotResultDeclined` (0x0efa0194) = `JoinChatBotResult`."""
+        ...
+    def join_chat_bot_result_queued(self) -> TlObject:
+        """Layer 237 `joinChatBotResultQueued` (0x98a3a840) = `JoinChatBotResult`."""
+        ...
+    def join_chat_bot_result_web_view(self, *, url: str) -> TlObject:
+        """Layer 237 `joinChatBotResultWebView` (0xd6e3b813) = `JoinChatBotResult`."""
         ...
     def json_array(self, *, value: list[TlLike]) -> TlObject:
-        """Layer 222 `jsonArray` (0xf7444763) = `JSONValue`."""
+        """Layer 237 `jsonArray` (0xf7444763) = `JSONValue`."""
         ...
     def json_bool(self, *, value: bool) -> TlObject:
-        """Layer 222 `jsonBool` (0xc7345e6a) = `JSONValue`."""
+        """Layer 237 `jsonBool` (0xc7345e6a) = `JSONValue`."""
         ...
     def json_null(self) -> TlObject:
-        """Layer 222 `jsonNull` (0x3f6d7b68) = `JSONValue`."""
+        """Layer 237 `jsonNull` (0x3f6d7b68) = `JSONValue`."""
         ...
     def json_number(self, *, value: float) -> TlObject:
-        """Layer 222 `jsonNumber` (0x2be0dfa4) = `JSONValue`."""
+        """Layer 237 `jsonNumber` (0x2be0dfa4) = `JSONValue`."""
         ...
     def json_object(self, *, value: list[TlLike]) -> TlObject:
-        """Layer 222 `jsonObject` (0x99c1d49d) = `JSONValue`."""
+        """Layer 237 `jsonObject` (0x99c1d49d) = `JSONValue`."""
         ...
     def json_object_value(self, *, key: str, value: TlLike) -> TlObject:
-        """Layer 222 `jsonObjectValue` (0xc0de1bd9) = `JSONObjectValue`."""
+        """Layer 237 `jsonObjectValue` (0xc0de1bd9) = `JSONObjectValue`."""
         ...
     def json_string(self, *, value: str) -> TlObject:
-        """Layer 222 `jsonString` (0xb71e767a) = `JSONValue`."""
+        """Layer 237 `jsonString` (0xb71e767a) = `JSONValue`."""
         ...
-    def keyboard_button(self, *, text: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButton` (0x7d170cff) = `KeyboardButton`."""
-        ...
-    def keyboard_button_buy(self, *, text: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonBuy` (0x3fa53905) = `KeyboardButton`."""
-        ...
-    def keyboard_button_callback(self, *, text: str, data: bytes, requires_password: bool = False, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonCallback` (0xe62bc960) = `KeyboardButton`."""
-        ...
-    def keyboard_button_copy(self, *, text: str, copy_text: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonCopy` (0xbcc4af10) = `KeyboardButton`."""
-        ...
-    def keyboard_button_game(self, *, text: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonGame` (0x89c590f9) = `KeyboardButton`."""
-        ...
-    def keyboard_button_request_geo_location(self, *, text: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonRequestGeoLocation` (0xaa40f94d) = `KeyboardButton`."""
-        ...
-    def keyboard_button_request_peer(self, *, text: str, button_id: int, peer_type: TlLike, max_quantity: int, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonRequestPeer` (0x5b0f15f5) = `KeyboardButton`."""
-        ...
-    def keyboard_button_request_phone(self, *, text: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonRequestPhone` (0x417efd8f) = `KeyboardButton`."""
-        ...
-    def keyboard_button_request_poll(self, *, text: str, style: TlLike | None = None, quiz: bool | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonRequestPoll` (0x7a11d782) = `KeyboardButton`."""
+    def keyboard_button(self, *, text: str, type: TlLike, style: TlLike | None = None) -> TlObject:
+        """Layer 237 `keyboardButton` (0x2f67a72f) = `KeyboardButton`."""
         ...
     def keyboard_button_row(self, *, buttons: list[TlLike]) -> TlObject:
-        """Layer 222 `keyboardButtonRow` (0x77608b83) = `KeyboardButtonRow`."""
-        ...
-    def keyboard_button_simple_web_view(self, *, text: str, url: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonSimpleWebView` (0xe15c4370) = `KeyboardButton`."""
+        """Layer 237 `keyboardButtonRow` (0x77608b83) = `KeyboardButtonRow`."""
         ...
     def keyboard_button_style(self, *, bg_primary: bool = False, bg_danger: bool = False, bg_success: bool = False, icon: int | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonStyle` (0x4fdd3430) = `KeyboardButtonStyle`."""
+        """Layer 237 `keyboardButtonStyle` (0x4fdd3430) = `KeyboardButtonStyle`."""
         ...
-    def keyboard_button_switch_inline(self, *, text: str, query: str, same_peer: bool = False, style: TlLike | None = None, peer_types: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonSwitchInline` (0x991399fc) = `KeyboardButton`."""
+    def keyboard_inline_button(self, *, text: str, type: TlLike, style: TlLike | None = None) -> TlObject:
+        """Layer 237 `keyboardInlineButton` (0x11c1a322) = `KeyboardInlineButton`."""
         ...
-    def keyboard_button_url(self, *, text: str, url: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonUrl` (0xd80c25ec) = `KeyboardButton`."""
-        ...
-    def keyboard_button_url_auth(self, *, text: str, url: str, button_id: int, style: TlLike | None = None, fwd_text: str | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonUrlAuth` (0xf51006f9) = `KeyboardButton`."""
-        ...
-    def keyboard_button_user_profile(self, *, text: str, user_id: int, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonUserProfile` (0xc0fd5d09) = `KeyboardButton`."""
-        ...
-    def keyboard_button_web_view(self, *, text: str, url: str, style: TlLike | None = None) -> TlObject:
-        """Layer 222 `keyboardButtonWebView` (0xe846b1a0) = `KeyboardButton`."""
+    def keyboard_inline_button_row(self, *, buttons: list[TlLike]) -> TlObject:
+        """Layer 237 `keyboardInlineButtonRow` (0x19420af6) = `KeyboardInlineButtonRow`."""
         ...
     def labeled_price(self, *, label: str, amount: int) -> TlObject:
-        """Layer 222 `labeledPrice` (0xcb296bf8) = `LabeledPrice`."""
+        """Layer 237 `labeledPrice` (0xcb296bf8) = `LabeledPrice`."""
         ...
     def lang_pack_difference(self, *, lang_code: str, from_version: int, version: int, strings: list[TlLike]) -> TlObject:
-        """Layer 222 `langPackDifference` (0xf385c1f6) = `LangPackDifference`."""
+        """Layer 237 `langPackDifference` (0xf385c1f6) = `LangPackDifference`."""
         ...
     def lang_pack_language(self, *, name: str, native_name: str, lang_code: str, plural_code: str, strings_count: int, translated_count: int, translations_url: str, official: bool = False, rtl: bool = False, beta: bool = False, base_lang_code: str | None = None) -> TlObject:
-        """Layer 222 `langPackLanguage` (0xeeca5ce3) = `LangPackLanguage`."""
+        """Layer 237 `langPackLanguage` (0xeeca5ce3) = `LangPackLanguage`."""
         ...
     def lang_pack_string(self, *, key: str, value: str) -> TlObject:
-        """Layer 222 `langPackString` (0xcad181f6) = `LangPackString`."""
+        """Layer 237 `langPackString` (0xcad181f6) = `LangPackString`."""
         ...
     def lang_pack_string_deleted(self, *, key: str) -> TlObject:
-        """Layer 222 `langPackStringDeleted` (0x2979eeb2) = `LangPackString`."""
+        """Layer 237 `langPackStringDeleted` (0x2979eeb2) = `LangPackString`."""
         ...
     def lang_pack_string_pluralized(self, *, key: str, other_value: str, zero_value: str | None = None, one_value: str | None = None, two_value: str | None = None, few_value: str | None = None, many_value: str | None = None) -> TlObject:
-        """Layer 222 `langPackStringPluralized` (0x6c47ac9f) = `LangPackString`."""
+        """Layer 237 `langPackStringPluralized` (0x6c47ac9f) = `LangPackString`."""
         ...
     def mask_coords(self, *, n: int, x: float, y: float, zoom: float) -> TlObject:
-        """Layer 222 `maskCoords` (0xaed6dbb2) = `MaskCoords`."""
+        """Layer 237 `maskCoords` (0xaed6dbb2) = `MaskCoords`."""
         ...
     def media_area_channel_post(self, *, coordinates: TlLike, channel_id: int, msg_id: int) -> TlObject:
-        """Layer 222 `mediaAreaChannelPost` (0x770416af) = `MediaArea`."""
+        """Layer 237 `mediaAreaChannelPost` (0x770416af) = `MediaArea`."""
         ...
     def media_area_coordinates(self, *, x: float, y: float, w: float, h: float, rotation: float, radius: float | None = None) -> TlObject:
-        """Layer 222 `mediaAreaCoordinates` (0xcfc9e002) = `MediaAreaCoordinates`."""
+        """Layer 237 `mediaAreaCoordinates` (0xcfc9e002) = `MediaAreaCoordinates`."""
         ...
     def media_area_geo_point(self, *, coordinates: TlLike, geo: TlLike, address: TlLike | None = None) -> TlObject:
-        """Layer 222 `mediaAreaGeoPoint` (0xcad5452d) = `MediaArea`."""
+        """Layer 237 `mediaAreaGeoPoint` (0xcad5452d) = `MediaArea`."""
         ...
     def media_area_star_gift(self, *, coordinates: TlLike, slug: str) -> TlObject:
-        """Layer 222 `mediaAreaStarGift` (0x5787686d) = `MediaArea`."""
+        """Layer 237 `mediaAreaStarGift` (0x5787686d) = `MediaArea`."""
         ...
     def media_area_suggested_reaction(self, *, coordinates: TlLike, reaction: TlLike, dark: bool = False, flipped: bool = False) -> TlObject:
-        """Layer 222 `mediaAreaSuggestedReaction` (0x14455871) = `MediaArea`."""
+        """Layer 237 `mediaAreaSuggestedReaction` (0x14455871) = `MediaArea`."""
         ...
     def media_area_url(self, *, coordinates: TlLike, url: str) -> TlObject:
-        """Layer 222 `mediaAreaUrl` (0x37381085) = `MediaArea`."""
+        """Layer 237 `mediaAreaUrl` (0x37381085) = `MediaArea`."""
         ...
     def media_area_venue(self, *, coordinates: TlLike, geo: TlLike, title: str, address: str, provider: str, venue_id: str, venue_type: str) -> TlObject:
-        """Layer 222 `mediaAreaVenue` (0xbe82db9c) = `MediaArea`."""
+        """Layer 237 `mediaAreaVenue` (0xbe82db9c) = `MediaArea`."""
         ...
     def media_area_weather(self, *, coordinates: TlLike, emoji: str, temperature_c: float, color: int) -> TlObject:
-        """Layer 222 `mediaAreaWeather` (0x49a6549c) = `MediaArea`."""
+        """Layer 237 `mediaAreaWeather` (0x49a6549c) = `MediaArea`."""
         ...
-    def message(self, *, id: int, peer_id: TlLike, date: int, message: str, out: bool = False, mentioned: bool = False, media_unread: bool = False, silent: bool = False, post: bool = False, from_scheduled: bool = False, legacy: bool = False, edit_hide: bool = False, pinned: bool = False, noforwards: bool = False, invert_media: bool = False, offline: bool = False, video_processing_pending: bool = False, paid_suggested_post_stars: bool = False, paid_suggested_post_ton: bool = False, from_id: TlLike | None = None, from_boosts_applied: int | None = None, saved_peer_id: TlLike | None = None, fwd_from: TlLike | None = None, via_bot_id: int | None = None, via_business_bot_id: int | None = None, reply_to: TlLike | None = None, media: TlLike | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None, views: int | None = None, forwards: int | None = None, replies: TlLike | None = None, edit_date: int | None = None, post_author: str | None = None, grouped_id: int | None = None, reactions: TlLike | None = None, restriction_reason: list[TlLike] | None = None, ttl_period: int | None = None, quick_reply_shortcut_id: int | None = None, effect: int | None = None, factcheck: TlLike | None = None, report_delivery_until_date: int | None = None, paid_message_stars: int | None = None, suggested_post: TlLike | None = None, schedule_repeat_period: int | None = None, summary_from_language: str | None = None) -> TlObject:
-        """Layer 222 `message` (0x9cb490e9) = `Message`."""
+    def message(self, *, id: int, peer_id: TlLike, date: int, message: str, out: bool = False, mentioned: bool = False, media_unread: bool = False, silent: bool = False, post: bool = False, from_scheduled: bool = False, legacy: bool = False, edit_hide: bool = False, pinned: bool = False, noforwards: bool = False, invert_media: bool = False, offline: bool = False, video_processing_pending: bool = False, paid_suggested_post_stars: bool = False, paid_suggested_post_ton: bool = False, from_id: TlLike | None = None, from_boosts_applied: int | None = None, from_rank: str | None = None, saved_peer_id: TlLike | None = None, fwd_from: TlLike | None = None, via_bot_id: int | None = None, via_business_bot_id: int | None = None, guestchat_via_from: TlLike | None = None, reply_to: TlLike | None = None, media: TlLike | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None, views: int | None = None, forwards: int | None = None, replies: TlLike | None = None, edit_date: int | None = None, post_author: str | None = None, grouped_id: int | None = None, reactions: TlLike | None = None, restriction_reason: list[TlLike] | None = None, ttl_period: int | None = None, quick_reply_shortcut_id: int | None = None, effect: int | None = None, factcheck: TlLike | None = None, report_delivery_until_date: int | None = None, paid_message_stars: int | None = None, suggested_post: TlLike | None = None, schedule_repeat_period: int | None = None, summary_from_language: str | None = None, rich_message: TlLike | None = None) -> TlObject:
+        """Layer 237 `message` (0x7600b9d3) = `Message`."""
         ...
     def message_action_boost_apply(self, *, boosts: int) -> TlObject:
-        """Layer 222 `messageActionBoostApply` (0xcc02aa6d) = `MessageAction`."""
+        """Layer 237 `messageActionBoostApply` (0xcc02aa6d) = `MessageAction`."""
         ...
     def message_action_bot_allowed(self, *, attach_menu: bool = False, from_request: bool = False, domain: str | None = None, app: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageActionBotAllowed` (0xc516d679) = `MessageAction`."""
+        """Layer 237 `messageActionBotAllowed` (0xc516d679) = `MessageAction`."""
+        ...
+    def message_action_bot_invite(self, *, inviter_id: int) -> TlObject:
+        """Layer 237 `messageActionBotInvite` (0xe509b17b) = `MessageAction`."""
+        ...
+    def message_action_change_community(self, *, community_id: int | None = None) -> TlObject:
+        """Layer 237 `messageActionChangeCommunity` (0x5d20bae8) = `MessageAction`."""
         ...
     def message_action_change_creator(self, *, new_creator_id: int) -> TlObject:
-        """Layer 222 `messageActionChangeCreator` (0xe188503b) = `MessageAction`."""
+        """Layer 237 `messageActionChangeCreator` (0xe188503b) = `MessageAction`."""
         ...
     def message_action_channel_create(self, *, title: str) -> TlObject:
-        """Layer 222 `messageActionChannelCreate` (0x95d2ac92) = `MessageAction`."""
+        """Layer 237 `messageActionChannelCreate` (0x95d2ac92) = `MessageAction`."""
         ...
     def message_action_channel_migrate_from(self, *, title: str, chat_id: int) -> TlObject:
-        """Layer 222 `messageActionChannelMigrateFrom` (0xea3948e9) = `MessageAction`."""
+        """Layer 237 `messageActionChannelMigrateFrom` (0xea3948e9) = `MessageAction`."""
         ...
     def message_action_chat_add_user(self, *, users: list[int]) -> TlObject:
-        """Layer 222 `messageActionChatAddUser` (0x15cefd00) = `MessageAction`."""
+        """Layer 237 `messageActionChatAddUser` (0x15cefd00) = `MessageAction`."""
         ...
     def message_action_chat_create(self, *, title: str, users: list[int]) -> TlObject:
-        """Layer 222 `messageActionChatCreate` (0xbd47cbad) = `MessageAction`."""
+        """Layer 237 `messageActionChatCreate` (0xbd47cbad) = `MessageAction`."""
         ...
     def message_action_chat_delete_photo(self) -> TlObject:
-        """Layer 222 `messageActionChatDeletePhoto` (0x95e3fbef) = `MessageAction`."""
+        """Layer 237 `messageActionChatDeletePhoto` (0x95e3fbef) = `MessageAction`."""
         ...
     def message_action_chat_delete_user(self, *, user_id: int) -> TlObject:
-        """Layer 222 `messageActionChatDeleteUser` (0xa43f30cc) = `MessageAction`."""
+        """Layer 237 `messageActionChatDeleteUser` (0xa43f30cc) = `MessageAction`."""
         ...
     def message_action_chat_edit_photo(self, *, photo: TlLike) -> TlObject:
-        """Layer 222 `messageActionChatEditPhoto` (0x7fcb13a8) = `MessageAction`."""
+        """Layer 237 `messageActionChatEditPhoto` (0x7fcb13a8) = `MessageAction`."""
         ...
     def message_action_chat_edit_title(self, *, title: str) -> TlObject:
-        """Layer 222 `messageActionChatEditTitle` (0xb5a1ce5a) = `MessageAction`."""
+        """Layer 237 `messageActionChatEditTitle` (0xb5a1ce5a) = `MessageAction`."""
         ...
     def message_action_chat_joined_by_link(self, *, inviter_id: int) -> TlObject:
-        """Layer 222 `messageActionChatJoinedByLink` (0x031224c3) = `MessageAction`."""
+        """Layer 237 `messageActionChatJoinedByLink` (0x031224c3) = `MessageAction`."""
         ...
     def message_action_chat_joined_by_request(self) -> TlObject:
-        """Layer 222 `messageActionChatJoinedByRequest` (0xebbca3cb) = `MessageAction`."""
+        """Layer 237 `messageActionChatJoinedByRequest` (0xebbca3cb) = `MessageAction`."""
+        ...
+    def message_action_chat_joined_via_community(self, *, community_id: int) -> TlObject:
+        """Layer 237 `messageActionChatJoinedViaCommunity` (0x4a8bfe80) = `MessageAction`."""
         ...
     def message_action_chat_migrate_to(self, *, channel_id: int) -> TlObject:
-        """Layer 222 `messageActionChatMigrateTo` (0xe1037f92) = `MessageAction`."""
+        """Layer 237 `messageActionChatMigrateTo` (0xe1037f92) = `MessageAction`."""
         ...
     def message_action_conference_call(self, *, call_id: int, missed: bool = False, active: bool = False, video: bool = False, duration: int | None = None, other_participants: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `messageActionConferenceCall` (0x2ffe2f7a) = `MessageAction`."""
+        """Layer 237 `messageActionConferenceCall` (0x2ffe2f7a) = `MessageAction`."""
         ...
     def message_action_contact_sign_up(self) -> TlObject:
-        """Layer 222 `messageActionContactSignUp` (0xf3f25f76) = `MessageAction`."""
+        """Layer 237 `messageActionContactSignUp` (0xf3f25f76) = `MessageAction`."""
         ...
     def message_action_custom_action(self, *, message: str) -> TlObject:
-        """Layer 222 `messageActionCustomAction` (0xfae69f56) = `MessageAction`."""
+        """Layer 237 `messageActionCustomAction` (0xfae69f56) = `MessageAction`."""
         ...
     def message_action_empty(self) -> TlObject:
-        """Layer 222 `messageActionEmpty` (0xb6aef7b0) = `MessageAction`."""
+        """Layer 237 `messageActionEmpty` (0xb6aef7b0) = `MessageAction`."""
         ...
     def message_action_game_score(self, *, game_id: int, score: int) -> TlObject:
-        """Layer 222 `messageActionGameScore` (0x92a72876) = `MessageAction`."""
+        """Layer 237 `messageActionGameScore` (0x92a72876) = `MessageAction`."""
         ...
     def message_action_geo_proximity_reached(self, *, from_id: TlLike, to_id: TlLike, distance: int) -> TlObject:
-        """Layer 222 `messageActionGeoProximityReached` (0x98e0d697) = `MessageAction`."""
+        """Layer 237 `messageActionGeoProximityReached` (0x98e0d697) = `MessageAction`."""
         ...
     def message_action_gift_code(self, *, days: int, slug: str, via_giveaway: bool = False, unclaimed: bool = False, boost_peer: TlLike | None = None, currency: str | None = None, amount: int | None = None, crypto_currency: str | None = None, crypto_amount: int | None = None, message: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageActionGiftCode` (0x31c48347) = `MessageAction`."""
+        """Layer 237 `messageActionGiftCode` (0x31c48347) = `MessageAction`."""
         ...
     def message_action_gift_premium(self, *, currency: str, amount: int, days: int, crypto_currency: str | None = None, crypto_amount: int | None = None, message: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageActionGiftPremium` (0x48e91302) = `MessageAction`."""
+        """Layer 237 `messageActionGiftPremium` (0x48e91302) = `MessageAction`."""
         ...
     def message_action_gift_stars(self, *, currency: str, amount: int, stars: int, crypto_currency: str | None = None, crypto_amount: int | None = None, transaction_id: str | None = None) -> TlObject:
-        """Layer 222 `messageActionGiftStars` (0x45d5b021) = `MessageAction`."""
+        """Layer 237 `messageActionGiftStars` (0x45d5b021) = `MessageAction`."""
         ...
     def message_action_gift_ton(self, *, currency: str, amount: int, crypto_currency: str, crypto_amount: int, transaction_id: str | None = None) -> TlObject:
-        """Layer 222 `messageActionGiftTon` (0xa8a3c699) = `MessageAction`."""
+        """Layer 237 `messageActionGiftTon` (0xa8a3c699) = `MessageAction`."""
         ...
     def message_action_giveaway_launch(self, *, stars: int | None = None) -> TlObject:
-        """Layer 222 `messageActionGiveawayLaunch` (0xa80f51e4) = `MessageAction`."""
+        """Layer 237 `messageActionGiveawayLaunch` (0xa80f51e4) = `MessageAction`."""
         ...
     def message_action_giveaway_results(self, *, winners_count: int, unclaimed_count: int, stars: bool = False) -> TlObject:
-        """Layer 222 `messageActionGiveawayResults` (0x87e2f155) = `MessageAction`."""
+        """Layer 237 `messageActionGiveawayResults` (0x87e2f155) = `MessageAction`."""
+        ...
+    def message_action_gram_transfer(self, *, amount: int, peer_address: str, transaction_id: str, comment_encrypted: bool = False, comment: str | None = None, onramp_provider_name: str | None = None) -> TlObject:
+        """Layer 237 `messageActionGramTransfer` (0x34f87469) = `MessageAction`."""
         ...
     def message_action_group_call(self, *, call: TlLike, duration: int | None = None) -> TlObject:
-        """Layer 222 `messageActionGroupCall` (0x7a0d7f42) = `MessageAction`."""
+        """Layer 237 `messageActionGroupCall` (0x7a0d7f42) = `MessageAction`."""
         ...
     def message_action_group_call_scheduled(self, *, call: TlLike, schedule_date: int) -> TlObject:
-        """Layer 222 `messageActionGroupCallScheduled` (0xb3a07661) = `MessageAction`."""
+        """Layer 237 `messageActionGroupCallScheduled` (0xb3a07661) = `MessageAction`."""
         ...
     def message_action_history_clear(self) -> TlObject:
-        """Layer 222 `messageActionHistoryClear` (0x9fbab604) = `MessageAction`."""
+        """Layer 237 `messageActionHistoryClear` (0x9fbab604) = `MessageAction`."""
         ...
     def message_action_invite_to_group_call(self, *, call: TlLike, users: list[int]) -> TlObject:
-        """Layer 222 `messageActionInviteToGroupCall` (0x502f92f7) = `MessageAction`."""
+        """Layer 237 `messageActionInviteToGroupCall` (0x502f92f7) = `MessageAction`."""
+        ...
+    def message_action_managed_bot_created(self, *, bot_id: int) -> TlObject:
+        """Layer 237 `messageActionManagedBotCreated` (0x16605e3e) = `MessageAction`."""
         ...
     def message_action_new_creator_pending(self, *, new_creator_id: int) -> TlObject:
-        """Layer 222 `messageActionNewCreatorPending` (0xb07ed085) = `MessageAction`."""
+        """Layer 237 `messageActionNewCreatorPending` (0xb07ed085) = `MessageAction`."""
+        ...
+    def message_action_no_forwards_request(self, *, prev_value: bool, new_value: bool, expired: bool = False) -> TlObject:
+        """Layer 237 `messageActionNoForwardsRequest` (0x3e2793ba) = `MessageAction`."""
+        ...
+    def message_action_no_forwards_toggle(self, *, prev_value: bool, new_value: bool) -> TlObject:
+        """Layer 237 `messageActionNoForwardsToggle` (0xbf7d6572) = `MessageAction`."""
+        ...
+    def message_action_no_paid_messages_token_used(self) -> TlObject:
+        """Layer 237 `messageActionNoPaidMessagesTokenUsed` (0xc1d2f1c6) = `MessageAction`."""
         ...
     def message_action_paid_messages_price(self, *, stars: int, broadcast_messages_allowed: bool = False) -> TlObject:
-        """Layer 222 `messageActionPaidMessagesPrice` (0x84b88578) = `MessageAction`."""
+        """Layer 237 `messageActionPaidMessagesPrice` (0x84b88578) = `MessageAction`."""
         ...
     def message_action_paid_messages_refunded(self, *, count: int, stars: int) -> TlObject:
-        """Layer 222 `messageActionPaidMessagesRefunded` (0xac1f1fcd) = `MessageAction`."""
+        """Layer 237 `messageActionPaidMessagesRefunded` (0xac1f1fcd) = `MessageAction`."""
         ...
     def message_action_payment_refunded(self, *, peer: TlLike, currency: str, total_amount: int, charge: TlLike, payload: bytes | None = None) -> TlObject:
-        """Layer 222 `messageActionPaymentRefunded` (0x41b3e202) = `MessageAction`."""
+        """Layer 237 `messageActionPaymentRefunded` (0x41b3e202) = `MessageAction`."""
         ...
     def message_action_payment_sent(self, *, currency: str, total_amount: int, recurring_init: bool = False, recurring_used: bool = False, invoice_slug: str | None = None, subscription_until_date: int | None = None) -> TlObject:
-        """Layer 222 `messageActionPaymentSent` (0xc624b16e) = `MessageAction`."""
+        """Layer 237 `messageActionPaymentSent` (0xc624b16e) = `MessageAction`."""
         ...
     def message_action_payment_sent_me(self, *, currency: str, total_amount: int, payload: bytes, charge: TlLike, recurring_init: bool = False, recurring_used: bool = False, info: TlLike | None = None, shipping_option_id: str | None = None, subscription_until_date: int | None = None) -> TlObject:
-        """Layer 222 `messageActionPaymentSentMe` (0xffa00ccc) = `MessageAction`."""
+        """Layer 237 `messageActionPaymentSentMe` (0xffa00ccc) = `MessageAction`."""
         ...
     def message_action_phone_call(self, *, call_id: int, video: bool = False, reason: TlLike | None = None, duration: int | None = None) -> TlObject:
-        """Layer 222 `messageActionPhoneCall` (0x80e11a7f) = `MessageAction`."""
+        """Layer 237 `messageActionPhoneCall` (0x80e11a7f) = `MessageAction`."""
         ...
     def message_action_pin_message(self) -> TlObject:
-        """Layer 222 `messageActionPinMessage` (0x94bd38ed) = `MessageAction`."""
+        """Layer 237 `messageActionPinMessage` (0x94bd38ed) = `MessageAction`."""
+        ...
+    def message_action_poll_append_answer(self, *, answer: TlLike) -> TlObject:
+        """Layer 237 `messageActionPollAppendAnswer` (0x9da1cd6c) = `MessageAction`."""
+        ...
+    def message_action_poll_delete_answer(self, *, answer: TlLike) -> TlObject:
+        """Layer 237 `messageActionPollDeleteAnswer` (0x399674dc) = `MessageAction`."""
         ...
     def message_action_prize_stars(self, *, stars: int, transaction_id: str, boost_peer: TlLike, giveaway_msg_id: int, unclaimed: bool = False) -> TlObject:
-        """Layer 222 `messageActionPrizeStars` (0xb00c47a2) = `MessageAction`."""
+        """Layer 237 `messageActionPrizeStars` (0xb00c47a2) = `MessageAction`."""
         ...
     def message_action_requested_peer(self, *, button_id: int, peers: list[TlLike]) -> TlObject:
-        """Layer 222 `messageActionRequestedPeer` (0x31518e9b) = `MessageAction`."""
+        """Layer 237 `messageActionRequestedPeer` (0x31518e9b) = `MessageAction`."""
         ...
     def message_action_requested_peer_sent_me(self, *, button_id: int, peers: list[TlLike]) -> TlObject:
-        """Layer 222 `messageActionRequestedPeerSentMe` (0x93b31848) = `MessageAction`."""
+        """Layer 237 `messageActionRequestedPeerSentMe` (0x93b31848) = `MessageAction`."""
         ...
     def message_action_screenshot_taken(self) -> TlObject:
-        """Layer 222 `messageActionScreenshotTaken` (0x4792929b) = `MessageAction`."""
+        """Layer 237 `messageActionScreenshotTaken` (0x4792929b) = `MessageAction`."""
         ...
     def message_action_secure_values_sent(self, *, types: list[TlLike]) -> TlObject:
-        """Layer 222 `messageActionSecureValuesSent` (0xd95c6154) = `MessageAction`."""
+        """Layer 237 `messageActionSecureValuesSent` (0xd95c6154) = `MessageAction`."""
         ...
     def message_action_secure_values_sent_me(self, *, values: list[TlLike], credentials: TlLike) -> TlObject:
-        """Layer 222 `messageActionSecureValuesSentMe` (0x1b287353) = `MessageAction`."""
+        """Layer 237 `messageActionSecureValuesSentMe` (0x1b287353) = `MessageAction`."""
         ...
     def message_action_set_chat_theme(self, *, theme: TlLike) -> TlObject:
-        """Layer 222 `messageActionSetChatTheme` (0xb91bbd3a) = `MessageAction`."""
+        """Layer 237 `messageActionSetChatTheme` (0xb91bbd3a) = `MessageAction`."""
         ...
     def message_action_set_chat_wall_paper(self, *, wallpaper: TlLike, same: bool = False, for_both: bool = False) -> TlObject:
-        """Layer 222 `messageActionSetChatWallPaper` (0x5060a3f4) = `MessageAction`."""
+        """Layer 237 `messageActionSetChatWallPaper` (0x5060a3f4) = `MessageAction`."""
         ...
     def message_action_set_messages_ttl(self, *, period: int, auto_setting_from: int | None = None) -> TlObject:
-        """Layer 222 `messageActionSetMessagesTTL` (0x3c134d7b) = `MessageAction`."""
+        """Layer 237 `messageActionSetMessagesTTL` (0x3c134d7b) = `MessageAction`."""
         ...
     def message_action_star_gift(self, *, gift: TlLike, name_hidden: bool = False, saved: bool = False, converted: bool = False, upgraded: bool = False, refunded: bool = False, can_upgrade: bool = False, prepaid_upgrade: bool = False, upgrade_separate: bool = False, auction_acquired: bool = False, message: TlLike | None = None, convert_stars: int | None = None, upgrade_msg_id: int | None = None, upgrade_stars: int | None = None, from_id: TlLike | None = None, peer: TlLike | None = None, saved_id: int | None = None, prepaid_upgrade_hash: str | None = None, gift_msg_id: int | None = None, to_id: TlLike | None = None, gift_num: int | None = None) -> TlObject:
-        """Layer 222 `messageActionStarGift` (0xea2c31d3) = `MessageAction`."""
+        """Layer 237 `messageActionStarGift` (0xea2c31d3) = `MessageAction`."""
+        ...
+    def message_action_star_gift_onchain_offer(self, *, offer_id: int, gift: TlLike, amount: int, fee_bps: int, expires_at: int, offer_address: str, accepted: bool = False, declined: bool = False, cancelled: bool = False, expired: bool = False, settled: bool = False, buyer: bool = False, cancelling: bool = False, buyer_refund: int | None = None, fine: int | None = None) -> TlObject:
+        """Layer 237 `messageActionStarGiftOnchainOffer` (0x444a6568) = `MessageAction`."""
         ...
     def message_action_star_gift_purchase_offer(self, *, gift: TlLike, price: TlLike, expires_at: int, accepted: bool = False, declined: bool = False) -> TlObject:
-        """Layer 222 `messageActionStarGiftPurchaseOffer` (0x774278d4) = `MessageAction`."""
+        """Layer 237 `messageActionStarGiftPurchaseOffer` (0x774278d4) = `MessageAction`."""
         ...
     def message_action_star_gift_purchase_offer_declined(self, *, gift: TlLike, price: TlLike, expired: bool = False) -> TlObject:
-        """Layer 222 `messageActionStarGiftPurchaseOfferDeclined` (0x73ada76b) = `MessageAction`."""
+        """Layer 237 `messageActionStarGiftPurchaseOfferDeclined` (0x73ada76b) = `MessageAction`."""
         ...
-    def message_action_star_gift_unique(self, *, gift: TlLike, upgrade: bool = False, transferred: bool = False, saved: bool = False, refunded: bool = False, prepaid_upgrade: bool = False, assigned: bool = False, from_offer: bool = False, craft: bool = False, can_export_at: int | None = None, transfer_stars: int | None = None, from_id: TlLike | None = None, peer: TlLike | None = None, saved_id: int | None = None, resale_amount: TlLike | None = None, can_transfer_at: int | None = None, can_resell_at: int | None = None, drop_original_details_stars: int | None = None, can_craft_at: int | None = None) -> TlObject:
-        """Layer 222 `messageActionStarGiftUnique` (0xe6c31522) = `MessageAction`."""
+    def message_action_star_gift_unique(self, *, gift: TlLike, upgrade: bool = False, transferred: bool = False, saved: bool = False, refunded: bool = False, prepaid_upgrade: bool = False, assigned: bool = False, from_offer: bool = False, craft: bool = False, name_hidden: bool = False, can_export_at: int | None = None, transfer_stars: int | None = None, from_id: TlLike | None = None, peer: TlLike | None = None, saved_id: int | None = None, resale_amount: TlLike | None = None, can_transfer_at: int | None = None, can_resell_at: int | None = None, drop_original_details_stars: int | None = None, can_craft_at: int | None = None, message: TlLike | None = None) -> TlObject:
+        """Layer 237 `messageActionStarGiftUnique` (0x7e1c1187) = `MessageAction`."""
         ...
     def message_action_suggest_birthday(self, *, birthday: TlLike) -> TlObject:
-        """Layer 222 `messageActionSuggestBirthday` (0x2c8f2a25) = `MessageAction`."""
+        """Layer 237 `messageActionSuggestBirthday` (0x2c8f2a25) = `MessageAction`."""
         ...
     def message_action_suggest_profile_photo(self, *, photo: TlLike) -> TlObject:
-        """Layer 222 `messageActionSuggestProfilePhoto` (0x57de635e) = `MessageAction`."""
+        """Layer 237 `messageActionSuggestProfilePhoto` (0x57de635e) = `MessageAction`."""
         ...
     def message_action_suggested_post_approval(self, *, rejected: bool = False, balance_too_low: bool = False, reject_comment: str | None = None, schedule_date: int | None = None, price: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageActionSuggestedPostApproval` (0xee7a1596) = `MessageAction`."""
+        """Layer 237 `messageActionSuggestedPostApproval` (0xee7a1596) = `MessageAction`."""
         ...
     def message_action_suggested_post_refund(self, *, payer_initiated: bool = False) -> TlObject:
-        """Layer 222 `messageActionSuggestedPostRefund` (0x69f916f8) = `MessageAction`."""
+        """Layer 237 `messageActionSuggestedPostRefund` (0x69f916f8) = `MessageAction`."""
         ...
     def message_action_suggested_post_success(self, *, price: TlLike) -> TlObject:
-        """Layer 222 `messageActionSuggestedPostSuccess` (0x95ddcf69) = `MessageAction`."""
+        """Layer 237 `messageActionSuggestedPostSuccess` (0x95ddcf69) = `MessageAction`."""
         ...
     def message_action_todo_append_tasks(self, *, list: list[TlLike]) -> TlObject:
-        """Layer 222 `messageActionTodoAppendTasks` (0xc7edbc83) = `MessageAction`."""
+        """Layer 237 `messageActionTodoAppendTasks` (0xc7edbc83) = `MessageAction`."""
         ...
     def message_action_todo_completions(self, *, completed: list[int], incompleted: list[int]) -> TlObject:
-        """Layer 222 `messageActionTodoCompletions` (0xcc7c5c89) = `MessageAction`."""
+        """Layer 237 `messageActionTodoCompletions` (0xcc7c5c89) = `MessageAction`."""
         ...
     def message_action_topic_create(self, *, title: str, icon_color: int, title_missing: bool = False, icon_emoji_id: int | None = None) -> TlObject:
-        """Layer 222 `messageActionTopicCreate` (0x0d999256) = `MessageAction`."""
+        """Layer 237 `messageActionTopicCreate` (0x0d999256) = `MessageAction`."""
         ...
     def message_action_topic_edit(self, *, title: str | None = None, icon_emoji_id: int | None = None, closed: bool | None = None, hidden: bool | None = None) -> TlObject:
-        """Layer 222 `messageActionTopicEdit` (0xc0944820) = `MessageAction`."""
+        """Layer 237 `messageActionTopicEdit` (0xc0944820) = `MessageAction`."""
+        ...
+    def message_action_wallet_ton_connect_request(self, *, session_id: int, expires: int, accepted: bool = False, declined: bool = False, topic: str | None = None, trace_id: str | None = None, dapp_name: str | None = None) -> TlObject:
+        """Layer 237 `messageActionWalletTonConnectRequest` (0x69b8c4bf) = `MessageAction`."""
         ...
     def message_action_web_view_data_sent(self, *, text: str) -> TlObject:
-        """Layer 222 `messageActionWebViewDataSent` (0xb4c38cb5) = `MessageAction`."""
+        """Layer 237 `messageActionWebViewDataSent` (0xb4c38cb5) = `MessageAction`."""
         ...
     def message_action_web_view_data_sent_me(self, *, text: str, data: str) -> TlObject:
-        """Layer 222 `messageActionWebViewDataSentMe` (0x47dd8079) = `MessageAction`."""
+        """Layer 237 `messageActionWebViewDataSentMe` (0x47dd8079) = `MessageAction`."""
         ...
     def message_empty(self, *, id: int, peer_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageEmpty` (0x90a6ca84) = `Message`."""
+        """Layer 237 `messageEmpty` (0x90a6ca84) = `Message`."""
         ...
     def message_entity_bank_card(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityBankCard` (0x761e6af4) = `MessageEntity`."""
+        """Layer 237 `messageEntityBankCard` (0x761e6af4) = `MessageEntity`."""
         ...
     def message_entity_blockquote(self, *, offset: int, length: int, collapsed: bool = False) -> TlObject:
-        """Layer 222 `messageEntityBlockquote` (0xf1ccaaac) = `MessageEntity`."""
+        """Layer 237 `messageEntityBlockquote` (0xf1ccaaac) = `MessageEntity`."""
         ...
     def message_entity_bold(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityBold` (0xbd610bc9) = `MessageEntity`."""
+        """Layer 237 `messageEntityBold` (0xbd610bc9) = `MessageEntity`."""
         ...
     def message_entity_bot_command(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityBotCommand` (0x6cef8ac7) = `MessageEntity`."""
+        """Layer 237 `messageEntityBotCommand` (0x6cef8ac7) = `MessageEntity`."""
         ...
     def message_entity_cashtag(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityCashtag` (0x4c4e743f) = `MessageEntity`."""
+        """Layer 237 `messageEntityCashtag` (0x4c4e743f) = `MessageEntity`."""
         ...
     def message_entity_code(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityCode` (0x28a20571) = `MessageEntity`."""
+        """Layer 237 `messageEntityCode` (0x28a20571) = `MessageEntity`."""
         ...
     def message_entity_custom_emoji(self, *, offset: int, length: int, document_id: int) -> TlObject:
-        """Layer 222 `messageEntityCustomEmoji` (0xc8cf05f8) = `MessageEntity`."""
+        """Layer 237 `messageEntityCustomEmoji` (0xc8cf05f8) = `MessageEntity`."""
+        ...
+    def message_entity_diff_delete(self, *, offset: int, length: int) -> TlObject:
+        """Layer 237 `messageEntityDiffDelete` (0x0652c1c5) = `MessageEntity`."""
+        ...
+    def message_entity_diff_insert(self, *, offset: int, length: int) -> TlObject:
+        """Layer 237 `messageEntityDiffInsert` (0x71777116) = `MessageEntity`."""
+        ...
+    def message_entity_diff_replace(self, *, offset: int, length: int, old_text: str) -> TlObject:
+        """Layer 237 `messageEntityDiffReplace` (0xc6c1e5a7) = `MessageEntity`."""
         ...
     def message_entity_email(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityEmail` (0x64e475c2) = `MessageEntity`."""
+        """Layer 237 `messageEntityEmail` (0x64e475c2) = `MessageEntity`."""
+        ...
+    def message_entity_formatted_date(self, *, offset: int, length: int, date: int, relative: bool = False, short_time: bool = False, long_time: bool = False, short_date: bool = False, long_date: bool = False, day_of_week: bool = False) -> TlObject:
+        """Layer 237 `messageEntityFormattedDate` (0x904ac7c7) = `MessageEntity`."""
         ...
     def message_entity_hashtag(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityHashtag` (0x6f635b0d) = `MessageEntity`."""
+        """Layer 237 `messageEntityHashtag` (0x6f635b0d) = `MessageEntity`."""
         ...
     def message_entity_italic(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityItalic` (0x826f8b60) = `MessageEntity`."""
+        """Layer 237 `messageEntityItalic` (0x826f8b60) = `MessageEntity`."""
         ...
     def message_entity_mention(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityMention` (0xfa04579d) = `MessageEntity`."""
+        """Layer 237 `messageEntityMention` (0xfa04579d) = `MessageEntity`."""
         ...
     def message_entity_mention_name(self, *, offset: int, length: int, user_id: int) -> TlObject:
-        """Layer 222 `messageEntityMentionName` (0xdc7b1140) = `MessageEntity`."""
+        """Layer 237 `messageEntityMentionName` (0xdc7b1140) = `MessageEntity`."""
         ...
     def message_entity_phone(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityPhone` (0x9b69e34b) = `MessageEntity`."""
+        """Layer 237 `messageEntityPhone` (0x9b69e34b) = `MessageEntity`."""
         ...
     def message_entity_pre(self, *, offset: int, length: int, language: str) -> TlObject:
-        """Layer 222 `messageEntityPre` (0x73924be0) = `MessageEntity`."""
+        """Layer 237 `messageEntityPre` (0x73924be0) = `MessageEntity`."""
         ...
     def message_entity_spoiler(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntitySpoiler` (0x32ca960f) = `MessageEntity`."""
+        """Layer 237 `messageEntitySpoiler` (0x32ca960f) = `MessageEntity`."""
         ...
     def message_entity_strike(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityStrike` (0xbf0693d4) = `MessageEntity`."""
+        """Layer 237 `messageEntityStrike` (0xbf0693d4) = `MessageEntity`."""
         ...
     def message_entity_text_url(self, *, offset: int, length: int, url: str) -> TlObject:
-        """Layer 222 `messageEntityTextUrl` (0x76a6d327) = `MessageEntity`."""
+        """Layer 237 `messageEntityTextUrl` (0x76a6d327) = `MessageEntity`."""
+        ...
+    def message_entity_ton_address(self, *, offset: int, length: int) -> TlObject:
+        """Layer 237 `messageEntityTonAddress` (0xfdabbfcd) = `MessageEntity`."""
         ...
     def message_entity_underline(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityUnderline` (0x9c4e7e8b) = `MessageEntity`."""
+        """Layer 237 `messageEntityUnderline` (0x9c4e7e8b) = `MessageEntity`."""
         ...
     def message_entity_unknown(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityUnknown` (0xbb92ba95) = `MessageEntity`."""
+        """Layer 237 `messageEntityUnknown` (0xbb92ba95) = `MessageEntity`."""
         ...
     def message_entity_url(self, *, offset: int, length: int) -> TlObject:
-        """Layer 222 `messageEntityUrl` (0x6ed02538) = `MessageEntity`."""
+        """Layer 237 `messageEntityUrl` (0x6ed02538) = `MessageEntity`."""
         ...
     def message_extended_media(self, *, media: TlLike) -> TlObject:
-        """Layer 222 `messageExtendedMedia` (0xee479c64) = `MessageExtendedMedia`."""
+        """Layer 237 `messageExtendedMedia` (0xee479c64) = `MessageExtendedMedia`."""
         ...
     def message_extended_media_preview(self, *, w: int | None = None, h: int | None = None, thumb: TlLike | None = None, video_duration: int | None = None) -> TlObject:
-        """Layer 222 `messageExtendedMediaPreview` (0xad628cc8) = `MessageExtendedMedia`."""
+        """Layer 237 `messageExtendedMediaPreview` (0xad628cc8) = `MessageExtendedMedia`."""
         ...
     def message_fwd_header(self, *, date: int, imported: bool = False, saved_out: bool = False, from_id: TlLike | None = None, from_name: str | None = None, channel_post: int | None = None, post_author: str | None = None, saved_from_peer: TlLike | None = None, saved_from_msg_id: int | None = None, saved_from_id: TlLike | None = None, saved_from_name: str | None = None, saved_date: int | None = None, psa_type: str | None = None) -> TlObject:
-        """Layer 222 `messageFwdHeader` (0x4e4df4bb) = `MessageFwdHeader`."""
+        """Layer 237 `messageFwdHeader` (0x4e4df4bb) = `MessageFwdHeader`."""
         ...
     def message_media_contact(self, *, phone_number: str, first_name: str, last_name: str, vcard: str, user_id: int) -> TlObject:
-        """Layer 222 `messageMediaContact` (0x70322949) = `MessageMedia`."""
+        """Layer 237 `messageMediaContact` (0x70322949) = `MessageMedia`."""
         ...
     def message_media_dice(self, *, value: int, emoticon: str, game_outcome: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageMediaDice` (0x08cbec07) = `MessageMedia`."""
+        """Layer 237 `messageMediaDice` (0x08cbec07) = `MessageMedia`."""
         ...
     def message_media_document(self, *, nopremium: bool = False, spoiler: bool = False, video: bool = False, round: bool = False, voice: bool = False, document: TlLike | None = None, alt_documents: list[TlLike] | None = None, video_cover: TlLike | None = None, video_timestamp: int | None = None, ttl_seconds: int | None = None) -> TlObject:
-        """Layer 222 `messageMediaDocument` (0x52d8ccd9) = `MessageMedia`."""
+        """Layer 237 `messageMediaDocument` (0x52d8ccd9) = `MessageMedia`."""
         ...
     def message_media_empty(self) -> TlObject:
-        """Layer 222 `messageMediaEmpty` (0x3ded6320) = `MessageMedia`."""
+        """Layer 237 `messageMediaEmpty` (0x3ded6320) = `MessageMedia`."""
         ...
     def message_media_game(self, *, game: TlLike) -> TlObject:
-        """Layer 222 `messageMediaGame` (0xfdb19008) = `MessageMedia`."""
+        """Layer 237 `messageMediaGame` (0xfdb19008) = `MessageMedia`."""
         ...
     def message_media_geo(self, *, geo: TlLike) -> TlObject:
-        """Layer 222 `messageMediaGeo` (0x56e0d474) = `MessageMedia`."""
+        """Layer 237 `messageMediaGeo` (0x56e0d474) = `MessageMedia`."""
         ...
     def message_media_geo_live(self, *, geo: TlLike, period: int, heading: int | None = None, proximity_notification_radius: int | None = None) -> TlObject:
-        """Layer 222 `messageMediaGeoLive` (0xb940c666) = `MessageMedia`."""
+        """Layer 237 `messageMediaGeoLive` (0xb940c666) = `MessageMedia`."""
         ...
     def message_media_giveaway(self, *, channels: list[int], quantity: int, until_date: int, only_new_subscribers: bool = False, winners_are_visible: bool = False, countries_iso2: list[str] | None = None, prize_description: str | None = None, months: int | None = None, stars: int | None = None) -> TlObject:
-        """Layer 222 `messageMediaGiveaway` (0xaa073beb) = `MessageMedia`."""
+        """Layer 237 `messageMediaGiveaway` (0xaa073beb) = `MessageMedia`."""
         ...
     def message_media_giveaway_results(self, *, channel_id: int, launch_msg_id: int, winners_count: int, unclaimed_count: int, winners: list[int], until_date: int, only_new_subscribers: bool = False, refunded: bool = False, additional_peers_count: int | None = None, months: int | None = None, stars: int | None = None, prize_description: str | None = None) -> TlObject:
-        """Layer 222 `messageMediaGiveawayResults` (0xceaa3ea1) = `MessageMedia`."""
+        """Layer 237 `messageMediaGiveawayResults` (0xceaa3ea1) = `MessageMedia`."""
         ...
     def message_media_invoice(self, *, title: str, description: str, currency: str, total_amount: int, start_param: str, shipping_address_requested: bool = False, test: bool = False, photo: TlLike | None = None, receipt_msg_id: int | None = None, extended_media: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageMediaInvoice` (0xf6a548d3) = `MessageMedia`."""
+        """Layer 237 `messageMediaInvoice` (0xf6a548d3) = `MessageMedia`."""
         ...
     def message_media_paid_media(self, *, stars_amount: int, extended_media: list[TlLike]) -> TlObject:
-        """Layer 222 `messageMediaPaidMedia` (0xa8852491) = `MessageMedia`."""
+        """Layer 237 `messageMediaPaidMedia` (0xa8852491) = `MessageMedia`."""
         ...
-    def message_media_photo(self, *, spoiler: bool = False, photo: TlLike | None = None, ttl_seconds: int | None = None) -> TlObject:
-        """Layer 222 `messageMediaPhoto` (0x695150d7) = `MessageMedia`."""
+    def message_media_photo(self, *, spoiler: bool = False, live_photo: bool = False, photo: TlLike | None = None, ttl_seconds: int | None = None, video: TlLike | None = None) -> TlObject:
+        """Layer 237 `messageMediaPhoto` (0xe216eb63) = `MessageMedia`."""
         ...
-    def message_media_poll(self, *, poll: TlLike, results: TlLike) -> TlObject:
-        """Layer 222 `messageMediaPoll` (0x4bd6e798) = `MessageMedia`."""
+    def message_media_poll(self, *, poll: TlLike, results: TlLike, attached_media: TlLike | None = None) -> TlObject:
+        """Layer 237 `messageMediaPoll` (0x773f4e66) = `MessageMedia`."""
         ...
     def message_media_story(self, *, peer: TlLike, id: int, via_mention: bool = False, story: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageMediaStory` (0x68cb6283) = `MessageMedia`."""
+        """Layer 237 `messageMediaStory` (0x68cb6283) = `MessageMedia`."""
         ...
     def message_media_to_do(self, *, todo: TlLike, completions: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `messageMediaToDo` (0x8a53b014) = `MessageMedia`."""
+        """Layer 237 `messageMediaToDo` (0x8a53b014) = `MessageMedia`."""
         ...
     def message_media_unsupported(self) -> TlObject:
-        """Layer 222 `messageMediaUnsupported` (0x9f84f49e) = `MessageMedia`."""
+        """Layer 237 `messageMediaUnsupported` (0x9f84f49e) = `MessageMedia`."""
         ...
     def message_media_venue(self, *, geo: TlLike, title: str, address: str, provider: str, venue_id: str, venue_type: str) -> TlObject:
-        """Layer 222 `messageMediaVenue` (0x2ec0533f) = `MessageMedia`."""
+        """Layer 237 `messageMediaVenue` (0x2ec0533f) = `MessageMedia`."""
         ...
     def message_media_video_stream(self, *, call: TlLike, rtmp_stream: bool = False) -> TlObject:
-        """Layer 222 `messageMediaVideoStream` (0xca5cab89) = `MessageMedia`."""
+        """Layer 237 `messageMediaVideoStream` (0xca5cab89) = `MessageMedia`."""
         ...
     def message_media_web_page(self, *, webpage: TlLike, force_large_media: bool = False, force_small_media: bool = False, manual: bool = False, safe: bool = False) -> TlObject:
-        """Layer 222 `messageMediaWebPage` (0xddf10c3b) = `MessageMedia`."""
+        """Layer 237 `messageMediaWebPage` (0xddf10c3b) = `MessageMedia`."""
+        ...
+    def message_media_widget(self, *, width: int, height: int, payload: bytes, is_copy: bool = False, can_query: bool = False, background_query: bool = False, public_data: str | None = None, public_data_hash: int | None = None, chat_data: str | None = None, widget_id: int | None = None) -> TlObject:
+        """Layer 237 `messageMediaWidget` (0x2238f214) = `MessageMedia`."""
         ...
     def message_peer_reaction(self, *, peer_id: TlLike, date: int, reaction: TlLike, big: bool = False, unread: bool = False, my: bool = False) -> TlObject:
-        """Layer 222 `messagePeerReaction` (0x8c79b63c) = `MessagePeerReaction`."""
+        """Layer 237 `messagePeerReaction` (0x8c79b63c) = `MessagePeerReaction`."""
         ...
     def message_peer_vote(self, *, peer: TlLike, option: bytes, date: int) -> TlObject:
-        """Layer 222 `messagePeerVote` (0xb6cc2d5c) = `MessagePeerVote`."""
+        """Layer 237 `messagePeerVote` (0xb6cc2d5c) = `MessagePeerVote`."""
         ...
     def message_peer_vote_input_option(self, *, peer: TlLike, date: int) -> TlObject:
-        """Layer 222 `messagePeerVoteInputOption` (0x74cda504) = `MessagePeerVote`."""
+        """Layer 237 `messagePeerVoteInputOption` (0x74cda504) = `MessagePeerVote`."""
         ...
     def message_peer_vote_multiple(self, *, peer: TlLike, options: list[bytes], date: int) -> TlObject:
-        """Layer 222 `messagePeerVoteMultiple` (0x4628f6e6) = `MessagePeerVote`."""
+        """Layer 237 `messagePeerVoteMultiple` (0x4628f6e6) = `MessagePeerVote`."""
         ...
     def message_range(self, *, min_id: int, max_id: int) -> TlObject:
-        """Layer 222 `messageRange` (0x0ae30253) = `MessageRange`."""
+        """Layer 237 `messageRange` (0x0ae30253) = `MessageRange`."""
         ...
     def message_reactions(self, *, results: list[TlLike], min: bool = False, can_see_list: bool = False, reactions_as_tags: bool = False, recent_reactions: list[TlLike] | None = None, top_reactors: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `messageReactions` (0x0a339f0b) = `MessageReactions`."""
+        """Layer 237 `messageReactions` (0x0a339f0b) = `MessageReactions`."""
         ...
     def message_reactor(self, *, count: int, top: bool = False, my: bool = False, anonymous: bool = False, peer_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageReactor` (0x4ba3a95a) = `MessageReactor`."""
+        """Layer 237 `messageReactor` (0x4ba3a95a) = `MessageReactor`."""
         ...
     def message_replies(self, *, replies: int, replies_pts: int, comments: bool = False, recent_repliers: list[TlLike] | None = None, channel_id: int | None = None, max_id: int | None = None, read_max_id: int | None = None) -> TlObject:
-        """Layer 222 `messageReplies` (0x83d60fc2) = `MessageReplies`."""
+        """Layer 237 `messageReplies` (0x83d60fc2) = `MessageReplies`."""
         ...
-    def message_reply_header(self, *, reply_to_scheduled: bool = False, forum_topic: bool = False, quote: bool = False, reply_to_msg_id: int | None = None, reply_to_peer_id: TlLike | None = None, reply_from: TlLike | None = None, reply_media: TlLike | None = None, reply_to_top_id: int | None = None, quote_text: str | None = None, quote_entities: list[TlLike] | None = None, quote_offset: int | None = None, todo_item_id: int | None = None) -> TlObject:
-        """Layer 222 `messageReplyHeader` (0x6917560b) = `MessageReplyHeader`."""
+    def message_reply_header(self, *, reply_to_scheduled: bool = False, forum_topic: bool = False, quote: bool = False, reply_to_ephemeral: bool = False, reply_to_msg_id: int | None = None, reply_to_peer_id: TlLike | None = None, reply_from: TlLike | None = None, reply_media: TlLike | None = None, reply_to_top_id: int | None = None, quote_text: str | None = None, quote_entities: list[TlLike] | None = None, quote_offset: int | None = None, todo_item_id: int | None = None, poll_option: bytes | None = None, quote_rich: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `messageReplyHeader` (0xddb5ab75) = `MessageReplyHeader`."""
         ...
     def message_reply_story_header(self, *, peer: TlLike, story_id: int) -> TlObject:
-        """Layer 222 `messageReplyStoryHeader` (0x0e5af939) = `MessageReplyHeader`."""
+        """Layer 237 `messageReplyStoryHeader` (0x0e5af939) = `MessageReplyHeader`."""
         ...
     def message_report_option(self, *, text: str, option: bytes) -> TlObject:
-        """Layer 222 `messageReportOption` (0x7903e3d9) = `MessageReportOption`."""
+        """Layer 237 `messageReportOption` (0x7903e3d9) = `MessageReportOption`."""
         ...
     def message_service(self, *, id: int, peer_id: TlLike, date: int, action: TlLike, out: bool = False, mentioned: bool = False, media_unread: bool = False, reactions_are_possible: bool = False, silent: bool = False, post: bool = False, legacy: bool = False, from_id: TlLike | None = None, saved_peer_id: TlLike | None = None, reply_to: TlLike | None = None, reactions: TlLike | None = None, ttl_period: int | None = None) -> TlObject:
-        """Layer 222 `messageService` (0x7a800e0a) = `Message`."""
+        """Layer 237 `messageService` (0x7a800e0a) = `Message`."""
         ...
     def message_views(self, *, views: int | None = None, forwards: int | None = None, replies: TlLike | None = None) -> TlObject:
-        """Layer 222 `messageViews` (0x455b853d) = `MessageViews`."""
+        """Layer 237 `messageViews` (0x455b853d) = `MessageViews`."""
         ...
     def missing_invitee(self, *, user_id: int, premium_would_allow_invite: bool = False, premium_required_for_pm: bool = False) -> TlObject:
-        """Layer 222 `missingInvitee` (0x628c9224) = `MissingInvitee`."""
+        """Layer 237 `missingInvitee` (0x628c9224) = `MissingInvitee`."""
         ...
     def mono_forum_dialog(self, *, peer: TlLike, top_message: int, read_inbox_max_id: int, read_outbox_max_id: int, unread_count: int, unread_reactions_count: int, unread_mark: bool = False, nopaid_messages_exception: bool = False, draft: TlLike | None = None) -> TlObject:
-        """Layer 222 `monoForumDialog` (0x64407ea7) = `SavedDialog`."""
+        """Layer 237 `monoForumDialog` (0x64407ea7) = `SavedDialog`."""
         ...
     def my_boost(self, *, slot: int, date: int, expires: int, peer: TlLike | None = None, cooldown_until_date: int | None = None) -> TlObject:
-        """Layer 222 `myBoost` (0xc448415c) = `MyBoost`."""
+        """Layer 237 `myBoost` (0xc448415c) = `MyBoost`."""
         ...
     def nearest_dc(self, *, country: str, this_dc: int, nearest_dc: int) -> TlObject:
-        """Layer 222 `nearestDc` (0x8e1a1775) = `NearestDc`."""
+        """Layer 237 `nearestDc` (0x8e1a1775) = `NearestDc`."""
         ...
     def notification_sound_default(self) -> TlObject:
-        """Layer 222 `notificationSoundDefault` (0x97e8bebe) = `NotificationSound`."""
+        """Layer 237 `notificationSoundDefault` (0x97e8bebe) = `NotificationSound`."""
         ...
     def notification_sound_local(self, *, title: str, data: str) -> TlObject:
-        """Layer 222 `notificationSoundLocal` (0x830b9ae4) = `NotificationSound`."""
+        """Layer 237 `notificationSoundLocal` (0x830b9ae4) = `NotificationSound`."""
         ...
     def notification_sound_none(self) -> TlObject:
-        """Layer 222 `notificationSoundNone` (0x6f0c34df) = `NotificationSound`."""
+        """Layer 237 `notificationSoundNone` (0x6f0c34df) = `NotificationSound`."""
         ...
     def notification_sound_ringtone(self, *, id: int) -> TlObject:
-        """Layer 222 `notificationSoundRingtone` (0xff6c8049) = `NotificationSound`."""
+        """Layer 237 `notificationSoundRingtone` (0xff6c8049) = `NotificationSound`."""
         ...
     def notify_broadcasts(self) -> TlObject:
-        """Layer 222 `notifyBroadcasts` (0xd612e8ef) = `NotifyPeer`."""
+        """Layer 237 `notifyBroadcasts` (0xd612e8ef) = `NotifyPeer`."""
         ...
     def notify_chats(self) -> TlObject:
-        """Layer 222 `notifyChats` (0xc007cec3) = `NotifyPeer`."""
+        """Layer 237 `notifyChats` (0xc007cec3) = `NotifyPeer`."""
+        ...
+    def notify_community(self, *, community_id: int) -> TlObject:
+        """Layer 237 `notifyCommunity` (0xbe376999) = `NotifyPeer`."""
         ...
     def notify_forum_topic(self, *, peer: TlLike, top_msg_id: int) -> TlObject:
-        """Layer 222 `notifyForumTopic` (0x226e6308) = `NotifyPeer`."""
+        """Layer 237 `notifyForumTopic` (0x226e6308) = `NotifyPeer`."""
         ...
     def notify_peer(self, *, peer: TlLike) -> TlObject:
-        """Layer 222 `notifyPeer` (0x9fd40bd8) = `NotifyPeer`."""
+        """Layer 237 `notifyPeer` (0x9fd40bd8) = `NotifyPeer`."""
         ...
     def notify_users(self) -> TlObject:
-        """Layer 222 `notifyUsers` (0xb4c83b4c) = `NotifyPeer`."""
+        """Layer 237 `notifyUsers` (0xb4c83b4c) = `NotifyPeer`."""
         ...
     def null(self) -> TlObject:
-        """Layer 222 `null` (0x56730bcc) = `Null`."""
+        """Layer 237 `null` (0x56730bcc) = `Null`."""
+        ...
+    def onramp_availability(self, *, country_code: str, methods: list[TlLike], allowed: bool = False, buy_allowed: bool = False, state: str | None = None) -> TlObject:
+        """Layer 237 `onrampAvailability` (0xf9c84973) = `OnrampAvailability`."""
+        ...
+    def onramp_limits(self, *, base_currency: str, base_min_amount: str, base_max_amount: str, crypto_min_amount: str, crypto_max_amount: str, payment_method: str) -> TlObject:
+        """Layer 237 `onrampLimits` (0x7be2677e) = `OnrampLimits`."""
+        ...
+    def onramp_method_availability(self, *, payment_method: str, available: bool = False) -> TlObject:
+        """Layer 237 `onrampMethodAvailability` (0x9ec8c6a8) = `OnrampMethodAvailability`."""
+        ...
+    def onramp_provider_info(self, *, id: str, name: str, crypto_currencies: list[str], supports_base_currencies: bool = False, supports_limits: bool = False, supports_quote: bool = False) -> TlObject:
+        """Layer 237 `onrampProviderInfo` (0x0dc27582) = `OnrampProviderInfo`."""
+        ...
+    def onramp_quote(self, *, base_currency: str, base_amount: str, crypto_currency: str, crypto_amount: str, crypto_price: str, fee_amount: str, extra_fee_amount: str, network_fee_amount: str, total_amount: str, payment_method: str, expires_date: int) -> TlObject:
+        """Layer 237 `onrampQuote` (0x7a8011e9) = `OnrampQuote`."""
+        ...
+    def onramp_session(self, *, provider: str, session_id: str, url: str, expires_date: int) -> TlObject:
+        """Layer 237 `onrampSession` (0xd1e42e24) = `OnrampSession`."""
         ...
     def outbox_read_date(self, *, date: int) -> TlObject:
-        """Layer 222 `outboxReadDate` (0x3bb842ac) = `OutboxReadDate`."""
+        """Layer 237 `outboxReadDate` (0x3bb842ac) = `OutboxReadDate`."""
         ...
     def page(self, *, url: str, blocks: list[TlLike], photos: list[TlLike], documents: list[TlLike], part: bool = False, rtl: bool = False, v2: bool = False, views: int | None = None) -> TlObject:
-        """Layer 222 `page` (0x98657f0d) = `Page`."""
+        """Layer 237 `page` (0x98657f0d) = `Page`."""
         ...
     def page_block_anchor(self, *, name: str) -> TlObject:
-        """Layer 222 `pageBlockAnchor` (0xce0d37b0) = `PageBlock`."""
+        """Layer 237 `pageBlockAnchor` (0xce0d37b0) = `PageBlock`."""
         ...
     def page_block_audio(self, *, audio_id: int, caption: TlLike) -> TlObject:
-        """Layer 222 `pageBlockAudio` (0x804361ea) = `PageBlock`."""
+        """Layer 237 `pageBlockAudio` (0x804361ea) = `PageBlock`."""
         ...
     def page_block_author_date(self, *, author: TlLike, published_date: int) -> TlObject:
-        """Layer 222 `pageBlockAuthorDate` (0xbaafe5e0) = `PageBlock`."""
+        """Layer 237 `pageBlockAuthorDate` (0xbaafe5e0) = `PageBlock`."""
         ...
-    def page_block_blockquote(self, *, text: TlLike, caption: TlLike) -> TlObject:
-        """Layer 222 `pageBlockBlockquote` (0x263d7c26) = `PageBlock`."""
+    def page_block_blockquote(self, *, text: TlLike, caption: TlLike, collapsed: bool = False) -> TlObject:
+        """Layer 237 `pageBlockBlockquote` (0x66d1670b) = `PageBlock`."""
+        ...
+    def page_block_blockquote_blocks(self, *, blocks: list[TlLike], caption: TlLike, collapsed: bool = False) -> TlObject:
+        """Layer 237 `pageBlockBlockquoteBlocks` (0x2613f896) = `PageBlock`."""
+        ...
+    def page_block_button_row(self, *, buttons: list[TlLike], align_left: bool = False, align_center: bool = False, align_right: bool = False) -> TlObject:
+        """Layer 237 `pageBlockButtonRow` (0x6d640318) = `PageBlock`."""
         ...
     def page_block_channel(self, *, channel: TlLike) -> TlObject:
-        """Layer 222 `pageBlockChannel` (0xef1751b5) = `PageBlock`."""
+        """Layer 237 `pageBlockChannel` (0xef1751b5) = `PageBlock`."""
         ...
     def page_block_collage(self, *, items: list[TlLike], caption: TlLike) -> TlObject:
-        """Layer 222 `pageBlockCollage` (0x65a0fa4d) = `PageBlock`."""
+        """Layer 237 `pageBlockCollage` (0x65a0fa4d) = `PageBlock`."""
         ...
     def page_block_cover(self, *, cover: TlLike) -> TlObject:
-        """Layer 222 `pageBlockCover` (0x39f23300) = `PageBlock`."""
+        """Layer 237 `pageBlockCover` (0x39f23300) = `PageBlock`."""
         ...
     def page_block_details(self, *, blocks: list[TlLike], title: TlLike, open: bool = False) -> TlObject:
-        """Layer 222 `pageBlockDetails` (0x76768bed) = `PageBlock`."""
+        """Layer 237 `pageBlockDetails` (0x76768bed) = `PageBlock`."""
         ...
     def page_block_divider(self) -> TlObject:
-        """Layer 222 `pageBlockDivider` (0xdb20b188) = `PageBlock`."""
+        """Layer 237 `pageBlockDivider` (0xdb20b188) = `PageBlock`."""
+        ...
+    def page_block_document(self, *, document_id: int, caption: TlLike) -> TlObject:
+        """Layer 237 `pageBlockDocument` (0x38fa3ba3) = `PageBlock`."""
         ...
     def page_block_embed(self, *, caption: TlLike, full_width: bool = False, allow_scrolling: bool = False, url: str | None = None, html: str | None = None, poster_photo_id: int | None = None, w: int | None = None, h: int | None = None) -> TlObject:
-        """Layer 222 `pageBlockEmbed` (0xa8718dc5) = `PageBlock`."""
+        """Layer 237 `pageBlockEmbed` (0xa8718dc5) = `PageBlock`."""
         ...
     def page_block_embed_post(self, *, url: str, webpage_id: int, author_photo_id: int, author: str, date: int, blocks: list[TlLike], caption: TlLike) -> TlObject:
-        """Layer 222 `pageBlockEmbedPost` (0xf259a80b) = `PageBlock`."""
+        """Layer 237 `pageBlockEmbedPost` (0xf259a80b) = `PageBlock`."""
         ...
     def page_block_footer(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `pageBlockFooter` (0x48870999) = `PageBlock`."""
+        """Layer 237 `pageBlockFooter` (0x48870999) = `PageBlock`."""
         ...
     def page_block_header(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `pageBlockHeader` (0xbfd064ec) = `PageBlock`."""
+        """Layer 237 `pageBlockHeader` (0xbfd064ec) = `PageBlock`."""
+        ...
+    def page_block_heading1(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `pageBlockHeading1` (0xbaff072f) = `PageBlock`."""
+        ...
+    def page_block_heading2(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `pageBlockHeading2` (0x096b2aec) = `PageBlock`."""
+        ...
+    def page_block_heading3(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `pageBlockHeading3` (0x67e731ad) = `PageBlock`."""
+        ...
+    def page_block_heading4(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `pageBlockHeading4` (0xb532772b) = `PageBlock`."""
+        ...
+    def page_block_heading5(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `pageBlockHeading5` (0xdbbe6c6a) = `PageBlock`."""
+        ...
+    def page_block_heading6(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `pageBlockHeading6` (0x682a41a9) = `PageBlock`."""
         ...
     def page_block_kicker(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `pageBlockKicker` (0x1e148390) = `PageBlock`."""
+        """Layer 237 `pageBlockKicker` (0x1e148390) = `PageBlock`."""
         ...
     def page_block_list(self, *, items: list[TlLike]) -> TlObject:
-        """Layer 222 `pageBlockList` (0xe4e88011) = `PageBlock`."""
+        """Layer 237 `pageBlockList` (0xe4e88011) = `PageBlock`."""
         ...
     def page_block_map(self, *, geo: TlLike, zoom: int, w: int, h: int, caption: TlLike) -> TlObject:
-        """Layer 222 `pageBlockMap` (0xa44f3ef6) = `PageBlock`."""
+        """Layer 237 `pageBlockMap` (0xa44f3ef6) = `PageBlock`."""
         ...
-    def page_block_ordered_list(self, *, items: list[TlLike]) -> TlObject:
-        """Layer 222 `pageBlockOrderedList` (0x9a8ae1e1) = `PageBlock`."""
+    def page_block_math(self, *, source: str) -> TlObject:
+        """Layer 237 `pageBlockMath` (0x59080c20) = `PageBlock`."""
+        ...
+    def page_block_ordered_list(self, *, items: list[TlLike], reversed: bool = False, start: int | None = None, type: str | None = None) -> TlObject:
+        """Layer 237 `pageBlockOrderedList` (0x1fd6f6c1) = `PageBlock`."""
         ...
     def page_block_paragraph(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `pageBlockParagraph` (0x467a0766) = `PageBlock`."""
+        """Layer 237 `pageBlockParagraph` (0x467a0766) = `PageBlock`."""
         ...
-    def page_block_photo(self, *, photo_id: int, caption: TlLike, url: str | None = None, webpage_id: int | None = None) -> TlObject:
-        """Layer 222 `pageBlockPhoto` (0x1759c560) = `PageBlock`."""
+    def page_block_photo(self, *, photo_id: int, caption: TlLike, spoiler: bool = False, url: str | None = None, webpage_id: int | None = None) -> TlObject:
+        """Layer 237 `pageBlockPhoto` (0x1759c560) = `PageBlock`."""
         ...
     def page_block_preformatted(self, *, text: TlLike, language: str) -> TlObject:
-        """Layer 222 `pageBlockPreformatted` (0xc070d93e) = `PageBlock`."""
+        """Layer 237 `pageBlockPreformatted` (0xc070d93e) = `PageBlock`."""
         ...
     def page_block_pullquote(self, *, text: TlLike, caption: TlLike) -> TlObject:
-        """Layer 222 `pageBlockPullquote` (0x4f4456d3) = `PageBlock`."""
+        """Layer 237 `pageBlockPullquote` (0x4f4456d3) = `PageBlock`."""
         ...
     def page_block_related_articles(self, *, title: TlLike, articles: list[TlLike]) -> TlObject:
-        """Layer 222 `pageBlockRelatedArticles` (0x16115a96) = `PageBlock`."""
+        """Layer 237 `pageBlockRelatedArticles` (0x16115a96) = `PageBlock`."""
         ...
     def page_block_slideshow(self, *, items: list[TlLike], caption: TlLike) -> TlObject:
-        """Layer 222 `pageBlockSlideshow` (0x031f9590) = `PageBlock`."""
+        """Layer 237 `pageBlockSlideshow` (0x031f9590) = `PageBlock`."""
         ...
     def page_block_subheader(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `pageBlockSubheader` (0xf12bb6e1) = `PageBlock`."""
+        """Layer 237 `pageBlockSubheader` (0xf12bb6e1) = `PageBlock`."""
         ...
     def page_block_subtitle(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `pageBlockSubtitle` (0x8ffa9a1f) = `PageBlock`."""
+        """Layer 237 `pageBlockSubtitle` (0x8ffa9a1f) = `PageBlock`."""
         ...
-    def page_block_table(self, *, title: TlLike, rows: list[TlLike], bordered: bool = False, striped: bool = False) -> TlObject:
-        """Layer 222 `pageBlockTable` (0xbf4dea82) = `PageBlock`."""
+    def page_block_table(self, *, title: TlLike, rows: list[TlLike], bordered: bool = False, striped: bool = False, compact: bool = False) -> TlObject:
+        """Layer 237 `pageBlockTable` (0xbf4dea82) = `PageBlock`."""
+        ...
+    def page_block_thinking(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `pageBlockThinking` (0x3c29a3e2) = `PageBlock`."""
         ...
     def page_block_title(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `pageBlockTitle` (0x70abc3fd) = `PageBlock`."""
+        """Layer 237 `pageBlockTitle` (0x70abc3fd) = `PageBlock`."""
         ...
     def page_block_unsupported(self) -> TlObject:
-        """Layer 222 `pageBlockUnsupported` (0x13567e8a) = `PageBlock`."""
+        """Layer 237 `pageBlockUnsupported` (0x13567e8a) = `PageBlock`."""
         ...
-    def page_block_video(self, *, video_id: int, caption: TlLike, autoplay: bool = False, loop: bool = False) -> TlObject:
-        """Layer 222 `pageBlockVideo` (0x7c8fe7b6) = `PageBlock`."""
+    def page_block_video(self, *, video_id: int, caption: TlLike, autoplay: bool = False, loop: bool = False, spoiler: bool = False) -> TlObject:
+        """Layer 237 `pageBlockVideo` (0x7c8fe7b6) = `PageBlock`."""
+        ...
+    def page_button(self, *, text: TlLike, type: TlLike, style: TlLike | None = None) -> TlObject:
+        """Layer 237 `pageButton` (0x692a5488) = `PageButton`."""
         ...
     def page_caption(self, *, text: TlLike, credit: TlLike) -> TlObject:
-        """Layer 222 `pageCaption` (0x6f747657) = `PageCaption`."""
+        """Layer 237 `pageCaption` (0x6f747657) = `PageCaption`."""
         ...
-    def page_list_item_blocks(self, *, blocks: list[TlLike]) -> TlObject:
-        """Layer 222 `pageListItemBlocks` (0x25e073fc) = `PageListItem`."""
+    def page_list_item_blocks(self, *, blocks: list[TlLike], checkbox: bool = False, checked: bool = False) -> TlObject:
+        """Layer 237 `pageListItemBlocks` (0x63ca67aa) = `PageListItem`."""
         ...
-    def page_list_item_text(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `pageListItemText` (0xb92fb6cd) = `PageListItem`."""
+    def page_list_item_text(self, *, text: TlLike, checkbox: bool = False, checked: bool = False) -> TlObject:
+        """Layer 237 `pageListItemText` (0x2f58683c) = `PageListItem`."""
         ...
-    def page_list_ordered_item_blocks(self, *, num: str, blocks: list[TlLike]) -> TlObject:
-        """Layer 222 `pageListOrderedItemBlocks` (0x98dd8936) = `PageListOrderedItem`."""
+    def page_list_ordered_item_blocks(self, *, blocks: list[TlLike], checkbox: bool = False, checked: bool = False, num: str | None = None, value: int | None = None, type: str | None = None) -> TlObject:
+        """Layer 237 `pageListOrderedItemBlocks` (0x8ff2d5f0) = `PageListOrderedItem`."""
         ...
-    def page_list_ordered_item_text(self, *, num: str, text: TlLike) -> TlObject:
-        """Layer 222 `pageListOrderedItemText` (0x5e068047) = `PageListOrderedItem`."""
+    def page_list_ordered_item_text(self, *, text: TlLike, checkbox: bool = False, checked: bool = False, num: str | None = None, value: int | None = None, type: str | None = None) -> TlObject:
+        """Layer 237 `pageListOrderedItemText` (0x15031189) = `PageListOrderedItem`."""
         ...
     def page_related_article(self, *, url: str, webpage_id: int, title: str | None = None, description: str | None = None, photo_id: int | None = None, author: str | None = None, published_date: int | None = None) -> TlObject:
-        """Layer 222 `pageRelatedArticle` (0xb390dc08) = `PageRelatedArticle`."""
+        """Layer 237 `pageRelatedArticle` (0xb390dc08) = `PageRelatedArticle`."""
         ...
     def page_table_cell(self, *, header: bool = False, align_center: bool = False, align_right: bool = False, valign_middle: bool = False, valign_bottom: bool = False, text: TlLike | None = None, colspan: int | None = None, rowspan: int | None = None) -> TlObject:
-        """Layer 222 `pageTableCell` (0x34566b6a) = `PageTableCell`."""
+        """Layer 237 `pageTableCell` (0x34566b6a) = `PageTableCell`."""
         ...
     def page_table_row(self, *, cells: list[TlLike]) -> TlObject:
-        """Layer 222 `pageTableRow` (0xe0c0c5e5) = `PageTableRow`."""
+        """Layer 237 `pageTableRow` (0xe0c0c5e5) = `PageTableRow`."""
         ...
     def paid_reaction_privacy_anonymous(self) -> TlObject:
-        """Layer 222 `paidReactionPrivacyAnonymous` (0x1f0c1ad9) = `PaidReactionPrivacy`."""
+        """Layer 237 `paidReactionPrivacyAnonymous` (0x1f0c1ad9) = `PaidReactionPrivacy`."""
         ...
     def paid_reaction_privacy_default(self) -> TlObject:
-        """Layer 222 `paidReactionPrivacyDefault` (0x206ad49e) = `PaidReactionPrivacy`."""
+        """Layer 237 `paidReactionPrivacyDefault` (0x206ad49e) = `PaidReactionPrivacy`."""
         ...
     def paid_reaction_privacy_peer(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `paidReactionPrivacyPeer` (0xdc6cfcf0) = `PaidReactionPrivacy`."""
+        """Layer 237 `paidReactionPrivacyPeer` (0xdc6cfcf0) = `PaidReactionPrivacy`."""
         ...
     def passkey(self, *, id: str, name: str, date: int, software_emoji_id: int | None = None, last_usage_date: int | None = None) -> TlObject:
-        """Layer 222 `passkey` (0x98613ebf) = `Passkey`."""
+        """Layer 237 `passkey` (0x98613ebf) = `Passkey`."""
         ...
     def password_kdf_algo_sha256_sha256_pbkdf2_hmacsha512iter100000_sha256_mod_pow(self, *, salt1: bytes, salt2: bytes, g: int, p: bytes) -> TlObject:
-        """Layer 222 `passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow` (0x3a912d4a) = `PasswordKdfAlgo`."""
+        """Layer 237 `passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow` (0x3a912d4a) = `PasswordKdfAlgo`."""
         ...
     def password_kdf_algo_unknown(self) -> TlObject:
-        """Layer 222 `passwordKdfAlgoUnknown` (0xd45ab096) = `PasswordKdfAlgo`."""
+        """Layer 237 `passwordKdfAlgoUnknown` (0xd45ab096) = `PasswordKdfAlgo`."""
         ...
     def payment_charge(self, *, id: str, provider_charge_id: str) -> TlObject:
-        """Layer 222 `paymentCharge` (0xea02c27e) = `PaymentCharge`."""
+        """Layer 237 `paymentCharge` (0xea02c27e) = `PaymentCharge`."""
         ...
     def payment_form_method(self, *, url: str, title: str) -> TlObject:
-        """Layer 222 `paymentFormMethod` (0x88f8f21b) = `PaymentFormMethod`."""
+        """Layer 237 `paymentFormMethod` (0x88f8f21b) = `PaymentFormMethod`."""
         ...
     def payment_requested_info(self, *, name: str | None = None, phone: str | None = None, email: str | None = None, shipping_address: TlLike | None = None) -> TlObject:
-        """Layer 222 `paymentRequestedInfo` (0x909c3f94) = `PaymentRequestedInfo`."""
+        """Layer 237 `paymentRequestedInfo` (0x909c3f94) = `PaymentRequestedInfo`."""
         ...
     def payment_saved_credentials_card(self, *, id: str, title: str) -> TlObject:
-        """Layer 222 `paymentSavedCredentialsCard` (0xcdc27a1f) = `PaymentSavedCredentials`."""
+        """Layer 237 `paymentSavedCredentialsCard` (0xcdc27a1f) = `PaymentSavedCredentials`."""
         ...
     def peer_blocked(self, *, peer_id: TlLike, date: int) -> TlObject:
-        """Layer 222 `peerBlocked` (0xe8fd8014) = `PeerBlocked`."""
+        """Layer 237 `peerBlocked` (0xe8fd8014) = `PeerBlocked`."""
         ...
     def peer_channel(self, *, channel_id: int) -> TlObject:
-        """Layer 222 `peerChannel` (0xa2a5371e) = `Peer`."""
+        """Layer 237 `peerChannel` (0xa2a5371e) = `Peer`."""
         ...
     def peer_chat(self, *, chat_id: int) -> TlObject:
-        """Layer 222 `peerChat` (0x36c6019a) = `Peer`."""
+        """Layer 237 `peerChat` (0x36c6019a) = `Peer`."""
         ...
     def peer_color(self, *, color: int | None = None, background_emoji_id: int | None = None) -> TlObject:
-        """Layer 222 `peerColor` (0xb54b5acf) = `PeerColor`."""
+        """Layer 237 `peerColor` (0xb54b5acf) = `PeerColor`."""
         ...
     def peer_color_collectible(self, *, collectible_id: int, gift_emoji_id: int, background_emoji_id: int, accent_color: int, colors: list[int], dark_accent_color: int | None = None, dark_colors: list[int] | None = None) -> TlObject:
-        """Layer 222 `peerColorCollectible` (0xb9c0639a) = `PeerColor`."""
+        """Layer 237 `peerColorCollectible` (0xb9c0639a) = `PeerColor`."""
         ...
     def peer_located(self, *, peer: TlLike, expires: int, distance: int) -> TlObject:
-        """Layer 222 `peerLocated` (0xca461b5d) = `PeerLocated`."""
+        """Layer 237 `peerLocated` (0xca461b5d) = `PeerLocated`."""
         ...
     def peer_notify_settings(self, *, show_previews: bool | None = None, silent: bool | None = None, mute_until: int | None = None, ios_sound: TlLike | None = None, android_sound: TlLike | None = None, other_sound: TlLike | None = None, stories_muted: bool | None = None, stories_hide_sender: bool | None = None, stories_ios_sound: TlLike | None = None, stories_android_sound: TlLike | None = None, stories_other_sound: TlLike | None = None) -> TlObject:
-        """Layer 222 `peerNotifySettings` (0x99622c0c) = `PeerNotifySettings`."""
+        """Layer 237 `peerNotifySettings` (0x99622c0c) = `PeerNotifySettings`."""
         ...
     def peer_self_located(self, *, expires: int) -> TlObject:
-        """Layer 222 `peerSelfLocated` (0xf8ec284b) = `PeerLocated`."""
+        """Layer 237 `peerSelfLocated` (0xf8ec284b) = `PeerLocated`."""
         ...
-    def peer_settings(self, *, report_spam: bool = False, add_contact: bool = False, block_contact: bool = False, share_contact: bool = False, need_contacts_exception: bool = False, report_geo: bool = False, autoarchived: bool = False, invite_members: bool = False, request_chat_broadcast: bool = False, business_bot_paused: bool = False, business_bot_can_reply: bool = False, geo_distance: int | None = None, request_chat_title: str | None = None, request_chat_date: int | None = None, business_bot_id: int | None = None, business_bot_manage_url: str | None = None, charge_paid_message_stars: int | None = None, registration_month: str | None = None, phone_country: str | None = None, name_change_date: int | None = None, photo_change_date: int | None = None) -> TlObject:
-        """Layer 222 `peerSettings` (0xf47741f7) = `PeerSettings`."""
+    def peer_settings(self, *, report_spam: bool = False, add_contact: bool = False, block_contact: bool = False, share_contact: bool = False, need_contacts_exception: bool = False, report_geo: bool = False, autoarchived: bool = False, invite_members: bool = False, request_chat_broadcast: bool = False, business_bot_paused: bool = False, business_bot_can_reply: bool = False, spam: bool = False, geo_distance: int | None = None, request_chat_title: str | None = None, request_chat_date: int | None = None, business_bot_id: int | None = None, business_bot_manage_url: str | None = None, charge_paid_message_stars: int | None = None, registration_month: str | None = None, phone_country: str | None = None, name_change_date: int | None = None, photo_change_date: int | None = None, bot_inviter_id: int | None = None, bot_owner_id: int | None = None) -> TlObject:
+        """Layer 237 `peerSettings` (0x2441c84b) = `PeerSettings`."""
         ...
     def peer_stories(self, *, peer: TlLike, stories: list[TlLike], max_read_id: int | None = None) -> TlObject:
-        """Layer 222 `peerStories` (0x9a35e999) = `PeerStories`."""
+        """Layer 237 `peerStories` (0x9a35e999) = `PeerStories`."""
         ...
     def peer_user(self, *, user_id: int) -> TlObject:
-        """Layer 222 `peerUser` (0x59511722) = `Peer`."""
+        """Layer 237 `peerUser` (0x59511722) = `Peer`."""
         ...
     def pending_suggestion(self, *, suggestion: str, title: TlLike, description: TlLike, url: str) -> TlObject:
-        """Layer 222 `pendingSuggestion` (0xe7e82e12) = `PendingSuggestion`."""
+        """Layer 237 `pendingSuggestion` (0xe7e82e12) = `PendingSuggestion`."""
         ...
     def phone_call(self, *, id: int, access_hash: int, date: int, admin_id: int, participant_id: int, g_a_or_b: bytes, key_fingerprint: int, protocol: TlLike, connections: list[TlLike], start_date: int, p2p_allowed: bool = False, video: bool = False, conference_supported: bool = False, custom_parameters: TlLike | None = None) -> TlObject:
-        """Layer 222 `phoneCall` (0x30535af5) = `PhoneCall`."""
+        """Layer 237 `phoneCall` (0x30535af5) = `PhoneCall`."""
         ...
     def phone_call_accepted(self, *, id: int, access_hash: int, date: int, admin_id: int, participant_id: int, g_b: bytes, protocol: TlLike, video: bool = False) -> TlObject:
-        """Layer 222 `phoneCallAccepted` (0x3660c311) = `PhoneCall`."""
+        """Layer 237 `phoneCallAccepted` (0x3660c311) = `PhoneCall`."""
         ...
     def phone_call_discard_reason_busy(self) -> TlObject:
-        """Layer 222 `phoneCallDiscardReasonBusy` (0xfaf7e8c9) = `PhoneCallDiscardReason`."""
+        """Layer 237 `phoneCallDiscardReasonBusy` (0xfaf7e8c9) = `PhoneCallDiscardReason`."""
         ...
     def phone_call_discard_reason_disconnect(self) -> TlObject:
-        """Layer 222 `phoneCallDiscardReasonDisconnect` (0xe095c1a0) = `PhoneCallDiscardReason`."""
+        """Layer 237 `phoneCallDiscardReasonDisconnect` (0xe095c1a0) = `PhoneCallDiscardReason`."""
         ...
     def phone_call_discard_reason_hangup(self) -> TlObject:
-        """Layer 222 `phoneCallDiscardReasonHangup` (0x57adc690) = `PhoneCallDiscardReason`."""
+        """Layer 237 `phoneCallDiscardReasonHangup` (0x57adc690) = `PhoneCallDiscardReason`."""
         ...
     def phone_call_discard_reason_migrate_conference_call(self, *, slug: str) -> TlObject:
-        """Layer 222 `phoneCallDiscardReasonMigrateConferenceCall` (0x9fbbf1f7) = `PhoneCallDiscardReason`."""
+        """Layer 237 `phoneCallDiscardReasonMigrateConferenceCall` (0x9fbbf1f7) = `PhoneCallDiscardReason`."""
         ...
     def phone_call_discard_reason_missed(self) -> TlObject:
-        """Layer 222 `phoneCallDiscardReasonMissed` (0x85e42301) = `PhoneCallDiscardReason`."""
+        """Layer 237 `phoneCallDiscardReasonMissed` (0x85e42301) = `PhoneCallDiscardReason`."""
         ...
     def phone_call_discarded(self, *, id: int, need_rating: bool = False, need_debug: bool = False, video: bool = False, reason: TlLike | None = None, duration: int | None = None) -> TlObject:
-        """Layer 222 `phoneCallDiscarded` (0x50ca4de1) = `PhoneCall`."""
+        """Layer 237 `phoneCallDiscarded` (0x50ca4de1) = `PhoneCall`."""
         ...
     def phone_call_empty(self, *, id: int) -> TlObject:
-        """Layer 222 `phoneCallEmpty` (0x5366c915) = `PhoneCall`."""
+        """Layer 237 `phoneCallEmpty` (0x5366c915) = `PhoneCall`."""
         ...
     def phone_call_protocol(self, *, min_layer: int, max_layer: int, library_versions: list[str], udp_p2p: bool = False, udp_reflector: bool = False) -> TlObject:
-        """Layer 222 `phoneCallProtocol` (0xfc878fc8) = `PhoneCallProtocol`."""
+        """Layer 237 `phoneCallProtocol` (0xfc878fc8) = `PhoneCallProtocol`."""
         ...
     def phone_call_requested(self, *, id: int, access_hash: int, date: int, admin_id: int, participant_id: int, g_a_hash: bytes, protocol: TlLike, video: bool = False) -> TlObject:
-        """Layer 222 `phoneCallRequested` (0x14b0ed0c) = `PhoneCall`."""
+        """Layer 237 `phoneCallRequested` (0x14b0ed0c) = `PhoneCall`."""
         ...
     def phone_call_waiting(self, *, id: int, access_hash: int, date: int, admin_id: int, participant_id: int, protocol: TlLike, video: bool = False, receive_date: int | None = None) -> TlObject:
-        """Layer 222 `phoneCallWaiting` (0xc5226f17) = `PhoneCall`."""
+        """Layer 237 `phoneCallWaiting` (0xc5226f17) = `PhoneCall`."""
         ...
     def phone_connection(self, *, id: int, ip: str, ipv6: str, port: int, peer_tag: bytes, tcp: bool = False) -> TlObject:
-        """Layer 222 `phoneConnection` (0x9cc123c7) = `PhoneConnection`."""
+        """Layer 237 `phoneConnection` (0x9cc123c7) = `PhoneConnection`."""
         ...
     def phone_connection_webrtc(self, *, id: int, ip: str, ipv6: str, port: int, username: str, password: str, turn: bool = False, stun: bool = False) -> TlObject:
-        """Layer 222 `phoneConnectionWebrtc` (0x635fe375) = `PhoneConnection`."""
+        """Layer 237 `phoneConnectionWebrtc` (0x635fe375) = `PhoneConnection`."""
         ...
     def photo(self, *, id: int, access_hash: int, file_reference: bytes, date: int, sizes: list[TlLike], dc_id: int, has_stickers: bool = False, video_sizes: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `photo` (0xfb197a65) = `Photo`."""
+        """Layer 237 `photo` (0xfb197a65) = `Photo`."""
         ...
     def photo_cached_size(self, *, type: str, w: int, h: int, bytes: bytes) -> TlObject:
-        """Layer 222 `photoCachedSize` (0x021e1ad6) = `PhotoSize`."""
+        """Layer 237 `photoCachedSize` (0x021e1ad6) = `PhotoSize`."""
         ...
     def photo_empty(self, *, id: int) -> TlObject:
-        """Layer 222 `photoEmpty` (0x2331b22d) = `Photo`."""
+        """Layer 237 `photoEmpty` (0x2331b22d) = `Photo`."""
         ...
     def photo_path_size(self, *, type: str, bytes: bytes) -> TlObject:
-        """Layer 222 `photoPathSize` (0xd8214d41) = `PhotoSize`."""
+        """Layer 237 `photoPathSize` (0xd8214d41) = `PhotoSize`."""
         ...
     def photo_size(self, *, type: str, w: int, h: int, size: int) -> TlObject:
-        """Layer 222 `photoSize` (0x75c78e60) = `PhotoSize`."""
+        """Layer 237 `photoSize` (0x75c78e60) = `PhotoSize`."""
         ...
     def photo_size_empty(self, *, type: str) -> TlObject:
-        """Layer 222 `photoSizeEmpty` (0x0e17e23c) = `PhotoSize`."""
+        """Layer 237 `photoSizeEmpty` (0x0e17e23c) = `PhotoSize`."""
         ...
     def photo_size_progressive(self, *, type: str, w: int, h: int, sizes: list[int]) -> TlObject:
-        """Layer 222 `photoSizeProgressive` (0xfa3efb95) = `PhotoSize`."""
+        """Layer 237 `photoSizeProgressive` (0xfa3efb95) = `PhotoSize`."""
         ...
     def photo_stripped_size(self, *, type: str, bytes: bytes) -> TlObject:
-        """Layer 222 `photoStrippedSize` (0xe0b0bc2e) = `PhotoSize`."""
+        """Layer 237 `photoStrippedSize` (0xe0b0bc2e) = `PhotoSize`."""
         ...
-    def poll(self, *, id: int, question: TlLike, answers: list[TlLike], closed: bool = False, public_voters: bool = False, multiple_choice: bool = False, quiz: bool = False, close_period: int | None = None, close_date: int | None = None) -> TlObject:
-        """Layer 222 `poll` (0x58747131) = `Poll`."""
+    def poll(self, *, id: int, question: TlLike, answers: list[TlLike], hash: int, closed: bool = False, public_voters: bool = False, multiple_choice: bool = False, quiz: bool = False, open_answers: bool = False, revoting_disabled: bool = False, shuffle_answers: bool = False, hide_results_until_close: bool = False, creator: bool = False, subscribers_only: bool = False, close_period: int | None = None, close_date: int | None = None, countries_iso2: list[str] | None = None) -> TlObject:
+        """Layer 237 `poll` (0x966e2dbf) = `Poll`."""
         ...
-    def poll_answer(self, *, text: TlLike, option: bytes) -> TlObject:
-        """Layer 222 `pollAnswer` (0xff16e2ca) = `PollAnswer`."""
+    def poll_answer(self, *, text: TlLike, option: bytes, media: TlLike | None = None, added_by: TlLike | None = None, date: int | None = None) -> TlObject:
+        """Layer 237 `pollAnswer` (0x4b7d786a) = `PollAnswer`."""
         ...
-    def poll_answer_voters(self, *, option: bytes, voters: int, chosen: bool = False, correct: bool = False) -> TlObject:
-        """Layer 222 `pollAnswerVoters` (0x3b6ddad2) = `PollAnswerVoters`."""
+    def poll_answer_voters(self, *, option: bytes, chosen: bool = False, correct: bool = False, voters: int | None = None, recent_voters: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `pollAnswerVoters` (0x3645230a) = `PollAnswerVoters`."""
         ...
-    def poll_results(self, *, min: bool = False, results: list[TlLike] | None = None, total_voters: int | None = None, recent_voters: list[TlLike] | None = None, solution: str | None = None, solution_entities: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `pollResults` (0x7adf2420) = `PollResults`."""
+    def poll_results(self, *, min: bool = False, has_unread_votes: bool = False, can_view_stats: bool = False, results: list[TlLike] | None = None, total_voters: int | None = None, recent_voters: list[TlLike] | None = None, solution: str | None = None, solution_entities: list[TlLike] | None = None, solution_media: TlLike | None = None) -> TlObject:
+        """Layer 237 `pollResults` (0xba7bb15e) = `PollResults`."""
         ...
     def popular_contact(self, *, client_id: int, importers: int) -> TlObject:
-        """Layer 222 `popularContact` (0x5ce14175) = `PopularContact`."""
+        """Layer 237 `popularContact` (0x5ce14175) = `PopularContact`."""
         ...
     def post_address(self, *, street_line1: str, street_line2: str, city: str, state: str, country_iso2: str, post_code: str) -> TlObject:
-        """Layer 222 `postAddress` (0x1e8caaeb) = `PostAddress`."""
+        """Layer 237 `postAddress` (0x1e8caaeb) = `PostAddress`."""
         ...
     def post_interaction_counters_message(self, *, msg_id: int, views: int, forwards: int, reactions: int) -> TlObject:
-        """Layer 222 `postInteractionCountersMessage` (0xe7058e7f) = `PostInteractionCounters`."""
+        """Layer 237 `postInteractionCountersMessage` (0xe7058e7f) = `PostInteractionCounters`."""
         ...
     def post_interaction_counters_story(self, *, story_id: int, views: int, forwards: int, reactions: int) -> TlObject:
-        """Layer 222 `postInteractionCountersStory` (0x8a480e27) = `PostInteractionCounters`."""
+        """Layer 237 `postInteractionCountersStory` (0x8a480e27) = `PostInteractionCounters`."""
         ...
     def premium_gift_code_option(self, *, users: int, months: int, currency: str, amount: int, store_product: str | None = None, store_quantity: int | None = None) -> TlObject:
-        """Layer 222 `premiumGiftCodeOption` (0x257e962b) = `PremiumGiftCodeOption`."""
+        """Layer 237 `premiumGiftCodeOption` (0x257e962b) = `PremiumGiftCodeOption`."""
         ...
     def premium_subscription_option(self, *, months: int, currency: str, amount: int, bot_url: str, current: bool = False, can_purchase_upgrade: bool = False, transaction: str | None = None, store_product: str | None = None) -> TlObject:
-        """Layer 222 `premiumSubscriptionOption` (0x5f2d1df2) = `PremiumSubscriptionOption`."""
+        """Layer 237 `premiumSubscriptionOption` (0x5f2d1df2) = `PremiumSubscriptionOption`."""
         ...
     def prepaid_giveaway(self, *, id: int, months: int, quantity: int, date: int) -> TlObject:
-        """Layer 222 `prepaidGiveaway` (0xb2539d54) = `PrepaidGiveaway`."""
+        """Layer 237 `prepaidGiveaway` (0xb2539d54) = `PrepaidGiveaway`."""
         ...
     def prepaid_stars_giveaway(self, *, id: int, stars: int, quantity: int, boosts: int, date: int) -> TlObject:
-        """Layer 222 `prepaidStarsGiveaway` (0x9a9d77e0) = `PrepaidGiveaway`."""
+        """Layer 237 `prepaidStarsGiveaway` (0x9a9d77e0) = `PrepaidGiveaway`."""
         ...
     def privacy_key_about(self) -> TlObject:
-        """Layer 222 `privacyKeyAbout` (0xa486b761) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyAbout` (0xa486b761) = `PrivacyKey`."""
         ...
     def privacy_key_added_by_phone(self) -> TlObject:
-        """Layer 222 `privacyKeyAddedByPhone` (0x42ffd42b) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyAddedByPhone` (0x42ffd42b) = `PrivacyKey`."""
         ...
     def privacy_key_birthday(self) -> TlObject:
-        """Layer 222 `privacyKeyBirthday` (0x2000a518) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyBirthday` (0x2000a518) = `PrivacyKey`."""
         ...
     def privacy_key_chat_invite(self) -> TlObject:
-        """Layer 222 `privacyKeyChatInvite` (0x500e6dfa) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyChatInvite` (0x500e6dfa) = `PrivacyKey`."""
         ...
     def privacy_key_forwards(self) -> TlObject:
-        """Layer 222 `privacyKeyForwards` (0x69ec56a3) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyForwards` (0x69ec56a3) = `PrivacyKey`."""
         ...
     def privacy_key_no_paid_messages(self) -> TlObject:
-        """Layer 222 `privacyKeyNoPaidMessages` (0x17d348d2) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyNoPaidMessages` (0x17d348d2) = `PrivacyKey`."""
         ...
     def privacy_key_phone_call(self) -> TlObject:
-        """Layer 222 `privacyKeyPhoneCall` (0x3d662b7b) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyPhoneCall` (0x3d662b7b) = `PrivacyKey`."""
         ...
     def privacy_key_phone_number(self) -> TlObject:
-        """Layer 222 `privacyKeyPhoneNumber` (0xd19ae46d) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyPhoneNumber` (0xd19ae46d) = `PrivacyKey`."""
         ...
     def privacy_key_phone_p2_p(self) -> TlObject:
-        """Layer 222 `privacyKeyPhoneP2P` (0x39491cc8) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyPhoneP2P` (0x39491cc8) = `PrivacyKey`."""
         ...
     def privacy_key_profile_photo(self) -> TlObject:
-        """Layer 222 `privacyKeyProfilePhoto` (0x96151fed) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyProfilePhoto` (0x96151fed) = `PrivacyKey`."""
         ...
     def privacy_key_saved_music(self) -> TlObject:
-        """Layer 222 `privacyKeySavedMusic` (0xff7a571b) = `PrivacyKey`."""
+        """Layer 237 `privacyKeySavedMusic` (0xff7a571b) = `PrivacyKey`."""
         ...
     def privacy_key_star_gifts_auto_save(self) -> TlObject:
-        """Layer 222 `privacyKeyStarGiftsAutoSave` (0x2ca4fdf8) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyStarGiftsAutoSave` (0x2ca4fdf8) = `PrivacyKey`."""
         ...
     def privacy_key_status_timestamp(self) -> TlObject:
-        """Layer 222 `privacyKeyStatusTimestamp` (0xbc2eab30) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyStatusTimestamp` (0xbc2eab30) = `PrivacyKey`."""
         ...
     def privacy_key_voice_messages(self) -> TlObject:
-        """Layer 222 `privacyKeyVoiceMessages` (0x0697f414) = `PrivacyKey`."""
+        """Layer 237 `privacyKeyVoiceMessages` (0x0697f414) = `PrivacyKey`."""
         ...
     def privacy_value_allow_all(self) -> TlObject:
-        """Layer 222 `privacyValueAllowAll` (0x65427b82) = `PrivacyRule`."""
+        """Layer 237 `privacyValueAllowAll` (0x65427b82) = `PrivacyRule`."""
         ...
     def privacy_value_allow_bots(self) -> TlObject:
-        """Layer 222 `privacyValueAllowBots` (0x21461b5d) = `PrivacyRule`."""
+        """Layer 237 `privacyValueAllowBots` (0x21461b5d) = `PrivacyRule`."""
         ...
     def privacy_value_allow_chat_participants(self, *, chats: list[int]) -> TlObject:
-        """Layer 222 `privacyValueAllowChatParticipants` (0x6b134e8e) = `PrivacyRule`."""
+        """Layer 237 `privacyValueAllowChatParticipants` (0x6b134e8e) = `PrivacyRule`."""
         ...
     def privacy_value_allow_close_friends(self) -> TlObject:
-        """Layer 222 `privacyValueAllowCloseFriends` (0xf7e8d89b) = `PrivacyRule`."""
+        """Layer 237 `privacyValueAllowCloseFriends` (0xf7e8d89b) = `PrivacyRule`."""
         ...
     def privacy_value_allow_contacts(self) -> TlObject:
-        """Layer 222 `privacyValueAllowContacts` (0xfffe1bac) = `PrivacyRule`."""
+        """Layer 237 `privacyValueAllowContacts` (0xfffe1bac) = `PrivacyRule`."""
         ...
     def privacy_value_allow_premium(self) -> TlObject:
-        """Layer 222 `privacyValueAllowPremium` (0xece9814b) = `PrivacyRule`."""
+        """Layer 237 `privacyValueAllowPremium` (0xece9814b) = `PrivacyRule`."""
         ...
     def privacy_value_allow_users(self, *, users: list[int]) -> TlObject:
-        """Layer 222 `privacyValueAllowUsers` (0xb8905fb2) = `PrivacyRule`."""
+        """Layer 237 `privacyValueAllowUsers` (0xb8905fb2) = `PrivacyRule`."""
         ...
     def privacy_value_disallow_all(self) -> TlObject:
-        """Layer 222 `privacyValueDisallowAll` (0x8b73e763) = `PrivacyRule`."""
+        """Layer 237 `privacyValueDisallowAll` (0x8b73e763) = `PrivacyRule`."""
         ...
     def privacy_value_disallow_bots(self) -> TlObject:
-        """Layer 222 `privacyValueDisallowBots` (0xf6a5f82f) = `PrivacyRule`."""
+        """Layer 237 `privacyValueDisallowBots` (0xf6a5f82f) = `PrivacyRule`."""
         ...
     def privacy_value_disallow_chat_participants(self, *, chats: list[int]) -> TlObject:
-        """Layer 222 `privacyValueDisallowChatParticipants` (0x41c87565) = `PrivacyRule`."""
+        """Layer 237 `privacyValueDisallowChatParticipants` (0x41c87565) = `PrivacyRule`."""
         ...
     def privacy_value_disallow_contacts(self) -> TlObject:
-        """Layer 222 `privacyValueDisallowContacts` (0xf888fa1a) = `PrivacyRule`."""
+        """Layer 237 `privacyValueDisallowContacts` (0xf888fa1a) = `PrivacyRule`."""
         ...
     def privacy_value_disallow_users(self, *, users: list[int]) -> TlObject:
-        """Layer 222 `privacyValueDisallowUsers` (0xe4621141) = `PrivacyRule`."""
+        """Layer 237 `privacyValueDisallowUsers` (0xe4621141) = `PrivacyRule`."""
         ...
     def profile_tab_files(self) -> TlObject:
-        """Layer 222 `profileTabFiles` (0xab339c00) = `ProfileTab`."""
+        """Layer 237 `profileTabFiles` (0xab339c00) = `ProfileTab`."""
         ...
     def profile_tab_gifs(self) -> TlObject:
-        """Layer 222 `profileTabGifs` (0xa2c0f695) = `ProfileTab`."""
+        """Layer 237 `profileTabGifs` (0xa2c0f695) = `ProfileTab`."""
         ...
     def profile_tab_gifts(self) -> TlObject:
-        """Layer 222 `profileTabGifts` (0x4d4bd46a) = `ProfileTab`."""
+        """Layer 237 `profileTabGifts` (0x4d4bd46a) = `ProfileTab`."""
         ...
     def profile_tab_links(self) -> TlObject:
-        """Layer 222 `profileTabLinks` (0xd3656499) = `ProfileTab`."""
+        """Layer 237 `profileTabLinks` (0xd3656499) = `ProfileTab`."""
         ...
     def profile_tab_media(self) -> TlObject:
-        """Layer 222 `profileTabMedia` (0x72c64955) = `ProfileTab`."""
+        """Layer 237 `profileTabMedia` (0x72c64955) = `ProfileTab`."""
         ...
     def profile_tab_music(self) -> TlObject:
-        """Layer 222 `profileTabMusic` (0x9f27d26e) = `ProfileTab`."""
+        """Layer 237 `profileTabMusic` (0x9f27d26e) = `ProfileTab`."""
         ...
     def profile_tab_posts(self) -> TlObject:
-        """Layer 222 `profileTabPosts` (0xb98cd696) = `ProfileTab`."""
+        """Layer 237 `profileTabPosts` (0xb98cd696) = `ProfileTab`."""
         ...
     def profile_tab_voice(self) -> TlObject:
-        """Layer 222 `profileTabVoice` (0xe477092e) = `ProfileTab`."""
+        """Layer 237 `profileTabVoice` (0xe477092e) = `ProfileTab`."""
         ...
     def public_forward_message(self, *, message: TlLike) -> TlObject:
-        """Layer 222 `publicForwardMessage` (0x01f2bf4a) = `PublicForward`."""
+        """Layer 237 `publicForwardMessage` (0x01f2bf4a) = `PublicForward`."""
         ...
     def public_forward_story(self, *, peer: TlLike, story: TlLike) -> TlObject:
-        """Layer 222 `publicForwardStory` (0xedf3add0) = `PublicForward`."""
+        """Layer 237 `publicForwardStory` (0xedf3add0) = `PublicForward`."""
         ...
     def quick_reply(self, *, shortcut_id: int, shortcut: str, top_message: int, count: int) -> TlObject:
-        """Layer 222 `quickReply` (0x0697102b) = `QuickReply`."""
+        """Layer 237 `quickReply` (0x0697102b) = `QuickReply`."""
         ...
     def reaction_count(self, *, reaction: TlLike, count: int, chosen_order: int | None = None) -> TlObject:
-        """Layer 222 `reactionCount` (0xa3d1cb80) = `ReactionCount`."""
+        """Layer 237 `reactionCount` (0xa3d1cb80) = `ReactionCount`."""
         ...
     def reaction_custom_emoji(self, *, document_id: int) -> TlObject:
-        """Layer 222 `reactionCustomEmoji` (0x8935fc73) = `Reaction`."""
+        """Layer 237 `reactionCustomEmoji` (0x8935fc73) = `Reaction`."""
         ...
     def reaction_emoji(self, *, emoticon: str) -> TlObject:
-        """Layer 222 `reactionEmoji` (0x1b2286b8) = `Reaction`."""
+        """Layer 237 `reactionEmoji` (0x1b2286b8) = `Reaction`."""
         ...
     def reaction_empty(self) -> TlObject:
-        """Layer 222 `reactionEmpty` (0x79f5d419) = `Reaction`."""
+        """Layer 237 `reactionEmpty` (0x79f5d419) = `Reaction`."""
         ...
     def reaction_notifications_from_all(self) -> TlObject:
-        """Layer 222 `reactionNotificationsFromAll` (0x4b9e22a0) = `ReactionNotificationsFrom`."""
+        """Layer 237 `reactionNotificationsFromAll` (0x4b9e22a0) = `ReactionNotificationsFrom`."""
         ...
     def reaction_notifications_from_contacts(self) -> TlObject:
-        """Layer 222 `reactionNotificationsFromContacts` (0xbac3a61a) = `ReactionNotificationsFrom`."""
+        """Layer 237 `reactionNotificationsFromContacts` (0xbac3a61a) = `ReactionNotificationsFrom`."""
         ...
     def reaction_paid(self) -> TlObject:
-        """Layer 222 `reactionPaid` (0x523da4eb) = `Reaction`."""
+        """Layer 237 `reactionPaid` (0x523da4eb) = `Reaction`."""
         ...
-    def reactions_notify_settings(self, *, sound: TlLike, show_previews: bool, messages_notify_from: TlLike | None = None, stories_notify_from: TlLike | None = None) -> TlObject:
-        """Layer 222 `reactionsNotifySettings` (0x56e34970) = `ReactionsNotifySettings`."""
+    def reactions_notify_settings(self, *, sound: TlLike, show_previews: bool, messages_notify_from: TlLike | None = None, stories_notify_from: TlLike | None = None, poll_votes_notify_from: TlLike | None = None) -> TlObject:
+        """Layer 237 `reactionsNotifySettings` (0x71e4ea58) = `ReactionsNotifySettings`."""
         ...
     def read_participant_date(self, *, user_id: int, date: int) -> TlObject:
-        """Layer 222 `readParticipantDate` (0x4a4ff172) = `ReadParticipantDate`."""
+        """Layer 237 `readParticipantDate` (0x4a4ff172) = `ReadParticipantDate`."""
         ...
     def received_notify_message(self, *, id: int, flags: int) -> TlObject:
-        """Layer 222 `receivedNotifyMessage` (0xa384b779) = `ReceivedNotifyMessage`."""
+        """Layer 237 `receivedNotifyMessage` (0xa384b779) = `ReceivedNotifyMessage`."""
         ...
     def recent_me_url_chat(self, *, url: str, chat_id: int) -> TlObject:
-        """Layer 222 `recentMeUrlChat` (0xb2da71d2) = `RecentMeUrl`."""
+        """Layer 237 `recentMeUrlChat` (0xb2da71d2) = `RecentMeUrl`."""
         ...
     def recent_me_url_chat_invite(self, *, url: str, chat_invite: TlLike) -> TlObject:
-        """Layer 222 `recentMeUrlChatInvite` (0xeb49081d) = `RecentMeUrl`."""
+        """Layer 237 `recentMeUrlChatInvite` (0xeb49081d) = `RecentMeUrl`."""
         ...
     def recent_me_url_sticker_set(self, *, url: str, set: TlLike) -> TlObject:
-        """Layer 222 `recentMeUrlStickerSet` (0xbc0a57dc) = `RecentMeUrl`."""
+        """Layer 237 `recentMeUrlStickerSet` (0xbc0a57dc) = `RecentMeUrl`."""
         ...
     def recent_me_url_unknown(self, *, url: str) -> TlObject:
-        """Layer 222 `recentMeUrlUnknown` (0x46e1d13d) = `RecentMeUrl`."""
+        """Layer 237 `recentMeUrlUnknown` (0x46e1d13d) = `RecentMeUrl`."""
         ...
     def recent_me_url_user(self, *, url: str, user_id: int) -> TlObject:
-        """Layer 222 `recentMeUrlUser` (0xb92c09e2) = `RecentMeUrl`."""
+        """Layer 237 `recentMeUrlUser` (0xb92c09e2) = `RecentMeUrl`."""
         ...
     def recent_story(self, *, live: bool = False, max_id: int | None = None) -> TlObject:
-        """Layer 222 `recentStory` (0x711d692d) = `RecentStory`."""
+        """Layer 237 `recentStory` (0x711d692d) = `RecentStory`."""
         ...
-    def reply_inline_markup(self, *, rows: list[TlLike]) -> TlObject:
-        """Layer 222 `replyInlineMarkup` (0x48a30254) = `ReplyMarkup`."""
+    def reply_inline_markup(self, *, rows: list[TlLike], force_reply: bool = False) -> TlObject:
+        """Layer 237 `replyInlineMarkup` (0xb2b15770) = `ReplyMarkup`."""
         ...
     def reply_keyboard_force_reply(self, *, single_use: bool = False, selective: bool = False, placeholder: str | None = None) -> TlObject:
-        """Layer 222 `replyKeyboardForceReply` (0x86b40b08) = `ReplyMarkup`."""
+        """Layer 237 `replyKeyboardForceReply` (0x86b40b08) = `ReplyMarkup`."""
         ...
     def reply_keyboard_hide(self, *, selective: bool = False) -> TlObject:
-        """Layer 222 `replyKeyboardHide` (0xa03e5b85) = `ReplyMarkup`."""
+        """Layer 237 `replyKeyboardHide` (0xa03e5b85) = `ReplyMarkup`."""
         ...
-    def reply_keyboard_markup(self, *, rows: list[TlLike], resize: bool = False, single_use: bool = False, selective: bool = False, persistent: bool = False, placeholder: str | None = None) -> TlObject:
-        """Layer 222 `replyKeyboardMarkup` (0x85dd99d1) = `ReplyMarkup`."""
+    def reply_keyboard_markup(self, *, rows: list[TlLike], resize: bool = False, single_use: bool = False, selective: bool = False, persistent: bool = False, force_reply: bool = False, placeholder: str | None = None) -> TlObject:
+        """Layer 237 `replyKeyboardMarkup` (0x85dd99d1) = `ReplyMarkup`."""
         ...
     def report_result_add_comment(self, *, option: bytes, optional: bool = False) -> TlObject:
-        """Layer 222 `reportResultAddComment` (0x6f09ac31) = `ReportResult`."""
+        """Layer 237 `reportResultAddComment` (0x6f09ac31) = `ReportResult`."""
         ...
     def report_result_choose_option(self, *, title: str, options: list[TlLike]) -> TlObject:
-        """Layer 222 `reportResultChooseOption` (0xf0e4e0b6) = `ReportResult`."""
+        """Layer 237 `reportResultChooseOption` (0xf0e4e0b6) = `ReportResult`."""
         ...
     def report_result_reported(self) -> TlObject:
-        """Layer 222 `reportResultReported` (0x8db33c4b) = `ReportResult`."""
+        """Layer 237 `reportResultReported` (0x8db33c4b) = `ReportResult`."""
         ...
     def request_peer_type_broadcast(self, *, creator: bool = False, has_username: bool | None = None, user_admin_rights: TlLike | None = None, bot_admin_rights: TlLike | None = None) -> TlObject:
-        """Layer 222 `requestPeerTypeBroadcast` (0x339bef6c) = `RequestPeerType`."""
+        """Layer 237 `requestPeerTypeBroadcast` (0x339bef6c) = `RequestPeerType`."""
         ...
     def request_peer_type_chat(self, *, creator: bool = False, bot_participant: bool = False, has_username: bool | None = None, forum: bool | None = None, user_admin_rights: TlLike | None = None, bot_admin_rights: TlLike | None = None) -> TlObject:
-        """Layer 222 `requestPeerTypeChat` (0xc9f06e1b) = `RequestPeerType`."""
+        """Layer 237 `requestPeerTypeChat` (0xc9f06e1b) = `RequestPeerType`."""
+        ...
+    def request_peer_type_create_bot(self, *, bot_managed: bool = False, suggested_name: str | None = None, suggested_username: str | None = None) -> TlObject:
+        """Layer 237 `requestPeerTypeCreateBot` (0x3e81e078) = `RequestPeerType`."""
         ...
     def request_peer_type_user(self, *, bot: bool | None = None, premium: bool | None = None) -> TlObject:
-        """Layer 222 `requestPeerTypeUser` (0x5f3b8a00) = `RequestPeerType`."""
+        """Layer 237 `requestPeerTypeUser` (0x5f3b8a00) = `RequestPeerType`."""
         ...
     def requested_peer_channel(self, *, channel_id: int, title: str | None = None, username: str | None = None, photo: TlLike | None = None) -> TlObject:
-        """Layer 222 `requestedPeerChannel` (0x8ba403e4) = `RequestedPeer`."""
+        """Layer 237 `requestedPeerChannel` (0x8ba403e4) = `RequestedPeer`."""
         ...
     def requested_peer_chat(self, *, chat_id: int, title: str | None = None, photo: TlLike | None = None) -> TlObject:
-        """Layer 222 `requestedPeerChat` (0x7307544f) = `RequestedPeer`."""
+        """Layer 237 `requestedPeerChat` (0x7307544f) = `RequestedPeer`."""
         ...
     def requested_peer_user(self, *, user_id: int, first_name: str | None = None, last_name: str | None = None, username: str | None = None, photo: TlLike | None = None) -> TlObject:
-        """Layer 222 `requestedPeerUser` (0xd62ff46a) = `RequestedPeer`."""
+        """Layer 237 `requestedPeerUser` (0xd62ff46a) = `RequestedPeer`."""
         ...
     def requirement_to_contact_empty(self) -> TlObject:
-        """Layer 222 `requirementToContactEmpty` (0x050a9839) = `RequirementToContact`."""
+        """Layer 237 `requirementToContactEmpty` (0x050a9839) = `RequirementToContact`."""
         ...
     def requirement_to_contact_paid_messages(self, *, stars_amount: int) -> TlObject:
-        """Layer 222 `requirementToContactPaidMessages` (0xb4f67e93) = `RequirementToContact`."""
+        """Layer 237 `requirementToContactPaidMessages` (0xb4f67e93) = `RequirementToContact`."""
         ...
     def requirement_to_contact_premium(self) -> TlObject:
-        """Layer 222 `requirementToContactPremium` (0xe581e4e9) = `RequirementToContact`."""
+        """Layer 237 `requirementToContactPremium` (0xe581e4e9) = `RequirementToContact`."""
         ...
     def restriction_reason(self, *, platform: str, reason: str, text: str) -> TlObject:
-        """Layer 222 `restrictionReason` (0xd072acb4) = `RestrictionReason`."""
+        """Layer 237 `restrictionReason` (0xd072acb4) = `RestrictionReason`."""
+        ...
+    def rich_button_style(self, *, bg_primary: bool = False, bg_danger: bool = False, bg_success: bool = False, link: bool = False) -> TlObject:
+        """Layer 237 `richButtonStyle` (0x03c610bd) = `RichButtonStyle`."""
+        ...
+    def rich_message(self, *, blocks: list[TlLike], photos: list[TlLike], documents: list[TlLike], rtl: bool = False, part: bool = False) -> TlObject:
+        """Layer 237 `richMessage` (0xbaf39d8b) = `RichMessage`."""
         ...
     def saved_dialog(self, *, peer: TlLike, top_message: int, pinned: bool = False) -> TlObject:
-        """Layer 222 `savedDialog` (0xbd87cb6c) = `SavedDialog`."""
+        """Layer 237 `savedDialog` (0xbd87cb6c) = `SavedDialog`."""
         ...
     def saved_phone_contact(self, *, phone: str, first_name: str, last_name: str, date: int) -> TlObject:
-        """Layer 222 `savedPhoneContact` (0x1142bd56) = `SavedContact`."""
+        """Layer 237 `savedPhoneContact` (0x1142bd56) = `SavedContact`."""
         ...
     def saved_reaction_tag(self, *, reaction: TlLike, count: int, title: str | None = None) -> TlObject:
-        """Layer 222 `savedReactionTag` (0xcb6ff828) = `SavedReactionTag`."""
+        """Layer 237 `savedReactionTag` (0xcb6ff828) = `SavedReactionTag`."""
         ...
     def saved_star_gift(self, *, date: int, gift: TlLike, name_hidden: bool = False, unsaved: bool = False, refunded: bool = False, can_upgrade: bool = False, pinned_to_top: bool = False, upgrade_separate: bool = False, from_id: TlLike | None = None, message: TlLike | None = None, msg_id: int | None = None, saved_id: int | None = None, convert_stars: int | None = None, upgrade_stars: int | None = None, can_export_at: int | None = None, transfer_stars: int | None = None, can_transfer_at: int | None = None, can_resell_at: int | None = None, collection_id: list[int] | None = None, prepaid_upgrade_hash: str | None = None, drop_original_details_stars: int | None = None, gift_num: int | None = None, can_craft_at: int | None = None) -> TlObject:
-        """Layer 222 `savedStarGift` (0x41df43fc) = `SavedStarGift`."""
+        """Layer 237 `savedStarGift` (0x41df43fc) = `SavedStarGift`."""
         ...
     def search_posts_flood(self, *, total_daily: int, remains: int, stars_amount: int, query_is_free: bool = False, wait_till: int | None = None) -> TlObject:
-        """Layer 222 `searchPostsFlood` (0x3e0b5b6a) = `SearchPostsFlood`."""
+        """Layer 237 `searchPostsFlood` (0x3e0b5b6a) = `SearchPostsFlood`."""
         ...
     def search_result_position(self, *, msg_id: int, date: int, offset: int) -> TlObject:
-        """Layer 222 `searchResultPosition` (0x7f648b67) = `SearchResultsPosition`."""
+        """Layer 237 `searchResultPosition` (0x7f648b67) = `SearchResultsPosition`."""
         ...
     def search_results_calendar_period(self, *, date: int, min_msg_id: int, max_msg_id: int, count: int) -> TlObject:
-        """Layer 222 `searchResultsCalendarPeriod` (0xc9b0539f) = `SearchResultsCalendarPeriod`."""
+        """Layer 237 `searchResultsCalendarPeriod` (0xc9b0539f) = `SearchResultsCalendarPeriod`."""
         ...
     def secure_credentials_encrypted(self, *, data: bytes, hash: bytes, secret: bytes) -> TlObject:
-        """Layer 222 `secureCredentialsEncrypted` (0x33f0ea47) = `SecureCredentialsEncrypted`."""
+        """Layer 237 `secureCredentialsEncrypted` (0x33f0ea47) = `SecureCredentialsEncrypted`."""
         ...
     def secure_data(self, *, data: bytes, data_hash: bytes, secret: bytes) -> TlObject:
-        """Layer 222 `secureData` (0x8aeabec3) = `SecureData`."""
+        """Layer 237 `secureData` (0x8aeabec3) = `SecureData`."""
         ...
     def secure_file(self, *, id: int, access_hash: int, size: int, dc_id: int, date: int, file_hash: bytes, secret: bytes) -> TlObject:
-        """Layer 222 `secureFile` (0x7d09c27e) = `SecureFile`."""
+        """Layer 237 `secureFile` (0x7d09c27e) = `SecureFile`."""
         ...
     def secure_file_empty(self) -> TlObject:
-        """Layer 222 `secureFileEmpty` (0x64199744) = `SecureFile`."""
+        """Layer 237 `secureFileEmpty` (0x64199744) = `SecureFile`."""
         ...
     def secure_password_kdf_algo_pbkdf2_hmacsha512iter100000(self, *, salt: bytes) -> TlObject:
-        """Layer 222 `securePasswordKdfAlgoPBKDF2HMACSHA512iter100000` (0xbbf2dda0) = `SecurePasswordKdfAlgo`."""
+        """Layer 237 `securePasswordKdfAlgoPBKDF2HMACSHA512iter100000` (0xbbf2dda0) = `SecurePasswordKdfAlgo`."""
         ...
     def secure_password_kdf_algo_sha512(self, *, salt: bytes) -> TlObject:
-        """Layer 222 `securePasswordKdfAlgoSHA512` (0x86471d92) = `SecurePasswordKdfAlgo`."""
+        """Layer 237 `securePasswordKdfAlgoSHA512` (0x86471d92) = `SecurePasswordKdfAlgo`."""
         ...
     def secure_password_kdf_algo_unknown(self) -> TlObject:
-        """Layer 222 `securePasswordKdfAlgoUnknown` (0x004a8537) = `SecurePasswordKdfAlgo`."""
+        """Layer 237 `securePasswordKdfAlgoUnknown` (0x004a8537) = `SecurePasswordKdfAlgo`."""
         ...
     def secure_plain_email(self, *, email: str) -> TlObject:
-        """Layer 222 `securePlainEmail` (0x21ec5a5f) = `SecurePlainData`."""
+        """Layer 237 `securePlainEmail` (0x21ec5a5f) = `SecurePlainData`."""
         ...
     def secure_plain_phone(self, *, phone: str) -> TlObject:
-        """Layer 222 `securePlainPhone` (0x7d6099dd) = `SecurePlainData`."""
+        """Layer 237 `securePlainPhone` (0x7d6099dd) = `SecurePlainData`."""
         ...
     def secure_required_type(self, *, type: TlLike, native_names: bool = False, selfie_required: bool = False, translation_required: bool = False) -> TlObject:
-        """Layer 222 `secureRequiredType` (0x829d99da) = `SecureRequiredType`."""
+        """Layer 237 `secureRequiredType` (0x829d99da) = `SecureRequiredType`."""
         ...
     def secure_required_type_one_of(self, *, types: list[TlLike]) -> TlObject:
-        """Layer 222 `secureRequiredTypeOneOf` (0x027477b4) = `SecureRequiredType`."""
+        """Layer 237 `secureRequiredTypeOneOf` (0x027477b4) = `SecureRequiredType`."""
         ...
     def secure_secret_settings(self, *, secure_algo: TlLike, secure_secret: bytes, secure_secret_id: int) -> TlObject:
-        """Layer 222 `secureSecretSettings` (0x1527bcac) = `SecureSecretSettings`."""
+        """Layer 237 `secureSecretSettings` (0x1527bcac) = `SecureSecretSettings`."""
         ...
     def secure_value(self, *, type: TlLike, hash: bytes, data: TlLike | None = None, front_side: TlLike | None = None, reverse_side: TlLike | None = None, selfie: TlLike | None = None, translation: list[TlLike] | None = None, files: list[TlLike] | None = None, plain_data: TlLike | None = None) -> TlObject:
-        """Layer 222 `secureValue` (0x187fa0ca) = `SecureValue`."""
+        """Layer 237 `secureValue` (0x187fa0ca) = `SecureValue`."""
         ...
     def secure_value_error(self, *, type: TlLike, hash: bytes, text: str) -> TlObject:
-        """Layer 222 `secureValueError` (0x869d758f) = `SecureValueError`."""
+        """Layer 237 `secureValueError` (0x869d758f) = `SecureValueError`."""
         ...
     def secure_value_error_data(self, *, type: TlLike, data_hash: bytes, field: str, text: str) -> TlObject:
-        """Layer 222 `secureValueErrorData` (0xe8a40bd9) = `SecureValueError`."""
+        """Layer 237 `secureValueErrorData` (0xe8a40bd9) = `SecureValueError`."""
         ...
     def secure_value_error_file(self, *, type: TlLike, file_hash: bytes, text: str) -> TlObject:
-        """Layer 222 `secureValueErrorFile` (0x7a700873) = `SecureValueError`."""
+        """Layer 237 `secureValueErrorFile` (0x7a700873) = `SecureValueError`."""
         ...
     def secure_value_error_files(self, *, type: TlLike, file_hash: list[bytes], text: str) -> TlObject:
-        """Layer 222 `secureValueErrorFiles` (0x666220e9) = `SecureValueError`."""
+        """Layer 237 `secureValueErrorFiles` (0x666220e9) = `SecureValueError`."""
         ...
     def secure_value_error_front_side(self, *, type: TlLike, file_hash: bytes, text: str) -> TlObject:
-        """Layer 222 `secureValueErrorFrontSide` (0x00be3dfa) = `SecureValueError`."""
+        """Layer 237 `secureValueErrorFrontSide` (0x00be3dfa) = `SecureValueError`."""
         ...
     def secure_value_error_reverse_side(self, *, type: TlLike, file_hash: bytes, text: str) -> TlObject:
-        """Layer 222 `secureValueErrorReverseSide` (0x868a2aa5) = `SecureValueError`."""
+        """Layer 237 `secureValueErrorReverseSide` (0x868a2aa5) = `SecureValueError`."""
         ...
     def secure_value_error_selfie(self, *, type: TlLike, file_hash: bytes, text: str) -> TlObject:
-        """Layer 222 `secureValueErrorSelfie` (0xe537ced6) = `SecureValueError`."""
+        """Layer 237 `secureValueErrorSelfie` (0xe537ced6) = `SecureValueError`."""
         ...
     def secure_value_error_translation_file(self, *, type: TlLike, file_hash: bytes, text: str) -> TlObject:
-        """Layer 222 `secureValueErrorTranslationFile` (0xa1144770) = `SecureValueError`."""
+        """Layer 237 `secureValueErrorTranslationFile` (0xa1144770) = `SecureValueError`."""
         ...
     def secure_value_error_translation_files(self, *, type: TlLike, file_hash: list[bytes], text: str) -> TlObject:
-        """Layer 222 `secureValueErrorTranslationFiles` (0x34636dd8) = `SecureValueError`."""
+        """Layer 237 `secureValueErrorTranslationFiles` (0x34636dd8) = `SecureValueError`."""
         ...
     def secure_value_hash(self, *, type: TlLike, hash: bytes) -> TlObject:
-        """Layer 222 `secureValueHash` (0xed1ecdb0) = `SecureValueHash`."""
+        """Layer 237 `secureValueHash` (0xed1ecdb0) = `SecureValueHash`."""
         ...
     def secure_value_type_address(self) -> TlObject:
-        """Layer 222 `secureValueTypeAddress` (0xcbe31e26) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeAddress` (0xcbe31e26) = `SecureValueType`."""
         ...
     def secure_value_type_bank_statement(self) -> TlObject:
-        """Layer 222 `secureValueTypeBankStatement` (0x89137c0d) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeBankStatement` (0x89137c0d) = `SecureValueType`."""
         ...
     def secure_value_type_driver_license(self) -> TlObject:
-        """Layer 222 `secureValueTypeDriverLicense` (0x06e425c4) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeDriverLicense` (0x06e425c4) = `SecureValueType`."""
         ...
     def secure_value_type_email(self) -> TlObject:
-        """Layer 222 `secureValueTypeEmail` (0x8e3ca7ee) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeEmail` (0x8e3ca7ee) = `SecureValueType`."""
         ...
     def secure_value_type_identity_card(self) -> TlObject:
-        """Layer 222 `secureValueTypeIdentityCard` (0xa0d0744b) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeIdentityCard` (0xa0d0744b) = `SecureValueType`."""
         ...
     def secure_value_type_internal_passport(self) -> TlObject:
-        """Layer 222 `secureValueTypeInternalPassport` (0x99a48f23) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeInternalPassport` (0x99a48f23) = `SecureValueType`."""
         ...
     def secure_value_type_passport(self) -> TlObject:
-        """Layer 222 `secureValueTypePassport` (0x3dac6a00) = `SecureValueType`."""
+        """Layer 237 `secureValueTypePassport` (0x3dac6a00) = `SecureValueType`."""
         ...
     def secure_value_type_passport_registration(self) -> TlObject:
-        """Layer 222 `secureValueTypePassportRegistration` (0x99e3806a) = `SecureValueType`."""
+        """Layer 237 `secureValueTypePassportRegistration` (0x99e3806a) = `SecureValueType`."""
         ...
     def secure_value_type_personal_details(self) -> TlObject:
-        """Layer 222 `secureValueTypePersonalDetails` (0x9d2a81e3) = `SecureValueType`."""
+        """Layer 237 `secureValueTypePersonalDetails` (0x9d2a81e3) = `SecureValueType`."""
         ...
     def secure_value_type_phone(self) -> TlObject:
-        """Layer 222 `secureValueTypePhone` (0xb320aadb) = `SecureValueType`."""
+        """Layer 237 `secureValueTypePhone` (0xb320aadb) = `SecureValueType`."""
         ...
     def secure_value_type_rental_agreement(self) -> TlObject:
-        """Layer 222 `secureValueTypeRentalAgreement` (0x8b883488) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeRentalAgreement` (0x8b883488) = `SecureValueType`."""
         ...
     def secure_value_type_temporary_registration(self) -> TlObject:
-        """Layer 222 `secureValueTypeTemporaryRegistration` (0xea02ec33) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeTemporaryRegistration` (0xea02ec33) = `SecureValueType`."""
         ...
     def secure_value_type_utility_bill(self) -> TlObject:
-        """Layer 222 `secureValueTypeUtilityBill` (0xfc36954e) = `SecureValueType`."""
+        """Layer 237 `secureValueTypeUtilityBill` (0xfc36954e) = `SecureValueType`."""
         ...
     def send_as_peer(self, *, peer: TlLike, premium_required: bool = False) -> TlObject:
-        """Layer 222 `sendAsPeer` (0xb81c7034) = `SendAsPeer`."""
+        """Layer 237 `sendAsPeer` (0xb81c7034) = `SendAsPeer`."""
         ...
     def send_message_cancel_action(self) -> TlObject:
-        """Layer 222 `sendMessageCancelAction` (0xfd5ec8f5) = `SendMessageAction`."""
+        """Layer 237 `sendMessageCancelAction` (0xfd5ec8f5) = `SendMessageAction`."""
         ...
     def send_message_choose_contact_action(self) -> TlObject:
-        """Layer 222 `sendMessageChooseContactAction` (0x628cbc6f) = `SendMessageAction`."""
+        """Layer 237 `sendMessageChooseContactAction` (0x628cbc6f) = `SendMessageAction`."""
         ...
     def send_message_choose_sticker_action(self) -> TlObject:
-        """Layer 222 `sendMessageChooseStickerAction` (0xb05ac6b1) = `SendMessageAction`."""
+        """Layer 237 `sendMessageChooseStickerAction` (0xb05ac6b1) = `SendMessageAction`."""
         ...
     def send_message_emoji_interaction(self, *, emoticon: str, msg_id: int, interaction: TlLike) -> TlObject:
-        """Layer 222 `sendMessageEmojiInteraction` (0x25972bcb) = `SendMessageAction`."""
+        """Layer 237 `sendMessageEmojiInteraction` (0x25972bcb) = `SendMessageAction`."""
         ...
     def send_message_emoji_interaction_seen(self, *, emoticon: str) -> TlObject:
-        """Layer 222 `sendMessageEmojiInteractionSeen` (0xb665902e) = `SendMessageAction`."""
+        """Layer 237 `sendMessageEmojiInteractionSeen` (0xb665902e) = `SendMessageAction`."""
         ...
     def send_message_game_play_action(self) -> TlObject:
-        """Layer 222 `sendMessageGamePlayAction` (0xdd6a8f48) = `SendMessageAction`."""
+        """Layer 237 `sendMessageGamePlayAction` (0xdd6a8f48) = `SendMessageAction`."""
         ...
     def send_message_geo_location_action(self) -> TlObject:
-        """Layer 222 `sendMessageGeoLocationAction` (0x176f8ba1) = `SendMessageAction`."""
+        """Layer 237 `sendMessageGeoLocationAction` (0x176f8ba1) = `SendMessageAction`."""
         ...
     def send_message_history_import_action(self, *, progress: int) -> TlObject:
-        """Layer 222 `sendMessageHistoryImportAction` (0xdbda9246) = `SendMessageAction`."""
+        """Layer 237 `sendMessageHistoryImportAction` (0xdbda9246) = `SendMessageAction`."""
         ...
     def send_message_record_audio_action(self) -> TlObject:
-        """Layer 222 `sendMessageRecordAudioAction` (0xd52f73f7) = `SendMessageAction`."""
+        """Layer 237 `sendMessageRecordAudioAction` (0xd52f73f7) = `SendMessageAction`."""
         ...
     def send_message_record_round_action(self) -> TlObject:
-        """Layer 222 `sendMessageRecordRoundAction` (0x88f27fbc) = `SendMessageAction`."""
+        """Layer 237 `sendMessageRecordRoundAction` (0x88f27fbc) = `SendMessageAction`."""
         ...
     def send_message_record_video_action(self) -> TlObject:
-        """Layer 222 `sendMessageRecordVideoAction` (0xa187d66f) = `SendMessageAction`."""
+        """Layer 237 `sendMessageRecordVideoAction` (0xa187d66f) = `SendMessageAction`."""
         ...
-    def send_message_text_draft_action(self, *, text: TlLike, random_id: int | None = None) -> TlObject:
-        """Layer 222 `sendMessageTextDraftAction` (0x376d975c) = `SendMessageAction`."""
+    def send_message_rich_message_draft_action(self, *, rich_message: TlLike, can_stop: bool = False, keep_on_stop: bool = False, random_id: int | None = None) -> TlObject:
+        """Layer 237 `sendMessageRichMessageDraftAction` (0x52564893) = `SendMessageAction`."""
+        ...
+    def send_message_stop_draft_action(self, *, random_id: int | None = None) -> TlObject:
+        """Layer 237 `sendMessageStopDraftAction` (0xfbf902b0) = `SendMessageAction`."""
+        ...
+    def send_message_text_draft_action(self, *, text: TlLike, can_stop: bool = False, keep_on_stop: bool = False, random_id: int | None = None) -> TlObject:
+        """Layer 237 `sendMessageTextDraftAction` (0x3630b85a) = `SendMessageAction`."""
         ...
     def send_message_typing_action(self) -> TlObject:
-        """Layer 222 `sendMessageTypingAction` (0x16bf744e) = `SendMessageAction`."""
+        """Layer 237 `sendMessageTypingAction` (0x16bf744e) = `SendMessageAction`."""
         ...
     def send_message_upload_audio_action(self, *, progress: int) -> TlObject:
-        """Layer 222 `sendMessageUploadAudioAction` (0xf351d7ab) = `SendMessageAction`."""
+        """Layer 237 `sendMessageUploadAudioAction` (0xf351d7ab) = `SendMessageAction`."""
         ...
     def send_message_upload_document_action(self, *, progress: int) -> TlObject:
-        """Layer 222 `sendMessageUploadDocumentAction` (0xaa0cd9e4) = `SendMessageAction`."""
+        """Layer 237 `sendMessageUploadDocumentAction` (0xaa0cd9e4) = `SendMessageAction`."""
         ...
     def send_message_upload_photo_action(self, *, progress: int) -> TlObject:
-        """Layer 222 `sendMessageUploadPhotoAction` (0xd1d34a26) = `SendMessageAction`."""
+        """Layer 237 `sendMessageUploadPhotoAction` (0xd1d34a26) = `SendMessageAction`."""
         ...
     def send_message_upload_round_action(self, *, progress: int) -> TlObject:
-        """Layer 222 `sendMessageUploadRoundAction` (0x243e1c66) = `SendMessageAction`."""
+        """Layer 237 `sendMessageUploadRoundAction` (0x243e1c66) = `SendMessageAction`."""
         ...
     def send_message_upload_video_action(self, *, progress: int) -> TlObject:
-        """Layer 222 `sendMessageUploadVideoAction` (0xe9763aec) = `SendMessageAction`."""
+        """Layer 237 `sendMessageUploadVideoAction` (0xe9763aec) = `SendMessageAction`."""
+        ...
+    def share_theme_backdrop_option(self, *, backdrop_id: int, name: str, center_color: int, edge_color: int, pattern_color: int, text_color: int) -> TlObject:
+        """Layer 237 `shareThemeBackdropOption` (0x45c1d652) = `ShareThemeBackdropOption`."""
+        ...
+    def share_theme_backdrops(self, *, hash: int, backdrops: list[TlLike]) -> TlObject:
+        """Layer 237 `shareThemeBackdrops` (0xaaeadce0) = `ShareThemeBackdrops`."""
+        ...
+    def share_theme_backdrops_not_modified(self) -> TlObject:
+        """Layer 237 `shareThemeBackdropsNotModified` (0x7a3f6dff) = `ShareThemeBackdrops`."""
+        ...
+    def share_theme_default(self) -> TlObject:
+        """Layer 237 `shareThemeDefault` (0x95ace84f) = `ShareTheme`."""
+        ...
+    def share_theme_emoji_backdrop(self, *, backdrop_id: int | None = None, emojis: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `shareThemeEmojiBackdrop` (0x64b334e1) = `ShareTheme`."""
+        ...
+    def share_theme_gift(self, *, stargift: TlLike) -> TlObject:
+        """Layer 237 `shareThemeGift` (0xebece66d) = `ShareTheme`."""
         ...
     def shipping_option(self, *, id: str, title: str, prices: list[TlLike]) -> TlObject:
-        """Layer 222 `shippingOption` (0xb6213cdf) = `ShippingOption`."""
+        """Layer 237 `shippingOption` (0xb6213cdf) = `ShippingOption`."""
         ...
     def sms_job(self, *, job_id: str, phone_number: str, text: str) -> TlObject:
-        """Layer 222 `smsJob` (0xe6a1eeb8) = `SmsJob`."""
+        """Layer 237 `smsJob` (0xe6a1eeb8) = `SmsJob`."""
         ...
     def speaking_in_group_call_action(self) -> TlObject:
-        """Layer 222 `speakingInGroupCallAction` (0xd92c2285) = `SendMessageAction`."""
+        """Layer 237 `speakingInGroupCallAction` (0xd92c2285) = `SendMessageAction`."""
         ...
     def sponsored_message(self, *, random_id: bytes, url: str, title: str, message: str, button_text: str, recommended: bool = False, can_report: bool = False, entities: list[TlLike] | None = None, photo: TlLike | None = None, media: TlLike | None = None, color: TlLike | None = None, sponsor_info: str | None = None, additional_info: str | None = None, min_display_duration: int | None = None, max_display_duration: int | None = None) -> TlObject:
-        """Layer 222 `sponsoredMessage` (0x7dbf8673) = `SponsoredMessage`."""
+        """Layer 237 `sponsoredMessage` (0x7dbf8673) = `SponsoredMessage`."""
         ...
     def sponsored_message_report_option(self, *, text: str, option: bytes) -> TlObject:
-        """Layer 222 `sponsoredMessageReportOption` (0x430d3150) = `SponsoredMessageReportOption`."""
+        """Layer 237 `sponsoredMessageReportOption` (0x430d3150) = `SponsoredMessageReportOption`."""
         ...
     def sponsored_peer(self, *, random_id: bytes, peer: TlLike, sponsor_info: str | None = None, additional_info: str | None = None) -> TlObject:
-        """Layer 222 `sponsoredPeer` (0xc69708d3) = `SponsoredPeer`."""
+        """Layer 237 `sponsoredPeer` (0xc69708d3) = `SponsoredPeer`."""
         ...
-    def star_gift(self, *, id: int, sticker: TlLike, stars: int, convert_stars: int, limited: bool = False, sold_out: bool = False, birthday: bool = False, require_premium: bool = False, limited_per_user: bool = False, peer_color_available: bool = False, auction: bool = False, availability_remains: int | None = None, availability_total: int | None = None, availability_resale: int | None = None, first_sale_date: int | None = None, last_sale_date: int | None = None, upgrade_stars: int | None = None, resell_min_stars: int | None = None, title: str | None = None, released_by: TlLike | None = None, per_user_total: int | None = None, per_user_remains: int | None = None, locked_until_date: int | None = None, auction_slug: str | None = None, gifts_per_round: int | None = None, auction_start_date: int | None = None, upgrade_variants: int | None = None, background: TlLike | None = None) -> TlObject:
-        """Layer 222 `starGift` (0x313a9547) = `StarGift`."""
+    def star_gift(self, *, id: int, sticker: TlLike, stars: int, convert_stars: int, limited: bool = False, sold_out: bool = False, birthday: bool = False, require_premium: bool = False, limited_per_user: bool = False, peer_color_available: bool = False, auction: bool = False, new: bool = False, availability_remains: int | None = None, availability_total: int | None = None, availability_resale: int | None = None, first_sale_date: int | None = None, last_sale_date: int | None = None, upgrade_stars: int | None = None, resell_min_stars: int | None = None, title: str | None = None, released_by: TlLike | None = None, per_user_total: int | None = None, per_user_remains: int | None = None, locked_until_date: int | None = None, auction_slug: str | None = None, gifts_per_round: int | None = None, auction_start_date: int | None = None, upgrade_variants: int | None = None, background: TlLike | None = None) -> TlObject:
+        """Layer 237 `starGift` (0x313a9547) = `StarGift`."""
         ...
     def star_gift_active_auction_state(self, *, gift: TlLike, state: TlLike, user_state: TlLike) -> TlObject:
-        """Layer 222 `starGiftActiveAuctionState` (0xd31bc45d) = `StarGiftActiveAuctionState`."""
+        """Layer 237 `starGiftActiveAuctionState` (0xd31bc45d) = `StarGiftActiveAuctionState`."""
         ...
     def star_gift_attribute_backdrop(self, *, name: str, backdrop_id: int, center_color: int, edge_color: int, pattern_color: int, text_color: int, rarity: TlLike) -> TlObject:
-        """Layer 222 `starGiftAttributeBackdrop` (0x9f2504e4) = `StarGiftAttribute`."""
+        """Layer 237 `starGiftAttributeBackdrop` (0x9f2504e4) = `StarGiftAttribute`."""
         ...
     def star_gift_attribute_counter(self, *, attribute: TlLike, count: int) -> TlObject:
-        """Layer 222 `starGiftAttributeCounter` (0x2eb1b658) = `StarGiftAttributeCounter`."""
+        """Layer 237 `starGiftAttributeCounter` (0x2eb1b658) = `StarGiftAttributeCounter`."""
         ...
     def star_gift_attribute_id_backdrop(self, *, backdrop_id: int) -> TlObject:
-        """Layer 222 `starGiftAttributeIdBackdrop` (0x1f01c757) = `StarGiftAttributeId`."""
+        """Layer 237 `starGiftAttributeIdBackdrop` (0x1f01c757) = `StarGiftAttributeId`."""
         ...
     def star_gift_attribute_id_model(self, *, document_id: int) -> TlObject:
-        """Layer 222 `starGiftAttributeIdModel` (0x48aaae3c) = `StarGiftAttributeId`."""
+        """Layer 237 `starGiftAttributeIdModel` (0x48aaae3c) = `StarGiftAttributeId`."""
         ...
     def star_gift_attribute_id_pattern(self, *, document_id: int) -> TlObject:
-        """Layer 222 `starGiftAttributeIdPattern` (0x4a162433) = `StarGiftAttributeId`."""
+        """Layer 237 `starGiftAttributeIdPattern` (0x4a162433) = `StarGiftAttributeId`."""
         ...
     def star_gift_attribute_model(self, *, name: str, document: TlLike, rarity: TlLike, crafted: bool = False) -> TlObject:
-        """Layer 222 `starGiftAttributeModel` (0x565251e2) = `StarGiftAttribute`."""
+        """Layer 237 `starGiftAttributeModel` (0x565251e2) = `StarGiftAttribute`."""
         ...
     def star_gift_attribute_original_details(self, *, recipient_id: TlLike, date: int, sender_id: TlLike | None = None, message: TlLike | None = None) -> TlObject:
-        """Layer 222 `starGiftAttributeOriginalDetails` (0xe0bff26c) = `StarGiftAttribute`."""
+        """Layer 237 `starGiftAttributeOriginalDetails` (0xe0bff26c) = `StarGiftAttribute`."""
         ...
     def star_gift_attribute_pattern(self, *, name: str, document: TlLike, rarity: TlLike) -> TlObject:
-        """Layer 222 `starGiftAttributePattern` (0x4e7085ea) = `StarGiftAttribute`."""
+        """Layer 237 `starGiftAttributePattern` (0x4e7085ea) = `StarGiftAttribute`."""
         ...
     def star_gift_attribute_rarity(self, *, permille: int) -> TlObject:
-        """Layer 222 `starGiftAttributeRarity` (0x36437737) = `StarGiftAttributeRarity`."""
+        """Layer 237 `starGiftAttributeRarity` (0x36437737) = `StarGiftAttributeRarity`."""
         ...
     def star_gift_attribute_rarity_epic(self) -> TlObject:
-        """Layer 222 `starGiftAttributeRarityEpic` (0x78fbf3a8) = `StarGiftAttributeRarity`."""
+        """Layer 237 `starGiftAttributeRarityEpic` (0x78fbf3a8) = `StarGiftAttributeRarity`."""
         ...
     def star_gift_attribute_rarity_legendary(self) -> TlObject:
-        """Layer 222 `starGiftAttributeRarityLegendary` (0xcef7e7a8) = `StarGiftAttributeRarity`."""
+        """Layer 237 `starGiftAttributeRarityLegendary` (0xcef7e7a8) = `StarGiftAttributeRarity`."""
         ...
     def star_gift_attribute_rarity_rare(self) -> TlObject:
-        """Layer 222 `starGiftAttributeRarityRare` (0xf08d516b) = `StarGiftAttributeRarity`."""
+        """Layer 237 `starGiftAttributeRarityRare` (0xf08d516b) = `StarGiftAttributeRarity`."""
         ...
     def star_gift_attribute_rarity_uncommon(self) -> TlObject:
-        """Layer 222 `starGiftAttributeRarityUncommon` (0xdbce6389) = `StarGiftAttributeRarity`."""
+        """Layer 237 `starGiftAttributeRarityUncommon` (0xdbce6389) = `StarGiftAttributeRarity`."""
         ...
     def star_gift_auction_acquired_gift(self, *, peer: TlLike, date: int, bid_amount: int, round: int, pos: int, name_hidden: bool = False, message: TlLike | None = None, gift_num: int | None = None) -> TlObject:
-        """Layer 222 `starGiftAuctionAcquiredGift` (0x42b00348) = `StarGiftAuctionAcquiredGift`."""
+        """Layer 237 `starGiftAuctionAcquiredGift` (0x42b00348) = `StarGiftAuctionAcquiredGift`."""
         ...
     def star_gift_auction_round(self, *, num: int, duration: int) -> TlObject:
-        """Layer 222 `starGiftAuctionRound` (0x3aae0528) = `StarGiftAuctionRound`."""
+        """Layer 237 `starGiftAuctionRound` (0x3aae0528) = `StarGiftAuctionRound`."""
         ...
     def star_gift_auction_round_extendable(self, *, num: int, duration: int, extend_top: int, extend_window: int) -> TlObject:
-        """Layer 222 `starGiftAuctionRoundExtendable` (0x0aa021e5) = `StarGiftAuctionRound`."""
+        """Layer 237 `starGiftAuctionRoundExtendable` (0x0aa021e5) = `StarGiftAuctionRound`."""
         ...
     def star_gift_auction_state(self, *, version: int, start_date: int, end_date: int, min_bid_amount: int, bid_levels: list[TlLike], top_bidders: list[int], next_round_at: int, last_gift_num: int, gifts_left: int, current_round: int, total_rounds: int, rounds: list[TlLike]) -> TlObject:
-        """Layer 222 `starGiftAuctionState` (0x771a4e66) = `StarGiftAuctionState`."""
+        """Layer 237 `starGiftAuctionState` (0x771a4e66) = `StarGiftAuctionState`."""
         ...
     def star_gift_auction_state_finished(self, *, start_date: int, end_date: int, average_price: int, listed_count: int | None = None, fragment_listed_count: int | None = None, fragment_listed_url: str | None = None) -> TlObject:
-        """Layer 222 `starGiftAuctionStateFinished` (0x972dabbf) = `StarGiftAuctionState`."""
+        """Layer 237 `starGiftAuctionStateFinished` (0x972dabbf) = `StarGiftAuctionState`."""
         ...
     def star_gift_auction_state_not_modified(self) -> TlObject:
-        """Layer 222 `starGiftAuctionStateNotModified` (0xfe333952) = `StarGiftAuctionState`."""
+        """Layer 237 `starGiftAuctionStateNotModified` (0xfe333952) = `StarGiftAuctionState`."""
         ...
     def star_gift_auction_user_state(self, *, acquired_count: int, returned: bool = False, bid_amount: int | None = None, bid_date: int | None = None, min_bid_amount: int | None = None, bid_peer: TlLike | None = None) -> TlObject:
-        """Layer 222 `starGiftAuctionUserState` (0x2eeed1c4) = `StarGiftAuctionUserState`."""
+        """Layer 237 `starGiftAuctionUserState` (0x2eeed1c4) = `StarGiftAuctionUserState`."""
         ...
     def star_gift_background(self, *, center_color: int, edge_color: int, text_color: int) -> TlObject:
-        """Layer 222 `starGiftBackground` (0xaff56398) = `StarGiftBackground`."""
+        """Layer 237 `starGiftBackground` (0xaff56398) = `StarGiftBackground`."""
         ...
     def star_gift_collection(self, *, collection_id: int, title: str, gifts_count: int, hash: int, icon: TlLike | None = None) -> TlObject:
-        """Layer 222 `starGiftCollection` (0x9d6b13b0) = `StarGiftCollection`."""
+        """Layer 237 `starGiftCollection` (0x9d6b13b0) = `StarGiftCollection`."""
         ...
-    def star_gift_unique(self, *, id: int, gift_id: int, title: str, slug: str, num: int, attributes: list[TlLike], availability_issued: int, availability_total: int, require_premium: bool = False, resale_ton_only: bool = False, theme_available: bool = False, burned: bool = False, crafted: bool = False, owner_id: TlLike | None = None, owner_name: str | None = None, owner_address: str | None = None, gift_address: str | None = None, resell_amount: list[TlLike] | None = None, released_by: TlLike | None = None, value_amount: int | None = None, value_currency: str | None = None, value_usd_amount: int | None = None, theme_peer: TlLike | None = None, peer_color: TlLike | None = None, host_id: TlLike | None = None, offer_min_stars: int | None = None, craft_chance_permille: int | None = None) -> TlObject:
-        """Layer 222 `starGiftUnique` (0x85f0a9cd) = `StarGift`."""
+    def star_gift_unique(self, *, id: int, gift_id: int, title: str, slug: str, num: int, attributes: list[TlLike], availability_issued: int, availability_total: int, require_premium: bool = False, resale_ton_only: bool = False, theme_available: bool = False, burned: bool = False, crafted: bool = False, onchain_sale: bool = False, fixed_sale: bool = False, my_sale: bool = False, offer_min_amount: int | None = None, fee_bps: int | None = None, owner_id: TlLike | None = None, owner_name: str | None = None, owner_address: str | None = None, gift_address: str | None = None, resell_amount: list[TlLike] | None = None, released_by: TlLike | None = None, value_amount: int | None = None, value_currency: str | None = None, value_usd_amount: int | None = None, theme_peer: TlLike | None = None, peer_color: TlLike | None = None, host_id: TlLike | None = None, offer_min_stars: int | None = None, craft_chance_permille: int | None = None) -> TlObject:
+        """Layer 237 `starGiftUnique` (0x87214192) = `StarGift`."""
         ...
     def star_gift_upgrade_price(self, *, date: int, upgrade_stars: int) -> TlObject:
-        """Layer 222 `starGiftUpgradePrice` (0x99ea331d) = `StarGiftUpgradePrice`."""
+        """Layer 237 `starGiftUpgradePrice` (0x99ea331d) = `StarGiftUpgradePrice`."""
         ...
     def star_ref_program(self, *, bot_id: int, commission_permille: int, duration_months: int | None = None, end_date: int | None = None, daily_revenue_per_user: TlLike | None = None) -> TlObject:
-        """Layer 222 `starRefProgram` (0xdd0c66f2) = `StarRefProgram`."""
+        """Layer 237 `starRefProgram` (0xdd0c66f2) = `StarRefProgram`."""
         ...
     def stars_amount(self, *, amount: int, nanos: int) -> TlObject:
-        """Layer 222 `starsAmount` (0xbbb6b4a3) = `StarsAmount`."""
+        """Layer 237 `starsAmount` (0xbbb6b4a3) = `StarsAmount`."""
         ...
     def stars_gift_option(self, *, stars: int, currency: str, amount: int, extended: bool = False, store_product: str | None = None) -> TlObject:
-        """Layer 222 `starsGiftOption` (0x5e0589f1) = `StarsGiftOption`."""
+        """Layer 237 `starsGiftOption` (0x5e0589f1) = `StarsGiftOption`."""
         ...
     def stars_giveaway_option(self, *, stars: int, yearly_boosts: int, currency: str, amount: int, winners: list[TlLike], extended: bool = False, default: bool = False, store_product: str | None = None) -> TlObject:
-        """Layer 222 `starsGiveawayOption` (0x94ce852a) = `StarsGiveawayOption`."""
+        """Layer 237 `starsGiveawayOption` (0x94ce852a) = `StarsGiveawayOption`."""
         ...
     def stars_giveaway_winners_option(self, *, users: int, per_user_stars: int, default: bool = False) -> TlObject:
-        """Layer 222 `starsGiveawayWinnersOption` (0x54236209) = `StarsGiveawayWinnersOption`."""
+        """Layer 237 `starsGiveawayWinnersOption` (0x54236209) = `StarsGiveawayWinnersOption`."""
         ...
     def stars_rating(self, *, level: int, current_level_stars: int, stars: int, next_level_stars: int | None = None) -> TlObject:
-        """Layer 222 `starsRating` (0x1b0e4f07) = `StarsRating`."""
+        """Layer 237 `starsRating` (0x1b0e4f07) = `StarsRating`."""
         ...
     def stars_revenue_status(self, *, current_balance: TlLike, available_balance: TlLike, overall_revenue: TlLike, withdrawal_enabled: bool = False, next_withdrawal_at: int | None = None) -> TlObject:
-        """Layer 222 `starsRevenueStatus` (0xfebe5491) = `StarsRevenueStatus`."""
+        """Layer 237 `starsRevenueStatus` (0xfebe5491) = `StarsRevenueStatus`."""
         ...
     def stars_subscription(self, *, id: str, peer: TlLike, until_date: int, pricing: TlLike, canceled: bool = False, can_refulfill: bool = False, missing_balance: bool = False, bot_canceled: bool = False, chat_invite_hash: str | None = None, title: str | None = None, photo: TlLike | None = None, invoice_slug: str | None = None) -> TlObject:
-        """Layer 222 `starsSubscription` (0x2e6eab1a) = `StarsSubscription`."""
+        """Layer 237 `starsSubscription` (0x2e6eab1a) = `StarsSubscription`."""
         ...
     def stars_subscription_pricing(self, *, period: int, amount: int) -> TlObject:
-        """Layer 222 `starsSubscriptionPricing` (0x05416d58) = `StarsSubscriptionPricing`."""
+        """Layer 237 `starsSubscriptionPricing` (0x05416d58) = `StarsSubscriptionPricing`."""
         ...
     def stars_ton_amount(self, *, amount: int) -> TlObject:
-        """Layer 222 `starsTonAmount` (0x74aee3e0) = `StarsAmount`."""
+        """Layer 237 `starsTonAmount` (0x74aee3e0) = `StarsAmount`."""
         ...
     def stars_topup_option(self, *, stars: int, currency: str, amount: int, extended: bool = False, store_product: str | None = None) -> TlObject:
-        """Layer 222 `starsTopupOption` (0x0bd915c0) = `StarsTopupOption`."""
+        """Layer 237 `starsTopupOption` (0x0bd915c0) = `StarsTopupOption`."""
         ...
     def stars_transaction(self, *, id: str, amount: TlLike, date: int, peer: TlLike, refund: bool = False, pending: bool = False, failed: bool = False, gift: bool = False, reaction: bool = False, stargift_upgrade: bool = False, business_transfer: bool = False, stargift_resale: bool = False, posts_search: bool = False, stargift_prepaid_upgrade: bool = False, stargift_drop_original_details: bool = False, phonegroup_message: bool = False, stargift_auction_bid: bool = False, offer: bool = False, title: str | None = None, description: str | None = None, photo: TlLike | None = None, transaction_date: int | None = None, transaction_url: str | None = None, bot_payload: bytes | None = None, msg_id: int | None = None, extended_media: list[TlLike] | None = None, subscription_period: int | None = None, giveaway_post_id: int | None = None, stargift: TlLike | None = None, floodskip_number: int | None = None, starref_commission_permille: int | None = None, starref_peer: TlLike | None = None, starref_amount: TlLike | None = None, paid_messages: int | None = None, premium_gift_months: int | None = None, ads_proceeds_from_date: int | None = None, ads_proceeds_to_date: int | None = None) -> TlObject:
-        """Layer 222 `starsTransaction` (0x13659eb0) = `StarsTransaction`."""
+        """Layer 237 `starsTransaction` (0x13659eb0) = `StarsTransaction`."""
         ...
     def stars_transaction_peer(self, *, peer: TlLike) -> TlObject:
-        """Layer 222 `starsTransactionPeer` (0xd80da15d) = `StarsTransactionPeer`."""
+        """Layer 237 `starsTransactionPeer` (0xd80da15d) = `StarsTransactionPeer`."""
         ...
     def stars_transaction_peer_ads(self) -> TlObject:
-        """Layer 222 `starsTransactionPeerAds` (0x60682812) = `StarsTransactionPeer`."""
+        """Layer 237 `starsTransactionPeerAds` (0x60682812) = `StarsTransactionPeer`."""
         ...
     def stars_transaction_peer_api(self) -> TlObject:
-        """Layer 222 `starsTransactionPeerAPI` (0xf9677aad) = `StarsTransactionPeer`."""
+        """Layer 237 `starsTransactionPeerAPI` (0xf9677aad) = `StarsTransactionPeer`."""
         ...
     def stars_transaction_peer_app_store(self) -> TlObject:
-        """Layer 222 `starsTransactionPeerAppStore` (0xb457b375) = `StarsTransactionPeer`."""
+        """Layer 237 `starsTransactionPeerAppStore` (0xb457b375) = `StarsTransactionPeer`."""
         ...
     def stars_transaction_peer_fragment(self) -> TlObject:
-        """Layer 222 `starsTransactionPeerFragment` (0xe92fd902) = `StarsTransactionPeer`."""
+        """Layer 237 `starsTransactionPeerFragment` (0xe92fd902) = `StarsTransactionPeer`."""
         ...
     def stars_transaction_peer_play_market(self) -> TlObject:
-        """Layer 222 `starsTransactionPeerPlayMarket` (0x7b560a0b) = `StarsTransactionPeer`."""
+        """Layer 237 `starsTransactionPeerPlayMarket` (0x7b560a0b) = `StarsTransactionPeer`."""
         ...
     def stars_transaction_peer_premium_bot(self) -> TlObject:
-        """Layer 222 `starsTransactionPeerPremiumBot` (0x250dbaf8) = `StarsTransactionPeer`."""
+        """Layer 237 `starsTransactionPeerPremiumBot` (0x250dbaf8) = `StarsTransactionPeer`."""
         ...
     def stars_transaction_peer_unsupported(self) -> TlObject:
-        """Layer 222 `starsTransactionPeerUnsupported` (0x95f2bfe4) = `StarsTransactionPeer`."""
+        """Layer 237 `starsTransactionPeerUnsupported` (0x95f2bfe4) = `StarsTransactionPeer`."""
         ...
     def stats_abs_value_and_prev(self, *, current: float, previous: float) -> TlObject:
-        """Layer 222 `statsAbsValueAndPrev` (0xcb43acde) = `StatsAbsValueAndPrev`."""
+        """Layer 237 `statsAbsValueAndPrev` (0xcb43acde) = `StatsAbsValueAndPrev`."""
         ...
     def stats_date_range_days(self, *, min_date: int, max_date: int) -> TlObject:
-        """Layer 222 `statsDateRangeDays` (0xb637edaf) = `StatsDateRangeDays`."""
+        """Layer 237 `statsDateRangeDays` (0xb637edaf) = `StatsDateRangeDays`."""
         ...
     def stats_graph(self, *, json: TlLike, zoom_token: str | None = None) -> TlObject:
-        """Layer 222 `statsGraph` (0x8ea464b6) = `StatsGraph`."""
+        """Layer 237 `statsGraph` (0x8ea464b6) = `StatsGraph`."""
         ...
     def stats_graph_async(self, *, token: str) -> TlObject:
-        """Layer 222 `statsGraphAsync` (0x4a27eb2d) = `StatsGraph`."""
+        """Layer 237 `statsGraphAsync` (0x4a27eb2d) = `StatsGraph`."""
         ...
     def stats_graph_error(self, *, error: str) -> TlObject:
-        """Layer 222 `statsGraphError` (0xbedc9822) = `StatsGraph`."""
+        """Layer 237 `statsGraphError` (0xbedc9822) = `StatsGraph`."""
         ...
     def stats_group_top_admin(self, *, user_id: int, deleted: int, kicked: int, banned: int) -> TlObject:
-        """Layer 222 `statsGroupTopAdmin` (0xd7584c87) = `StatsGroupTopAdmin`."""
+        """Layer 237 `statsGroupTopAdmin` (0xd7584c87) = `StatsGroupTopAdmin`."""
         ...
     def stats_group_top_inviter(self, *, user_id: int, invitations: int) -> TlObject:
-        """Layer 222 `statsGroupTopInviter` (0x535f779d) = `StatsGroupTopInviter`."""
+        """Layer 237 `statsGroupTopInviter` (0x535f779d) = `StatsGroupTopInviter`."""
         ...
     def stats_group_top_poster(self, *, user_id: int, messages: int, avg_chars: int) -> TlObject:
-        """Layer 222 `statsGroupTopPoster` (0x9d04af9b) = `StatsGroupTopPoster`."""
+        """Layer 237 `statsGroupTopPoster` (0x9d04af9b) = `StatsGroupTopPoster`."""
         ...
     def stats_percent_value(self, *, part: float, total: float) -> TlObject:
-        """Layer 222 `statsPercentValue` (0xcbce2fe0) = `StatsPercentValue`."""
+        """Layer 237 `statsPercentValue` (0xcbce2fe0) = `StatsPercentValue`."""
         ...
     def stats_url(self, *, url: str) -> TlObject:
-        """Layer 222 `statsURL` (0x47a971e0) = `StatsURL`."""
+        """Layer 237 `statsURL` (0x47a971e0) = `StatsURL`."""
         ...
     def sticker_keyword(self, *, document_id: int, keyword: list[str]) -> TlObject:
-        """Layer 222 `stickerKeyword` (0xfcfeb29c) = `StickerKeyword`."""
+        """Layer 237 `stickerKeyword` (0xfcfeb29c) = `StickerKeyword`."""
         ...
     def sticker_pack(self, *, emoticon: str, documents: list[int]) -> TlObject:
-        """Layer 222 `stickerPack` (0x12b299d4) = `StickerPack`."""
+        """Layer 237 `stickerPack` (0x12b299d4) = `StickerPack`."""
         ...
     def sticker_set(self, *, id: int, access_hash: int, title: str, short_name: str, count: int, hash: int, archived: bool = False, official: bool = False, masks: bool = False, emojis: bool = False, text_color: bool = False, channel_emoji_status: bool = False, creator: bool = False, installed_date: int | None = None, thumbs: list[TlLike] | None = None, thumb_dc_id: int | None = None, thumb_version: int | None = None, thumb_document_id: int | None = None) -> TlObject:
-        """Layer 222 `stickerSet` (0x2dd14edc) = `StickerSet`."""
+        """Layer 237 `stickerSet` (0x2dd14edc) = `StickerSet`."""
         ...
     def sticker_set_covered(self, *, set: TlLike, cover: TlLike) -> TlObject:
-        """Layer 222 `stickerSetCovered` (0x6410a5d2) = `StickerSetCovered`."""
+        """Layer 237 `stickerSetCovered` (0x6410a5d2) = `StickerSetCovered`."""
         ...
     def sticker_set_full_covered(self, *, set: TlLike, packs: list[TlLike], keywords: list[TlLike], documents: list[TlLike]) -> TlObject:
-        """Layer 222 `stickerSetFullCovered` (0x40d13c0e) = `StickerSetCovered`."""
+        """Layer 237 `stickerSetFullCovered` (0x40d13c0e) = `StickerSetCovered`."""
         ...
     def sticker_set_multi_covered(self, *, set: TlLike, covers: list[TlLike]) -> TlObject:
-        """Layer 222 `stickerSetMultiCovered` (0x3407e51b) = `StickerSetCovered`."""
+        """Layer 237 `stickerSetMultiCovered` (0x3407e51b) = `StickerSetCovered`."""
         ...
     def sticker_set_no_covered(self, *, set: TlLike) -> TlObject:
-        """Layer 222 `stickerSetNoCovered` (0x77b15d1c) = `StickerSetCovered`."""
+        """Layer 237 `stickerSetNoCovered` (0x77b15d1c) = `StickerSetCovered`."""
         ...
     def stories_stealth_mode(self, *, active_until_date: int | None = None, cooldown_until_date: int | None = None) -> TlObject:
-        """Layer 222 `storiesStealthMode` (0x712e27fd) = `StoriesStealthMode`."""
+        """Layer 237 `storiesStealthMode` (0x712e27fd) = `StoriesStealthMode`."""
         ...
     def story_album(self, *, album_id: int, title: str, icon_photo: TlLike | None = None, icon_video: TlLike | None = None) -> TlObject:
-        """Layer 222 `storyAlbum` (0x9325705a) = `StoryAlbum`."""
+        """Layer 237 `storyAlbum` (0x9325705a) = `StoryAlbum`."""
         ...
     def story_fwd_header(self, **kwargs: Any) -> TlObject:
-        """Layer 222 `storyFwdHeader` (0xb826e150) = `StoryFwdHeader`."""
+        """Layer 237 `storyFwdHeader` (0xb826e150) = `StoryFwdHeader`."""
         ...
-    def story_item(self, *, id: int, date: int, expire_date: int, media: TlLike, pinned: bool = False, public: bool = False, close_friends: bool = False, min: bool = False, noforwards: bool = False, edited: bool = False, contacts: bool = False, selected_contacts: bool = False, out: bool = False, from_id: TlLike | None = None, fwd_from: TlLike | None = None, caption: str | None = None, entities: list[TlLike] | None = None, media_areas: list[TlLike] | None = None, privacy: list[TlLike] | None = None, views: TlLike | None = None, sent_reaction: TlLike | None = None, albums: list[int] | None = None) -> TlObject:
-        """Layer 222 `storyItem` (0xedf164f1) = `StoryItem`."""
+    def story_item(self, *, id: int, date: int, expire_date: int, media: TlLike, pinned: bool = False, public: bool = False, close_friends: bool = False, min: bool = False, noforwards: bool = False, edited: bool = False, contacts: bool = False, selected_contacts: bool = False, out: bool = False, from_id: TlLike | None = None, fwd_from: TlLike | None = None, caption: str | None = None, entities: list[TlLike] | None = None, media_areas: list[TlLike] | None = None, privacy: list[TlLike] | None = None, views: TlLike | None = None, sent_reaction: TlLike | None = None, albums: list[int] | None = None, music: TlLike | None = None) -> TlObject:
+        """Layer 237 `storyItem` (0x16a4b93c) = `StoryItem`."""
         ...
     def story_item_deleted(self, *, id: int) -> TlObject:
-        """Layer 222 `storyItemDeleted` (0x51e6ee4f) = `StoryItem`."""
+        """Layer 237 `storyItemDeleted` (0x51e6ee4f) = `StoryItem`."""
         ...
     def story_item_skipped(self, *, id: int, date: int, expire_date: int, close_friends: bool = False, live: bool = False) -> TlObject:
-        """Layer 222 `storyItemSkipped` (0xffadc913) = `StoryItem`."""
+        """Layer 237 `storyItemSkipped` (0xffadc913) = `StoryItem`."""
         ...
     def story_reaction(self, *, peer_id: TlLike, date: int, reaction: TlLike) -> TlObject:
-        """Layer 222 `storyReaction` (0x6090d6d5) = `StoryReaction`."""
+        """Layer 237 `storyReaction` (0x6090d6d5) = `StoryReaction`."""
         ...
     def story_reaction_public_forward(self, *, message: TlLike) -> TlObject:
-        """Layer 222 `storyReactionPublicForward` (0xbbab2643) = `StoryReaction`."""
+        """Layer 237 `storyReactionPublicForward` (0xbbab2643) = `StoryReaction`."""
         ...
     def story_reaction_public_repost(self, *, peer_id: TlLike, story: TlLike) -> TlObject:
-        """Layer 222 `storyReactionPublicRepost` (0xcfcd0f13) = `StoryReaction`."""
+        """Layer 237 `storyReactionPublicRepost` (0xcfcd0f13) = `StoryReaction`."""
         ...
     def story_view(self, *, user_id: int, date: int, blocked: bool = False, blocked_my_stories_from: bool = False, reaction: TlLike | None = None) -> TlObject:
-        """Layer 222 `storyView` (0xb0bdeac5) = `StoryView`."""
+        """Layer 237 `storyView` (0xb0bdeac5) = `StoryView`."""
         ...
     def story_view_public_forward(self, *, message: TlLike, blocked: bool = False, blocked_my_stories_from: bool = False) -> TlObject:
-        """Layer 222 `storyViewPublicForward` (0x9083670b) = `StoryView`."""
+        """Layer 237 `storyViewPublicForward` (0x9083670b) = `StoryView`."""
         ...
     def story_view_public_repost(self, *, peer_id: TlLike, story: TlLike, blocked: bool = False, blocked_my_stories_from: bool = False) -> TlObject:
-        """Layer 222 `storyViewPublicRepost` (0xbd74cf49) = `StoryView`."""
+        """Layer 237 `storyViewPublicRepost` (0xbd74cf49) = `StoryView`."""
         ...
     def story_views(self, *, views_count: int, has_viewers: bool = False, forwards_count: int | None = None, reactions: list[TlLike] | None = None, reactions_count: int | None = None, recent_viewers: list[int] | None = None) -> TlObject:
-        """Layer 222 `storyViews` (0x8d595cd6) = `StoryViews`."""
+        """Layer 237 `storyViews` (0x8d595cd6) = `StoryViews`."""
         ...
     def suggested_post(self, *, accepted: bool = False, rejected: bool = False, price: TlLike | None = None, schedule_date: int | None = None) -> TlObject:
-        """Layer 222 `suggestedPost` (0x0e8e37e5) = `SuggestedPost`."""
+        """Layer 237 `suggestedPost` (0x0e8e37e5) = `SuggestedPost`."""
         ...
     def text_anchor(self, *, text: TlLike, name: str) -> TlObject:
-        """Layer 222 `textAnchor` (0x35553762) = `RichText`."""
+        """Layer 237 `textAnchor` (0x35553762) = `RichText`."""
+        ...
+    def text_auto_email(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textAutoEmail` (0xc556a45d) = `RichText`."""
+        ...
+    def text_auto_phone(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textAutoPhone` (0x24c26789) = `RichText`."""
+        ...
+    def text_auto_url(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textAutoUrl` (0xac6a83aa) = `RichText`."""
+        ...
+    def text_bank_card(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textBankCard` (0xb956812d) = `RichText`."""
         ...
     def text_bold(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `textBold` (0x6724abc4) = `RichText`."""
+        """Layer 237 `textBold` (0x6724abc4) = `RichText`."""
+        ...
+    def text_bot_command(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textBotCommand` (0x02ff29d3) = `RichText`."""
+        ...
+    def text_button(self, *, text: TlLike, type: TlLike, style: TlLike | None = None) -> TlObject:
+        """Layer 237 `textButton` (0xafc79cd6) = `RichText`."""
+        ...
+    def text_cashtag(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textCashtag` (0x7b9e1801) = `RichText`."""
         ...
     def text_concat(self, *, texts: list[TlLike]) -> TlObject:
-        """Layer 222 `textConcat` (0x7e6260d7) = `RichText`."""
+        """Layer 237 `textConcat` (0x7e6260d7) = `RichText`."""
+        ...
+    def text_custom_emoji(self, *, document_id: int, alt: str) -> TlObject:
+        """Layer 237 `textCustomEmoji` (0xa26156c0) = `RichText`."""
+        ...
+    def text_date(self, *, text: TlLike, date: int, relative: bool = False, short_time: bool = False, long_time: bool = False, short_date: bool = False, long_date: bool = False, day_of_week: bool = False) -> TlObject:
+        """Layer 237 `textDate` (0xa5b45e2b) = `RichText`."""
+        ...
+    def text_diff(self, *, text: TlLike, old_text: TlLike) -> TlObject:
+        """Layer 237 `textDiff` (0x9686cb50) = `RichText`."""
         ...
     def text_email(self, *, text: TlLike, email: str) -> TlObject:
-        """Layer 222 `textEmail` (0xde5a0dd6) = `RichText`."""
+        """Layer 237 `textEmail` (0xde5a0dd6) = `RichText`."""
         ...
     def text_empty(self) -> TlObject:
-        """Layer 222 `textEmpty` (0xdc3d824f) = `RichText`."""
+        """Layer 237 `textEmpty` (0xdc3d824f) = `RichText`."""
         ...
     def text_fixed(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `textFixed` (0x6c3f19b9) = `RichText`."""
+        """Layer 237 `textFixed` (0x6c3f19b9) = `RichText`."""
+        ...
+    def text_hashtag(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textHashtag` (0x519524ea) = `RichText`."""
         ...
     def text_image(self, *, document_id: int, w: int, h: int) -> TlObject:
-        """Layer 222 `textImage` (0x081ccf4f) = `RichText`."""
+        """Layer 237 `textImage` (0x081ccf4f) = `RichText`."""
         ...
     def text_italic(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `textItalic` (0xd912a59c) = `RichText`."""
+        """Layer 237 `textItalic` (0xd912a59c) = `RichText`."""
         ...
     def text_marked(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `textMarked` (0x034b8621) = `RichText`."""
+        """Layer 237 `textMarked` (0x034b8621) = `RichText`."""
+        ...
+    def text_math(self, *, source: str) -> TlObject:
+        """Layer 237 `textMath` (0x9d2eac97) = `RichText`."""
+        ...
+    def text_mention(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textMention` (0xcd24cf44) = `RichText`."""
+        ...
+    def text_mention_name(self, *, text: TlLike, user_id: int) -> TlObject:
+        """Layer 237 `textMentionName` (0x01a9fbfc) = `RichText`."""
         ...
     def text_phone(self, *, text: TlLike, phone: str) -> TlObject:
-        """Layer 222 `textPhone` (0x1ccb966a) = `RichText`."""
+        """Layer 237 `textPhone` (0x1ccb966a) = `RichText`."""
         ...
     def text_plain(self, *, text: str) -> TlObject:
-        """Layer 222 `textPlain` (0x744694e0) = `RichText`."""
+        """Layer 237 `textPlain` (0x744694e0) = `RichText`."""
+        ...
+    def text_spoiler(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textSpoiler` (0x4c2a5d62) = `RichText`."""
         ...
     def text_strike(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `textStrike` (0x9bf8bb95) = `RichText`."""
+        """Layer 237 `textStrike` (0x9bf8bb95) = `RichText`."""
         ...
     def text_subscript(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `textSubscript` (0xed6a8504) = `RichText`."""
+        """Layer 237 `textSubscript` (0xed6a8504) = `RichText`."""
         ...
     def text_superscript(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `textSuperscript` (0xc7fb5e01) = `RichText`."""
+        """Layer 237 `textSuperscript` (0xc7fb5e01) = `RichText`."""
+        ...
+    def text_ton_address(self, *, text: TlLike) -> TlObject:
+        """Layer 237 `textTonAddress` (0x3cd2a36a) = `RichText`."""
         ...
     def text_underline(self, *, text: TlLike) -> TlObject:
-        """Layer 222 `textUnderline` (0xc12622c4) = `RichText`."""
+        """Layer 237 `textUnderline` (0xc12622c4) = `RichText`."""
         ...
     def text_url(self, *, text: TlLike, url: str, webpage_id: int) -> TlObject:
-        """Layer 222 `textUrl` (0x3c2884c1) = `RichText`."""
+        """Layer 237 `textUrl` (0x3c2884c1) = `RichText`."""
         ...
     def text_with_entities(self, *, text: str, entities: list[TlLike]) -> TlObject:
-        """Layer 222 `textWithEntities` (0x751f3146) = `TextWithEntities`."""
+        """Layer 237 `textWithEntities` (0x751f3146) = `TextWithEntities`."""
         ...
     def theme(self, *, id: int, access_hash: int, slug: str, title: str, creator: bool = False, default: bool = False, for_chat: bool = False, document: TlLike | None = None, settings: list[TlLike] | None = None, emoticon: str | None = None, installs_count: int | None = None) -> TlObject:
-        """Layer 222 `theme` (0xa00e67d6) = `Theme`."""
+        """Layer 237 `theme` (0xa00e67d6) = `Theme`."""
         ...
     def theme_settings(self, *, base_theme: TlLike, accent_color: int, message_colors_animated: bool = False, outbox_accent_color: int | None = None, message_colors: list[int] | None = None, wallpaper: TlLike | None = None) -> TlObject:
-        """Layer 222 `themeSettings` (0xfa58b6d4) = `ThemeSettings`."""
+        """Layer 237 `themeSettings` (0xfa58b6d4) = `ThemeSettings`."""
         ...
     def timezone(self, *, id: str, name: str, utc_offset: int) -> TlObject:
-        """Layer 222 `timezone` (0xff9289f5) = `Timezone`."""
+        """Layer 237 `timezone` (0xff9289f5) = `Timezone`."""
         ...
     def todo_completion(self, *, id: int, completed_by: TlLike, date: int) -> TlObject:
-        """Layer 222 `todoCompletion` (0x221bb5e4) = `TodoCompletion`."""
+        """Layer 237 `todoCompletion` (0x221bb5e4) = `TodoCompletion`."""
         ...
     def todo_item(self, *, id: int, title: TlLike) -> TlObject:
-        """Layer 222 `todoItem` (0xcba9a52f) = `TodoItem`."""
+        """Layer 237 `todoItem` (0xcba9a52f) = `TodoItem`."""
         ...
     def todo_list(self, *, title: TlLike, list: list[TlLike], others_can_append: bool = False, others_can_complete: bool = False) -> TlObject:
-        """Layer 222 `todoList` (0x49b92a26) = `TodoList`."""
+        """Layer 237 `todoList` (0x49b92a26) = `TodoList`."""
+        ...
+    def ton_connect_manifest(self, *, url: str, name: str, icon: TlLike | None = None) -> TlObject:
+        """Layer 237 `tonConnectManifest` (0x12229264) = `TonConnectManifest`."""
+        ...
+    def ton_connect_next_event_id(self, *, event_id: int) -> TlObject:
+        """Layer 237 `tonConnectNextEventId` (0x582464e3) = `TonConnectNextEventId`."""
+        ...
+    def ton_connect_request(self, *, session_id: int, msg_id: int, body: bytes, expires: int, topic: str | None = None, trace_id: str | None = None) -> TlObject:
+        """Layer 237 `tonConnectRequest` (0xa15f8513) = `TonConnectRequest`."""
+        ...
+    def ton_connect_session(self, *, id: int, dapp_client_id: str, nonce: bytes, date: int, pending: bool = False, closing: bool = False, closed: bool = False, client_id: str | None = None, manifest: TlLike | None = None, manifest_error: int | None = None) -> TlObject:
+        """Layer 237 `tonConnectSession` (0x126556c6) = `TonConnectSession`."""
         ...
     def top_peer(self, *, peer: TlLike, rating: float) -> TlObject:
-        """Layer 222 `topPeer` (0xedcdc05b) = `TopPeer`."""
+        """Layer 237 `topPeer` (0xedcdc05b) = `TopPeer`."""
         ...
     def top_peer_category_bots_app(self) -> TlObject:
-        """Layer 222 `topPeerCategoryBotsApp` (0xfd9e7bec) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryBotsApp` (0xfd9e7bec) = `TopPeerCategory`."""
+        ...
+    def top_peer_category_bots_guest_chat(self) -> TlObject:
+        """Layer 237 `topPeerCategoryBotsGuestChat` (0x6c24f3dd) = `TopPeerCategory`."""
         ...
     def top_peer_category_bots_inline(self) -> TlObject:
-        """Layer 222 `topPeerCategoryBotsInline` (0x148677e2) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryBotsInline` (0x148677e2) = `TopPeerCategory`."""
         ...
     def top_peer_category_bots_pm(self) -> TlObject:
-        """Layer 222 `topPeerCategoryBotsPM` (0xab661b5b) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryBotsPM` (0xab661b5b) = `TopPeerCategory`."""
         ...
     def top_peer_category_channels(self) -> TlObject:
-        """Layer 222 `topPeerCategoryChannels` (0x161d9628) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryChannels` (0x161d9628) = `TopPeerCategory`."""
         ...
     def top_peer_category_correspondents(self) -> TlObject:
-        """Layer 222 `topPeerCategoryCorrespondents` (0x0637b7ed) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryCorrespondents` (0x0637b7ed) = `TopPeerCategory`."""
         ...
     def top_peer_category_forward_chats(self) -> TlObject:
-        """Layer 222 `topPeerCategoryForwardChats` (0xfbeec0f0) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryForwardChats` (0xfbeec0f0) = `TopPeerCategory`."""
         ...
     def top_peer_category_forward_users(self) -> TlObject:
-        """Layer 222 `topPeerCategoryForwardUsers` (0xa8406ca9) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryForwardUsers` (0xa8406ca9) = `TopPeerCategory`."""
         ...
     def top_peer_category_groups(self) -> TlObject:
-        """Layer 222 `topPeerCategoryGroups` (0xbd17a14a) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryGroups` (0xbd17a14a) = `TopPeerCategory`."""
         ...
     def top_peer_category_peers(self, *, category: TlLike, count: int, peers: list[TlLike]) -> TlObject:
-        """Layer 222 `topPeerCategoryPeers` (0xfb834291) = `TopPeerCategoryPeers`."""
+        """Layer 237 `topPeerCategoryPeers` (0xfb834291) = `TopPeerCategoryPeers`."""
         ...
     def top_peer_category_phone_calls(self) -> TlObject:
-        """Layer 222 `topPeerCategoryPhoneCalls` (0x1e76a78c) = `TopPeerCategory`."""
+        """Layer 237 `topPeerCategoryPhoneCalls` (0x1e76a78c) = `TopPeerCategory`."""
+        ...
+    def transcription_model(self, *, document: TlLike, languages: list[str], version: int) -> TlObject:
+        """Layer 237 `transcriptionModel` (0x00c16f15) = `TranscriptionModel`."""
+        ...
+    def update_ai_compose_tones(self) -> TlObject:
+        """Layer 237 `updateAiComposeTones` (0x8c0f91fb) = `Update`."""
         ...
     def update_attach_menu_bots(self) -> TlObject:
-        """Layer 222 `updateAttachMenuBots` (0x17b7a20b) = `Update`."""
+        """Layer 237 `updateAttachMenuBots` (0x17b7a20b) = `Update`."""
         ...
     def update_auto_save_settings(self) -> TlObject:
-        """Layer 222 `updateAutoSaveSettings` (0xec05b097) = `Update`."""
+        """Layer 237 `updateAutoSaveSettings` (0xec05b097) = `Update`."""
         ...
     def update_bot_business_connect(self, *, connection: TlLike, qts: int) -> TlObject:
-        """Layer 222 `updateBotBusinessConnect` (0x8ae5c97a) = `Update`."""
+        """Layer 237 `updateBotBusinessConnect` (0x8ae5c97a) = `Update`."""
         ...
     def update_bot_callback_query(self, *, query_id: int, user_id: int, peer: TlLike, msg_id: int, chat_instance: int, data: bytes | None = None, game_short_name: str | None = None) -> TlObject:
-        """Layer 222 `updateBotCallbackQuery` (0xb9cfc48d) = `Update`."""
+        """Layer 237 `updateBotCallbackQuery` (0xb9cfc48d) = `Update`."""
         ...
     def update_bot_chat_boost(self, *, peer: TlLike, boost: TlLike, qts: int) -> TlObject:
-        """Layer 222 `updateBotChatBoost` (0x904dd49c) = `Update`."""
+        """Layer 237 `updateBotChatBoost` (0x904dd49c) = `Update`."""
         ...
-    def update_bot_chat_invite_requester(self, *, peer: TlLike, date: int, user_id: int, about: str, invite: TlLike, qts: int) -> TlObject:
-        """Layer 222 `updateBotChatInviteRequester` (0x11dfa986) = `Update`."""
+    def update_bot_chat_invite_requester(self, *, peer: TlLike, date: int, user_id: int, about: str, invite: TlLike, qts: int, query_id: int | None = None) -> TlObject:
+        """Layer 237 `updateBotChatInviteRequester` (0x7cb34d79) = `Update`."""
         ...
     def update_bot_commands(self, *, peer: TlLike, bot_id: int, commands: list[TlLike]) -> TlObject:
-        """Layer 222 `updateBotCommands` (0x4d712f2e) = `Update`."""
+        """Layer 237 `updateBotCommands` (0x4d712f2e) = `Update`."""
         ...
     def update_bot_delete_business_message(self, *, connection_id: str, peer: TlLike, messages: list[int], qts: int) -> TlObject:
-        """Layer 222 `updateBotDeleteBusinessMessage` (0xa02a982e) = `Update`."""
+        """Layer 237 `updateBotDeleteBusinessMessage` (0xa02a982e) = `Update`."""
         ...
     def update_bot_edit_business_message(self, *, connection_id: str, message: TlLike, qts: int, reply_to_message: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateBotEditBusinessMessage` (0x07df587c) = `Update`."""
+        """Layer 237 `updateBotEditBusinessMessage` (0x07df587c) = `Update`."""
+        ...
+    def update_bot_guest_chat_query(self, *, query_id: int, message: TlLike, qts: int, reference_messages: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `updateBotGuestChatQuery` (0xcdd4093d) = `Update`."""
         ...
     def update_bot_inline_query(self, *, query_id: int, user_id: int, query: str, offset: str, geo: TlLike | None = None, peer_type: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateBotInlineQuery` (0x496f379c) = `Update`."""
+        """Layer 237 `updateBotInlineQuery` (0x496f379c) = `Update`."""
         ...
     def update_bot_inline_send(self, *, user_id: int, query: str, id: str, geo: TlLike | None = None, msg_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateBotInlineSend` (0x12f12a07) = `Update`."""
+        """Layer 237 `updateBotInlineSend` (0x12f12a07) = `Update`."""
         ...
     def update_bot_menu_button(self, *, bot_id: int, button: TlLike) -> TlObject:
-        """Layer 222 `updateBotMenuButton` (0x14b85813) = `Update`."""
+        """Layer 237 `updateBotMenuButton` (0x14b85813) = `Update`."""
         ...
     def update_bot_message_reaction(self, *, peer: TlLike, msg_id: int, date: int, actor: TlLike, old_reactions: list[TlLike], new_reactions: list[TlLike], qts: int) -> TlObject:
-        """Layer 222 `updateBotMessageReaction` (0xac21d3ce) = `Update`."""
+        """Layer 237 `updateBotMessageReaction` (0xac21d3ce) = `Update`."""
         ...
     def update_bot_message_reactions(self, *, peer: TlLike, msg_id: int, date: int, reactions: list[TlLike], qts: int) -> TlObject:
-        """Layer 222 `updateBotMessageReactions` (0x09cb7759) = `Update`."""
+        """Layer 237 `updateBotMessageReactions` (0x09cb7759) = `Update`."""
         ...
     def update_bot_new_business_message(self, *, connection_id: str, message: TlLike, qts: int, reply_to_message: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateBotNewBusinessMessage` (0x9ddb347c) = `Update`."""
+        """Layer 237 `updateBotNewBusinessMessage` (0x9ddb347c) = `Update`."""
         ...
     def update_bot_precheckout_query(self, *, query_id: int, user_id: int, payload: bytes, currency: str, total_amount: int, info: TlLike | None = None, shipping_option_id: str | None = None) -> TlObject:
-        """Layer 222 `updateBotPrecheckoutQuery` (0x8caa9a96) = `Update`."""
+        """Layer 237 `updateBotPrecheckoutQuery` (0x8caa9a96) = `Update`."""
+        ...
+    def update_bot_profile_widget(self, *, bot_id: int, widget: TlLike | None = None) -> TlObject:
+        """Layer 237 `updateBotProfileWidget` (0x8ecbfbed) = `Update`."""
+        ...
+    def update_bot_profile_widget_data(self, *, bot_id: int, chat_data: str) -> TlObject:
+        """Layer 237 `updateBotProfileWidgetData` (0xe8c61aa8) = `Update`."""
+        ...
+    def update_bot_profile_widget_query(self, *, query_id: int, query_type: TlLike, user_id: int, data: bytes, wallet_card: TlLike | None = None) -> TlObject:
+        """Layer 237 `updateBotProfileWidgetQuery` (0xa9e0f526) = `Update`."""
         ...
     def update_bot_purchased_paid_media(self, *, user_id: int, payload: str, qts: int) -> TlObject:
-        """Layer 222 `updateBotPurchasedPaidMedia` (0x283bd312) = `Update`."""
+        """Layer 237 `updateBotPurchasedPaidMedia` (0x283bd312) = `Update`."""
         ...
     def update_bot_shipping_query(self, *, query_id: int, user_id: int, payload: bytes, shipping_address: TlLike) -> TlObject:
-        """Layer 222 `updateBotShippingQuery` (0xb5aefd7d) = `Update`."""
+        """Layer 237 `updateBotShippingQuery` (0xb5aefd7d) = `Update`."""
+        ...
+    def update_bot_stars_subscription(self, *, user_id: int, payload: bytes, qts: int, canceled: bool = False, payment_failed: bool = False, restored: bool = False) -> TlObject:
+        """Layer 237 `updateBotStarsSubscription` (0x6c0d8e23) = `Update`."""
         ...
     def update_bot_stopped(self, *, user_id: int, date: int, stopped: bool, qts: int) -> TlObject:
-        """Layer 222 `updateBotStopped` (0xc4870a49) = `Update`."""
+        """Layer 237 `updateBotStopped` (0xc4870a49) = `Update`."""
         ...
     def update_bot_webhook_json(self, *, data: TlLike) -> TlObject:
-        """Layer 222 `updateBotWebhookJSON` (0x8317c0c3) = `Update`."""
+        """Layer 237 `updateBotWebhookJSON` (0x8317c0c3) = `Update`."""
         ...
     def update_bot_webhook_json_query(self, *, query_id: int, data: TlLike, timeout: int) -> TlObject:
-        """Layer 222 `updateBotWebhookJSONQuery` (0x9b9240a6) = `Update`."""
+        """Layer 237 `updateBotWebhookJSONQuery` (0x9b9240a6) = `Update`."""
+        ...
+    def update_bot_widget_copy_query(self, *, query_id: int, query_type: TlLike, user_id: int, data: bytes, widget_id: int, wallet_card: TlLike | None = None) -> TlObject:
+        """Layer 237 `updateBotWidgetCopyQuery` (0xfa89bef7) = `Update`."""
+        ...
+    def update_bot_widget_query(self, *, query_id: int, query_type: TlLike, user_id: int, peer: TlLike, msg_id: int, chat_instance: int, chat_type: str, data: bytes, widget_id: int | None = None, wallet_card: TlLike | None = None) -> TlObject:
+        """Layer 237 `updateBotWidgetQuery` (0xb373fe68) = `Update`."""
         ...
     def update_business_bot_callback_query(self, *, query_id: int, user_id: int, connection_id: str, message: TlLike, chat_instance: int, reply_to_message: TlLike | None = None, data: bytes | None = None) -> TlObject:
-        """Layer 222 `updateBusinessBotCallbackQuery` (0x1ea2fda7) = `Update`."""
+        """Layer 237 `updateBusinessBotCallbackQuery` (0x1ea2fda7) = `Update`."""
         ...
     def update_channel(self, *, channel_id: int) -> TlObject:
-        """Layer 222 `updateChannel` (0x635b4c09) = `Update`."""
+        """Layer 237 `updateChannel` (0x635b4c09) = `Update`."""
         ...
     def update_channel_available_messages(self, *, channel_id: int, available_min_id: int) -> TlObject:
-        """Layer 222 `updateChannelAvailableMessages` (0xb23fc698) = `Update`."""
+        """Layer 237 `updateChannelAvailableMessages` (0xb23fc698) = `Update`."""
         ...
     def update_channel_message_forwards(self, *, channel_id: int, id: int, forwards: int) -> TlObject:
-        """Layer 222 `updateChannelMessageForwards` (0xd29a27f4) = `Update`."""
+        """Layer 237 `updateChannelMessageForwards` (0xd29a27f4) = `Update`."""
         ...
     def update_channel_message_views(self, *, channel_id: int, id: int, views: int) -> TlObject:
-        """Layer 222 `updateChannelMessageViews` (0xf226ac08) = `Update`."""
+        """Layer 237 `updateChannelMessageViews` (0xf226ac08) = `Update`."""
         ...
     def update_channel_participant(self, *, channel_id: int, date: int, actor_id: int, user_id: int, qts: int, via_chatlist: bool = False, prev_participant: TlLike | None = None, new_participant: TlLike | None = None, invite: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateChannelParticipant` (0x985d3abb) = `Update`."""
+        """Layer 237 `updateChannelParticipant` (0x985d3abb) = `Update`."""
         ...
     def update_channel_read_messages_contents(self, *, channel_id: int, messages: list[int], top_msg_id: int | None = None, saved_peer_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateChannelReadMessagesContents` (0x25f324f7) = `Update`."""
+        """Layer 237 `updateChannelReadMessagesContents` (0x25f324f7) = `Update`."""
         ...
-    def update_channel_too_long(self, *, channel_id: int, pts: int | None = None) -> TlObject:
-        """Layer 222 `updateChannelTooLong` (0x108d941f) = `Update`."""
+    def update_channel_too_long(self, *, channel_id: int, pts: int | None = None, last_msg_id: int | None = None, last_msg_date: int | None = None) -> TlObject:
+        """Layer 237 `updateChannelTooLong` (0x0f4e4e5a) = `Update`."""
         ...
     def update_channel_user_typing(self, *, channel_id: int, from_id: TlLike, action: TlLike, top_msg_id: int | None = None) -> TlObject:
-        """Layer 222 `updateChannelUserTyping` (0x8c88c923) = `Update`."""
+        """Layer 237 `updateChannelUserTyping` (0x8c88c923) = `Update`."""
         ...
     def update_channel_view_forum_as_messages(self, *, channel_id: int, enabled: bool) -> TlObject:
-        """Layer 222 `updateChannelViewForumAsMessages` (0x07b68920) = `Update`."""
+        """Layer 237 `updateChannelViewForumAsMessages` (0x07b68920) = `Update`."""
         ...
     def update_channel_web_page(self, *, channel_id: int, webpage: TlLike, pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateChannelWebPage` (0x2f2ba99f) = `Update`."""
+        """Layer 237 `updateChannelWebPage` (0x2f2ba99f) = `Update`."""
         ...
     def update_chat(self, *, chat_id: int) -> TlObject:
-        """Layer 222 `updateChat` (0xf89a6a4e) = `Update`."""
+        """Layer 237 `updateChat` (0xf89a6a4e) = `Update`."""
         ...
     def update_chat_default_banned_rights(self, *, peer: TlLike, default_banned_rights: TlLike, version: int) -> TlObject:
-        """Layer 222 `updateChatDefaultBannedRights` (0x54c01850) = `Update`."""
+        """Layer 237 `updateChatDefaultBannedRights` (0x54c01850) = `Update`."""
         ...
     def update_chat_participant(self, *, chat_id: int, date: int, actor_id: int, user_id: int, qts: int, prev_participant: TlLike | None = None, new_participant: TlLike | None = None, invite: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateChatParticipant` (0xd087663a) = `Update`."""
+        """Layer 237 `updateChatParticipant` (0xd087663a) = `Update`."""
         ...
     def update_chat_participant_add(self, *, chat_id: int, user_id: int, inviter_id: int, date: int, version: int) -> TlObject:
-        """Layer 222 `updateChatParticipantAdd` (0x3dda5451) = `Update`."""
+        """Layer 237 `updateChatParticipantAdd` (0x3dda5451) = `Update`."""
         ...
     def update_chat_participant_admin(self, *, chat_id: int, user_id: int, is_admin: bool, version: int) -> TlObject:
-        """Layer 222 `updateChatParticipantAdmin` (0xd7ca61a2) = `Update`."""
+        """Layer 237 `updateChatParticipantAdmin` (0xd7ca61a2) = `Update`."""
         ...
     def update_chat_participant_delete(self, *, chat_id: int, user_id: int, version: int) -> TlObject:
-        """Layer 222 `updateChatParticipantDelete` (0xe32f3d77) = `Update`."""
+        """Layer 237 `updateChatParticipantDelete` (0xe32f3d77) = `Update`."""
+        ...
+    def update_chat_participant_rank(self, *, chat_id: int, user_id: int, rank: str, version: int) -> TlObject:
+        """Layer 237 `updateChatParticipantRank` (0xbd8367b9) = `Update`."""
         ...
     def update_chat_participants(self, *, participants: TlLike) -> TlObject:
-        """Layer 222 `updateChatParticipants` (0x07761198) = `Update`."""
+        """Layer 237 `updateChatParticipants` (0x07761198) = `Update`."""
         ...
     def update_chat_user_typing(self, *, chat_id: int, from_id: TlLike, action: TlLike) -> TlObject:
-        """Layer 222 `updateChatUserTyping` (0x83487af0) = `Update`."""
+        """Layer 237 `updateChatUserTyping` (0x83487af0) = `Update`."""
         ...
     def update_config(self) -> TlObject:
-        """Layer 222 `updateConfig` (0xa229dd06) = `Update`."""
+        """Layer 237 `updateConfig` (0xa229dd06) = `Update`."""
         ...
     def update_contacts_reset(self) -> TlObject:
-        """Layer 222 `updateContactsReset` (0x7084a7be) = `Update`."""
+        """Layer 237 `updateContactsReset` (0x7084a7be) = `Update`."""
         ...
     def update_dc_options(self, *, dc_options: list[TlLike]) -> TlObject:
-        """Layer 222 `updateDcOptions` (0x8e5e9873) = `Update`."""
+        """Layer 237 `updateDcOptions` (0x8e5e9873) = `Update`."""
         ...
     def update_delete_channel_messages(self, *, channel_id: int, messages: list[int], pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateDeleteChannelMessages` (0xc32d5b12) = `Update`."""
+        """Layer 237 `updateDeleteChannelMessages` (0xc32d5b12) = `Update`."""
+        ...
+    def update_delete_ephemeral_messages(self, *, peer: TlLike, ids: list[int]) -> TlObject:
+        """Layer 237 `updateDeleteEphemeralMessages` (0x56dbfcf8) = `Update`."""
         ...
     def update_delete_group_call_messages(self, *, call: TlLike, messages: list[int]) -> TlObject:
-        """Layer 222 `updateDeleteGroupCallMessages` (0x3e85e92c) = `Update`."""
+        """Layer 237 `updateDeleteGroupCallMessages` (0x3e85e92c) = `Update`."""
         ...
     def update_delete_messages(self, *, messages: list[int], pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateDeleteMessages` (0xa20db0e5) = `Update`."""
+        """Layer 237 `updateDeleteMessages` (0xa20db0e5) = `Update`."""
         ...
     def update_delete_quick_reply(self, *, shortcut_id: int) -> TlObject:
-        """Layer 222 `updateDeleteQuickReply` (0x53e6f1ec) = `Update`."""
+        """Layer 237 `updateDeleteQuickReply` (0x53e6f1ec) = `Update`."""
         ...
     def update_delete_quick_reply_messages(self, *, shortcut_id: int, messages: list[int]) -> TlObject:
-        """Layer 222 `updateDeleteQuickReplyMessages` (0x566fe7cd) = `Update`."""
+        """Layer 237 `updateDeleteQuickReplyMessages` (0x566fe7cd) = `Update`."""
         ...
     def update_delete_scheduled_messages(self, *, peer: TlLike, messages: list[int], sent_messages: list[int] | None = None) -> TlObject:
-        """Layer 222 `updateDeleteScheduledMessages` (0xf2a71983) = `Update`."""
+        """Layer 237 `updateDeleteScheduledMessages` (0xf2a71983) = `Update`."""
         ...
     def update_dialog_filter(self, *, id: int, filter: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateDialogFilter` (0x26ffde7d) = `Update`."""
+        """Layer 237 `updateDialogFilter` (0x26ffde7d) = `Update`."""
         ...
     def update_dialog_filter_order(self, *, order: list[int]) -> TlObject:
-        """Layer 222 `updateDialogFilterOrder` (0xa5d72105) = `Update`."""
+        """Layer 237 `updateDialogFilterOrder` (0xa5d72105) = `Update`."""
         ...
     def update_dialog_filters(self) -> TlObject:
-        """Layer 222 `updateDialogFilters` (0x3504914f) = `Update`."""
+        """Layer 237 `updateDialogFilters` (0x3504914f) = `Update`."""
         ...
     def update_dialog_pinned(self, *, peer: TlLike, pinned: bool = False, folder_id: int | None = None) -> TlObject:
-        """Layer 222 `updateDialogPinned` (0x6e6fe51c) = `Update`."""
+        """Layer 237 `updateDialogPinned` (0x6e6fe51c) = `Update`."""
         ...
     def update_dialog_unread_mark(self, *, peer: TlLike, unread: bool = False, saved_peer_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateDialogUnreadMark` (0xb658f23e) = `Update`."""
+        """Layer 237 `updateDialogUnreadMark` (0xb658f23e) = `Update`."""
         ...
     def update_draft_message(self, *, peer: TlLike, draft: TlLike, top_msg_id: int | None = None, saved_peer_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateDraftMessage` (0xedfc111e) = `Update`."""
+        """Layer 237 `updateDraftMessage` (0xedfc111e) = `Update`."""
         ...
     def update_edit_channel_message(self, *, message: TlLike, pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateEditChannelMessage` (0x1b3f4df7) = `Update`."""
+        """Layer 237 `updateEditChannelMessage` (0x1b3f4df7) = `Update`."""
+        ...
+    def update_edit_ephemeral_message(self, *, message: TlLike) -> TlObject:
+        """Layer 237 `updateEditEphemeralMessage` (0x4bbb8f01) = `Update`."""
+        ...
+    def update_edit_forum_topic(self, *, peer: TlLike, topic_id: int, title: str | None = None, icon_emoji_id: int | None = None, closed: bool | None = None, hidden: bool | None = None) -> TlObject:
+        """Layer 237 `updateEditForumTopic` (0x2366665c) = `Update`."""
         ...
     def update_edit_message(self, *, message: TlLike, pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateEditMessage` (0xe40370a3) = `Update`."""
+        """Layer 237 `updateEditMessage` (0xe40370a3) = `Update`."""
         ...
     def update_emoji_game_info(self, *, info: TlLike) -> TlObject:
-        """Layer 222 `updateEmojiGameInfo` (0xfb9c547a) = `Update`."""
+        """Layer 237 `updateEmojiGameInfo` (0xfb9c547a) = `Update`."""
         ...
     def update_encrypted_chat_typing(self, *, chat_id: int) -> TlObject:
-        """Layer 222 `updateEncryptedChatTyping` (0x1710f156) = `Update`."""
+        """Layer 237 `updateEncryptedChatTyping` (0x1710f156) = `Update`."""
         ...
     def update_encrypted_messages_read(self, *, chat_id: int, max_date: int, date: int) -> TlObject:
-        """Layer 222 `updateEncryptedMessagesRead` (0x38fe25b7) = `Update`."""
+        """Layer 237 `updateEncryptedMessagesRead` (0x38fe25b7) = `Update`."""
         ...
     def update_encryption(self, *, chat: TlLike, date: int) -> TlObject:
-        """Layer 222 `updateEncryption` (0xb4a2e88d) = `Update`."""
+        """Layer 237 `updateEncryption` (0xb4a2e88d) = `Update`."""
+        ...
+    def update_ephemeral_bot_callback_query(self, *, query_id: int, user_id: int, msg_id: int, data: bytes, message: TlLike, peer: TlLike | None = None, chat_instance: int | None = None) -> TlObject:
+        """Layer 237 `updateEphemeralBotCallbackQuery` (0x7c1079d6) = `Update`."""
         ...
     def update_faved_stickers(self) -> TlObject:
-        """Layer 222 `updateFavedStickers` (0xe511996d) = `Update`."""
+        """Layer 237 `updateFavedStickers` (0xe511996d) = `Update`."""
         ...
     def update_folder_peers(self, *, folder_peers: list[TlLike], pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateFolderPeers` (0x19360dc0) = `Update`."""
+        """Layer 237 `updateFolderPeers` (0x19360dc0) = `Update`."""
+        ...
+    def update_for_you_settings(self, *, settings: TlLike) -> TlObject:
+        """Layer 237 `updateForYouSettings` (0xb61725ae) = `Update`."""
         ...
     def update_geo_live_viewed(self, *, peer: TlLike, msg_id: int) -> TlObject:
-        """Layer 222 `updateGeoLiveViewed` (0x871fb939) = `Update`."""
+        """Layer 237 `updateGeoLiveViewed` (0x871fb939) = `Update`."""
         ...
     def update_group_call(self, *, call: TlLike, live_story: bool = False, peer: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateGroupCall` (0x9d2216e0) = `Update`."""
+        """Layer 237 `updateGroupCall` (0x9d2216e0) = `Update`."""
         ...
     def update_group_call_chain_blocks(self, *, call: TlLike, sub_chain_id: int, blocks: list[bytes], next_offset: int) -> TlObject:
-        """Layer 222 `updateGroupCallChainBlocks` (0xa477288f) = `Update`."""
+        """Layer 237 `updateGroupCallChainBlocks` (0xa477288f) = `Update`."""
         ...
     def update_group_call_connection(self, *, params: TlLike, presentation: bool = False) -> TlObject:
-        """Layer 222 `updateGroupCallConnection` (0x0b783982) = `Update`."""
+        """Layer 237 `updateGroupCallConnection` (0x0b783982) = `Update`."""
         ...
     def update_group_call_encrypted_message(self, *, call: TlLike, from_id: TlLike, encrypted_message: bytes) -> TlObject:
-        """Layer 222 `updateGroupCallEncryptedMessage` (0xc957a766) = `Update`."""
+        """Layer 237 `updateGroupCallEncryptedMessage` (0xc957a766) = `Update`."""
         ...
     def update_group_call_message(self, *, call: TlLike, message: TlLike) -> TlObject:
-        """Layer 222 `updateGroupCallMessage` (0xd8326f0d) = `Update`."""
+        """Layer 237 `updateGroupCallMessage` (0xd8326f0d) = `Update`."""
         ...
     def update_group_call_participants(self, *, call: TlLike, participants: list[TlLike], version: int) -> TlObject:
-        """Layer 222 `updateGroupCallParticipants` (0xf2ebdb4e) = `Update`."""
+        """Layer 237 `updateGroupCallParticipants` (0xf2ebdb4e) = `Update`."""
         ...
     def update_inline_bot_callback_query(self, *, query_id: int, user_id: int, msg_id: TlLike, chat_instance: int, data: bytes | None = None, game_short_name: str | None = None) -> TlObject:
-        """Layer 222 `updateInlineBotCallbackQuery` (0x691e9052) = `Update`."""
+        """Layer 237 `updateInlineBotCallbackQuery` (0x691e9052) = `Update`."""
+        ...
+    def update_inline_bot_widget_query(self, *, query_id: int, query_type: TlLike, user_id: int, inline_message_id: TlLike, chat_instance: int, chat_type: str, data: bytes, widget_id: int | None = None, wallet_card: TlLike | None = None) -> TlObject:
+        """Layer 237 `updateInlineBotWidgetQuery` (0xa5f07e08) = `Update`."""
+        ...
+    def update_join_chat_web_view_decision(self, *, peer: TlLike, query_id: int, result: TlLike) -> TlObject:
+        """Layer 237 `updateJoinChatWebViewDecision` (0xbdac7e70) = `Update`."""
         ...
     def update_lang_pack(self, *, difference: TlLike) -> TlObject:
-        """Layer 222 `updateLangPack` (0x56022f4d) = `Update`."""
+        """Layer 237 `updateLangPack` (0x56022f4d) = `Update`."""
         ...
     def update_lang_pack_too_long(self, *, lang_code: str) -> TlObject:
-        """Layer 222 `updateLangPackTooLong` (0x46560264) = `Update`."""
+        """Layer 237 `updateLangPackTooLong` (0x46560264) = `Update`."""
         ...
     def update_login_token(self) -> TlObject:
-        """Layer 222 `updateLoginToken` (0x564fe691) = `Update`."""
+        """Layer 237 `updateLoginToken` (0x564fe691) = `Update`."""
+        ...
+    def update_managed_bot(self, *, user_id: int, bot_id: int, qts: int) -> TlObject:
+        """Layer 237 `updateManagedBot` (0x4880ed9a) = `Update`."""
         ...
     def update_message_extended_media(self, *, peer: TlLike, msg_id: int, extended_media: list[TlLike]) -> TlObject:
-        """Layer 222 `updateMessageExtendedMedia` (0xd5a41724) = `Update`."""
+        """Layer 237 `updateMessageExtendedMedia` (0xd5a41724) = `Update`."""
         ...
     def update_message_id(self, *, id: int, random_id: int | None = None) -> TlObject:
-        """Layer 222 `updateMessageID` (0x4e90bfd6) = `Update`."""
+        """Layer 237 `updateMessageID` (0x4e90bfd6) = `Update`."""
         ...
-    def update_message_poll(self, *, poll_id: int, results: TlLike, poll: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateMessagePoll` (0xaca1657b) = `Update`."""
+    def update_message_poll(self, *, poll_id: int, results: TlLike, peer: TlLike | None = None, msg_id: int | None = None, top_msg_id: int | None = None, poll: TlLike | None = None) -> TlObject:
+        """Layer 237 `updateMessagePoll` (0xd64c522b) = `Update`."""
         ...
-    def update_message_poll_vote(self, *, poll_id: int, peer: TlLike, options: list[bytes], qts: int) -> TlObject:
-        """Layer 222 `updateMessagePollVote` (0x24f40e77) = `Update`."""
+    def update_message_poll_vote(self, *, poll_id: int, peer: TlLike, options: list[bytes], positions: list[int], qts: int) -> TlObject:
+        """Layer 237 `updateMessagePollVote` (0x7699f014) = `Update`."""
         ...
     def update_message_reactions(self, *, peer: TlLike, msg_id: int, reactions: TlLike, top_msg_id: int | None = None, saved_peer_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `updateMessageReactions` (0x1e297bfa) = `Update`."""
+        """Layer 237 `updateMessageReactions` (0x1e297bfa) = `Update`."""
+        ...
+    def update_message_widget_data(self, *, peer: TlLike, msg_id: int, pts: int, pts_count: int, public_data: str | None = None, public_data_hash: int | None = None, chat_data: str | None = None) -> TlObject:
+        """Layer 237 `updateMessageWidgetData` (0xbbb078dd) = `Update`."""
         ...
     def update_mono_forum_no_paid_exception(self, *, channel_id: int, saved_peer_id: TlLike, exception: bool = False) -> TlObject:
-        """Layer 222 `updateMonoForumNoPaidException` (0x9f812b08) = `Update`."""
+        """Layer 237 `updateMonoForumNoPaidException` (0x9f812b08) = `Update`."""
         ...
     def update_move_sticker_set_to_top(self, *, stickerset: int, masks: bool = False, emojis: bool = False) -> TlObject:
-        """Layer 222 `updateMoveStickerSetToTop` (0x86fccf85) = `Update`."""
+        """Layer 237 `updateMoveStickerSetToTop` (0x86fccf85) = `Update`."""
         ...
     def update_new_authorization(self, *, hash: int, unconfirmed: bool = False, date: int | None = None, device: str | None = None, location: str | None = None) -> TlObject:
-        """Layer 222 `updateNewAuthorization` (0x8951abef) = `Update`."""
+        """Layer 237 `updateNewAuthorization` (0x8951abef) = `Update`."""
+        ...
+    def update_new_bot_connection(self, *, bot_id: int, confirmed: bool = False, date: int | None = None, device: str | None = None, location: str | None = None) -> TlObject:
+        """Layer 237 `updateNewBotConnection` (0xb22083a6) = `Update`."""
         ...
     def update_new_channel_message(self, *, message: TlLike, pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateNewChannelMessage` (0x62ba04d9) = `Update`."""
+        """Layer 237 `updateNewChannelMessage` (0x62ba04d9) = `Update`."""
         ...
     def update_new_encrypted_message(self, *, message: TlLike, qts: int) -> TlObject:
-        """Layer 222 `updateNewEncryptedMessage` (0x12bcbd9a) = `Update`."""
+        """Layer 237 `updateNewEncryptedMessage` (0x12bcbd9a) = `Update`."""
+        ...
+    def update_new_ephemeral_message(self, *, message: TlLike) -> TlObject:
+        """Layer 237 `updateNewEphemeralMessage` (0x20bcbba1) = `Update`."""
         ...
     def update_new_message(self, *, message: TlLike, pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateNewMessage` (0x1f2b0afd) = `Update`."""
+        """Layer 237 `updateNewMessage` (0x1f2b0afd) = `Update`."""
         ...
     def update_new_quick_reply(self, *, quick_reply: TlLike) -> TlObject:
-        """Layer 222 `updateNewQuickReply` (0xf53da717) = `Update`."""
+        """Layer 237 `updateNewQuickReply` (0xf53da717) = `Update`."""
         ...
     def update_new_scheduled_message(self, *, message: TlLike) -> TlObject:
-        """Layer 222 `updateNewScheduledMessage` (0x39a51dfb) = `Update`."""
+        """Layer 237 `updateNewScheduledMessage` (0x39a51dfb) = `Update`."""
         ...
     def update_new_sticker_set(self, *, stickerset: TlLike) -> TlObject:
-        """Layer 222 `updateNewStickerSet` (0x688a30aa) = `Update`."""
+        """Layer 237 `updateNewStickerSet` (0x688a30aa) = `Update`."""
         ...
     def update_new_story_reaction(self, *, story_id: int, peer: TlLike, reaction: TlLike) -> TlObject:
-        """Layer 222 `updateNewStoryReaction` (0x1824e40b) = `Update`."""
+        """Layer 237 `updateNewStoryReaction` (0x1824e40b) = `Update`."""
         ...
     def update_notify_settings(self, *, peer: TlLike, notify_settings: TlLike) -> TlObject:
-        """Layer 222 `updateNotifySettings` (0xbec268ef) = `Update`."""
+        """Layer 237 `updateNotifySettings` (0xbec268ef) = `Update`."""
         ...
     def update_paid_reaction_privacy(self, *, private: TlLike) -> TlObject:
-        """Layer 222 `updatePaidReactionPrivacy` (0x8b725fce) = `Update`."""
+        """Layer 237 `updatePaidReactionPrivacy` (0x8b725fce) = `Update`."""
         ...
     def update_peer_blocked(self, *, peer_id: TlLike, blocked: bool = False, blocked_my_stories_from: bool = False) -> TlObject:
-        """Layer 222 `updatePeerBlocked` (0xebe07752) = `Update`."""
+        """Layer 237 `updatePeerBlocked` (0xebe07752) = `Update`."""
         ...
     def update_peer_history_ttl(self, *, peer: TlLike, ttl_period: int | None = None) -> TlObject:
-        """Layer 222 `updatePeerHistoryTTL` (0xbb9bb9a5) = `Update`."""
+        """Layer 237 `updatePeerHistoryTTL` (0xbb9bb9a5) = `Update`."""
         ...
     def update_peer_located(self, *, peers: list[TlLike]) -> TlObject:
-        """Layer 222 `updatePeerLocated` (0xb4afcfb0) = `Update`."""
+        """Layer 237 `updatePeerLocated` (0xb4afcfb0) = `Update`."""
         ...
     def update_peer_settings(self, *, peer: TlLike, settings: TlLike) -> TlObject:
-        """Layer 222 `updatePeerSettings` (0x6a7e7366) = `Update`."""
+        """Layer 237 `updatePeerSettings` (0x6a7e7366) = `Update`."""
         ...
     def update_peer_wallpaper(self, *, peer: TlLike, wallpaper_overridden: bool = False, wallpaper: TlLike | None = None) -> TlObject:
-        """Layer 222 `updatePeerWallpaper` (0xae3f101d) = `Update`."""
+        """Layer 237 `updatePeerWallpaper` (0xae3f101d) = `Update`."""
         ...
     def update_pending_join_requests(self, *, peer: TlLike, requests_pending: int, recent_requesters: list[int]) -> TlObject:
-        """Layer 222 `updatePendingJoinRequests` (0x7063c3db) = `Update`."""
+        """Layer 237 `updatePendingJoinRequests` (0x7063c3db) = `Update`."""
         ...
     def update_phone_call(self, *, phone_call: TlLike) -> TlObject:
-        """Layer 222 `updatePhoneCall` (0xab0f6b1e) = `Update`."""
+        """Layer 237 `updatePhoneCall` (0xab0f6b1e) = `Update`."""
         ...
     def update_phone_call_signaling_data(self, *, phone_call_id: int, data: bytes) -> TlObject:
-        """Layer 222 `updatePhoneCallSignalingData` (0x2661bf09) = `Update`."""
+        """Layer 237 `updatePhoneCallSignalingData` (0x2661bf09) = `Update`."""
         ...
     def update_pinned_channel_messages(self, *, channel_id: int, messages: list[int], pts: int, pts_count: int, pinned: bool = False) -> TlObject:
-        """Layer 222 `updatePinnedChannelMessages` (0x5bb98608) = `Update`."""
+        """Layer 237 `updatePinnedChannelMessages` (0x5bb98608) = `Update`."""
         ...
     def update_pinned_dialogs(self, *, folder_id: int | None = None, order: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `updatePinnedDialogs` (0xfa0f3ca2) = `Update`."""
+        """Layer 237 `updatePinnedDialogs` (0xfa0f3ca2) = `Update`."""
         ...
     def update_pinned_forum_topic(self, *, peer: TlLike, topic_id: int, pinned: bool = False) -> TlObject:
-        """Layer 222 `updatePinnedForumTopic` (0x683b2c52) = `Update`."""
+        """Layer 237 `updatePinnedForumTopic` (0x683b2c52) = `Update`."""
         ...
     def update_pinned_forum_topics(self, *, peer: TlLike, order: list[int] | None = None) -> TlObject:
-        """Layer 222 `updatePinnedForumTopics` (0xdef143d0) = `Update`."""
+        """Layer 237 `updatePinnedForumTopics` (0xdef143d0) = `Update`."""
         ...
     def update_pinned_messages(self, *, peer: TlLike, messages: list[int], pts: int, pts_count: int, pinned: bool = False) -> TlObject:
-        """Layer 222 `updatePinnedMessages` (0xed85eab5) = `Update`."""
+        """Layer 237 `updatePinnedMessages` (0xed85eab5) = `Update`."""
         ...
     def update_pinned_saved_dialogs(self, *, order: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `updatePinnedSavedDialogs` (0x686c85a6) = `Update`."""
+        """Layer 237 `updatePinnedSavedDialogs` (0x686c85a6) = `Update`."""
         ...
     def update_privacy(self, *, key: TlLike, rules: list[TlLike]) -> TlObject:
-        """Layer 222 `updatePrivacy` (0xee3b272a) = `Update`."""
+        """Layer 237 `updatePrivacy` (0xee3b272a) = `Update`."""
         ...
     def update_pts_changed(self) -> TlObject:
-        """Layer 222 `updatePtsChanged` (0x3354678f) = `Update`."""
+        """Layer 237 `updatePtsChanged` (0x3354678f) = `Update`."""
         ...
     def update_quick_replies(self, *, quick_replies: list[TlLike]) -> TlObject:
-        """Layer 222 `updateQuickReplies` (0xf9470ab2) = `Update`."""
+        """Layer 237 `updateQuickReplies` (0xf9470ab2) = `Update`."""
         ...
     def update_quick_reply_message(self, *, message: TlLike) -> TlObject:
-        """Layer 222 `updateQuickReplyMessage` (0x3e050d0f) = `Update`."""
+        """Layer 237 `updateQuickReplyMessage` (0x3e050d0f) = `Update`."""
         ...
     def update_read_channel_discussion_inbox(self, *, channel_id: int, top_msg_id: int, read_max_id: int, broadcast_id: int | None = None, broadcast_post: int | None = None) -> TlObject:
-        """Layer 222 `updateReadChannelDiscussionInbox` (0xd6b19546) = `Update`."""
+        """Layer 237 `updateReadChannelDiscussionInbox` (0xd6b19546) = `Update`."""
         ...
     def update_read_channel_discussion_outbox(self, *, channel_id: int, top_msg_id: int, read_max_id: int) -> TlObject:
-        """Layer 222 `updateReadChannelDiscussionOutbox` (0x695c9e7c) = `Update`."""
+        """Layer 237 `updateReadChannelDiscussionOutbox` (0x695c9e7c) = `Update`."""
         ...
     def update_read_channel_inbox(self, *, channel_id: int, max_id: int, still_unread_count: int, pts: int, folder_id: int | None = None) -> TlObject:
-        """Layer 222 `updateReadChannelInbox` (0x922e6e10) = `Update`."""
+        """Layer 237 `updateReadChannelInbox` (0x922e6e10) = `Update`."""
         ...
     def update_read_channel_outbox(self, *, channel_id: int, max_id: int) -> TlObject:
-        """Layer 222 `updateReadChannelOutbox` (0xb75f99a9) = `Update`."""
+        """Layer 237 `updateReadChannelOutbox` (0xb75f99a9) = `Update`."""
         ...
     def update_read_featured_emoji_stickers(self) -> TlObject:
-        """Layer 222 `updateReadFeaturedEmojiStickers` (0xfb4c496c) = `Update`."""
+        """Layer 237 `updateReadFeaturedEmojiStickers` (0xfb4c496c) = `Update`."""
         ...
     def update_read_featured_stickers(self) -> TlObject:
-        """Layer 222 `updateReadFeaturedStickers` (0x571d2742) = `Update`."""
+        """Layer 237 `updateReadFeaturedStickers` (0x571d2742) = `Update`."""
+        ...
+    def update_read_feed(self, *, filter_id: int, max_position: TlLike, unread_count: int | None = None, unread_muted_count: int | None = None) -> TlObject:
+        """Layer 237 `updateReadFeed` (0x74585fb1) = `Update`."""
         ...
     def update_read_history_inbox(self, *, peer: TlLike, max_id: int, still_unread_count: int, pts: int, pts_count: int, folder_id: int | None = None, top_msg_id: int | None = None) -> TlObject:
-        """Layer 222 `updateReadHistoryInbox` (0x9e84bc99) = `Update`."""
+        """Layer 237 `updateReadHistoryInbox` (0x9e84bc99) = `Update`."""
         ...
     def update_read_history_outbox(self, *, peer: TlLike, max_id: int, pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateReadHistoryOutbox` (0x2f2f21bf) = `Update`."""
+        """Layer 237 `updateReadHistoryOutbox` (0x2f2f21bf) = `Update`."""
         ...
     def update_read_messages_contents(self, *, messages: list[int], pts: int, pts_count: int, date: int | None = None) -> TlObject:
-        """Layer 222 `updateReadMessagesContents` (0xf8227181) = `Update`."""
+        """Layer 237 `updateReadMessagesContents` (0xf8227181) = `Update`."""
         ...
     def update_read_mono_forum_inbox(self, *, channel_id: int, saved_peer_id: TlLike, read_max_id: int) -> TlObject:
-        """Layer 222 `updateReadMonoForumInbox` (0x77b0e372) = `Update`."""
+        """Layer 237 `updateReadMonoForumInbox` (0x77b0e372) = `Update`."""
         ...
     def update_read_mono_forum_outbox(self, *, channel_id: int, saved_peer_id: TlLike, read_max_id: int) -> TlObject:
-        """Layer 222 `updateReadMonoForumOutbox` (0xa4a79376) = `Update`."""
+        """Layer 237 `updateReadMonoForumOutbox` (0xa4a79376) = `Update`."""
         ...
     def update_read_stories(self, *, peer: TlLike, max_id: int) -> TlObject:
-        """Layer 222 `updateReadStories` (0xf74e932b) = `Update`."""
+        """Layer 237 `updateReadStories` (0xf74e932b) = `Update`."""
         ...
     def update_recent_emoji_statuses(self) -> TlObject:
-        """Layer 222 `updateRecentEmojiStatuses` (0x30f443db) = `Update`."""
+        """Layer 237 `updateRecentEmojiStatuses` (0x30f443db) = `Update`."""
         ...
     def update_recent_reactions(self) -> TlObject:
-        """Layer 222 `updateRecentReactions` (0x6f7863f4) = `Update`."""
+        """Layer 237 `updateRecentReactions` (0x6f7863f4) = `Update`."""
         ...
     def update_recent_stickers(self) -> TlObject:
-        """Layer 222 `updateRecentStickers` (0x9a422c20) = `Update`."""
+        """Layer 237 `updateRecentStickers` (0x9a422c20) = `Update`."""
         ...
     def update_saved_dialog_pinned(self, *, peer: TlLike, pinned: bool = False) -> TlObject:
-        """Layer 222 `updateSavedDialogPinned` (0xaeaf9e74) = `Update`."""
+        """Layer 237 `updateSavedDialogPinned` (0xaeaf9e74) = `Update`."""
         ...
     def update_saved_gifs(self) -> TlObject:
-        """Layer 222 `updateSavedGifs` (0x9375341e) = `Update`."""
+        """Layer 237 `updateSavedGifs` (0x9375341e) = `Update`."""
         ...
     def update_saved_reaction_tags(self) -> TlObject:
-        """Layer 222 `updateSavedReactionTags` (0x39c67432) = `Update`."""
+        """Layer 237 `updateSavedReactionTags` (0x39c67432) = `Update`."""
         ...
     def update_saved_ringtones(self) -> TlObject:
-        """Layer 222 `updateSavedRingtones` (0x74d8be99) = `Update`."""
+        """Layer 237 `updateSavedRingtones` (0x74d8be99) = `Update`."""
         ...
     def update_sent_phone_code(self, *, sent_code: TlLike) -> TlObject:
-        """Layer 222 `updateSentPhoneCode` (0x504aa18f) = `Update`."""
+        """Layer 237 `updateSentPhoneCode` (0x504aa18f) = `Update`."""
         ...
     def update_sent_story_reaction(self, *, peer: TlLike, story_id: int, reaction: TlLike) -> TlObject:
-        """Layer 222 `updateSentStoryReaction` (0x7d627683) = `Update`."""
+        """Layer 237 `updateSentStoryReaction` (0x7d627683) = `Update`."""
+        ...
+    def update_sent_wallet_transaction(self, *, msg_hash: str, gasless: bool = False, transaction: TlLike | None = None) -> TlObject:
+        """Layer 237 `updateSentWalletTransaction` (0xb1434d4a) = `Update`."""
         ...
     def update_service_notification(self, *, type: str, message: str, media: TlLike, entities: list[TlLike], popup: bool = False, invert_media: bool = False, inbox_date: int | None = None) -> TlObject:
-        """Layer 222 `updateServiceNotification` (0xebe46819) = `Update`."""
+        """Layer 237 `updateServiceNotification` (0xebe46819) = `Update`."""
         ...
     def update_short(self, *, update: TlLike, date: int) -> TlObject:
-        """Layer 222 `updateShort` (0x78d4dec1) = `Updates`."""
+        """Layer 237 `updateShort` (0x78d4dec1) = `Updates`."""
         ...
     def update_short_chat_message(self, *, id: int, from_id: int, chat_id: int, message: str, pts: int, pts_count: int, date: int, out: bool = False, mentioned: bool = False, media_unread: bool = False, silent: bool = False, fwd_from: TlLike | None = None, via_bot_id: int | None = None, reply_to: TlLike | None = None, entities: list[TlLike] | None = None, ttl_period: int | None = None) -> TlObject:
-        """Layer 222 `updateShortChatMessage` (0x4d6deea5) = `Updates`."""
+        """Layer 237 `updateShortChatMessage` (0x4d6deea5) = `Updates`."""
         ...
     def update_short_message(self, *, id: int, user_id: int, message: str, pts: int, pts_count: int, date: int, out: bool = False, mentioned: bool = False, media_unread: bool = False, silent: bool = False, fwd_from: TlLike | None = None, via_bot_id: int | None = None, reply_to: TlLike | None = None, entities: list[TlLike] | None = None, ttl_period: int | None = None) -> TlObject:
-        """Layer 222 `updateShortMessage` (0x313bc7f8) = `Updates`."""
+        """Layer 237 `updateShortMessage` (0x313bc7f8) = `Updates`."""
         ...
     def update_short_sent_message(self, *, id: int, pts: int, pts_count: int, date: int, out: bool = False, media: TlLike | None = None, entities: list[TlLike] | None = None, ttl_period: int | None = None) -> TlObject:
-        """Layer 222 `updateShortSentMessage` (0x9015e101) = `Updates`."""
+        """Layer 237 `updateShortSentMessage` (0x9015e101) = `Updates`."""
+        ...
+    def update_sim_bind_state(self, *, state: TlLike) -> TlObject:
+        """Layer 237 `updateSimBindState` (0xc5adbac5) = `Update`."""
         ...
     def update_sms_job(self, *, job_id: str) -> TlObject:
-        """Layer 222 `updateSmsJob` (0xf16269d4) = `Update`."""
+        """Layer 237 `updateSmsJob` (0xf16269d4) = `Update`."""
         ...
     def update_star_gift_auction_state(self, *, gift_id: int, state: TlLike) -> TlObject:
-        """Layer 222 `updateStarGiftAuctionState` (0x48e246c2) = `Update`."""
+        """Layer 237 `updateStarGiftAuctionState` (0x48e246c2) = `Update`."""
         ...
     def update_star_gift_auction_user_state(self, *, gift_id: int, user_state: TlLike) -> TlObject:
-        """Layer 222 `updateStarGiftAuctionUserState` (0xdc58f31e) = `Update`."""
+        """Layer 237 `updateStarGiftAuctionUserState` (0xdc58f31e) = `Update`."""
         ...
     def update_star_gift_craft_fail(self) -> TlObject:
-        """Layer 222 `updateStarGiftCraftFail` (0xac072444) = `Update`."""
+        """Layer 237 `updateStarGiftCraftFail` (0xac072444) = `Update`."""
         ...
     def update_stars_balance(self, *, balance: TlLike) -> TlObject:
-        """Layer 222 `updateStarsBalance` (0x4e80a379) = `Update`."""
+        """Layer 237 `updateStarsBalance` (0x4e80a379) = `Update`."""
         ...
     def update_stars_revenue_status(self, *, peer: TlLike, status: TlLike) -> TlObject:
-        """Layer 222 `updateStarsRevenueStatus` (0xa584b019) = `Update`."""
+        """Layer 237 `updateStarsRevenueStatus` (0xa584b019) = `Update`."""
         ...
     def update_sticker_sets(self, *, masks: bool = False, emojis: bool = False) -> TlObject:
-        """Layer 222 `updateStickerSets` (0x31c24808) = `Update`."""
+        """Layer 237 `updateStickerSets` (0x31c24808) = `Update`."""
         ...
     def update_sticker_sets_order(self, *, order: list[int], masks: bool = False, emojis: bool = False) -> TlObject:
-        """Layer 222 `updateStickerSetsOrder` (0x0bb2d201) = `Update`."""
+        """Layer 237 `updateStickerSetsOrder` (0x0bb2d201) = `Update`."""
         ...
     def update_stories_stealth_mode(self, *, stealth_mode: TlLike) -> TlObject:
-        """Layer 222 `updateStoriesStealthMode` (0x2c084dc1) = `Update`."""
+        """Layer 237 `updateStoriesStealthMode` (0x2c084dc1) = `Update`."""
         ...
     def update_story(self, *, peer: TlLike, story: TlLike) -> TlObject:
-        """Layer 222 `updateStory` (0x75b3b798) = `Update`."""
+        """Layer 237 `updateStory` (0x75b3b798) = `Update`."""
         ...
     def update_story_id(self, *, id: int, random_id: int | None = None) -> TlObject:
-        """Layer 222 `updateStoryID` (0x1bf335b9) = `Update`."""
+        """Layer 237 `updateStoryID` (0x1bf335b9) = `Update`."""
         ...
     def update_theme(self, *, theme: TlLike) -> TlObject:
-        """Layer 222 `updateTheme` (0x8216fba3) = `Update`."""
+        """Layer 237 `updateTheme` (0x8216fba3) = `Update`."""
         ...
     def update_transcribed_audio(self, *, peer: TlLike, msg_id: int, transcription_id: int, text: str, pending: bool = False) -> TlObject:
-        """Layer 222 `updateTranscribedAudio` (0x0084cd5a) = `Update`."""
+        """Layer 237 `updateTranscribedAudio` (0x0084cd5a) = `Update`."""
+        ...
+    def update_transcribed_audio_file(self, *, transcription_id: int, text: str, pending: bool = False) -> TlObject:
+        """Layer 237 `updateTranscribedAudioFile` (0x734c2e7b) = `Update`."""
         ...
     def update_user(self, *, user_id: int) -> TlObject:
-        """Layer 222 `updateUser` (0x20529438) = `Update`."""
+        """Layer 237 `updateUser` (0x20529438) = `Update`."""
         ...
     def update_user_emoji_status(self, *, user_id: int, emoji_status: TlLike) -> TlObject:
-        """Layer 222 `updateUserEmojiStatus` (0x28373599) = `Update`."""
+        """Layer 237 `updateUserEmojiStatus` (0x28373599) = `Update`."""
         ...
     def update_user_name(self, *, user_id: int, first_name: str, last_name: str, usernames: list[TlLike]) -> TlObject:
-        """Layer 222 `updateUserName` (0xa7848924) = `Update`."""
+        """Layer 237 `updateUserName` (0xa7848924) = `Update`."""
         ...
     def update_user_phone(self, *, user_id: int, phone: str) -> TlObject:
-        """Layer 222 `updateUserPhone` (0x05492a13) = `Update`."""
+        """Layer 237 `updateUserPhone` (0x05492a13) = `Update`."""
         ...
     def update_user_status(self, *, user_id: int, status: TlLike) -> TlObject:
-        """Layer 222 `updateUserStatus` (0xe5bdf8de) = `Update`."""
+        """Layer 237 `updateUserStatus` (0xe5bdf8de) = `Update`."""
         ...
     def update_user_typing(self, *, user_id: int, action: TlLike, top_msg_id: int | None = None) -> TlObject:
-        """Layer 222 `updateUserTyping` (0x2a17bf5c) = `Update`."""
+        """Layer 237 `updateUserTyping` (0x2a17bf5c) = `Update`."""
+        ...
+    def update_wallet_gasless_info(self, *, left: int, reset_at: int, min_amount: int, relayer_address: str, available: bool = False) -> TlObject:
+        """Layer 237 `updateWalletGaslessInfo` (0xa8ae1cac) = `Update`."""
+        ...
+    def update_wallet_state(self, *, state: TlLike) -> TlObject:
+        """Layer 237 `updateWalletState` (0x6ac3f2aa) = `Update`."""
+        ...
+    def update_wallet_ton_connect_pending_disconnect(self, *, session_ids: list[int]) -> TlObject:
+        """Layer 237 `updateWalletTonConnectPendingDisconnect` (0xd1ee8199) = `Update`."""
+        ...
+    def update_wallet_ton_connect_session(self, *, session: TlLike) -> TlObject:
+        """Layer 237 `updateWalletTonConnectSession` (0x50a38e0e) = `Update`."""
+        ...
+    def update_web_browser_exception(self, *, exception: TlLike, delete: bool = False, open_external_browser: bool | None = None) -> TlObject:
+        """Layer 237 `updateWebBrowserException` (0x140502d1) = `Update`."""
+        ...
+    def update_web_browser_settings(self, *, open_external_browser: bool = False, display_close_button: bool = False) -> TlObject:
+        """Layer 237 `updateWebBrowserSettings` (0xc39a2ade) = `Update`."""
         ...
     def update_web_page(self, *, webpage: TlLike, pts: int, pts_count: int) -> TlObject:
-        """Layer 222 `updateWebPage` (0x7f891213) = `Update`."""
+        """Layer 237 `updateWebPage` (0x7f891213) = `Update`."""
         ...
     def update_web_view_result_sent(self, *, query_id: int) -> TlObject:
-        """Layer 222 `updateWebViewResultSent` (0x1592b79d) = `Update`."""
+        """Layer 237 `updateWebViewResultSent` (0x1592b79d) = `Update`."""
         ...
     def updates(self, *, updates: list[TlLike], users: list[TlLike], chats: list[TlLike], date: int, seq: int) -> TlObject:
-        """Layer 222 `updates` (0x74ae4240) = `Updates`."""
+        """Layer 237 `updates` (0x74ae4240) = `Updates`."""
         ...
     def updates_combined(self, *, updates: list[TlLike], users: list[TlLike], chats: list[TlLike], date: int, seq_start: int, seq: int) -> TlObject:
-        """Layer 222 `updatesCombined` (0x725b04c3) = `Updates`."""
+        """Layer 237 `updatesCombined` (0x725b04c3) = `Updates`."""
         ...
     def updates_too_long(self) -> TlObject:
-        """Layer 222 `updatesTooLong` (0xe317af7e) = `Updates`."""
+        """Layer 237 `updatesTooLong` (0xe317af7e) = `Updates`."""
         ...
     def url_auth_result_accepted(self, *, url: str | None = None) -> TlObject:
-        """Layer 222 `urlAuthResultAccepted` (0x623a8fa0) = `UrlAuthResult`."""
+        """Layer 237 `urlAuthResultAccepted` (0x623a8fa0) = `UrlAuthResult`."""
         ...
     def url_auth_result_default(self) -> TlObject:
-        """Layer 222 `urlAuthResultDefault` (0xa9d6db1f) = `UrlAuthResult`."""
+        """Layer 237 `urlAuthResultDefault` (0xa9d6db1f) = `UrlAuthResult`."""
         ...
-    def url_auth_result_request(self, *, bot: TlLike, domain: str, request_write_access: bool = False, request_phone_number: bool = False, browser: str | None = None, platform: str | None = None, ip: str | None = None, region: str | None = None) -> TlObject:
-        """Layer 222 `urlAuthResultRequest` (0x32fabf1a) = `UrlAuthResult`."""
+    def url_auth_result_request(self, *, bot: TlLike, domain: str, request_write_access: bool = False, request_phone_number: bool = False, match_codes_first: bool = False, is_app: bool = False, request_wallet: bool = False, browser: str | None = None, platform: str | None = None, ip: str | None = None, region: str | None = None, match_codes: list[str] | None = None, user_id_hint: int | None = None, verified_app_name: str | None = None, tc_session_id: int | None = None, tc_client_id: str | None = None) -> TlObject:
+        """Layer 237 `urlAuthResultRequest` (0xbdca6167) = `UrlAuthResult`."""
         ...
-    def user(self, *, id: int, self: bool = False, contact: bool = False, mutual_contact: bool = False, deleted: bool = False, bot: bool = False, bot_chat_history: bool = False, bot_nochats: bool = False, verified: bool = False, restricted: bool = False, min: bool = False, bot_inline_geo: bool = False, support: bool = False, scam: bool = False, apply_min_photo: bool = False, fake: bool = False, bot_attach_menu: bool = False, premium: bool = False, attach_menu_enabled: bool = False, bot_can_edit: bool = False, close_friend: bool = False, stories_hidden: bool = False, stories_unavailable: bool = False, contact_require_premium: bool = False, bot_business: bool = False, bot_has_main_app: bool = False, bot_forum_view: bool = False, bot_forum_can_manage_topics: bool = False, access_hash: int | None = None, first_name: str | None = None, last_name: str | None = None, username: str | None = None, phone: str | None = None, photo: TlLike | None = None, status: TlLike | None = None, bot_info_version: int | None = None, restriction_reason: list[TlLike] | None = None, bot_inline_placeholder: str | None = None, lang_code: str | None = None, emoji_status: TlLike | None = None, usernames: list[TlLike] | None = None, stories_max_id: TlLike | None = None, color: TlLike | None = None, profile_color: TlLike | None = None, bot_active_users: int | None = None, bot_verification_icon: int | None = None, send_paid_messages_stars: int | None = None) -> TlObject:
-        """Layer 222 `user` (0x31774388) = `User`."""
+    def user(self, *, id: int, self: bool = False, contact: bool = False, mutual_contact: bool = False, deleted: bool = False, bot: bool = False, bot_chat_history: bool = False, bot_nochats: bool = False, verified: bool = False, restricted: bool = False, min: bool = False, bot_inline_geo: bool = False, support: bool = False, scam: bool = False, apply_min_photo: bool = False, fake: bool = False, bot_attach_menu: bool = False, premium: bool = False, attach_menu_enabled: bool = False, bot_can_edit: bool = False, close_friend: bool = False, stories_hidden: bool = False, stories_unavailable: bool = False, contact_require_premium: bool = False, bot_business: bool = False, bot_has_main_app: bool = False, bot_forum_view: bool = False, bot_forum_can_manage_topics: bool = False, bot_can_manage_bots: bool = False, bot_guestchat: bool = False, bot_guard: bool = False, bot_forum_sidebar: bool = False, access_hash: int | None = None, first_name: str | None = None, last_name: str | None = None, username: str | None = None, phone: str | None = None, photo: TlLike | None = None, status: TlLike | None = None, bot_info_version: int | None = None, restriction_reason: list[TlLike] | None = None, bot_inline_placeholder: str | None = None, lang_code: str | None = None, emoji_status: TlLike | None = None, usernames: list[TlLike] | None = None, stories_max_id: TlLike | None = None, color: TlLike | None = None, profile_color: TlLike | None = None, bot_active_users: int | None = None, bot_verification_icon: int | None = None, send_paid_messages_stars: int | None = None, linked_community_id: int | None = None) -> TlObject:
+        """Layer 237 `user` (0xb1b8cc83) = `User`."""
         ...
     def user_empty(self, *, id: int) -> TlObject:
-        """Layer 222 `userEmpty` (0xd3bc4b7a) = `User`."""
+        """Layer 237 `userEmpty` (0xd3bc4b7a) = `User`."""
         ...
-    def user_full(self, *, id: int, settings: TlLike, notify_settings: TlLike, common_chats_count: int, blocked: bool = False, phone_calls_available: bool = False, phone_calls_private: bool = False, can_pin_message: bool = False, has_scheduled: bool = False, video_calls_available: bool = False, voice_messages_forbidden: bool = False, translations_disabled: bool = False, stories_pinned_available: bool = False, blocked_my_stories_from: bool = False, wallpaper_overridden: bool = False, contact_require_premium: bool = False, read_dates_private: bool = False, sponsored_enabled: bool = False, can_view_revenue: bool = False, bot_can_manage_emoji_status: bool = False, display_gifts_button: bool = False, about: str | None = None, personal_photo: TlLike | None = None, profile_photo: TlLike | None = None, fallback_photo: TlLike | None = None, bot_info: TlLike | None = None, pinned_msg_id: int | None = None, folder_id: int | None = None, ttl_period: int | None = None, theme: TlLike | None = None, private_forward_name: str | None = None, bot_group_admin_rights: TlLike | None = None, bot_broadcast_admin_rights: TlLike | None = None, wallpaper: TlLike | None = None, stories: TlLike | None = None, business_work_hours: TlLike | None = None, business_location: TlLike | None = None, business_greeting_message: TlLike | None = None, business_away_message: TlLike | None = None, business_intro: TlLike | None = None, birthday: TlLike | None = None, personal_channel_id: int | None = None, personal_channel_message: int | None = None, stargifts_count: int | None = None, starref_program: TlLike | None = None, bot_verification: TlLike | None = None, send_paid_messages_stars: int | None = None, disallowed_gifts: TlLike | None = None, stars_rating: TlLike | None = None, stars_my_pending_rating: TlLike | None = None, stars_my_pending_rating_date: int | None = None, main_tab: TlLike | None = None, saved_music: TlLike | None = None, note: TlLike | None = None) -> TlObject:
-        """Layer 222 `userFull` (0xa02bc13e) = `UserFull`."""
+    def user_full(self, *, id: int, settings: TlLike, notify_settings: TlLike, common_chats_count: int, blocked: bool = False, phone_calls_available: bool = False, phone_calls_private: bool = False, can_pin_message: bool = False, has_scheduled: bool = False, video_calls_available: bool = False, voice_messages_forbidden: bool = False, translations_disabled: bool = False, stories_pinned_available: bool = False, blocked_my_stories_from: bool = False, wallpaper_overridden: bool = False, contact_require_premium: bool = False, read_dates_private: bool = False, sponsored_enabled: bool = False, can_view_revenue: bool = False, bot_can_manage_emoji_status: bool = False, display_gifts_button: bool = False, noforwards_my_enabled: bool = False, noforwards_peer_enabled: bool = False, unofficial_security_risk: bool = False, about: str | None = None, personal_photo: TlLike | None = None, profile_photo: TlLike | None = None, fallback_photo: TlLike | None = None, bot_info: TlLike | None = None, pinned_msg_id: int | None = None, folder_id: int | None = None, ttl_period: int | None = None, theme: TlLike | None = None, private_forward_name: str | None = None, bot_group_admin_rights: TlLike | None = None, bot_broadcast_admin_rights: TlLike | None = None, wallpaper: TlLike | None = None, stories: TlLike | None = None, business_work_hours: TlLike | None = None, business_location: TlLike | None = None, business_greeting_message: TlLike | None = None, business_away_message: TlLike | None = None, business_intro: TlLike | None = None, birthday: TlLike | None = None, personal_channel_id: int | None = None, personal_channel_message: int | None = None, stargifts_count: int | None = None, starref_program: TlLike | None = None, bot_verification: TlLike | None = None, send_paid_messages_stars: int | None = None, disallowed_gifts: TlLike | None = None, stars_rating: TlLike | None = None, stars_my_pending_rating: TlLike | None = None, stars_my_pending_rating_date: int | None = None, main_tab: TlLike | None = None, saved_music: TlLike | None = None, note: TlLike | None = None, bot_manager_id: int | None = None, wallet_card: TlLike | None = None, share_theme: TlLike | None = None, bot_profile_widget: TlLike | None = None) -> TlObject:
+        """Layer 237 `userFull` (0x12c774ad) = `UserFull`."""
         ...
     def user_profile_photo(self, *, photo_id: int, dc_id: int, has_video: bool = False, personal: bool = False, stripped_thumb: bytes | None = None) -> TlObject:
-        """Layer 222 `userProfilePhoto` (0x82d1f706) = `UserProfilePhoto`."""
+        """Layer 237 `userProfilePhoto` (0x82d1f706) = `UserProfilePhoto`."""
         ...
     def user_profile_photo_empty(self) -> TlObject:
-        """Layer 222 `userProfilePhotoEmpty` (0x4f11bae1) = `UserProfilePhoto`."""
+        """Layer 237 `userProfilePhotoEmpty` (0x4f11bae1) = `UserProfilePhoto`."""
         ...
     def user_status_empty(self) -> TlObject:
-        """Layer 222 `userStatusEmpty` (0x09d05049) = `UserStatus`."""
+        """Layer 237 `userStatusEmpty` (0x09d05049) = `UserStatus`."""
         ...
     def user_status_last_month(self, *, by_me: bool = False) -> TlObject:
-        """Layer 222 `userStatusLastMonth` (0x65899777) = `UserStatus`."""
+        """Layer 237 `userStatusLastMonth` (0x65899777) = `UserStatus`."""
         ...
     def user_status_last_week(self, *, by_me: bool = False) -> TlObject:
-        """Layer 222 `userStatusLastWeek` (0x541a1d1a) = `UserStatus`."""
+        """Layer 237 `userStatusLastWeek` (0x541a1d1a) = `UserStatus`."""
         ...
     def user_status_offline(self, *, was_online: int) -> TlObject:
-        """Layer 222 `userStatusOffline` (0x008c703f) = `UserStatus`."""
+        """Layer 237 `userStatusOffline` (0x008c703f) = `UserStatus`."""
         ...
     def user_status_online(self, *, expires: int) -> TlObject:
-        """Layer 222 `userStatusOnline` (0xedb93949) = `UserStatus`."""
+        """Layer 237 `userStatusOnline` (0xedb93949) = `UserStatus`."""
         ...
     def user_status_recently(self, *, by_me: bool = False) -> TlObject:
-        """Layer 222 `userStatusRecently` (0x7b197dc8) = `UserStatus`."""
+        """Layer 237 `userStatusRecently` (0x7b197dc8) = `UserStatus`."""
         ...
-    def username(self, *, username: str, editable: bool = False, active: bool = False) -> TlObject:
-        """Layer 222 `username` (0xb4073647) = `Username`."""
+    def user_wallet(self, *, address: str, balance: int, public_key: bytes | None = None, state_init: bytes | None = None) -> TlObject:
+        """Layer 237 `userWallet` (0x454d2737) = `UserWallet`."""
+        ...
+    def username(self, *, username: str, editable: bool = False, active: bool = False, deletable: bool = False, expired: bool = False) -> TlObject:
+        """Layer 237 `username` (0xb4073647) = `Username`."""
         ...
     def video_size(self, *, type: str, w: int, h: int, size: int, video_start_ts: float | None = None) -> TlObject:
-        """Layer 222 `videoSize` (0xde33b094) = `VideoSize`."""
+        """Layer 237 `videoSize` (0xde33b094) = `VideoSize`."""
         ...
     def video_size_emoji_markup(self, *, emoji_id: int, background_colors: list[int]) -> TlObject:
-        """Layer 222 `videoSizeEmojiMarkup` (0xf85c413c) = `VideoSize`."""
+        """Layer 237 `videoSizeEmojiMarkup` (0xf85c413c) = `VideoSize`."""
         ...
     def video_size_sticker_markup(self, *, stickerset: TlLike, sticker_id: int, background_colors: list[int]) -> TlObject:
-        """Layer 222 `videoSizeStickerMarkup` (0x0da082fe) = `VideoSize`."""
+        """Layer 237 `videoSizeStickerMarkup` (0x0da082fe) = `VideoSize`."""
+        ...
+    def voip_model(self, *, document: TlLike, version: int) -> TlObject:
+        """Layer 237 `voipModel` (0x1736aece) = `VoipModel`."""
         ...
     def wall_paper(self, *, id: int, access_hash: int, slug: str, document: TlLike, creator: bool = False, default: bool = False, pattern: bool = False, dark: bool = False, settings: TlLike | None = None) -> TlObject:
-        """Layer 222 `wallPaper` (0xa437c3ed) = `WallPaper`."""
+        """Layer 237 `wallPaper` (0xa437c3ed) = `WallPaper`."""
         ...
     def wall_paper_no_file(self, *, id: int, default: bool = False, dark: bool = False, settings: TlLike | None = None) -> TlObject:
-        """Layer 222 `wallPaperNoFile` (0xe0804116) = `WallPaper`."""
+        """Layer 237 `wallPaperNoFile` (0xe0804116) = `WallPaper`."""
         ...
     def wall_paper_settings(self, *, blur: bool = False, motion: bool = False, background_color: int | None = None, second_background_color: int | None = None, third_background_color: int | None = None, fourth_background_color: int | None = None, intensity: int | None = None, rotation: int | None = None, emoticon: str | None = None) -> TlObject:
-        """Layer 222 `wallPaperSettings` (0x372efcd0) = `WallPaperSettings`."""
+        """Layer 237 `wallPaperSettings` (0x372efcd0) = `WallPaperSettings`."""
+        ...
+    def wallet_onchain_gift_action_buy(self) -> TlObject:
+        """Layer 237 `walletOnchainGiftActionBuy` (0xf932b52d) = `WalletOnchainGiftAction`."""
+        ...
+    def wallet_onchain_gift_action_change_price(self, *, new_price: int, old_price: int | None = None) -> TlObject:
+        """Layer 237 `walletOnchainGiftActionChangePrice` (0x480a59bd) = `WalletOnchainGiftAction`."""
+        ...
+    def wallet_onchain_gift_action_delist(self) -> TlObject:
+        """Layer 237 `walletOnchainGiftActionDelist` (0x9a082f8e) = `WalletOnchainGiftAction`."""
+        ...
+    def wallet_onchain_gift_action_offer_accept(self, *, offer_address: str, counterparty_address: str, price: int, service_fee: int, buyer: bool = False) -> TlObject:
+        """Layer 237 `walletOnchainGiftActionOfferAccept` (0xf4d60e48) = `WalletOnchainGiftAction`."""
+        ...
+    def wallet_onchain_gift_action_offer_cancel(self, *, offer_address: str, refund_amount: int, counterparty_address: str | None = None, price: int | None = None, fine: int | None = None) -> TlObject:
+        """Layer 237 `walletOnchainGiftActionOfferCancel` (0x65c8b78d) = `WalletOnchainGiftAction`."""
+        ...
+    def wallet_onchain_gift_action_offer_create(self, *, offer_address: str, price: int, amount: int, service_fee: int, counterparty_address: str | None = None, expires_at: int | None = None) -> TlObject:
+        """Layer 237 `walletOnchainGiftActionOfferCreate` (0xe50fd20e) = `WalletOnchainGiftAction`."""
+        ...
+    def wallet_onchain_gift_action_offer_decline(self, *, offer_address: str, refund_amount: int, counterparty_address: str | None = None, price: int | None = None) -> TlObject:
+        """Layer 237 `walletOnchainGiftActionOfferDecline` (0xc5a854ec) = `WalletOnchainGiftAction`."""
+        ...
+    def wallet_onchain_gift_action_offer_expire(self, *, offer_address: str, refund_amount: int, counterparty_address: str | None = None, price: int | None = None) -> TlObject:
+        """Layer 237 `walletOnchainGiftActionOfferExpire` (0xda858ed0) = `WalletOnchainGiftAction`."""
+        ...
+    def wallet_ownership_proof(self, *, timestamp: int, signature: bytes) -> TlObject:
+        """Layer 237 `walletOwnershipProof` (0x60bccb0d) = `WalletOwnershipProof`."""
+        ...
+    def wallet_staking_action_deposit(self) -> TlObject:
+        """Layer 237 `walletStakingActionDeposit` (0x55b9ed3b) = `WalletStakingAction`."""
+        ...
+    def wallet_staking_action_withdraw(self) -> TlObject:
+        """Layer 237 `walletStakingActionWithdraw` (0x0f18bd73) = `WalletStakingAction`."""
+        ...
+    def wallet_staking_action_withdraw_pending(self) -> TlObject:
+        """Layer 237 `walletStakingActionWithdrawPending` (0x34e46ca8) = `WalletStakingAction`."""
+        ...
+    def wallet_staking_info(self, *, apr: float, staked: int, available: int, pending_ton: int, round_closes_at: int, halted: bool = False, deposits_closed: bool = False) -> TlObject:
+        """Layer 237 `walletStakingInfo` (0x77f36bf3) = `wallet.StakingInfo`."""
+        ...
+    def wallet_staking_prepared(self, *, destination: str, value: int, body: bytes) -> TlObject:
+        """Layer 237 `walletStakingPrepared` (0x3ea23faf) = `wallet.StakingPrepared`."""
+        ...
+    def wallet_state(self, *, address: str, public_key: bytes, balance: int, backup_enabled: bool = False, can_export_phrase: bool = False, can_enable_backup: bool = False) -> TlObject:
+        """Layer 237 `walletState` (0x95c5346b) = `WalletState`."""
+        ...
+    def wallet_state_empty(self, *, creating: bool = False) -> TlObject:
+        """Layer 237 `walletStateEmpty` (0x9cb9b2ec) = `WalletState`."""
+        ...
+    def wallet_transaction(self, *, id: str, amount: int, fee: int, date: int, peer: TlLike, incoming: bool = False, gasless: bool = False, failed: bool = False, key_change: bool = False, comment_encrypted: bool = False, suspected_spam: bool = False, comment: str | None = None, tx_hash: str | None = None, nft: TlLike | None = None) -> TlObject:
+        """Layer 237 `walletTransaction` (0x952dc143) = `WalletTransaction`."""
+        ...
+    def wallet_transaction_peer_address(self, *, address: str, domain: str | None = None) -> TlObject:
+        """Layer 237 `walletTransactionPeerAddress` (0x062cc1bc) = `WalletTransactionPeer`."""
+        ...
+    def wallet_transaction_peer_channel(self, *, channel_id: int, address: str, domain: str | None = None) -> TlObject:
+        """Layer 237 `walletTransactionPeerChannel` (0x54e70c31) = `WalletTransactionPeer`."""
+        ...
+    def wallet_transaction_peer_onchain_gift(self, *, action: TlLike) -> TlObject:
+        """Layer 237 `walletTransactionPeerOnchainGift` (0x4af4aff8) = `WalletTransactionPeer`."""
+        ...
+    def wallet_transaction_peer_onramp(self, *, address: str, provider_name: str, domain: str | None = None) -> TlObject:
+        """Layer 237 `walletTransactionPeerOnramp` (0xe595186e) = `WalletTransactionPeer`."""
+        ...
+    def wallet_transaction_peer_staking(self, *, action: TlLike) -> TlObject:
+        """Layer 237 `walletTransactionPeerStaking` (0x9f7783f7) = `WalletTransactionPeer`."""
+        ...
+    def wallet_transaction_peer_telegram_gift(self, *, own_profile: bool = False) -> TlObject:
+        """Layer 237 `walletTransactionPeerTelegramGift` (0xf4729499) = `WalletTransactionPeer`."""
+        ...
+    def wallet_transaction_peer_unsupported(self) -> TlObject:
+        """Layer 237 `walletTransactionPeerUnsupported` (0x728bed5a) = `WalletTransactionPeer`."""
+        ...
+    def wallet_transaction_peer_user(self, *, user_id: int, address: str, domain: str | None = None) -> TlObject:
+        """Layer 237 `walletTransactionPeerUser` (0xd4ea706d) = `WalletTransactionPeer`."""
+        ...
+    def wallet_user_address(self, *, address: str, public_key: bytes, user_id: int | None = None) -> TlObject:
+        """Layer 237 `walletUserAddress` (0xfe78eecc) = `WalletUserAddress`."""
         ...
     def web_authorization(self, *, hash: int, bot_id: int, domain: str, browser: str, platform: str, date_created: int, date_active: int, ip: str, region: str) -> TlObject:
-        """Layer 222 `webAuthorization` (0xa6f8f452) = `WebAuthorization`."""
+        """Layer 237 `webAuthorization` (0xa6f8f452) = `WebAuthorization`."""
         ...
     def web_document(self, *, url: str, access_hash: int, size: int, mime_type: str, attributes: list[TlLike]) -> TlObject:
-        """Layer 222 `webDocument` (0x1c570ed1) = `WebDocument`."""
+        """Layer 237 `webDocument` (0x1c570ed1) = `WebDocument`."""
         ...
     def web_document_no_proxy(self, *, url: str, size: int, mime_type: str, attributes: list[TlLike]) -> TlObject:
-        """Layer 222 `webDocumentNoProxy` (0xf9c8bcc6) = `WebDocument`."""
+        """Layer 237 `webDocumentNoProxy` (0xf9c8bcc6) = `WebDocument`."""
+        ...
+    def web_domain_exception(self, *, domain: str, url: str, title: str, favicon: int | None = None) -> TlObject:
+        """Layer 237 `webDomainException` (0x933ca597) = `WebDomainException`."""
         ...
     def web_page(self, *, id: int, url: str, display_url: str, hash: int, has_large_media: bool = False, video_cover_photo: bool = False, type: str | None = None, site_name: str | None = None, title: str | None = None, description: str | None = None, photo: TlLike | None = None, embed_url: str | None = None, embed_type: str | None = None, embed_width: int | None = None, embed_height: int | None = None, duration: int | None = None, author: str | None = None, document: TlLike | None = None, cached_page: TlLike | None = None, attributes: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `webPage` (0xe89c45b2) = `WebPage`."""
+        """Layer 237 `webPage` (0xe89c45b2) = `WebPage`."""
+        ...
+    def web_page_attribute_ai_compose_tone(self, *, emoji_id: int) -> TlObject:
+        """Layer 237 `webPageAttributeAiComposeTone` (0x7781fe18) = `WebPageAttribute`."""
         ...
     def web_page_attribute_star_gift_auction(self, *, gift: TlLike, end_date: int) -> TlObject:
-        """Layer 222 `webPageAttributeStarGiftAuction` (0x01c641c2) = `WebPageAttribute`."""
+        """Layer 237 `webPageAttributeStarGiftAuction` (0x01c641c2) = `WebPageAttribute`."""
         ...
     def web_page_attribute_star_gift_collection(self, *, icons: list[TlLike]) -> TlObject:
-        """Layer 222 `webPageAttributeStarGiftCollection` (0x31cad303) = `WebPageAttribute`."""
+        """Layer 237 `webPageAttributeStarGiftCollection` (0x31cad303) = `WebPageAttribute`."""
         ...
     def web_page_attribute_sticker_set(self, *, stickers: list[TlLike], emojis: bool = False, text_color: bool = False) -> TlObject:
-        """Layer 222 `webPageAttributeStickerSet` (0x50cc03d3) = `WebPageAttribute`."""
+        """Layer 237 `webPageAttributeStickerSet` (0x50cc03d3) = `WebPageAttribute`."""
         ...
     def web_page_attribute_story(self, *, peer: TlLike, id: int, story: TlLike | None = None) -> TlObject:
-        """Layer 222 `webPageAttributeStory` (0x2e94c3e7) = `WebPageAttribute`."""
+        """Layer 237 `webPageAttributeStory` (0x2e94c3e7) = `WebPageAttribute`."""
         ...
     def web_page_attribute_theme(self, *, documents: list[TlLike] | None = None, settings: TlLike | None = None) -> TlObject:
-        """Layer 222 `webPageAttributeTheme` (0x54b56617) = `WebPageAttribute`."""
+        """Layer 237 `webPageAttributeTheme` (0x54b56617) = `WebPageAttribute`."""
         ...
     def web_page_attribute_unique_star_gift(self, *, gift: TlLike) -> TlObject:
-        """Layer 222 `webPageAttributeUniqueStarGift` (0xcf6f6db8) = `WebPageAttribute`."""
+        """Layer 237 `webPageAttributeUniqueStarGift` (0xcf6f6db8) = `WebPageAttribute`."""
         ...
     def web_page_empty(self, *, id: int, url: str | None = None) -> TlObject:
-        """Layer 222 `webPageEmpty` (0x211a1788) = `WebPage`."""
+        """Layer 237 `webPageEmpty` (0x211a1788) = `WebPage`."""
         ...
     def web_page_not_modified(self, *, cached_page_views: int | None = None) -> TlObject:
-        """Layer 222 `webPageNotModified` (0x7311ca11) = `WebPage`."""
+        """Layer 237 `webPageNotModified` (0x7311ca11) = `WebPage`."""
         ...
     def web_page_pending(self, *, id: int, date: int, url: str | None = None) -> TlObject:
-        """Layer 222 `webPagePending` (0xb0d13e47) = `WebPage`."""
+        """Layer 237 `webPagePending` (0xb0d13e47) = `WebPage`."""
         ...
     def web_view_message_sent(self, *, msg_id: TlLike | None = None) -> TlObject:
-        """Layer 222 `webViewMessageSent` (0x0c94511c) = `WebViewMessageSent`."""
+        """Layer 237 `webViewMessageSent` (0x0c94511c) = `WebViewMessageSent`."""
         ...
-    def web_view_result_url(self, *, url: str, fullsize: bool = False, fullscreen: bool = False, query_id: int | None = None) -> TlObject:
-        """Layer 222 `webViewResultUrl` (0x4d22ff98) = `WebViewResult`."""
+    def web_view_result_url(self, *, url: str, fullsize: bool = False, fullscreen: bool = False, same_origin: bool = False, query_id: int | None = None) -> TlObject:
+        """Layer 237 `webViewResultUrl` (0x4d22ff98) = `WebViewResult`."""
+        ...
+    def widget_query_type_data(self, *, with_wallet: bool = False) -> TlObject:
+        """Layer 237 `widgetQueryTypeData` (0x16d8cf0b) = `WidgetQueryType`."""
+        ...
+    def widget_query_type_sent_transaction(self, *, wallet: TlLike, msg_hash: str) -> TlObject:
+        """Layer 237 `widgetQueryTypeSentTransaction` (0xff3b33b4) = `WidgetQueryType`."""
+        ...
+    def widget_query_type_sign_data(self, *, wallet: TlLike, sign_data: TlLike) -> TlObject:
+        """Layer 237 `widgetQueryTypeSignData` (0x192047dc) = `WidgetQueryType`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class AccountApi:
-    """Layer 222 `account.*` RPC methods (123 methods)."""
+    """Layer 237 `account.*` RPC methods (135 methods)."""
     async def accept_authorization(self, *, bot_id: int, scope: str, public_key: str, value_hashes: list[TlLike], credentials: TlLike) -> bool:
-        """Layer 222 `account.acceptAuthorization` (0xf3ed4c73) -> `Bool`."""
+        """Layer 237 `account.acceptAuthorization` (0xf3ed4c73) -> `Bool`."""
         ...
     async def cancel_password_email(self) -> bool:
-        """Layer 222 `account.cancelPasswordEmail` (0xc1cbd5b6) -> `Bool`."""
+        """Layer 237 `account.cancelPasswordEmail` (0xc1cbd5b6) -> `Bool`."""
         ...
     async def change_authorization_settings(self, *, hash: int, confirmed: bool = False, encrypted_requests_disabled: bool | None = None, call_requests_disabled: bool | None = None) -> bool:
-        """Layer 222 `account.changeAuthorizationSettings` (0x40f48462) -> `Bool`."""
+        """Layer 237 `account.changeAuthorizationSettings` (0x40f48462) -> `Bool`."""
         ...
     async def change_phone(self, *, phone_number: str, phone_code_hash: str, phone_code: str) -> TlObject:
-        """Layer 222 `account.changePhone` (0x70c32edb) -> `User`."""
+        """Layer 237 `account.changePhone` (0x70c32edb) -> `User`."""
         ...
     async def check_username(self, *, username: str) -> bool:
-        """Layer 222 `account.checkUsername` (0x2714d86c) -> `Bool`."""
+        """Layer 237 `account.checkUsername` (0x2714d86c) -> `Bool`."""
         ...
     async def clear_recent_emoji_statuses(self) -> bool:
-        """Layer 222 `account.clearRecentEmojiStatuses` (0x18201aae) -> `Bool`."""
+        """Layer 237 `account.clearRecentEmojiStatuses` (0x18201aae) -> `Bool`."""
+        ...
+    async def confirm_bot_connection(self, *, bot_id: PeerLike) -> bool:
+        """Layer 237 `account.confirmBotConnection` (0x67ed1f68) -> `Bool`."""
         ...
     async def confirm_password_email(self, *, code: str) -> bool:
-        """Layer 222 `account.confirmPasswordEmail` (0x8fdf1920) -> `Bool`."""
+        """Layer 237 `account.confirmPasswordEmail` (0x8fdf1920) -> `Bool`."""
         ...
     async def confirm_phone(self, *, phone_code_hash: str, phone_code: str) -> bool:
-        """Layer 222 `account.confirmPhone` (0x5f2178c3) -> `Bool`."""
+        """Layer 237 `account.confirmPhone` (0x5f2178c3) -> `Bool`."""
+        ...
+    async def confirm_sim_bind(self, *, phone_code_hash: str, phone_code: str, sim: TlLike | None = None) -> TlObject:
+        """Layer 237 `account.confirmSimBind` (0x6dbb3e3e) -> `Updates`."""
+        ...
+    async def confirm_sim_bind_outbound(self, *, token: str) -> TlObject:
+        """Layer 237 `account.confirmSimBindOutbound` (0xf5e5a683) -> `Updates`."""
         ...
     async def create_business_chat_link(self, *, link: TlLike) -> TlObject:
-        """Layer 222 `account.createBusinessChatLink` (0x8851e68e) -> `BusinessChatLink`."""
+        """Layer 237 `account.createBusinessChatLink` (0x8851e68e) -> `BusinessChatLink`."""
         ...
     async def create_theme(self, *, slug: str, title: str, document: TlLike | None = None, settings: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `account.createTheme` (0x652e4400) -> `Theme`."""
+        """Layer 237 `account.createTheme` (0x652e4400) -> `Theme`."""
         ...
     async def decline_password_reset(self) -> bool:
-        """Layer 222 `account.declinePasswordReset` (0x4c9409f6) -> `Bool`."""
+        """Layer 237 `account.declinePasswordReset` (0x4c9409f6) -> `Bool`."""
         ...
     async def delete_account(self, *, reason: str, password: TlLike | None = None) -> bool:
-        """Layer 222 `account.deleteAccount` (0xa2c0cf74) -> `Bool`."""
+        """Layer 237 `account.deleteAccount` (0xa2c0cf74) -> `Bool`."""
         ...
     async def delete_auto_save_exceptions(self) -> bool:
-        """Layer 222 `account.deleteAutoSaveExceptions` (0x53bc0020) -> `Bool`."""
+        """Layer 237 `account.deleteAutoSaveExceptions` (0x53bc0020) -> `Bool`."""
         ...
     async def delete_business_chat_link(self, *, slug: str) -> bool:
-        """Layer 222 `account.deleteBusinessChatLink` (0x60073674) -> `Bool`."""
+        """Layer 237 `account.deleteBusinessChatLink` (0x60073674) -> `Bool`."""
         ...
     async def delete_passkey(self, *, id: str) -> bool:
-        """Layer 222 `account.deletePasskey` (0xf5b5563f) -> `Bool`."""
+        """Layer 237 `account.deletePasskey` (0xf5b5563f) -> `Bool`."""
         ...
     async def delete_secure_value(self, *, types: list[TlLike]) -> bool:
-        """Layer 222 `account.deleteSecureValue` (0xb880bc4b) -> `Bool`."""
+        """Layer 237 `account.deleteSecureValue` (0xb880bc4b) -> `Bool`."""
+        ...
+    async def delete_web_browser_settings_exceptions(self) -> TlObject:
+        """Layer 237 `account.deleteWebBrowserSettingsExceptions` (0x86a0765d) -> `account.WebBrowserSettings`."""
         ...
     async def disable_peer_connected_bot(self, *, peer: PeerLike) -> bool:
-        """Layer 222 `account.disablePeerConnectedBot` (0x5e437ed9) -> `Bool`."""
+        """Layer 237 `account.disablePeerConnectedBot` (0x5e437ed9) -> `Bool`."""
         ...
     async def edit_business_chat_link(self, *, slug: str, link: TlLike) -> TlObject:
-        """Layer 222 `account.editBusinessChatLink` (0x8c3410af) -> `BusinessChatLink`."""
+        """Layer 237 `account.editBusinessChatLink` (0x8c3410af) -> `BusinessChatLink`."""
         ...
     async def finish_takeout_session(self, *, success: bool = False) -> bool:
-        """Layer 222 `account.finishTakeoutSession` (0x1d2652ee) -> `Bool`."""
+        """Layer 237 `account.finishTakeoutSession` (0x1d2652ee) -> `Bool`."""
         ...
     async def get_account_ttl(self) -> TlObject:
-        """Layer 222 `account.getAccountTTL` (0x08fc711d) -> `AccountDaysTTL`."""
+        """Layer 237 `account.getAccountTTL` (0x08fc711d) -> `AccountDaysTTL`."""
         ...
     async def get_all_secure_values(self) -> list[TlObject]:
-        """Layer 222 `account.getAllSecureValues` (0xb288bc7d) -> `Vector<SecureValue>`."""
+        """Layer 237 `account.getAllSecureValues` (0xb288bc7d) -> `Vector<SecureValue>`."""
         ...
     async def get_authorization_form(self, *, bot_id: int, scope: str, public_key: str) -> TlObject:
-        """Layer 222 `account.getAuthorizationForm` (0xa929597a) -> `account.AuthorizationForm`."""
+        """Layer 237 `account.getAuthorizationForm` (0xa929597a) -> `account.AuthorizationForm`."""
         ...
     async def get_authorizations(self) -> TlObject:
-        """Layer 222 `account.getAuthorizations` (0xe320c158) -> `account.Authorizations`."""
+        """Layer 237 `account.getAuthorizations` (0xe320c158) -> `account.Authorizations`."""
         ...
     async def get_auto_download_settings(self) -> TlObject:
-        """Layer 222 `account.getAutoDownloadSettings` (0x56da0b3f) -> `account.AutoDownloadSettings`."""
+        """Layer 237 `account.getAutoDownloadSettings` (0x56da0b3f) -> `account.AutoDownloadSettings`."""
         ...
     async def get_auto_save_settings(self) -> TlObject:
-        """Layer 222 `account.getAutoSaveSettings` (0xadcbbcda) -> `account.AutoSaveSettings`."""
+        """Layer 237 `account.getAutoSaveSettings` (0xadcbbcda) -> `account.AutoSaveSettings`."""
         ...
     async def get_bot_business_connection(self, *, connection_id: str) -> TlObject:
-        """Layer 222 `account.getBotBusinessConnection` (0x76a86270) -> `Updates`."""
+        """Layer 237 `account.getBotBusinessConnection` (0x76a86270) -> `Updates`."""
         ...
     async def get_business_chat_links(self) -> TlObject:
-        """Layer 222 `account.getBusinessChatLinks` (0x6f70dde1) -> `account.BusinessChatLinks`."""
+        """Layer 237 `account.getBusinessChatLinks` (0x6f70dde1) -> `account.BusinessChatLinks`."""
         ...
     async def get_channel_default_emoji_statuses(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getChannelDefaultEmojiStatuses` (0x7727a7d5) -> `account.EmojiStatuses`."""
+        """Layer 237 `account.getChannelDefaultEmojiStatuses` (0x7727a7d5) -> `account.EmojiStatuses`."""
         ...
     async def get_channel_restricted_status_emojis(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getChannelRestrictedStatusEmojis` (0x35a9e0d5) -> `EmojiList`."""
+        """Layer 237 `account.getChannelRestrictedStatusEmojis` (0x35a9e0d5) -> `EmojiList`."""
         ...
     async def get_chat_themes(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getChatThemes` (0xd638de89) -> `account.Themes`."""
+        """Layer 237 `account.getChatThemes` (0xd638de89) -> `account.Themes`."""
         ...
     async def get_collectible_emoji_statuses(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getCollectibleEmojiStatuses` (0x2e7b4543) -> `account.EmojiStatuses`."""
+        """Layer 237 `account.getCollectibleEmojiStatuses` (0x2e7b4543) -> `account.EmojiStatuses`."""
         ...
     async def get_connected_bots(self) -> TlObject:
-        """Layer 222 `account.getConnectedBots` (0x4ea4c80f) -> `account.ConnectedBots`."""
+        """Layer 237 `account.getConnectedBots` (0x4ea4c80f) -> `account.ConnectedBots`."""
         ...
     async def get_contact_sign_up_notification(self) -> bool:
-        """Layer 222 `account.getContactSignUpNotification` (0x9f07c728) -> `Bool`."""
+        """Layer 237 `account.getContactSignUpNotification` (0x9f07c728) -> `Bool`."""
         ...
     async def get_content_settings(self) -> TlObject:
-        """Layer 222 `account.getContentSettings` (0x8b9b4dae) -> `account.ContentSettings`."""
+        """Layer 237 `account.getContentSettings` (0x8b9b4dae) -> `account.ContentSettings`."""
         ...
     async def get_default_background_emojis(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getDefaultBackgroundEmojis` (0xa60ab9ce) -> `EmojiList`."""
+        """Layer 237 `account.getDefaultBackgroundEmojis` (0xa60ab9ce) -> `EmojiList`."""
         ...
     async def get_default_emoji_statuses(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getDefaultEmojiStatuses` (0xd6753386) -> `account.EmojiStatuses`."""
+        """Layer 237 `account.getDefaultEmojiStatuses` (0xd6753386) -> `account.EmojiStatuses`."""
         ...
     async def get_default_group_photo_emojis(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getDefaultGroupPhotoEmojis` (0x915860ae) -> `EmojiList`."""
+        """Layer 237 `account.getDefaultGroupPhotoEmojis` (0x915860ae) -> `EmojiList`."""
         ...
     async def get_default_profile_photo_emojis(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getDefaultProfilePhotoEmojis` (0xe2750328) -> `EmojiList`."""
+        """Layer 237 `account.getDefaultProfilePhotoEmojis` (0xe2750328) -> `EmojiList`."""
         ...
     async def get_global_privacy_settings(self) -> TlObject:
-        """Layer 222 `account.getGlobalPrivacySettings` (0xeb2b4cf6) -> `GlobalPrivacySettings`."""
+        """Layer 237 `account.getGlobalPrivacySettings` (0xeb2b4cf6) -> `GlobalPrivacySettings`."""
         ...
     async def get_multi_wall_papers(self, *, wallpapers: list[TlLike]) -> list[TlObject]:
-        """Layer 222 `account.getMultiWallPapers` (0x65ad71dc) -> `Vector<WallPaper>`."""
+        """Layer 237 `account.getMultiWallPapers` (0x65ad71dc) -> `Vector<WallPaper>`."""
         ...
     async def get_notify_exceptions(self, *, compare_sound: bool = False, compare_stories: bool = False, peer: TlLike | None = None) -> TlObject:
-        """Layer 222 `account.getNotifyExceptions` (0x53577479) -> `Updates`."""
+        """Layer 237 `account.getNotifyExceptions` (0x53577479) -> `Updates`."""
         ...
     async def get_notify_settings(self, *, peer: TlLike) -> TlObject:
-        """Layer 222 `account.getNotifySettings` (0x12b3ad31) -> `PeerNotifySettings`."""
+        """Layer 237 `account.getNotifySettings` (0x12b3ad31) -> `PeerNotifySettings`."""
         ...
     async def get_paid_messages_revenue(self, *, user_id: PeerLike, parent_peer: PeerLike | None = None) -> TlObject:
-        """Layer 222 `account.getPaidMessagesRevenue` (0x19ba4a67) -> `account.PaidMessagesRevenue`."""
+        """Layer 237 `account.getPaidMessagesRevenue` (0x19ba4a67) -> `account.PaidMessagesRevenue`."""
         ...
     async def get_passkeys(self) -> TlObject:
-        """Layer 222 `account.getPasskeys` (0xea1f0c52) -> `account.Passkeys`."""
+        """Layer 237 `account.getPasskeys` (0xea1f0c52) -> `account.Passkeys`."""
         ...
     async def get_password(self) -> TlObject:
-        """Layer 222 `account.getPassword` (0x548a30f5) -> `account.Password`."""
+        """Layer 237 `account.getPassword` (0x548a30f5) -> `account.Password`."""
         ...
     async def get_password_settings(self, *, password: TlLike) -> TlObject:
-        """Layer 222 `account.getPasswordSettings` (0x9cd4eaf9) -> `account.PasswordSettings`."""
+        """Layer 237 `account.getPasswordSettings` (0x9cd4eaf9) -> `account.PasswordSettings`."""
         ...
     async def get_privacy(self, *, key: TlLike) -> TlObject:
-        """Layer 222 `account.getPrivacy` (0xdadbc950) -> `account.PrivacyRules`."""
+        """Layer 237 `account.getPrivacy` (0xdadbc950) -> `account.PrivacyRules`."""
         ...
     async def get_reactions_notify_settings(self) -> TlObject:
-        """Layer 222 `account.getReactionsNotifySettings` (0x06dd654c) -> `ReactionsNotifySettings`."""
+        """Layer 237 `account.getReactionsNotifySettings` (0x06dd654c) -> `ReactionsNotifySettings`."""
         ...
     async def get_recent_emoji_statuses(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getRecentEmojiStatuses` (0x0f578105) -> `account.EmojiStatuses`."""
+        """Layer 237 `account.getRecentEmojiStatuses` (0x0f578105) -> `account.EmojiStatuses`."""
         ...
     async def get_saved_music_ids(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getSavedMusicIds` (0xe09d5faf) -> `account.SavedMusicIds`."""
+        """Layer 237 `account.getSavedMusicIds` (0xe09d5faf) -> `account.SavedMusicIds`."""
         ...
     async def get_saved_ringtones(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getSavedRingtones` (0xe1902288) -> `account.SavedRingtones`."""
+        """Layer 237 `account.getSavedRingtones` (0xe1902288) -> `account.SavedRingtones`."""
         ...
     async def get_secure_value(self, *, types: list[TlLike]) -> list[TlObject]:
-        """Layer 222 `account.getSecureValue` (0x73665bc2) -> `Vector<SecureValue>`."""
+        """Layer 237 `account.getSecureValue` (0x73665bc2) -> `Vector<SecureValue>`."""
+        ...
+    async def get_sim_bind_state(self) -> TlObject:
+        """Layer 237 `account.getSimBindState` (0x4e8a6aad) -> `Updates`."""
         ...
     async def get_theme(self, *, format: str, theme: TlLike) -> TlObject:
-        """Layer 222 `account.getTheme` (0x3a5869ec) -> `Theme`."""
+        """Layer 237 `account.getTheme` (0x3a5869ec) -> `Theme`."""
         ...
     async def get_themes(self, *, format: str, hash: int) -> TlObject:
-        """Layer 222 `account.getThemes` (0x7206e458) -> `account.Themes`."""
+        """Layer 237 `account.getThemes` (0x7206e458) -> `account.Themes`."""
         ...
     async def get_tmp_password(self, *, password: TlLike, period: int) -> TlObject:
-        """Layer 222 `account.getTmpPassword` (0x449e0b51) -> `account.TmpPassword`."""
+        """Layer 237 `account.getTmpPassword` (0x449e0b51) -> `account.TmpPassword`."""
         ...
     async def get_unique_gift_chat_themes(self, *, offset: str, limit: int, hash: int) -> TlObject:
-        """Layer 222 `account.getUniqueGiftChatThemes` (0xe42ce9c9) -> `account.ChatThemes`."""
+        """Layer 237 `account.getUniqueGiftChatThemes` (0xe42ce9c9) -> `account.ChatThemes`."""
         ...
     async def get_wall_paper(self, *, wallpaper: TlLike) -> TlObject:
-        """Layer 222 `account.getWallPaper` (0xfc8ddbea) -> `WallPaper`."""
+        """Layer 237 `account.getWallPaper` (0xfc8ddbea) -> `WallPaper`."""
         ...
     async def get_wall_papers(self, *, hash: int) -> TlObject:
-        """Layer 222 `account.getWallPapers` (0x07967d36) -> `account.WallPapers`."""
+        """Layer 237 `account.getWallPapers` (0x07967d36) -> `account.WallPapers`."""
         ...
     async def get_web_authorizations(self) -> TlObject:
-        """Layer 222 `account.getWebAuthorizations` (0x182e6d6f) -> `account.WebAuthorizations`."""
+        """Layer 237 `account.getWebAuthorizations` (0x182e6d6f) -> `account.WebAuthorizations`."""
+        ...
+    async def get_web_browser_settings(self, *, hash: int) -> TlObject:
+        """Layer 237 `account.getWebBrowserSettings` (0x56655768) -> `account.WebBrowserSettings`."""
         ...
     async def init_passkey_registration(self) -> TlObject:
-        """Layer 222 `account.initPasskeyRegistration` (0x429547e8) -> `account.PasskeyRegistrationOptions`."""
+        """Layer 237 `account.initPasskeyRegistration` (0x429547e8) -> `account.PasskeyRegistrationOptions`."""
         ...
     async def init_takeout_session(self, *, contacts: bool = False, message_users: bool = False, message_chats: bool = False, message_megagroups: bool = False, message_channels: bool = False, files: bool = False, file_max_size: int | None = None) -> TlObject:
-        """Layer 222 `account.initTakeoutSession` (0x8ef3eab0) -> `account.Takeout`."""
+        """Layer 237 `account.initTakeoutSession` (0x8ef3eab0) -> `account.Takeout`."""
         ...
     async def install_theme(self, *, dark: bool = False, theme: TlLike | None = None, format: str | None = None, base_theme: TlLike | None = None) -> bool:
-        """Layer 222 `account.installTheme` (0xc727bb3b) -> `Bool`."""
+        """Layer 237 `account.installTheme` (0xc727bb3b) -> `Bool`."""
         ...
     async def install_wall_paper(self, *, wallpaper: TlLike, settings: TlLike) -> bool:
-        """Layer 222 `account.installWallPaper` (0xfeed5769) -> `Bool`."""
+        """Layer 237 `account.installWallPaper` (0xfeed5769) -> `Bool`."""
         ...
     async def invalidate_sign_in_codes(self, *, codes: list[str]) -> bool:
-        """Layer 222 `account.invalidateSignInCodes` (0xca8ae8ba) -> `Bool`."""
+        """Layer 237 `account.invalidateSignInCodes` (0xca8ae8ba) -> `Bool`."""
         ...
     async def register_device(self, *, token_type: int, token: str, app_sandbox: bool, secret: bytes, other_uids: list[int], no_muted: bool = False) -> bool:
-        """Layer 222 `account.registerDevice` (0xec86017a) -> `Bool`."""
+        """Layer 237 `account.registerDevice` (0xec86017a) -> `Bool`."""
         ...
     async def register_passkey(self, *, credential: TlLike) -> TlObject:
-        """Layer 222 `account.registerPasskey` (0x55b41fd6) -> `Passkey`."""
+        """Layer 237 `account.registerPasskey` (0x55b41fd6) -> `Passkey`."""
         ...
     async def reorder_usernames(self, *, order: list[str]) -> bool:
-        """Layer 222 `account.reorderUsernames` (0xef500eab) -> `Bool`."""
+        """Layer 237 `account.reorderUsernames` (0xef500eab) -> `Bool`."""
         ...
     async def report_peer(self, *, peer: PeerLike, reason: TlLike, message: str) -> bool:
-        """Layer 222 `account.reportPeer` (0xc5ba3d86) -> `Bool`."""
+        """Layer 237 `account.reportPeer` (0xc5ba3d86) -> `Bool`."""
         ...
     async def report_profile_photo(self, *, peer: PeerLike, photo_id: TlLike, reason: TlLike, message: str) -> bool:
-        """Layer 222 `account.reportProfilePhoto` (0xfa8cc6f5) -> `Bool`."""
+        """Layer 237 `account.reportProfilePhoto` (0xfa8cc6f5) -> `Bool`."""
+        ...
+    async def report_sim_bind_diagnostics(self, *, events: list[TlLike]) -> TlObject:
+        """Layer 237 `account.reportSimBindDiagnostics` (0x012573e2) -> `Updates`."""
+        ...
+    async def report_sim_state(self, *, sim_present: bool = False, sim_changed: bool = False, sim: TlLike | None = None) -> TlObject:
+        """Layer 237 `account.reportSimState` (0x03e968b8) -> `Updates`."""
+        ...
+    async def request_sim_bind(self, *, settings: TlLike) -> TlObject:
+        """Layer 237 `account.requestSimBind` (0x8fc93f87) -> `auth.SentCode`."""
+        ...
+    async def request_sim_bind_outbound(self) -> TlObject:
+        """Layer 237 `account.requestSimBindOutbound` (0xe4c9dede) -> `account.SimBindChallenge`."""
         ...
     async def resend_password_email(self) -> bool:
-        """Layer 222 `account.resendPasswordEmail` (0x7a7f2a15) -> `Bool`."""
+        """Layer 237 `account.resendPasswordEmail` (0x7a7f2a15) -> `Bool`."""
         ...
     async def reset_authorization(self, *, hash: int) -> bool:
-        """Layer 222 `account.resetAuthorization` (0xdf77f3bc) -> `Bool`."""
+        """Layer 237 `account.resetAuthorization` (0xdf77f3bc) -> `Bool`."""
         ...
     async def reset_notify_settings(self) -> bool:
-        """Layer 222 `account.resetNotifySettings` (0xdb7e1747) -> `Bool`."""
+        """Layer 237 `account.resetNotifySettings` (0xdb7e1747) -> `Bool`."""
         ...
     async def reset_password(self) -> TlObject:
-        """Layer 222 `account.resetPassword` (0x9308ce1b) -> `account.ResetPasswordResult`."""
+        """Layer 237 `account.resetPassword` (0x9308ce1b) -> `account.ResetPasswordResult`."""
         ...
     async def reset_wall_papers(self) -> bool:
-        """Layer 222 `account.resetWallPapers` (0xbb3b9804) -> `Bool`."""
+        """Layer 237 `account.resetWallPapers` (0xbb3b9804) -> `Bool`."""
         ...
     async def reset_web_authorization(self, *, hash: int) -> bool:
-        """Layer 222 `account.resetWebAuthorization` (0x2d01b9ef) -> `Bool`."""
+        """Layer 237 `account.resetWebAuthorization` (0x2d01b9ef) -> `Bool`."""
         ...
     async def reset_web_authorizations(self) -> bool:
-        """Layer 222 `account.resetWebAuthorizations` (0x682d2594) -> `Bool`."""
+        """Layer 237 `account.resetWebAuthorizations` (0x682d2594) -> `Bool`."""
         ...
     async def resolve_business_chat_link(self, *, slug: str) -> TlObject:
-        """Layer 222 `account.resolveBusinessChatLink` (0x5492e5ee) -> `account.ResolvedBusinessChatLinks`."""
+        """Layer 237 `account.resolveBusinessChatLink` (0x5492e5ee) -> `account.ResolvedBusinessChatLinks`."""
         ...
     async def save_auto_download_settings(self, *, settings: TlLike, low: bool = False, high: bool = False) -> bool:
-        """Layer 222 `account.saveAutoDownloadSettings` (0x76f36233) -> `Bool`."""
+        """Layer 237 `account.saveAutoDownloadSettings` (0x76f36233) -> `Bool`."""
         ...
     async def save_auto_save_settings(self, *, settings: TlLike, users: bool = False, chats: bool = False, broadcasts: bool = False, peer: PeerLike | None = None) -> bool:
-        """Layer 222 `account.saveAutoSaveSettings` (0xd69b8361) -> `Bool`."""
+        """Layer 237 `account.saveAutoSaveSettings` (0xd69b8361) -> `Bool`."""
         ...
     async def save_music(self, *, id: TlLike, unsave: bool = False, after_id: TlLike | None = None) -> bool:
-        """Layer 222 `account.saveMusic` (0xb26732a9) -> `Bool`."""
+        """Layer 237 `account.saveMusic` (0xb26732a9) -> `Bool`."""
         ...
     async def save_ringtone(self, *, id: TlLike, unsave: bool) -> TlObject:
-        """Layer 222 `account.saveRingtone` (0x3dea5b03) -> `account.SavedRingtone`."""
+        """Layer 237 `account.saveRingtone` (0x3dea5b03) -> `account.SavedRingtone`."""
         ...
     async def save_secure_value(self, *, value: TlLike, secure_secret_id: int) -> TlObject:
-        """Layer 222 `account.saveSecureValue` (0x899fe31d) -> `SecureValue`."""
+        """Layer 237 `account.saveSecureValue` (0x899fe31d) -> `SecureValue`."""
         ...
     async def save_theme(self, *, theme: TlLike, unsave: bool) -> bool:
-        """Layer 222 `account.saveTheme` (0xf257106c) -> `Bool`."""
+        """Layer 237 `account.saveTheme` (0xf257106c) -> `Bool`."""
         ...
     async def save_wall_paper(self, *, wallpaper: TlLike, unsave: bool, settings: TlLike) -> bool:
-        """Layer 222 `account.saveWallPaper` (0x6c5a5b37) -> `Bool`."""
+        """Layer 237 `account.saveWallPaper` (0x6c5a5b37) -> `Bool`."""
         ...
     async def send_change_phone_code(self, *, phone_number: str, settings: TlLike) -> TlObject:
-        """Layer 222 `account.sendChangePhoneCode` (0x82574ae5) -> `auth.SentCode`."""
+        """Layer 237 `account.sendChangePhoneCode` (0x82574ae5) -> `auth.SentCode`."""
         ...
     async def send_confirm_phone_code(self, *, hash: str, settings: TlLike) -> TlObject:
-        """Layer 222 `account.sendConfirmPhoneCode` (0x1b3faa88) -> `auth.SentCode`."""
+        """Layer 237 `account.sendConfirmPhoneCode` (0x1b3faa88) -> `auth.SentCode`."""
         ...
     async def send_verify_email_code(self, *, purpose: TlLike, email: str) -> TlObject:
-        """Layer 222 `account.sendVerifyEmailCode` (0x98e037bb) -> `account.SentEmailCode`."""
+        """Layer 237 `account.sendVerifyEmailCode` (0x98e037bb) -> `account.SentEmailCode`."""
         ...
     async def send_verify_phone_code(self, *, phone_number: str, settings: TlLike) -> TlObject:
-        """Layer 222 `account.sendVerifyPhoneCode` (0xa5a356f9) -> `auth.SentCode`."""
+        """Layer 237 `account.sendVerifyPhoneCode` (0xa5a356f9) -> `auth.SentCode`."""
         ...
     async def set_account_ttl(self, *, ttl: TlLike) -> bool:
-        """Layer 222 `account.setAccountTTL` (0x2442485e) -> `Bool`."""
+        """Layer 237 `account.setAccountTTL` (0x2442485e) -> `Bool`."""
         ...
     async def set_authorization_ttl(self, *, authorization_ttl_days: int) -> bool:
-        """Layer 222 `account.setAuthorizationTTL` (0xbf899aa0) -> `Bool`."""
+        """Layer 237 `account.setAuthorizationTTL` (0xbf899aa0) -> `Bool`."""
         ...
     async def set_contact_sign_up_notification(self, *, silent: bool) -> bool:
-        """Layer 222 `account.setContactSignUpNotification` (0xcff43f61) -> `Bool`."""
+        """Layer 237 `account.setContactSignUpNotification` (0xcff43f61) -> `Bool`."""
         ...
     async def set_content_settings(self, *, sensitive_enabled: bool = False) -> bool:
-        """Layer 222 `account.setContentSettings` (0xb574b16b) -> `Bool`."""
+        """Layer 237 `account.setContentSettings` (0xb574b16b) -> `Bool`."""
         ...
     async def set_global_privacy_settings(self, *, settings: TlLike) -> TlObject:
-        """Layer 222 `account.setGlobalPrivacySettings` (0x1edaaac2) -> `GlobalPrivacySettings`."""
+        """Layer 237 `account.setGlobalPrivacySettings` (0x1edaaac2) -> `GlobalPrivacySettings`."""
         ...
     async def set_main_profile_tab(self, *, tab: TlLike) -> bool:
-        """Layer 222 `account.setMainProfileTab` (0x5dee78b0) -> `Bool`."""
+        """Layer 237 `account.setMainProfileTab` (0x5dee78b0) -> `Bool`."""
         ...
     async def set_privacy(self, *, key: TlLike, rules: list[TlLike]) -> TlObject:
-        """Layer 222 `account.setPrivacy` (0xc9f81ce8) -> `account.PrivacyRules`."""
+        """Layer 237 `account.setPrivacy` (0xc9f81ce8) -> `account.PrivacyRules`."""
         ...
     async def set_reactions_notify_settings(self, *, settings: TlLike) -> TlObject:
-        """Layer 222 `account.setReactionsNotifySettings` (0x316ce548) -> `ReactionsNotifySettings`."""
+        """Layer 237 `account.setReactionsNotifySettings` (0x316ce548) -> `ReactionsNotifySettings`."""
         ...
     async def toggle_connected_bot_paused(self, *, peer: PeerLike, paused: bool) -> bool:
-        """Layer 222 `account.toggleConnectedBotPaused` (0x646e1097) -> `Bool`."""
+        """Layer 237 `account.toggleConnectedBotPaused` (0x646e1097) -> `Bool`."""
         ...
     async def toggle_no_paid_messages_exception(self, *, user_id: PeerLike, refund_charged: bool = False, require_payment: bool = False, parent_peer: PeerLike | None = None) -> bool:
-        """Layer 222 `account.toggleNoPaidMessagesException` (0xfe2eda76) -> `Bool`."""
+        """Layer 237 `account.toggleNoPaidMessagesException` (0xfe2eda76) -> `Bool`."""
         ...
     async def toggle_sponsored_messages(self, *, enabled: bool) -> bool:
-        """Layer 222 `account.toggleSponsoredMessages` (0xb9d9a38d) -> `Bool`."""
+        """Layer 237 `account.toggleSponsoredMessages` (0xb9d9a38d) -> `Bool`."""
         ...
     async def toggle_username(self, *, username: str, active: bool) -> bool:
-        """Layer 222 `account.toggleUsername` (0x58d6b376) -> `Bool`."""
+        """Layer 237 `account.toggleUsername` (0x58d6b376) -> `Bool`."""
+        ...
+    async def toggle_web_browser_settings_exception(self, *, url: str, delete: bool = False, open_external_browser: bool | None = None) -> TlObject:
+        """Layer 237 `account.toggleWebBrowserSettingsException` (0x60ed4229) -> `Updates`."""
         ...
     async def unregister_device(self, *, token_type: int, token: str, other_uids: list[int]) -> bool:
-        """Layer 222 `account.unregisterDevice` (0x6a0d3206) -> `Bool`."""
+        """Layer 237 `account.unregisterDevice` (0x6a0d3206) -> `Bool`."""
         ...
     async def update_birthday(self, *, birthday: TlLike | None = None) -> bool:
-        """Layer 222 `account.updateBirthday` (0xcc6e0c11) -> `Bool`."""
+        """Layer 237 `account.updateBirthday` (0xcc6e0c11) -> `Bool`."""
         ...
     async def update_business_away_message(self, *, message: TlLike | None = None) -> bool:
-        """Layer 222 `account.updateBusinessAwayMessage` (0xa26a7fa5) -> `Bool`."""
+        """Layer 237 `account.updateBusinessAwayMessage` (0xa26a7fa5) -> `Bool`."""
         ...
     async def update_business_greeting_message(self, *, message: TlLike | None = None) -> bool:
-        """Layer 222 `account.updateBusinessGreetingMessage` (0x66cdafc4) -> `Bool`."""
+        """Layer 237 `account.updateBusinessGreetingMessage` (0x66cdafc4) -> `Bool`."""
         ...
     async def update_business_intro(self, *, intro: TlLike | None = None) -> bool:
-        """Layer 222 `account.updateBusinessIntro` (0xa614d034) -> `Bool`."""
+        """Layer 237 `account.updateBusinessIntro` (0xa614d034) -> `Bool`."""
         ...
     async def update_business_location(self, *, geo_point: TlLike | None = None, address: str | None = None) -> bool:
-        """Layer 222 `account.updateBusinessLocation` (0x9e6b131a) -> `Bool`."""
+        """Layer 237 `account.updateBusinessLocation` (0x9e6b131a) -> `Bool`."""
         ...
     async def update_business_work_hours(self, *, business_work_hours: TlLike | None = None) -> bool:
-        """Layer 222 `account.updateBusinessWorkHours` (0x4b00e066) -> `Bool`."""
+        """Layer 237 `account.updateBusinessWorkHours` (0x4b00e066) -> `Bool`."""
         ...
     async def update_color(self, *, for_profile: bool = False, color: TlLike | None = None) -> bool:
-        """Layer 222 `account.updateColor` (0x684d214e) -> `Bool`."""
+        """Layer 237 `account.updateColor` (0x684d214e) -> `Bool`."""
         ...
     async def update_connected_bot(self, *, bot: PeerLike, recipients: TlLike, deleted: bool = False, rights: TlLike | None = None) -> TlObject:
-        """Layer 222 `account.updateConnectedBot` (0x66a08c7e) -> `Updates`."""
+        """Layer 237 `account.updateConnectedBot` (0x66a08c7e) -> `Updates`."""
         ...
     async def update_device_locked(self, *, period: int) -> bool:
-        """Layer 222 `account.updateDeviceLocked` (0x38df3532) -> `Bool`."""
+        """Layer 237 `account.updateDeviceLocked` (0x38df3532) -> `Bool`."""
         ...
     async def update_emoji_status(self, *, emoji_status: TlLike) -> bool:
-        """Layer 222 `account.updateEmojiStatus` (0xfbd3de6b) -> `Bool`."""
+        """Layer 237 `account.updateEmojiStatus` (0xfbd3de6b) -> `Bool`."""
         ...
     async def update_notify_settings(self, *, peer: TlLike, settings: TlLike) -> bool:
-        """Layer 222 `account.updateNotifySettings` (0x84be5b93) -> `Bool`."""
+        """Layer 237 `account.updateNotifySettings` (0x84be5b93) -> `Bool`."""
         ...
     async def update_password_settings(self, *, password: TlLike, new_settings: TlLike) -> bool:
-        """Layer 222 `account.updatePasswordSettings` (0xa59b102f) -> `Bool`."""
+        """Layer 237 `account.updatePasswordSettings` (0xa59b102f) -> `Bool`."""
         ...
     async def update_personal_channel(self, *, channel: PeerLike) -> bool:
-        """Layer 222 `account.updatePersonalChannel` (0xd94305e0) -> `Bool`."""
+        """Layer 237 `account.updatePersonalChannel` (0xd94305e0) -> `Bool`."""
         ...
     async def update_profile(self, *, first_name: str | None = None, last_name: str | None = None, about: str | None = None) -> TlObject:
-        """Layer 222 `account.updateProfile` (0x78515775) -> `User`."""
+        """Layer 237 `account.updateProfile` (0x78515775) -> `User`."""
         ...
     async def update_status(self, *, offline: bool) -> bool:
-        """Layer 222 `account.updateStatus` (0x6628562c) -> `Bool`."""
+        """Layer 237 `account.updateStatus` (0x6628562c) -> `Bool`."""
         ...
     async def update_theme(self, *, format: str, theme: TlLike, slug: str | None = None, title: str | None = None, document: TlLike | None = None, settings: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `account.updateTheme` (0x2bf40ccc) -> `Theme`."""
+        """Layer 237 `account.updateTheme` (0x2bf40ccc) -> `Theme`."""
         ...
     async def update_username(self, *, username: str) -> TlObject:
-        """Layer 222 `account.updateUsername` (0x3e0bdd7c) -> `User`."""
+        """Layer 237 `account.updateUsername` (0x3e0bdd7c) -> `User`."""
+        ...
+    async def update_web_browser_settings(self, *, open_external_browser: bool = False, display_close_button: bool = False) -> TlObject:
+        """Layer 237 `account.updateWebBrowserSettings` (0x9adf82fe) -> `account.WebBrowserSettings`."""
         ...
     async def upload_ringtone(self, *, file: TlLike, file_name: str, mime_type: str) -> TlObject:
-        """Layer 222 `account.uploadRingtone` (0x831a83a2) -> `Document`."""
+        """Layer 237 `account.uploadRingtone` (0x831a83a2) -> `Document`."""
         ...
     async def upload_theme(self, *, file: TlLike, file_name: str, mime_type: str, thumb: TlLike | None = None) -> TlObject:
-        """Layer 222 `account.uploadTheme` (0x1c3db333) -> `Document`."""
+        """Layer 237 `account.uploadTheme` (0x1c3db333) -> `Document`."""
         ...
     async def upload_wall_paper(self, *, file: TlLike, mime_type: str, settings: TlLike, for_chat: bool = False) -> TlObject:
-        """Layer 222 `account.uploadWallPaper` (0xe39a8f03) -> `WallPaper`."""
+        """Layer 237 `account.uploadWallPaper` (0xe39a8f03) -> `WallPaper`."""
         ...
     async def verify_email(self, *, purpose: TlLike, verification: TlLike) -> TlObject:
-        """Layer 222 `account.verifyEmail` (0x032da4cf) -> `account.EmailVerified`."""
+        """Layer 237 `account.verifyEmail` (0x032da4cf) -> `account.EmailVerified`."""
         ...
     async def verify_phone(self, *, phone_number: str, phone_code_hash: str, phone_code: str) -> bool:
-        """Layer 222 `account.verifyPhone` (0x4dd3a7f6) -> `Bool`."""
+        """Layer 237 `account.verifyPhone` (0x4dd3a7f6) -> `Bool`."""
+        ...
+    def __getattr__(self, name: str) -> Any: ...
+
+class AicomposeApi:
+    """Layer 237 `aicompose.*` RPC methods (8 methods)."""
+    async def create_tone(self, *, emoji_id: int, title: str, prompt: str, display_author: bool = False) -> TlObject:
+        """Layer 237 `aicompose.createTone` (0x4aa83913) -> `AiComposeTone`."""
+        ...
+    async def delete_tone(self, *, tone: TlLike) -> bool:
+        """Layer 237 `aicompose.deleteTone` (0xdd39316a) -> `Bool`."""
+        ...
+    async def get_tone(self, *, tone: TlLike) -> TlObject:
+        """Layer 237 `aicompose.getTone` (0xb2e8ba03) -> `aicompose.Tones`."""
+        ...
+    async def get_tone_example(self, *, tone: TlLike, num: int) -> TlObject:
+        """Layer 237 `aicompose.getToneExample` (0xd1b4ab14) -> `AiComposeToneExample`."""
+        ...
+    async def get_tones(self, *, hash: int) -> TlObject:
+        """Layer 237 `aicompose.getTones` (0xabd59201) -> `aicompose.Tones`."""
+        ...
+    async def save_tone(self, *, tone: TlLike, unsave: bool) -> bool:
+        """Layer 237 `aicompose.saveTone` (0x1782cbb1) -> `Bool`."""
+        ...
+    async def set_chat_style(self, *, peer: PeerLike, style: TlLike | None = None) -> bool:
+        """Layer 237 `aicompose.setChatStyle` (0x5d9939c0) -> `Bool`."""
+        ...
+    async def update_tone(self, *, tone: TlLike, display_author: bool | None = None, emoji_id: int | None = None, title: str | None = None, prompt: str | None = None) -> TlObject:
+        """Layer 237 `aicompose.updateTone` (0x903bcf59) -> `AiComposeTone`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class AuthApi:
-    """Layer 222 `auth.*` RPC methods (26 methods)."""
+    """Layer 237 `auth.*` RPC methods (30 methods)."""
     async def accept_login_token(self, *, token: bytes) -> TlObject:
-        """Layer 222 `auth.acceptLoginToken` (0xe894ad4d) -> `Authorization`."""
+        """Layer 237 `auth.acceptLoginToken` (0xe894ad4d) -> `Authorization`."""
         ...
     async def bind_temp_auth_key(self, *, perm_auth_key_id: int, nonce: int, expires_at: int, encrypted_message: bytes) -> bool:
-        """Layer 222 `auth.bindTempAuthKey` (0xcdd42a05) -> `Bool`."""
+        """Layer 237 `auth.bindTempAuthKey` (0xcdd42a05) -> `Bool`."""
         ...
     async def cancel_code(self, *, phone_number: str, phone_code_hash: str) -> bool:
-        """Layer 222 `auth.cancelCode` (0x1f040578) -> `Bool`."""
+        """Layer 237 `auth.cancelCode` (0x1f040578) -> `Bool`."""
+        ...
+    async def cancel_web_token_authorization(self, *, web_auth_token: str) -> bool:
+        """Layer 237 `auth.cancelWebTokenAuthorization` (0x490dada1) -> `Bool`."""
         ...
     async def check_paid_auth(self, *, phone_number: str, phone_code_hash: str, form_id: int) -> TlObject:
-        """Layer 222 `auth.checkPaidAuth` (0x56e59f9c) -> `auth.SentCode`."""
+        """Layer 237 `auth.checkPaidAuth` (0x56e59f9c) -> `auth.SentCode`."""
         ...
     async def check_password(self, *, password: TlLike) -> TlObject:
-        """Layer 222 `auth.checkPassword` (0xd18b4d16) -> `auth.Authorization`."""
+        """Layer 237 `auth.checkPassword` (0xd18b4d16) -> `auth.Authorization`."""
         ...
     async def check_recovery_password(self, *, code: str) -> bool:
-        """Layer 222 `auth.checkRecoveryPassword` (0x0d36bf79) -> `Bool`."""
+        """Layer 237 `auth.checkRecoveryPassword` (0x0d36bf79) -> `Bool`."""
         ...
     async def drop_temp_auth_keys(self, *, except_auth_keys: list[int]) -> bool:
-        """Layer 222 `auth.dropTempAuthKeys` (0x8e48a188) -> `Bool`."""
+        """Layer 237 `auth.dropTempAuthKeys` (0x8e48a188) -> `Bool`."""
         ...
     async def export_authorization(self, *, dc_id: int) -> TlObject:
-        """Layer 222 `auth.exportAuthorization` (0xe5bfffcd) -> `auth.ExportedAuthorization`."""
+        """Layer 237 `auth.exportAuthorization` (0xe5bfffcd) -> `auth.ExportedAuthorization`."""
         ...
     async def export_login_token(self, *, api_id: int, api_hash: str, except_ids: list[int]) -> TlObject:
-        """Layer 222 `auth.exportLoginToken` (0xb7e085fe) -> `auth.LoginToken`."""
+        """Layer 237 `auth.exportLoginToken` (0xb7e085fe) -> `auth.LoginToken`."""
+        ...
+    async def finish_firebase_pnv_login(self, *, google_token: str) -> TlObject:
+        """Layer 237 `auth.finishFirebasePnvLogin` (0x2c85094c) -> `auth.Authorization`."""
         ...
     async def finish_passkey_login(self, *, credential: TlLike, from_dc_id: int | None = None, from_auth_key_id: int | None = None) -> TlObject:
-        """Layer 222 `auth.finishPasskeyLogin` (0x9857ad07) -> `auth.Authorization`."""
+        """Layer 237 `auth.finishPasskeyLogin` (0x9857ad07) -> `auth.Authorization`."""
+        ...
+    async def firebase_pnv_sign_up(self, *, first_name: str, last_name: str, no_joined_notifications: bool = False) -> TlObject:
+        """Layer 237 `auth.firebasePnvSignUp` (0x783f6b56) -> `auth.Authorization`."""
         ...
     async def import_authorization(self, *, id: int, bytes: bytes) -> TlObject:
-        """Layer 222 `auth.importAuthorization` (0xa57a7dad) -> `auth.Authorization`."""
+        """Layer 237 `auth.importAuthorization` (0xa57a7dad) -> `auth.Authorization`."""
         ...
     async def import_bot_authorization(self, *, flags: int, api_id: int, api_hash: str, bot_auth_token: str) -> TlObject:
-        """Layer 222 `auth.importBotAuthorization` (0x67a3ff2c) -> `auth.Authorization`."""
+        """Layer 237 `auth.importBotAuthorization` (0x67a3ff2c) -> `auth.Authorization`."""
         ...
     async def import_login_token(self, *, token: bytes) -> TlObject:
-        """Layer 222 `auth.importLoginToken` (0x95ac5ce4) -> `auth.LoginToken`."""
+        """Layer 237 `auth.importLoginToken` (0x95ac5ce4) -> `auth.LoginToken`."""
         ...
     async def import_web_token_authorization(self, *, api_id: int, api_hash: str, web_auth_token: str) -> TlObject:
-        """Layer 222 `auth.importWebTokenAuthorization` (0x2db873a9) -> `auth.Authorization`."""
+        """Layer 237 `auth.importWebTokenAuthorization` (0x2db873a9) -> `auth.Authorization`."""
+        ...
+    async def init_firebase_pnv_login(self, *, api_id: int, api_hash: str, except_ids: list[int] | None = None) -> TlObject:
+        """Layer 237 `auth.initFirebasePnvLogin` (0x644f15c0) -> `auth.FirebasePnvIntent`."""
         ...
     async def init_passkey_login(self, *, api_id: int, api_hash: str) -> TlObject:
-        """Layer 222 `auth.initPasskeyLogin` (0x518ad0b7) -> `auth.PasskeyLoginOptions`."""
+        """Layer 237 `auth.initPasskeyLogin` (0x518ad0b7) -> `auth.PasskeyLoginOptions`."""
         ...
     async def log_out(self) -> TlObject:
-        """Layer 222 `auth.logOut` (0x3e72ba19) -> `auth.LoggedOut`."""
+        """Layer 237 `auth.logOut` (0x3e72ba19) -> `auth.LoggedOut`."""
         ...
     async def recover_password(self, *, code: str, new_settings: TlLike | None = None) -> TlObject:
-        """Layer 222 `auth.recoverPassword` (0x37096c70) -> `auth.Authorization`."""
+        """Layer 237 `auth.recoverPassword` (0x37096c70) -> `auth.Authorization`."""
         ...
     async def report_missing_code(self, *, phone_number: str, phone_code_hash: str, mnc: str) -> bool:
-        """Layer 222 `auth.reportMissingCode` (0xcb9deff6) -> `Bool`."""
+        """Layer 237 `auth.reportMissingCode` (0xcb9deff6) -> `Bool`."""
         ...
     async def request_firebase_sms(self, *, phone_number: str, phone_code_hash: str, safety_net_token: str | None = None, play_integrity_token: str | None = None, ios_push_secret: str | None = None) -> bool:
-        """Layer 222 `auth.requestFirebaseSms` (0x8e39261e) -> `Bool`."""
+        """Layer 237 `auth.requestFirebaseSms` (0x8e39261e) -> `Bool`."""
         ...
     async def request_password_recovery(self) -> TlObject:
-        """Layer 222 `auth.requestPasswordRecovery` (0xd897bc66) -> `auth.PasswordRecovery`."""
+        """Layer 237 `auth.requestPasswordRecovery` (0xd897bc66) -> `auth.PasswordRecovery`."""
         ...
     async def resend_code(self, *, phone_number: str, phone_code_hash: str, reason: str | None = None) -> TlObject:
-        """Layer 222 `auth.resendCode` (0xcae47523) -> `auth.SentCode`."""
+        """Layer 237 `auth.resendCode` (0xcae47523) -> `auth.SentCode`."""
         ...
     async def reset_authorizations(self) -> bool:
-        """Layer 222 `auth.resetAuthorizations` (0x9fab0d1a) -> `Bool`."""
+        """Layer 237 `auth.resetAuthorizations` (0x9fab0d1a) -> `Bool`."""
         ...
     async def reset_login_email(self, *, phone_number: str, phone_code_hash: str) -> TlObject:
-        """Layer 222 `auth.resetLoginEmail` (0x7e960193) -> `auth.SentCode`."""
+        """Layer 237 `auth.resetLoginEmail` (0x7e960193) -> `auth.SentCode`."""
         ...
     async def send_code(self, *, phone_number: str, api_id: int, api_hash: str, settings: TlLike) -> TlObject:
-        """Layer 222 `auth.sendCode` (0xa677244f) -> `auth.SentCode`."""
+        """Layer 237 `auth.sendCode` (0xa677244f) -> `auth.SentCode`."""
         ...
     async def sign_in(self, *, phone_number: str, phone_code_hash: str, phone_code: str | None = None, email_verification: TlLike | None = None) -> TlObject:
-        """Layer 222 `auth.signIn` (0x8d52a951) -> `auth.Authorization`."""
+        """Layer 237 `auth.signIn` (0x8d52a951) -> `auth.Authorization`."""
         ...
     async def sign_up(self, *, phone_number: str, phone_code_hash: str, first_name: str, last_name: str, no_joined_notifications: bool = False) -> TlObject:
-        """Layer 222 `auth.signUp` (0xaac7b717) -> `auth.Authorization`."""
+        """Layer 237 `auth.signUp` (0xaac7b717) -> `auth.Authorization`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class BotsApi:
-    """Layer 222 `bots.*` RPC methods (30 methods)."""
+    """Layer 237 `bots.*` RPC methods (45 methods)."""
     async def add_preview_media(self, *, bot: PeerLike, lang_code: str, media: TlLike) -> TlObject:
-        """Layer 222 `bots.addPreviewMedia` (0x17aeb75a) -> `BotPreviewMedia`."""
+        """Layer 237 `bots.addPreviewMedia` (0x17aeb75a) -> `BotPreviewMedia`."""
+        ...
+    async def add_username(self, *, bot: PeerLike, username: str) -> bool:
+        """Layer 237 `bots.addUsername` (0x3501c08a) -> `Bool`."""
         ...
     async def allow_send_message(self, *, bot: PeerLike) -> TlObject:
-        """Layer 222 `bots.allowSendMessage` (0xf132e3ef) -> `Updates`."""
+        """Layer 237 `bots.allowSendMessage` (0xf132e3ef) -> `Updates`."""
         ...
     async def answer_webhook_json_query(self, *, query_id: int, data: TlLike) -> bool:
-        """Layer 222 `bots.answerWebhookJSONQuery` (0xe6213f4d) -> `Bool`."""
+        """Layer 237 `bots.answerWebhookJSONQuery` (0xe6213f4d) -> `Bool`."""
         ...
     async def can_send_message(self, *, bot: PeerLike) -> bool:
-        """Layer 222 `bots.canSendMessage` (0x1359f4e6) -> `Bool`."""
+        """Layer 237 `bots.canSendMessage` (0x1359f4e6) -> `Bool`."""
         ...
     async def check_download_file_params(self, *, bot: PeerLike, file_name: str, url: str) -> bool:
-        """Layer 222 `bots.checkDownloadFileParams` (0x50077589) -> `Bool`."""
+        """Layer 237 `bots.checkDownloadFileParams` (0x50077589) -> `Bool`."""
+        ...
+    async def check_username(self, *, username: str, additional: bool = False) -> bool:
+        """Layer 237 `bots.checkUsername` (0xe3ac4c61) -> `Bool`."""
+        ...
+    async def create_bot(self, *, name: str, username: str, manager_id: PeerLike, via_deeplink: bool = False) -> TlObject:
+        """Layer 237 `bots.createBot` (0xe5b17f2b) -> `User`."""
         ...
     async def delete_preview_media(self, *, bot: PeerLike, lang_code: str, media: list[TlLike]) -> bool:
-        """Layer 222 `bots.deletePreviewMedia` (0x2d0135b3) -> `Bool`."""
+        """Layer 237 `bots.deletePreviewMedia` (0x2d0135b3) -> `Bool`."""
+        ...
+    async def edit_access_settings(self, *, bot: PeerLike, restricted: bool = False, add_users: list[PeerLike] | None = None) -> bool:
+        """Layer 237 `bots.editAccessSettings` (0x31813cd8) -> `Bool`."""
         ...
     async def edit_preview_media(self, *, bot: PeerLike, lang_code: str, media: TlLike, new_media: TlLike) -> TlObject:
-        """Layer 222 `bots.editPreviewMedia` (0x8525606f) -> `BotPreviewMedia`."""
+        """Layer 237 `bots.editPreviewMedia` (0x8525606f) -> `BotPreviewMedia`."""
+        ...
+    async def edit_profile_widget_chat_data(self, *, user_id: PeerLike, chat_data: str) -> bool:
+        """Layer 237 `bots.editProfileWidgetChatData` (0xfcc22359) -> `Bool`."""
+        ...
+    async def edit_profile_widget_data(self, *, public_data: str, cache_time: int | None = None) -> bool:
+        """Layer 237 `bots.editProfileWidgetData` (0x35ff9572) -> `Bool`."""
+        ...
+    async def export_bot_token(self, *, bot: PeerLike, revoke: bool) -> TlObject:
+        """Layer 237 `bots.exportBotToken` (0xbd0d99eb) -> `bots.ExportedBotToken`."""
+        ...
+    async def get_access_settings(self, *, bot: PeerLike) -> TlObject:
+        """Layer 237 `bots.getAccessSettings` (0x213853a3) -> `bots.AccessSettings`."""
         ...
     async def get_admined_bots(self) -> list[TlObject]:
-        """Layer 222 `bots.getAdminedBots` (0xb0711d83) -> `Vector<User>`."""
+        """Layer 237 `bots.getAdminedBots` (0xb0711d83) -> `Vector<User>`."""
         ...
     async def get_bot_commands(self, *, scope: TlLike, lang_code: str) -> list[TlObject]:
-        """Layer 222 `bots.getBotCommands` (0xe34c0dd6) -> `Vector<BotCommand>`."""
+        """Layer 237 `bots.getBotCommands` (0xe34c0dd6) -> `Vector<BotCommand>`."""
         ...
     async def get_bot_info(self, *, lang_code: str, bot: PeerLike | None = None) -> TlObject:
-        """Layer 222 `bots.getBotInfo` (0xdcd914fd) -> `bots.BotInfo`."""
+        """Layer 237 `bots.getBotInfo` (0xdcd914fd) -> `bots.BotInfo`."""
         ...
     async def get_bot_menu_button(self, *, user_id: PeerLike) -> TlObject:
-        """Layer 222 `bots.getBotMenuButton` (0x9c60eb28) -> `BotMenuButton`."""
+        """Layer 237 `bots.getBotMenuButton` (0x9c60eb28) -> `BotMenuButton`."""
         ...
     async def get_bot_recommendations(self, *, bot: PeerLike) -> TlObject:
-        """Layer 222 `bots.getBotRecommendations` (0xa1b70815) -> `users.Users`."""
+        """Layer 237 `bots.getBotRecommendations` (0xa1b70815) -> `users.Users`."""
         ...
     async def get_popular_app_bots(self, *, offset: str, limit: int) -> TlObject:
-        """Layer 222 `bots.getPopularAppBots` (0xc2510192) -> `bots.PopularAppBots`."""
+        """Layer 237 `bots.getPopularAppBots` (0xc2510192) -> `bots.PopularAppBots`."""
         ...
     async def get_preview_info(self, *, bot: PeerLike, lang_code: str) -> TlObject:
-        """Layer 222 `bots.getPreviewInfo` (0x423ab3ad) -> `bots.PreviewInfo`."""
+        """Layer 237 `bots.getPreviewInfo` (0x423ab3ad) -> `bots.PreviewInfo`."""
         ...
     async def get_preview_medias(self, *, bot: PeerLike) -> list[TlObject]:
-        """Layer 222 `bots.getPreviewMedias` (0xa2a5594d) -> `Vector<BotPreviewMedia>`."""
+        """Layer 237 `bots.getPreviewMedias` (0xa2a5594d) -> `Vector<BotPreviewMedia>`."""
+        ...
+    async def get_profile_widget_public_data(self, *, bot: PeerLike, hash: int) -> TlObject:
+        """Layer 237 `bots.getProfileWidgetPublicData` (0x72a0d773) -> `messages.WidgetPublicData`."""
+        ...
+    async def get_profile_widget_query_answer(self, *, bot: PeerLike, query_type: TlLike, data: bytes) -> TlObject:
+        """Layer 237 `bots.getProfileWidgetQueryAnswer` (0x85748074) -> `messages.BotWidgetQueryAnswer`."""
+        ...
+    async def get_requested_web_view_button(self, *, bot: PeerLike, webapp_req_id: str) -> TlObject:
+        """Layer 237 `bots.getRequestedWebViewButton` (0xbf25b7f3) -> `KeyboardButton`."""
         ...
     async def invoke_web_view_custom_method(self, *, bot: PeerLike, custom_method: str, params: TlLike) -> TlObject:
-        """Layer 222 `bots.invokeWebViewCustomMethod` (0x087fc5e7) -> `DataJSON`."""
+        """Layer 237 `bots.invokeWebViewCustomMethod` (0x087fc5e7) -> `DataJSON`."""
+        ...
+    async def remove_username(self, *, bot: PeerLike, username: str) -> bool:
+        """Layer 237 `bots.removeUsername` (0xc704147d) -> `Bool`."""
         ...
     async def reorder_preview_medias(self, *, bot: PeerLike, lang_code: str, order: list[TlLike]) -> bool:
-        """Layer 222 `bots.reorderPreviewMedias` (0xb627f3aa) -> `Bool`."""
+        """Layer 237 `bots.reorderPreviewMedias` (0xb627f3aa) -> `Bool`."""
         ...
     async def reorder_usernames(self, *, bot: PeerLike, order: list[str]) -> bool:
-        """Layer 222 `bots.reorderUsernames` (0x9709b1c2) -> `Bool`."""
+        """Layer 237 `bots.reorderUsernames` (0x9709b1c2) -> `Bool`."""
+        ...
+    async def request_web_view_button(self, *, user_id: PeerLike, button: TlLike) -> TlObject:
+        """Layer 237 `bots.requestWebViewButton` (0x31a2a35e) -> `bots.RequestedButton`."""
         ...
     async def reset_bot_commands(self, *, scope: TlLike, lang_code: str) -> bool:
-        """Layer 222 `bots.resetBotCommands` (0x3d8de0f9) -> `Bool`."""
+        """Layer 237 `bots.resetBotCommands` (0x3d8de0f9) -> `Bool`."""
         ...
     async def send_custom_request(self, *, custom_method: str, params: TlLike) -> TlObject:
-        """Layer 222 `bots.sendCustomRequest` (0xaa2769ed) -> `DataJSON`."""
+        """Layer 237 `bots.sendCustomRequest` (0xaa2769ed) -> `DataJSON`."""
         ...
     async def set_bot_broadcast_default_admin_rights(self, *, admin_rights: TlLike) -> bool:
-        """Layer 222 `bots.setBotBroadcastDefaultAdminRights` (0x788464e1) -> `Bool`."""
+        """Layer 237 `bots.setBotBroadcastDefaultAdminRights` (0x788464e1) -> `Bool`."""
         ...
     async def set_bot_commands(self, *, scope: TlLike, lang_code: str, commands: list[TlLike]) -> bool:
-        """Layer 222 `bots.setBotCommands` (0x0517165a) -> `Bool`."""
+        """Layer 237 `bots.setBotCommands` (0x0517165a) -> `Bool`."""
         ...
     async def set_bot_group_default_admin_rights(self, *, admin_rights: TlLike) -> bool:
-        """Layer 222 `bots.setBotGroupDefaultAdminRights` (0x925ec9ea) -> `Bool`."""
+        """Layer 237 `bots.setBotGroupDefaultAdminRights` (0x925ec9ea) -> `Bool`."""
         ...
     async def set_bot_info(self, *, lang_code: str, bot: PeerLike | None = None, name: str | None = None, about: str | None = None, description: str | None = None) -> bool:
-        """Layer 222 `bots.setBotInfo` (0x10cf3123) -> `Bool`."""
+        """Layer 237 `bots.setBotInfo` (0x10cf3123) -> `Bool`."""
         ...
     async def set_bot_menu_button(self, *, user_id: PeerLike, button: TlLike) -> bool:
-        """Layer 222 `bots.setBotMenuButton` (0x4504d54f) -> `Bool`."""
+        """Layer 237 `bots.setBotMenuButton` (0x4504d54f) -> `Bool`."""
         ...
-    async def set_custom_verification(self, *, peer: PeerLike, enabled: bool = False, bot: PeerLike | None = None, custom_description: str | None = None) -> bool:
-        """Layer 222 `bots.setCustomVerification` (0x8b89dfbd) -> `Bool`."""
+    async def set_bot_settings(self, *, bot: PeerLike | None = None, inline_mode: bool | None = None, inline_placeholder: str | None = None, inline_geo: bool | None = None, inline_feedback: int | None = None, nochats: bool | None = None, chat_history: bool | None = None, business: bool | None = None, can_manage_bots: bool | None = None, guestchat: bool | None = None, guard: bool | None = None, forum_view: bool | None = None, forum_can_manage_topics: bool | None = None, forum_sidebar: bool | None = None, bot_to_bot_communication_mode: bool | None = None, callback_mode: str | None = None) -> TlObject:
+        """Layer 237 `bots.setBotSettings` (0x7cc0c0ca) -> `User`."""
+        ...
+    async def set_custom_verification(self, *, peer: PeerLike, enabled: bool = False, bot: PeerLike | None = None, custom_description: TlLike | None = None) -> bool:
+        """Layer 237 `bots.setCustomVerification` (0xf4946757) -> `Bool`."""
+        ...
+    async def set_join_chat_results(self, *, query_id: int, result: TlLike) -> bool:
+        """Layer 237 `bots.setJoinChatResults` (0xe71a4810) -> `Bool`."""
         ...
     async def toggle_user_emoji_status_permission(self, *, bot: PeerLike, enabled: bool) -> bool:
-        """Layer 222 `bots.toggleUserEmojiStatusPermission` (0x06de6392) -> `Bool`."""
+        """Layer 237 `bots.toggleUserEmojiStatusPermission` (0x06de6392) -> `Bool`."""
         ...
     async def toggle_username(self, *, bot: PeerLike, username: str, active: bool) -> bool:
-        """Layer 222 `bots.toggleUsername` (0x053ca973) -> `Bool`."""
+        """Layer 237 `bots.toggleUsername` (0x053ca973) -> `Bool`."""
         ...
     async def update_star_ref_program(self, *, bot: PeerLike, commission_permille: int, duration_months: int | None = None) -> TlObject:
-        """Layer 222 `bots.updateStarRefProgram` (0x778b5ab3) -> `StarRefProgram`."""
+        """Layer 237 `bots.updateStarRefProgram` (0x778b5ab3) -> `StarRefProgram`."""
         ...
     async def update_user_emoji_status(self, *, user_id: PeerLike, emoji_status: TlLike) -> bool:
-        """Layer 222 `bots.updateUserEmojiStatus` (0xed9f30c5) -> `Bool`."""
+        """Layer 237 `bots.updateUserEmojiStatus` (0xed9f30c5) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class ChannelsApi:
-    """Layer 222 `channels.*` RPC methods (60 methods)."""
+    """Layer 237 `channels.*` RPC methods (59 methods)."""
     async def check_search_posts_flood(self, *, query: str | None = None) -> TlObject:
-        """Layer 222 `channels.checkSearchPostsFlood` (0x22567115) -> `SearchPostsFlood`."""
+        """Layer 237 `channels.checkSearchPostsFlood` (0x22567115) -> `SearchPostsFlood`."""
         ...
     async def check_username(self, *, channel: PeerLike, username: str) -> bool:
-        """Layer 222 `channels.checkUsername` (0x10e6bd2c) -> `Bool`."""
+        """Layer 237 `channels.checkUsername` (0x10e6bd2c) -> `Bool`."""
         ...
     async def convert_to_gigagroup(self, *, channel: PeerLike) -> TlObject:
-        """Layer 222 `channels.convertToGigagroup` (0x0b290c69) -> `Updates`."""
+        """Layer 237 `channels.convertToGigagroup` (0x0b290c69) -> `Updates`."""
         ...
     async def create_channel(self, *, title: str, about: str, broadcast: bool = False, megagroup: bool = False, for_import: bool = False, forum: bool = False, geo_point: TlLike | None = None, address: str | None = None, ttl_period: int | None = None) -> TlObject:
-        """Layer 222 `channels.createChannel` (0x91006707) -> `Updates`."""
+        """Layer 237 `channels.createChannel` (0x91006707) -> `Updates`."""
         ...
     async def deactivate_all_usernames(self, *, channel: PeerLike) -> bool:
-        """Layer 222 `channels.deactivateAllUsernames` (0x0a245dd3) -> `Bool`."""
+        """Layer 237 `channels.deactivateAllUsernames` (0x0a245dd3) -> `Bool`."""
         ...
     async def delete_channel(self, *, channel: PeerLike) -> TlObject:
-        """Layer 222 `channels.deleteChannel` (0xc0111fe3) -> `Updates`."""
+        """Layer 237 `channels.deleteChannel` (0xc0111fe3) -> `Updates`."""
         ...
     async def delete_history(self, *, channel: PeerLike, max_id: int, for_everyone: bool = False) -> TlObject:
-        """Layer 222 `channels.deleteHistory` (0x9baa9647) -> `Updates`."""
+        """Layer 237 `channels.deleteHistory` (0x9baa9647) -> `Updates`."""
         ...
     async def delete_messages(self, *, channel: PeerLike, id: list[int]) -> TlObject:
-        """Layer 222 `channels.deleteMessages` (0x84c1fd4e) -> `messages.AffectedMessages`."""
+        """Layer 237 `channels.deleteMessages` (0x84c1fd4e) -> `messages.AffectedMessages`."""
         ...
     async def delete_participant_history(self, *, channel: PeerLike, participant: PeerLike) -> TlObject:
-        """Layer 222 `channels.deleteParticipantHistory` (0x367544db) -> `messages.AffectedHistory`."""
+        """Layer 237 `channels.deleteParticipantHistory` (0x367544db) -> `messages.AffectedHistory`."""
         ...
-    async def edit_admin(self, *, channel: PeerLike, user_id: PeerLike, admin_rights: TlLike, rank: str) -> TlObject:
-        """Layer 222 `channels.editAdmin` (0xd33c8902) -> `Updates`."""
+    async def edit_admin(self, *, channel: PeerLike, user_id: PeerLike, admin_rights: TlLike, rank: str | None = None) -> TlObject:
+        """Layer 237 `channels.editAdmin` (0x9a98ad68) -> `Updates`."""
         ...
     async def edit_banned(self, *, channel: PeerLike, participant: PeerLike, banned_rights: TlLike) -> TlObject:
-        """Layer 222 `channels.editBanned` (0x96e6cd81) -> `Updates`."""
+        """Layer 237 `channels.editBanned` (0x96e6cd81) -> `Updates`."""
         ...
-    async def edit_creator(self, *, channel: PeerLike, user_id: PeerLike, password: TlLike) -> TlObject:
-        """Layer 222 `channels.editCreator` (0x8f38cd1f) -> `Updates`."""
+    async def edit_channel_news(self, *, channel: PeerLike, news: bool) -> TlObject:
+        """Layer 237 `channels.editChannelNews` (0xd704f985) -> `Updates`."""
         ...
     async def edit_location(self, *, channel: PeerLike, geo_point: TlLike, address: str) -> bool:
-        """Layer 222 `channels.editLocation` (0x58e63f6d) -> `Bool`."""
+        """Layer 237 `channels.editLocation` (0x58e63f6d) -> `Bool`."""
         ...
     async def edit_photo(self, *, channel: PeerLike, photo: TlLike) -> TlObject:
-        """Layer 222 `channels.editPhoto` (0xf12e57c9) -> `Updates`."""
+        """Layer 237 `channels.editPhoto` (0xf12e57c9) -> `Updates`."""
         ...
     async def edit_title(self, *, channel: PeerLike, title: str) -> TlObject:
-        """Layer 222 `channels.editTitle` (0x566decd0) -> `Updates`."""
+        """Layer 237 `channels.editTitle` (0x566decd0) -> `Updates`."""
         ...
     async def export_message_link(self, *, channel: PeerLike, id: int, grouped: bool = False, thread: bool = False) -> TlObject:
-        """Layer 222 `channels.exportMessageLink` (0xe63fadeb) -> `ExportedMessageLink`."""
+        """Layer 237 `channels.exportMessageLink` (0xe63fadeb) -> `ExportedMessageLink`."""
         ...
     async def get_admin_log(self, *, channel: PeerLike, q: str, max_id: int, min_id: int, limit: int, events_filter: TlLike | None = None, admins: list[PeerLike] | None = None) -> TlObject:
-        """Layer 222 `channels.getAdminLog` (0x33ddf480) -> `channels.AdminLogResults`."""
+        """Layer 237 `channels.getAdminLog` (0x33ddf480) -> `channels.AdminLogResults`."""
         ...
-    async def get_admined_public_channels(self, *, by_location: bool = False, check_limit: bool = False, for_personal: bool = False) -> TlObject:
-        """Layer 222 `channels.getAdminedPublicChannels` (0xf8b036af) -> `messages.Chats`."""
+    async def get_admined_public_channels(self, *, by_location: bool = False, check_limit: bool = False, for_personal: bool = False, for_community_peer: bool = False) -> TlObject:
+        """Layer 237 `channels.getAdminedPublicChannels` (0xf8b036af) -> `messages.Chats`."""
         ...
     async def get_channel_recommendations(self, *, channel: PeerLike | None = None) -> TlObject:
-        """Layer 222 `channels.getChannelRecommendations` (0x25a71742) -> `messages.Chats`."""
+        """Layer 237 `channels.getChannelRecommendations` (0x25a71742) -> `messages.Chats`."""
         ...
     async def get_channels(self, *, id: list[PeerLike]) -> TlObject:
-        """Layer 222 `channels.getChannels` (0x0a7f6bbb) -> `messages.Chats`."""
+        """Layer 237 `channels.getChannels` (0x0a7f6bbb) -> `messages.Chats`."""
         ...
     async def get_full_channel(self, *, channel: PeerLike) -> TlObject:
-        """Layer 222 `channels.getFullChannel` (0x08736a09) -> `messages.ChatFull`."""
-        ...
-    async def get_future_creator_after_leave(self, *, channel: PeerLike) -> TlObject:
-        """Layer 222 `channels.getFutureCreatorAfterLeave` (0xa00918af) -> `User`."""
+        """Layer 237 `channels.getFullChannel` (0x08736a09) -> `messages.ChatFull`."""
         ...
     async def get_groups_for_discussion(self) -> TlObject:
-        """Layer 222 `channels.getGroupsForDiscussion` (0xf5dad378) -> `messages.Chats`."""
+        """Layer 237 `channels.getGroupsForDiscussion` (0xf5dad378) -> `messages.Chats`."""
         ...
     async def get_inactive_channels(self) -> TlObject:
-        """Layer 222 `channels.getInactiveChannels` (0x11e831ee) -> `messages.InactiveChats`."""
+        """Layer 237 `channels.getInactiveChannels` (0x11e831ee) -> `messages.InactiveChats`."""
         ...
     async def get_left_channels(self, *, offset: int) -> TlObject:
-        """Layer 222 `channels.getLeftChannels` (0x8341ecc0) -> `messages.Chats`."""
+        """Layer 237 `channels.getLeftChannels` (0x8341ecc0) -> `messages.Chats`."""
         ...
     async def get_message_author(self, *, channel: PeerLike, id: int) -> TlObject:
-        """Layer 222 `channels.getMessageAuthor` (0xece2a0e6) -> `User`."""
+        """Layer 237 `channels.getMessageAuthor` (0xece2a0e6) -> `User`."""
         ...
     async def get_messages(self, *, channel: PeerLike, id: list[TlLike]) -> TlObject:
-        """Layer 222 `channels.getMessages` (0xad8c9a23) -> `messages.Messages`."""
+        """Layer 237 `channels.getMessages` (0xad8c9a23) -> `messages.Messages`."""
         ...
     async def get_participant(self, *, channel: PeerLike, participant: PeerLike) -> TlObject:
-        """Layer 222 `channels.getParticipant` (0xa0ab6cc6) -> `channels.ChannelParticipant`."""
+        """Layer 237 `channels.getParticipant` (0xa0ab6cc6) -> `channels.ChannelParticipant`."""
         ...
     async def get_participants(self, *, channel: PeerLike, filter: TlLike, offset: int, limit: int, hash: int) -> TlObject:
-        """Layer 222 `channels.getParticipants` (0x77ced9d0) -> `channels.ChannelParticipants`."""
+        """Layer 237 `channels.getParticipants` (0x77ced9d0) -> `channels.ChannelParticipants`."""
         ...
     async def get_send_as(self, *, peer: PeerLike, for_paid_reactions: bool = False, for_live_stories: bool = False) -> TlObject:
-        """Layer 222 `channels.getSendAs` (0xe785a43f) -> `channels.SendAsPeers`."""
+        """Layer 237 `channels.getSendAs` (0xe785a43f) -> `channels.SendAsPeers`."""
         ...
     async def invite_to_channel(self, *, channel: PeerLike, users: list[PeerLike]) -> TlObject:
-        """Layer 222 `channels.inviteToChannel` (0xc9e33d54) -> `messages.InvitedUsers`."""
+        """Layer 237 `channels.inviteToChannel` (0xc9e33d54) -> `messages.InvitedUsers`."""
         ...
-    async def join_channel(self, *, channel: PeerLike) -> TlObject:
-        """Layer 222 `channels.joinChannel` (0x24b524c5) -> `Updates`."""
+    async def join_channel(self, *, channel: PeerLike, for_news: bool = False) -> TlObject:
+        """Layer 237 `channels.joinChannel` (0x416cb50c) -> `messages.ChatInviteJoinResult`."""
         ...
     async def leave_channel(self, *, channel: PeerLike) -> TlObject:
-        """Layer 222 `channels.leaveChannel` (0xf836aa95) -> `Updates`."""
+        """Layer 237 `channels.leaveChannel` (0xf836aa95) -> `Updates`."""
         ...
     async def read_history(self, *, channel: PeerLike, max_id: int) -> bool:
-        """Layer 222 `channels.readHistory` (0xcc104937) -> `Bool`."""
+        """Layer 237 `channels.readHistory` (0xcc104937) -> `Bool`."""
         ...
     async def read_message_contents(self, *, channel: PeerLike, id: list[int]) -> bool:
-        """Layer 222 `channels.readMessageContents` (0xeab5dc38) -> `Bool`."""
+        """Layer 237 `channels.readMessageContents` (0xeab5dc38) -> `Bool`."""
         ...
     async def reorder_usernames(self, *, channel: PeerLike, order: list[str]) -> bool:
-        """Layer 222 `channels.reorderUsernames` (0xb45ced1d) -> `Bool`."""
+        """Layer 237 `channels.reorderUsernames` (0xb45ced1d) -> `Bool`."""
         ...
     async def report_anti_spam_false_positive(self, *, channel: PeerLike, msg_id: int) -> bool:
-        """Layer 222 `channels.reportAntiSpamFalsePositive` (0xa850a693) -> `Bool`."""
+        """Layer 237 `channels.reportAntiSpamFalsePositive` (0xa850a693) -> `Bool`."""
         ...
     async def report_spam(self, *, channel: PeerLike, participant: PeerLike, id: list[int]) -> bool:
-        """Layer 222 `channels.reportSpam` (0xf44a8315) -> `Bool`."""
+        """Layer 237 `channels.reportSpam` (0xf44a8315) -> `Bool`."""
         ...
     async def restrict_sponsored_messages(self, *, channel: PeerLike, restricted: bool) -> TlObject:
-        """Layer 222 `channels.restrictSponsoredMessages` (0x9ae91519) -> `Updates`."""
+        """Layer 237 `channels.restrictSponsoredMessages` (0x9ae91519) -> `Updates`."""
         ...
     async def search_posts(self, *, offset_rate: int, offset_peer: PeerLike, offset_id: int, limit: int, hashtag: str | None = None, query: str | None = None, allow_paid_stars: int | None = None) -> TlObject:
-        """Layer 222 `channels.searchPosts` (0xf2c4f24d) -> `messages.Messages`."""
+        """Layer 237 `channels.searchPosts` (0xf2c4f24d) -> `messages.Messages`."""
         ...
     async def set_boosts_to_unblock_restrictions(self, *, channel: PeerLike, boosts: int) -> TlObject:
-        """Layer 222 `channels.setBoostsToUnblockRestrictions` (0xad399cee) -> `Updates`."""
+        """Layer 237 `channels.setBoostsToUnblockRestrictions` (0xad399cee) -> `Updates`."""
         ...
     async def set_discussion_group(self, *, broadcast: PeerLike, group: PeerLike) -> bool:
-        """Layer 222 `channels.setDiscussionGroup` (0x40582bb2) -> `Bool`."""
+        """Layer 237 `channels.setDiscussionGroup` (0x40582bb2) -> `Bool`."""
         ...
     async def set_emoji_stickers(self, *, channel: PeerLike, stickerset: TlLike) -> bool:
-        """Layer 222 `channels.setEmojiStickers` (0x3cd930b7) -> `Bool`."""
+        """Layer 237 `channels.setEmojiStickers` (0x3cd930b7) -> `Bool`."""
         ...
     async def set_main_profile_tab(self, *, channel: PeerLike, tab: TlLike) -> bool:
-        """Layer 222 `channels.setMainProfileTab` (0x3583fcb1) -> `Bool`."""
+        """Layer 237 `channels.setMainProfileTab` (0x3583fcb1) -> `Bool`."""
         ...
     async def set_stickers(self, *, channel: PeerLike, stickerset: TlLike) -> bool:
-        """Layer 222 `channels.setStickers` (0xea8ca4f9) -> `Bool`."""
+        """Layer 237 `channels.setStickers` (0xea8ca4f9) -> `Bool`."""
         ...
     async def toggle_anti_spam(self, *, channel: PeerLike, enabled: bool) -> TlObject:
-        """Layer 222 `channels.toggleAntiSpam` (0x68f3e4eb) -> `Updates`."""
+        """Layer 237 `channels.toggleAntiSpam` (0x68f3e4eb) -> `Updates`."""
         ...
     async def toggle_autotranslation(self, *, channel: PeerLike, enabled: bool) -> TlObject:
-        """Layer 222 `channels.toggleAutotranslation` (0x167fc0a1) -> `Updates`."""
+        """Layer 237 `channels.toggleAutotranslation` (0x167fc0a1) -> `Updates`."""
         ...
-    async def toggle_forum(self, *, channel: PeerLike, enabled: bool, tabs: bool) -> TlObject:
-        """Layer 222 `channels.toggleForum` (0x3ff75734) -> `Updates`."""
+    async def toggle_forum(self, *, channel: PeerLike, enabled: bool, tabs: bool, sidebar: bool) -> TlObject:
+        """Layer 237 `channels.toggleForum` (0xa2952b54) -> `Updates`."""
         ...
-    async def toggle_join_request(self, *, channel: PeerLike, enabled: bool) -> TlObject:
-        """Layer 222 `channels.toggleJoinRequest` (0x4c2985b6) -> `Updates`."""
+    async def toggle_join_request(self, *, channel: PeerLike, enabled: bool, apply_to_invites: bool = False, guard_bot: PeerLike | None = None) -> TlObject:
+        """Layer 237 `channels.toggleJoinRequest` (0x0ecc2618) -> `Updates`."""
         ...
     async def toggle_join_to_send(self, *, channel: PeerLike, enabled: bool) -> TlObject:
-        """Layer 222 `channels.toggleJoinToSend` (0xe4cb9580) -> `Updates`."""
+        """Layer 237 `channels.toggleJoinToSend` (0xe4cb9580) -> `Updates`."""
         ...
     async def toggle_participants_hidden(self, *, channel: PeerLike, enabled: bool) -> TlObject:
-        """Layer 222 `channels.toggleParticipantsHidden` (0x6a6e7854) -> `Updates`."""
+        """Layer 237 `channels.toggleParticipantsHidden` (0x6a6e7854) -> `Updates`."""
         ...
     async def toggle_pre_history_hidden(self, *, channel: PeerLike, enabled: bool) -> TlObject:
-        """Layer 222 `channels.togglePreHistoryHidden` (0xeabbb94c) -> `Updates`."""
+        """Layer 237 `channels.togglePreHistoryHidden` (0xeabbb94c) -> `Updates`."""
         ...
     async def toggle_signatures(self, *, channel: PeerLike, signatures_enabled: bool = False, profiles_enabled: bool = False) -> TlObject:
-        """Layer 222 `channels.toggleSignatures` (0x418d549c) -> `Updates`."""
+        """Layer 237 `channels.toggleSignatures` (0x418d549c) -> `Updates`."""
         ...
     async def toggle_slow_mode(self, *, channel: PeerLike, seconds: int) -> TlObject:
-        """Layer 222 `channels.toggleSlowMode` (0xedd49ef0) -> `Updates`."""
+        """Layer 237 `channels.toggleSlowMode` (0xedd49ef0) -> `Updates`."""
         ...
     async def toggle_username(self, *, channel: PeerLike, username: str, active: bool) -> bool:
-        """Layer 222 `channels.toggleUsername` (0x50f24105) -> `Bool`."""
+        """Layer 237 `channels.toggleUsername` (0x50f24105) -> `Bool`."""
         ...
     async def toggle_view_forum_as_messages(self, *, channel: PeerLike, enabled: bool) -> TlObject:
-        """Layer 222 `channels.toggleViewForumAsMessages` (0x9738bb15) -> `Updates`."""
+        """Layer 237 `channels.toggleViewForumAsMessages` (0x9738bb15) -> `Updates`."""
         ...
     async def update_color(self, *, channel: PeerLike, for_profile: bool = False, color: int | None = None, background_emoji_id: int | None = None) -> TlObject:
-        """Layer 222 `channels.updateColor` (0xd8aa3671) -> `Updates`."""
+        """Layer 237 `channels.updateColor` (0xd8aa3671) -> `Updates`."""
         ...
     async def update_emoji_status(self, *, channel: PeerLike, emoji_status: TlLike) -> TlObject:
-        """Layer 222 `channels.updateEmojiStatus` (0xf0d3e6a8) -> `Updates`."""
+        """Layer 237 `channels.updateEmojiStatus` (0xf0d3e6a8) -> `Updates`."""
         ...
     async def update_paid_messages_price(self, *, channel: PeerLike, send_paid_messages_stars: int, broadcast_messages_allowed: bool = False) -> TlObject:
-        """Layer 222 `channels.updatePaidMessagesPrice` (0x4b12327b) -> `Updates`."""
+        """Layer 237 `channels.updatePaidMessagesPrice` (0x4b12327b) -> `Updates`."""
         ...
     async def update_username(self, *, channel: PeerLike, username: str) -> bool:
-        """Layer 222 `channels.updateUsername` (0x3514b3de) -> `Bool`."""
+        """Layer 237 `channels.updateUsername` (0x3514b3de) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class ChatlistsApi:
-    """Layer 222 `chatlists.*` RPC methods (11 methods)."""
+    """Layer 237 `chatlists.*` RPC methods (11 methods)."""
     async def check_chatlist_invite(self, *, slug: str) -> TlObject:
-        """Layer 222 `chatlists.checkChatlistInvite` (0x41c10fff) -> `chatlists.ChatlistInvite`."""
+        """Layer 237 `chatlists.checkChatlistInvite` (0x41c10fff) -> `chatlists.ChatlistInvite`."""
         ...
     async def delete_exported_invite(self, *, chatlist: TlLike, slug: str) -> bool:
-        """Layer 222 `chatlists.deleteExportedInvite` (0x719c5c5e) -> `Bool`."""
+        """Layer 237 `chatlists.deleteExportedInvite` (0x719c5c5e) -> `Bool`."""
         ...
     async def edit_exported_invite(self, *, chatlist: TlLike, slug: str, title: str | None = None, peers: list[PeerLike] | None = None) -> TlObject:
-        """Layer 222 `chatlists.editExportedInvite` (0x653db63d) -> `ExportedChatlistInvite`."""
+        """Layer 237 `chatlists.editExportedInvite` (0x653db63d) -> `ExportedChatlistInvite`."""
         ...
     async def export_chatlist_invite(self, *, chatlist: TlLike, title: str, peers: list[PeerLike]) -> TlObject:
-        """Layer 222 `chatlists.exportChatlistInvite` (0x8472478e) -> `chatlists.ExportedChatlistInvite`."""
+        """Layer 237 `chatlists.exportChatlistInvite` (0x8472478e) -> `chatlists.ExportedChatlistInvite`."""
         ...
     async def get_chatlist_updates(self, *, chatlist: TlLike) -> TlObject:
-        """Layer 222 `chatlists.getChatlistUpdates` (0x89419521) -> `chatlists.ChatlistUpdates`."""
+        """Layer 237 `chatlists.getChatlistUpdates` (0x89419521) -> `chatlists.ChatlistUpdates`."""
         ...
     async def get_exported_invites(self, *, chatlist: TlLike) -> TlObject:
-        """Layer 222 `chatlists.getExportedInvites` (0xce03da83) -> `chatlists.ExportedInvites`."""
+        """Layer 237 `chatlists.getExportedInvites` (0xce03da83) -> `chatlists.ExportedInvites`."""
         ...
     async def get_leave_chatlist_suggestions(self, *, chatlist: TlLike) -> list[TlObject]:
-        """Layer 222 `chatlists.getLeaveChatlistSuggestions` (0xfdbcd714) -> `Vector<Peer>`."""
+        """Layer 237 `chatlists.getLeaveChatlistSuggestions` (0xfdbcd714) -> `Vector<Peer>`."""
         ...
     async def hide_chatlist_updates(self, *, chatlist: TlLike) -> bool:
-        """Layer 222 `chatlists.hideChatlistUpdates` (0x66e486fb) -> `Bool`."""
+        """Layer 237 `chatlists.hideChatlistUpdates` (0x66e486fb) -> `Bool`."""
         ...
     async def join_chatlist_invite(self, *, slug: str, peers: list[PeerLike]) -> TlObject:
-        """Layer 222 `chatlists.joinChatlistInvite` (0xa6b1e39a) -> `Updates`."""
+        """Layer 237 `chatlists.joinChatlistInvite` (0xa6b1e39a) -> `Updates`."""
         ...
     async def join_chatlist_updates(self, *, chatlist: TlLike, peers: list[PeerLike]) -> TlObject:
-        """Layer 222 `chatlists.joinChatlistUpdates` (0xe089f8f5) -> `Updates`."""
+        """Layer 237 `chatlists.joinChatlistUpdates` (0xe089f8f5) -> `Updates`."""
         ...
     async def leave_chatlist(self, *, chatlist: TlLike, peers: list[PeerLike]) -> TlObject:
-        """Layer 222 `chatlists.leaveChatlist` (0x74fae13a) -> `Updates`."""
+        """Layer 237 `chatlists.leaveChatlist` (0x74fae13a) -> `Updates`."""
+        ...
+    def __getattr__(self, name: str) -> Any: ...
+
+class CommunitiesApi:
+    """Layer 237 `communities.*` RPC methods (9 methods)."""
+    async def create(self, *, title: str, peer: PeerLike, hidden: bool = False, about: str | None = None) -> TlObject:
+        """Layer 237 `communities.create` (0xa63859ec) -> `Updates`."""
+        ...
+    async def get_joined_communities(self) -> TlObject:
+        """Layer 237 `communities.getJoinedCommunities` (0xa663e830) -> `messages.Chats`."""
+        ...
+    async def get_participant_joined_chats(self, *, community: PeerLike, participant: PeerLike) -> TlObject:
+        """Layer 237 `communities.getParticipantJoinedChats` (0xf87eabab) -> `communities.ParticipantJoinedChats`."""
+        ...
+    async def get_peer_link_requests(self, *, community: PeerLike, offset: str, limit: int) -> TlObject:
+        """Layer 237 `communities.getPeerLinkRequests` (0x93773344) -> `communities.PeerLinkRequests`."""
+        ...
+    async def toggle_all_peer_link_request_approval(self, *, community: PeerLike, reject: bool = False) -> bool:
+        """Layer 237 `communities.toggleAllPeerLinkRequestApproval` (0xbfe3dd3d) -> `Bool`."""
+        ...
+    async def toggle_community_collapsed_in_dialogs(self, *, community: PeerLike, collapsed: bool = False) -> TlObject:
+        """Layer 237 `communities.toggleCommunityCollapsedInDialogs` (0xd766e3ea) -> `Updates`."""
+        ...
+    async def toggle_participant_banned(self, *, community: PeerLike, participant: PeerLike, unban: bool = False) -> bool:
+        """Layer 237 `communities.toggleParticipantBanned` (0x9967ad0f) -> `Bool`."""
+        ...
+    async def toggle_peer_link(self, *, community: PeerLike, peer: PeerLike, visible: bool = False, hidden: bool = False, deleted: bool = False) -> bool:
+        """Layer 237 `communities.togglePeerLink` (0x736dcfea) -> `Bool`."""
+        ...
+    async def toggle_peer_link_request_approval(self, *, community: PeerLike, peer: PeerLike, reject: bool = False) -> bool:
+        """Layer 237 `communities.togglePeerLinkRequestApproval` (0x8c8219a8) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class ContactsApi:
-    """Layer 222 `contacts.*` RPC methods (28 methods)."""
+    """Layer 237 `contacts.*` RPC methods (30 methods)."""
     async def accept_contact(self, *, id: PeerLike) -> TlObject:
-        """Layer 222 `contacts.acceptContact` (0xf831a20f) -> `Updates`."""
+        """Layer 237 `contacts.acceptContact` (0xf831a20f) -> `Updates`."""
         ...
     async def add_contact(self, *, id: PeerLike, first_name: str, last_name: str, phone: str, add_phone_privacy_exception: bool = False, note: TlLike | None = None) -> TlObject:
-        """Layer 222 `contacts.addContact` (0xd9ba2e54) -> `Updates`."""
+        """Layer 237 `contacts.addContact` (0xd9ba2e54) -> `Updates`."""
         ...
     async def block(self, *, id: PeerLike, my_stories_from: bool = False) -> bool:
-        """Layer 222 `contacts.block` (0x2e2e8734) -> `Bool`."""
+        """Layer 237 `contacts.block` (0x2e2e8734) -> `Bool`."""
         ...
     async def block_from_replies(self, *, msg_id: int, delete_message: bool = False, delete_history: bool = False, report_spam: bool = False) -> TlObject:
-        """Layer 222 `contacts.blockFromReplies` (0x29a8962c) -> `Updates`."""
+        """Layer 237 `contacts.blockFromReplies` (0x29a8962c) -> `Updates`."""
         ...
     async def delete_by_phones(self, *, phones: list[str]) -> bool:
-        """Layer 222 `contacts.deleteByPhones` (0x1013fd9e) -> `Bool`."""
+        """Layer 237 `contacts.deleteByPhones` (0x1013fd9e) -> `Bool`."""
         ...
     async def delete_contacts(self, *, id: list[PeerLike]) -> TlObject:
-        """Layer 222 `contacts.deleteContacts` (0x096a0e00) -> `Updates`."""
+        """Layer 237 `contacts.deleteContacts` (0x096a0e00) -> `Updates`."""
         ...
     async def edit_close_friends(self, *, id: list[int]) -> bool:
-        """Layer 222 `contacts.editCloseFriends` (0xba6705f0) -> `Bool`."""
+        """Layer 237 `contacts.editCloseFriends` (0xba6705f0) -> `Bool`."""
         ...
     async def export_contact_token(self) -> TlObject:
-        """Layer 222 `contacts.exportContactToken` (0xf8654027) -> `ExportedContactToken`."""
+        """Layer 237 `contacts.exportContactToken` (0xf8654027) -> `ExportedContactToken`."""
+        ...
+    async def export_no_paid_messages_token(self, *, revoke: bool = False, temporary: bool = False) -> TlObject:
+        """Layer 237 `contacts.exportNoPaidMessagesToken` (0x83c586ae) -> `ExportedNoPaidMessagesToken`."""
         ...
     async def get_birthdays(self) -> TlObject:
-        """Layer 222 `contacts.getBirthdays` (0xdaeda864) -> `contacts.ContactBirthdays`."""
+        """Layer 237 `contacts.getBirthdays` (0xdaeda864) -> `contacts.ContactBirthdays`."""
         ...
     async def get_blocked(self, *, offset: int, limit: int, my_stories_from: bool = False) -> TlObject:
-        """Layer 222 `contacts.getBlocked` (0x9a868f80) -> `contacts.Blocked`."""
+        """Layer 237 `contacts.getBlocked` (0x9a868f80) -> `contacts.Blocked`."""
         ...
     async def get_contact_i_ds(self, *, hash: int) -> list[int]:
-        """Layer 222 `contacts.getContactIDs` (0x7adc669d) -> `Vector<int>`."""
+        """Layer 237 `contacts.getContactIDs` (0x7adc669d) -> `Vector<int>`."""
         ...
     async def get_contacts(self, *, hash: int) -> TlObject:
-        """Layer 222 `contacts.getContacts` (0x5dd69e12) -> `contacts.Contacts`."""
+        """Layer 237 `contacts.getContacts` (0x5dd69e12) -> `contacts.Contacts`."""
         ...
     async def get_located(self, *, geo_point: TlLike, background: bool = False, self_expires: int | None = None) -> TlObject:
-        """Layer 222 `contacts.getLocated` (0xd348bc44) -> `Updates`."""
+        """Layer 237 `contacts.getLocated` (0xd348bc44) -> `Updates`."""
         ...
     async def get_saved(self) -> list[TlObject]:
-        """Layer 222 `contacts.getSaved` (0x82f1e39f) -> `Vector<SavedContact>`."""
+        """Layer 237 `contacts.getSaved` (0x82f1e39f) -> `Vector<SavedContact>`."""
         ...
     async def get_sponsored_peers(self, *, q: str) -> TlObject:
-        """Layer 222 `contacts.getSponsoredPeers` (0xb6c8c393) -> `contacts.SponsoredPeers`."""
+        """Layer 237 `contacts.getSponsoredPeers` (0xb6c8c393) -> `contacts.SponsoredPeers`."""
         ...
     async def get_statuses(self) -> list[TlObject]:
-        """Layer 222 `contacts.getStatuses` (0xc4a353ee) -> `Vector<ContactStatus>`."""
+        """Layer 237 `contacts.getStatuses` (0xc4a353ee) -> `Vector<ContactStatus>`."""
         ...
-    async def get_top_peers(self, *, offset: int, limit: int, hash: int, correspondents: bool = False, bots_pm: bool = False, bots_inline: bool = False, phone_calls: bool = False, forward_users: bool = False, forward_chats: bool = False, groups: bool = False, channels: bool = False, bots_app: bool = False) -> TlObject:
-        """Layer 222 `contacts.getTopPeers` (0x973478b6) -> `contacts.TopPeers`."""
+    async def get_top_peers(self, *, offset: int, limit: int, hash: int, correspondents: bool = False, bots_pm: bool = False, bots_inline: bool = False, phone_calls: bool = False, forward_users: bool = False, forward_chats: bool = False, groups: bool = False, channels: bool = False, bots_app: bool = False, bots_guestchat: bool = False) -> TlObject:
+        """Layer 237 `contacts.getTopPeers` (0x973478b6) -> `contacts.TopPeers`."""
         ...
     async def import_contact_token(self, *, token: str) -> TlObject:
-        """Layer 222 `contacts.importContactToken` (0x13005788) -> `User`."""
+        """Layer 237 `contacts.importContactToken` (0x13005788) -> `User`."""
         ...
     async def import_contacts(self, *, contacts: list[TlLike]) -> TlObject:
-        """Layer 222 `contacts.importContacts` (0x2c800be5) -> `contacts.ImportedContacts`."""
+        """Layer 237 `contacts.importContacts` (0x2c800be5) -> `contacts.ImportedContacts`."""
+        ...
+    async def import_no_paid_messages_token(self, *, user_id: PeerLike, token: str) -> TlObject:
+        """Layer 237 `contacts.importNoPaidMessagesToken` (0x35a7c6ca) -> `User`."""
         ...
     async def reset_saved(self) -> bool:
-        """Layer 222 `contacts.resetSaved` (0x879537f1) -> `Bool`."""
+        """Layer 237 `contacts.resetSaved` (0x879537f1) -> `Bool`."""
         ...
     async def reset_top_peer_rating(self, *, category: TlLike, peer: PeerLike) -> bool:
-        """Layer 222 `contacts.resetTopPeerRating` (0x1ae373ac) -> `Bool`."""
+        """Layer 237 `contacts.resetTopPeerRating` (0x1ae373ac) -> `Bool`."""
         ...
     async def resolve_phone(self, *, phone: str) -> TlObject:
-        """Layer 222 `contacts.resolvePhone` (0x8af94344) -> `contacts.ResolvedPeer`."""
+        """Layer 237 `contacts.resolvePhone` (0x8af94344) -> `contacts.ResolvedPeer`."""
         ...
     async def resolve_username(self, *, username: str, referer: str | None = None) -> TlObject:
-        """Layer 222 `contacts.resolveUsername` (0x725afbbc) -> `contacts.ResolvedPeer`."""
+        """Layer 237 `contacts.resolveUsername` (0x725afbbc) -> `contacts.ResolvedPeer`."""
         ...
-    async def search(self, *, q: str, limit: int) -> TlObject:
-        """Layer 222 `contacts.search` (0x11f812d8) -> `contacts.Found`."""
+    async def search(self, *, q: str, limit: int, broadcasts: bool = False, bots: bool = False) -> TlObject:
+        """Layer 237 `contacts.search` (0x05f58d0f) -> `contacts.Found`."""
         ...
     async def set_blocked(self, *, id: list[PeerLike], limit: int, my_stories_from: bool = False) -> bool:
-        """Layer 222 `contacts.setBlocked` (0x94c65c76) -> `Bool`."""
+        """Layer 237 `contacts.setBlocked` (0x94c65c76) -> `Bool`."""
         ...
     async def toggle_top_peers(self, *, enabled: bool) -> bool:
-        """Layer 222 `contacts.toggleTopPeers` (0x8514bdda) -> `Bool`."""
+        """Layer 237 `contacts.toggleTopPeers` (0x8514bdda) -> `Bool`."""
         ...
     async def unblock(self, *, id: PeerLike, my_stories_from: bool = False) -> bool:
-        """Layer 222 `contacts.unblock` (0xb550d328) -> `Bool`."""
+        """Layer 237 `contacts.unblock` (0xb550d328) -> `Bool`."""
         ...
     async def update_contact_note(self, *, id: PeerLike, note: TlLike) -> bool:
-        """Layer 222 `contacts.updateContactNote` (0x139f63fb) -> `Bool`."""
+        """Layer 237 `contacts.updateContactNote` (0x139f63fb) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class CoreApi:
-    """Layer 222 `core.*` RPC methods (11 methods)."""
+    """Layer 237 `core.*` RPC methods (11 methods)."""
     async def init_connection(self, *, api_id: int, device_model: str, system_version: str, app_version: str, system_lang_code: str, lang_pack: str, lang_code: str, query: TlObject | bytes, proxy: TlLike | None = None, params: TlLike | None = None) -> Any:
-        """Layer 222 `initConnection` (0xc1cd5ea9) -> `X`."""
+        """Layer 237 `initConnection` (0xc1cd5ea9) -> `X`."""
         ...
     async def invoke_after_msg(self, *, msg_id: int, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeAfterMsg` (0xcb9f372d) -> `X`."""
+        """Layer 237 `invokeAfterMsg` (0xcb9f372d) -> `X`."""
         ...
     async def invoke_after_msgs(self, *, msg_ids: list[int], query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeAfterMsgs` (0x3dc4b4f0) -> `X`."""
+        """Layer 237 `invokeAfterMsgs` (0x3dc4b4f0) -> `X`."""
         ...
     async def invoke_with_apns_secret(self, *, nonce: str, secret: str, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithApnsSecret` (0x0dae54f8) -> `X`."""
+        """Layer 237 `invokeWithApnsSecret` (0x0dae54f8) -> `X`."""
         ...
     async def invoke_with_business_connection(self, *, connection_id: str, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithBusinessConnection` (0xdd289f8e) -> `X`."""
+        """Layer 237 `invokeWithBusinessConnection` (0xdd289f8e) -> `X`."""
         ...
     async def invoke_with_google_play_integrity(self, *, nonce: str, token: str, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithGooglePlayIntegrity` (0x1df92984) -> `X`."""
+        """Layer 237 `invokeWithGooglePlayIntegrity` (0x1df92984) -> `X`."""
         ...
     async def invoke_with_layer(self, *, layer: int, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithLayer` (0xda9b0d0d) -> `X`."""
+        """Layer 237 `invokeWithLayer` (0xda9b0d0d) -> `X`."""
         ...
     async def invoke_with_messages_range(self, *, range: TlLike, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithMessagesRange` (0x365275f2) -> `X`."""
+        """Layer 237 `invokeWithMessagesRange` (0x365275f2) -> `X`."""
         ...
     async def invoke_with_re_captcha(self, *, token: str, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithReCaptcha` (0xadbb0f94) -> `X`."""
+        """Layer 237 `invokeWithReCaptcha` (0xadbb0f94) -> `X`."""
         ...
     async def invoke_with_takeout(self, *, takeout_id: int, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithTakeout` (0xaca9fd2e) -> `X`."""
+        """Layer 237 `invokeWithTakeout` (0xaca9fd2e) -> `X`."""
         ...
     async def invoke_without_updates(self, *, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithoutUpdates` (0xbf9459b7) -> `X`."""
+        """Layer 237 `invokeWithoutUpdates` (0xbf9459b7) -> `X`."""
+        ...
+    def __getattr__(self, name: str) -> Any: ...
+
+class EphemeralApi:
+    """Layer 237 `ephemeral.*` RPC methods (8 methods)."""
+    async def delete_all_welcome_messages(self, *, peer: PeerLike) -> bool:
+        """Layer 237 `ephemeral.deleteAllWelcomeMessages` (0x734f9721) -> `Bool`."""
+        ...
+    async def delete_message(self, *, receiver_id: PeerLike, id: int, peer: PeerLike | None = None) -> bool:
+        """Layer 237 `ephemeral.deleteMessage` (0x92f6e797) -> `Bool`."""
+        ...
+    async def delete_welcome_message(self, *, peer: PeerLike, id: int) -> bool:
+        """Layer 237 `ephemeral.deleteWelcomeMessage` (0xe882a9e1) -> `Bool`."""
+        ...
+    async def edit_message(self, *, receiver_id: PeerLike, id: int, invert_media: bool = False, welcome: bool = False, peer: PeerLike | None = None, message: str | None = None, media: TlLike | None = None, entities: list[TlLike] | None = None, reply_markup: TlLike | None = None, rich_message: TlLike | None = None) -> TlObject:
+        """Layer 237 `ephemeral.editMessage` (0xcf9c725b) -> `Updates`."""
+        ...
+    async def get_callback_answer(self, *, peer: PeerLike, id: int, data: bytes | None = None) -> TlObject:
+        """Layer 237 `ephemeral.getCallbackAnswer` (0x3fa464c8) -> `messages.BotCallbackAnswer`."""
+        ...
+    async def get_welcome_messages(self, *, peer: PeerLike, hash: int) -> TlObject:
+        """Layer 237 `ephemeral.getWelcomeMessages` (0xdb9ac18d) -> `ephemeral.WelcomeMessages`."""
+        ...
+    async def report_message(self, *, peer: PeerLike, id: int, option: bytes, message: str) -> TlObject:
+        """Layer 237 `ephemeral.reportMessage` (0x8704f2bf) -> `ReportResult`."""
+        ...
+    async def send_message(self, *, receiver_id: PeerLike, message: str, invert_media: bool = False, welcome: bool = False, anchor: bool = False, noforwards: bool = False, peer: PeerLike | None = None, query_id: int | None = None, entities: list[TlLike] | None = None, media: TlLike | None = None, reply_markup: TlLike | None = None, rich_message: TlLike | None = None, random_id: int | None = None, reply_to: TlLike | None = None) -> TlObject:
+        """Layer 237 `ephemeral.sendMessage` (0xba8d5f35) -> `Updates`."""
+        ...
+    def __getattr__(self, name: str) -> Any: ...
+
+class FeedApi:
+    """Layer 237 `feed.*` RPC methods (15 methods)."""
+    async def dislike_post(self, *, peer: PeerLike, msg_id: int) -> bool:
+        """Layer 237 `feed.dislikePost` (0x4d70175c) -> `Bool`."""
+        ...
+    async def get_feed(self, *, filter_id: int, add_offset: int, limit: int, hash: int, offset_to_max_read: bool = False, settings: TlLike | None = None, offset_position: TlLike | None = None, max_position: TlLike | None = None, min_position: TlLike | None = None) -> TlObject:
+        """Layer 237 `feed.getFeed` (0x9be28f71) -> `feed.FeedMessages`."""
+        ...
+    async def get_for_you(self, *, limit: int, refresh: bool = False, query: str | None = None) -> TlObject:
+        """Layer 237 `feed.getForYou` (0x33b8e5eb) -> `feed.ForYouFeed`."""
+        ...
+    async def get_hidden_channels(self, *, offset: str, limit: int, query: str | None = None) -> TlObject:
+        """Layer 237 `feed.getHiddenChannels` (0xed7bf82b) -> `feed.HiddenChannels`."""
+        ...
+    async def get_interest_categories(self, *, hash: int) -> TlObject:
+        """Layer 237 `feed.getInterestCategories` (0xba7a1dba) -> `feed.InterestCategories`."""
+        ...
+    async def get_settings(self) -> TlObject:
+        """Layer 237 `feed.getSettings` (0xc840bdc7) -> `FeedSettings`."""
+        ...
+    async def get_sponsored_messages(self, *, for_you: bool = False) -> TlObject:
+        """Layer 237 `feed.getSponsoredMessages` (0x87af16d4) -> `messages.SponsoredMessages`."""
+        ...
+    async def like_post(self, *, peer: PeerLike, msg_id: int) -> bool:
+        """Layer 237 `feed.likePost` (0x1b4b627e) -> `Bool`."""
+        ...
+    async def read_feed(self, *, filter_id: int, max_position: TlLike) -> TlObject:
+        """Layer 237 `feed.readFeed` (0xb436c1ff) -> `Updates`."""
+        ...
+    async def set_channel_hidden(self, *, channel: PeerLike, hidden: bool) -> bool:
+        """Layer 237 `feed.setChannelHidden` (0x1e9646f1) -> `Bool`."""
+        ...
+    async def set_expanded_view(self, *, expanded_view: bool) -> TlObject:
+        """Layer 237 `feed.setExpandedView` (0xd09bf9b7) -> `FeedSettings`."""
+        ...
+    async def set_for_you_settings(self, *, translate_to_lang: str | None = None, do_not_translate_langs: list[str] | None = None) -> TlObject:
+        """Layer 237 `feed.setForYouSettings` (0xde270467) -> `FeedSettings`."""
+        ...
+    async def set_interest_categories(self, *, category_ids: list[int]) -> bool:
+        """Layer 237 `feed.setInterestCategories` (0x9f2958dc) -> `Bool`."""
+        ...
+    async def set_selected_tab(self, *, open_added: bool) -> TlObject:
+        """Layer 237 `feed.setSelectedTab` (0xfc22dbd8) -> `FeedSettings`."""
+        ...
+    async def translate_posts(self, *, posts: list[TlLike], to_lang: str) -> TlObject:
+        """Layer 237 `feed.translatePosts` (0xe6d7795e) -> `messages.TranslatedText`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class FoldersApi:
-    """Layer 222 `folders.*` RPC methods (1 methods)."""
+    """Layer 237 `folders.*` RPC methods (1 methods)."""
     async def edit_peer_folders(self, *, folder_peers: list[TlLike]) -> TlObject:
-        """Layer 222 `folders.editPeerFolders` (0x6847d0ab) -> `Updates`."""
+        """Layer 237 `folders.editPeerFolders` (0x6847d0ab) -> `Updates`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class FragmentApi:
-    """Layer 222 `fragment.*` RPC methods (1 methods)."""
+    """Layer 237 `fragment.*` RPC methods (1 methods)."""
     async def get_collectible_info(self, *, collectible: TlLike) -> TlObject:
-        """Layer 222 `fragment.getCollectibleInfo` (0xbe1e85ba) -> `fragment.CollectibleInfo`."""
+        """Layer 237 `fragment.getCollectibleInfo` (0xbe1e85ba) -> `fragment.CollectibleInfo`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class HelpApi:
-    """Layer 222 `help.*` RPC methods (25 methods)."""
+    """Layer 237 `help.*` RPC methods (25 methods)."""
     async def accept_terms_of_service(self, *, id: TlLike) -> bool:
-        """Layer 222 `help.acceptTermsOfService` (0xee72f79a) -> `Bool`."""
+        """Layer 237 `help.acceptTermsOfService` (0xee72f79a) -> `Bool`."""
         ...
     async def dismiss_suggestion(self, *, peer: PeerLike, suggestion: str) -> bool:
-        """Layer 222 `help.dismissSuggestion` (0xf50dbaa1) -> `Bool`."""
+        """Layer 237 `help.dismissSuggestion` (0xf50dbaa1) -> `Bool`."""
         ...
     async def edit_user_info(self, *, user_id: PeerLike, message: str, entities: list[TlLike]) -> TlObject:
-        """Layer 222 `help.editUserInfo` (0x66b91b70) -> `help.UserInfo`."""
+        """Layer 237 `help.editUserInfo` (0x66b91b70) -> `help.UserInfo`."""
         ...
     async def get_app_config(self, *, hash: int) -> TlObject:
-        """Layer 222 `help.getAppConfig` (0x61e3f854) -> `help.AppConfig`."""
+        """Layer 237 `help.getAppConfig` (0x61e3f854) -> `help.AppConfig`."""
         ...
     async def get_app_update(self, *, source: str) -> TlObject:
-        """Layer 222 `help.getAppUpdate` (0x522d5a7d) -> `help.AppUpdate`."""
+        """Layer 237 `help.getAppUpdate` (0x522d5a7d) -> `help.AppUpdate`."""
         ...
     async def get_cdn_config(self) -> TlObject:
-        """Layer 222 `help.getCdnConfig` (0x52029342) -> `CdnConfig`."""
+        """Layer 237 `help.getCdnConfig` (0x52029342) -> `CdnConfig`."""
         ...
     async def get_config(self) -> TlObject:
-        """Layer 222 `help.getConfig` (0xc4f9186b) -> `Config`."""
+        """Layer 237 `help.getConfig` (0xc4f9186b) -> `Config`."""
         ...
     async def get_countries_list(self, *, lang_code: str, hash: int) -> TlObject:
-        """Layer 222 `help.getCountriesList` (0x735787a8) -> `help.CountriesList`."""
+        """Layer 237 `help.getCountriesList` (0x735787a8) -> `help.CountriesList`."""
         ...
     async def get_deep_link_info(self, *, path: str) -> TlObject:
-        """Layer 222 `help.getDeepLinkInfo` (0x3fedc75f) -> `help.DeepLinkInfo`."""
+        """Layer 237 `help.getDeepLinkInfo` (0x3fedc75f) -> `help.DeepLinkInfo`."""
         ...
     async def get_invite_text(self) -> TlObject:
-        """Layer 222 `help.getInviteText` (0x4d392343) -> `help.InviteText`."""
+        """Layer 237 `help.getInviteText` (0x4d392343) -> `help.InviteText`."""
         ...
     async def get_nearest_dc(self) -> TlObject:
-        """Layer 222 `help.getNearestDc` (0x1fb33026) -> `NearestDc`."""
+        """Layer 237 `help.getNearestDc` (0x1fb33026) -> `NearestDc`."""
         ...
     async def get_passport_config(self, *, hash: int) -> TlObject:
-        """Layer 222 `help.getPassportConfig` (0xc661ad08) -> `help.PassportConfig`."""
+        """Layer 237 `help.getPassportConfig` (0xc661ad08) -> `help.PassportConfig`."""
         ...
     async def get_peer_colors(self, *, hash: int) -> TlObject:
-        """Layer 222 `help.getPeerColors` (0xda80f42f) -> `help.PeerColors`."""
+        """Layer 237 `help.getPeerColors` (0xda80f42f) -> `help.PeerColors`."""
         ...
     async def get_peer_profile_colors(self, *, hash: int) -> TlObject:
-        """Layer 222 `help.getPeerProfileColors` (0xabcfa9fd) -> `help.PeerColors`."""
+        """Layer 237 `help.getPeerProfileColors` (0xabcfa9fd) -> `help.PeerColors`."""
         ...
     async def get_premium_promo(self) -> TlObject:
-        """Layer 222 `help.getPremiumPromo` (0xb81b93d4) -> `help.PremiumPromo`."""
+        """Layer 237 `help.getPremiumPromo` (0xb81b93d4) -> `help.PremiumPromo`."""
         ...
     async def get_promo_data(self) -> TlObject:
-        """Layer 222 `help.getPromoData` (0xc0977421) -> `help.PromoData`."""
+        """Layer 237 `help.getPromoData` (0xc0977421) -> `help.PromoData`."""
         ...
     async def get_recent_me_urls(self, *, referer: str) -> TlObject:
-        """Layer 222 `help.getRecentMeUrls` (0x3dc0f114) -> `help.RecentMeUrls`."""
+        """Layer 237 `help.getRecentMeUrls` (0x3dc0f114) -> `help.RecentMeUrls`."""
         ...
     async def get_support(self) -> TlObject:
-        """Layer 222 `help.getSupport` (0x9cdf08cd) -> `help.Support`."""
+        """Layer 237 `help.getSupport` (0x9cdf08cd) -> `help.Support`."""
         ...
     async def get_support_name(self) -> TlObject:
-        """Layer 222 `help.getSupportName` (0xd360e72c) -> `help.SupportName`."""
+        """Layer 237 `help.getSupportName` (0xd360e72c) -> `help.SupportName`."""
         ...
     async def get_terms_of_service_update(self) -> TlObject:
-        """Layer 222 `help.getTermsOfServiceUpdate` (0x2ca51fd1) -> `help.TermsOfServiceUpdate`."""
+        """Layer 237 `help.getTermsOfServiceUpdate` (0x2ca51fd1) -> `help.TermsOfServiceUpdate`."""
         ...
     async def get_timezones_list(self, *, hash: int) -> TlObject:
-        """Layer 222 `help.getTimezonesList` (0x49b30240) -> `help.TimezonesList`."""
+        """Layer 237 `help.getTimezonesList` (0x49b30240) -> `help.TimezonesList`."""
         ...
     async def get_user_info(self, *, user_id: PeerLike) -> TlObject:
-        """Layer 222 `help.getUserInfo` (0x038a08d3) -> `help.UserInfo`."""
+        """Layer 237 `help.getUserInfo` (0x038a08d3) -> `help.UserInfo`."""
         ...
     async def hide_promo_data(self, *, peer: PeerLike) -> bool:
-        """Layer 222 `help.hidePromoData` (0x1e251c95) -> `Bool`."""
+        """Layer 237 `help.hidePromoData` (0x1e251c95) -> `Bool`."""
         ...
     async def save_app_log(self, *, events: list[TlLike]) -> bool:
-        """Layer 222 `help.saveAppLog` (0x6f02f748) -> `Bool`."""
+        """Layer 237 `help.saveAppLog` (0x6f02f748) -> `Bool`."""
         ...
     async def set_bot_updates_status(self, *, pending_updates_count: int, message: str) -> bool:
-        """Layer 222 `help.setBotUpdatesStatus` (0xec22cfcd) -> `Bool`."""
+        """Layer 237 `help.setBotUpdatesStatus` (0xec22cfcd) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class LangpackApi:
-    """Layer 222 `langpack.*` RPC methods (5 methods)."""
+    """Layer 237 `langpack.*` RPC methods (5 methods)."""
     async def get_difference(self, *, lang_pack: str, lang_code: str, from_version: int) -> TlObject:
-        """Layer 222 `langpack.getDifference` (0xcd984aa5) -> `LangPackDifference`."""
+        """Layer 237 `langpack.getDifference` (0xcd984aa5) -> `LangPackDifference`."""
         ...
     async def get_lang_pack(self, *, lang_pack: str, lang_code: str) -> TlObject:
-        """Layer 222 `langpack.getLangPack` (0xf2f2330a) -> `LangPackDifference`."""
+        """Layer 237 `langpack.getLangPack` (0xf2f2330a) -> `LangPackDifference`."""
         ...
     async def get_language(self, *, lang_pack: str, lang_code: str) -> TlObject:
-        """Layer 222 `langpack.getLanguage` (0x6a596502) -> `LangPackLanguage`."""
+        """Layer 237 `langpack.getLanguage` (0x6a596502) -> `LangPackLanguage`."""
         ...
     async def get_languages(self, *, lang_pack: str) -> list[TlObject]:
-        """Layer 222 `langpack.getLanguages` (0x42c6978f) -> `Vector<LangPackLanguage>`."""
+        """Layer 237 `langpack.getLanguages` (0x42c6978f) -> `Vector<LangPackLanguage>`."""
         ...
     async def get_strings(self, *, lang_pack: str, lang_code: str, keys: list[str]) -> list[TlObject]:
-        """Layer 222 `langpack.getStrings` (0xefea3803) -> `Vector<LangPackString>`."""
+        """Layer 237 `langpack.getStrings` (0xefea3803) -> `Vector<LangPackString>`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class MessagesApi:
-    """Layer 222 `messages.*` RPC methods (239 methods)."""
+    """Layer 237 `messages.*` RPC methods (274 methods)."""
     async def accept_encryption(self, *, peer: TlLike, g_b: bytes, key_fingerprint: int) -> TlObject:
-        """Layer 222 `messages.acceptEncryption` (0x3dbc0415) -> `EncryptedChat`."""
+        """Layer 237 `messages.acceptEncryption` (0x3dbc0415) -> `EncryptedChat`."""
         ...
-    async def accept_url_auth(self, *, write_allowed: bool = False, share_phone_number: bool = False, peer: PeerLike | None = None, msg_id: int | None = None, button_id: int | None = None, url: str | None = None) -> TlObject:
-        """Layer 222 `messages.acceptUrlAuth` (0xb12c7125) -> `UrlAuthResult`."""
+    async def accept_url_auth(self, *, write_allowed: bool = False, share_phone_number: bool = False, peer: PeerLike | None = None, msg_id: int | None = None, button_id: int | None = None, url: str | None = None, match_code: str | None = None, tonconnect_session: TlLike | None = None) -> TlObject:
+        """Layer 237 `messages.acceptUrlAuth` (0x18dd4e92) -> `UrlAuthResult`."""
         ...
     async def add_chat_user(self, *, chat_id: int, user_id: PeerLike, fwd_limit: int) -> TlObject:
-        """Layer 222 `messages.addChatUser` (0xcbc6d107) -> `messages.InvitedUsers`."""
+        """Layer 237 `messages.addChatUser` (0xcbc6d107) -> `messages.InvitedUsers`."""
+        ...
+    async def add_poll_answer(self, *, peer: PeerLike, msg_id: int, answer: TlLike) -> TlObject:
+        """Layer 237 `messages.addPollAnswer` (0x19bc4b6d) -> `Updates`."""
         ...
     async def append_todo_list(self, *, peer: PeerLike, msg_id: int, list: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.appendTodoList` (0x21a61057) -> `Updates`."""
+        """Layer 237 `messages.appendTodoList` (0x21a61057) -> `Updates`."""
         ...
     async def check_chat_invite(self, *, hash: str) -> TlObject:
-        """Layer 222 `messages.checkChatInvite` (0x3eadb1bb) -> `ChatInvite`."""
+        """Layer 237 `messages.checkChatInvite` (0x3eadb1bb) -> `ChatInvite`."""
         ...
     async def check_history_import(self, *, import_head: str) -> TlObject:
-        """Layer 222 `messages.checkHistoryImport` (0x43fe19f3) -> `messages.HistoryImportParsed`."""
+        """Layer 237 `messages.checkHistoryImport` (0x43fe19f3) -> `messages.HistoryImportParsed`."""
         ...
     async def check_history_import_peer(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `messages.checkHistoryImportPeer` (0x5dc60f03) -> `messages.CheckedHistoryImportPeer`."""
+        """Layer 237 `messages.checkHistoryImportPeer` (0x5dc60f03) -> `messages.CheckedHistoryImportPeer`."""
         ...
     async def check_quick_reply_shortcut(self, *, shortcut: str) -> bool:
-        """Layer 222 `messages.checkQuickReplyShortcut` (0xf1d0fbd3) -> `Bool`."""
+        """Layer 237 `messages.checkQuickReplyShortcut` (0xf1d0fbd3) -> `Bool`."""
+        ...
+    async def check_url_auth_match_code(self, *, url: str, match_code: str) -> bool:
+        """Layer 237 `messages.checkUrlAuthMatchCode` (0xc9a47b0b) -> `Bool`."""
         ...
     async def clear_all_drafts(self) -> bool:
-        """Layer 222 `messages.clearAllDrafts` (0x7e58ee9c) -> `Bool`."""
+        """Layer 237 `messages.clearAllDrafts` (0x7e58ee9c) -> `Bool`."""
         ...
     async def clear_recent_reactions(self) -> bool:
-        """Layer 222 `messages.clearRecentReactions` (0x9dfeefb4) -> `Bool`."""
+        """Layer 237 `messages.clearRecentReactions` (0x9dfeefb4) -> `Bool`."""
         ...
     async def clear_recent_stickers(self, *, attached: bool = False) -> bool:
-        """Layer 222 `messages.clearRecentStickers` (0x8999602d) -> `Bool`."""
+        """Layer 237 `messages.clearRecentStickers` (0x8999602d) -> `Bool`."""
         ...
     async def click_sponsored_message(self, *, random_id: bytes, media: bool = False, fullscreen: bool = False) -> bool:
-        """Layer 222 `messages.clickSponsoredMessage` (0x8235057e) -> `Bool`."""
+        """Layer 237 `messages.clickSponsoredMessage` (0x8235057e) -> `Bool`."""
+        ...
+    async def compose_message_with_ai(self, *, text: TlLike, proofread: bool = False, emojify: bool = False, translate_to_lang: str | None = None, tone: TlLike | None = None) -> TlObject:
+        """Layer 237 `messages.composeMessageWithAI` (0xdaecc589) -> `messages.ComposedMessageWithAI`."""
+        ...
+    async def compose_rich_message_with_ai(self, *, proofread: bool = False, emojify: bool = False, text: TlLike | None = None, translate_to_lang: str | None = None, tone: TlLike | None = None) -> TlObject:
+        """Layer 237 `messages.composeRichMessageWithAI` (0x8d7ae6af) -> `messages.ComposedRichMessageWithAI`."""
         ...
     async def create_chat(self, *, users: list[PeerLike], title: str, ttl_period: int | None = None) -> TlObject:
-        """Layer 222 `messages.createChat` (0x92ceddd4) -> `messages.InvitedUsers`."""
+        """Layer 237 `messages.createChat` (0x92ceddd4) -> `messages.InvitedUsers`."""
         ...
     async def create_forum_topic(self, *, peer: PeerLike, title: str, title_missing: bool = False, icon_color: int | None = None, icon_emoji_id: int | None = None, random_id: int | None = None, send_as: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.createForumTopic` (0x2f98c3d5) -> `Updates`."""
+        """Layer 237 `messages.createForumTopic` (0x2f98c3d5) -> `Updates`."""
+        ...
+    async def decline_url_auth(self, *, url: str) -> bool:
+        """Layer 237 `messages.declineUrlAuth` (0x35436bbc) -> `Bool`."""
         ...
     async def delete_chat(self, *, chat_id: int) -> bool:
-        """Layer 222 `messages.deleteChat` (0x5bd0ee50) -> `Bool`."""
+        """Layer 237 `messages.deleteChat` (0x5bd0ee50) -> `Bool`."""
         ...
     async def delete_chat_user(self, *, chat_id: int, user_id: PeerLike, revoke_history: bool = False) -> TlObject:
-        """Layer 222 `messages.deleteChatUser` (0xa2185cab) -> `Updates`."""
+        """Layer 237 `messages.deleteChatUser` (0xa2185cab) -> `Updates`."""
         ...
     async def delete_exported_chat_invite(self, *, peer: PeerLike, link: str) -> bool:
-        """Layer 222 `messages.deleteExportedChatInvite` (0xd464a42b) -> `Bool`."""
+        """Layer 237 `messages.deleteExportedChatInvite` (0xd464a42b) -> `Bool`."""
         ...
     async def delete_fact_check(self, *, peer: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `messages.deleteFactCheck` (0xd1da940c) -> `Updates`."""
+        """Layer 237 `messages.deleteFactCheck` (0xd1da940c) -> `Updates`."""
         ...
     async def delete_history(self, *, peer: PeerLike, max_id: int, just_clear: bool = False, revoke: bool = False, min_date: int | None = None, max_date: int | None = None) -> TlObject:
-        """Layer 222 `messages.deleteHistory` (0xb08f922a) -> `messages.AffectedHistory`."""
+        """Layer 237 `messages.deleteHistory` (0xb08f922a) -> `messages.AffectedHistory`."""
         ...
     async def delete_messages(self, *, id: list[int], revoke: bool = False) -> TlObject:
-        """Layer 222 `messages.deleteMessages` (0xe58e95d2) -> `messages.AffectedMessages`."""
+        """Layer 237 `messages.deleteMessages` (0xe58e95d2) -> `messages.AffectedMessages`."""
+        ...
+    async def delete_participant_reaction(self, *, peer: PeerLike, msg_id: int, participant: PeerLike) -> TlObject:
+        """Layer 237 `messages.deleteParticipantReaction` (0xe3b7f82c) -> `Updates`."""
+        ...
+    async def delete_participant_reactions(self, *, peer: PeerLike, participant: PeerLike) -> bool:
+        """Layer 237 `messages.deleteParticipantReactions` (0xa0b80cf8) -> `Bool`."""
         ...
     async def delete_phone_call_history(self, *, revoke: bool = False) -> TlObject:
-        """Layer 222 `messages.deletePhoneCallHistory` (0xf9cbe409) -> `messages.AffectedFoundMessages`."""
+        """Layer 237 `messages.deletePhoneCallHistory` (0xf9cbe409) -> `messages.AffectedFoundMessages`."""
+        ...
+    async def delete_poll_answer(self, *, peer: PeerLike, msg_id: int, option: bytes) -> TlObject:
+        """Layer 237 `messages.deletePollAnswer` (0xac8505a5) -> `Updates`."""
         ...
     async def delete_quick_reply_messages(self, *, shortcut_id: int, id: list[int]) -> TlObject:
-        """Layer 222 `messages.deleteQuickReplyMessages` (0xe105e910) -> `Updates`."""
+        """Layer 237 `messages.deleteQuickReplyMessages` (0xe105e910) -> `Updates`."""
         ...
     async def delete_quick_reply_shortcut(self, *, shortcut_id: int) -> bool:
-        """Layer 222 `messages.deleteQuickReplyShortcut` (0x3cc04740) -> `Bool`."""
+        """Layer 237 `messages.deleteQuickReplyShortcut` (0x3cc04740) -> `Bool`."""
         ...
     async def delete_revoked_exported_chat_invites(self, *, peer: PeerLike, admin_id: PeerLike) -> bool:
-        """Layer 222 `messages.deleteRevokedExportedChatInvites` (0x56987bd5) -> `Bool`."""
+        """Layer 237 `messages.deleteRevokedExportedChatInvites` (0x56987bd5) -> `Bool`."""
         ...
     async def delete_saved_history(self, *, peer: PeerLike, max_id: int, parent_peer: PeerLike | None = None, min_date: int | None = None, max_date: int | None = None) -> TlObject:
-        """Layer 222 `messages.deleteSavedHistory` (0x4dc5085f) -> `messages.AffectedHistory`."""
+        """Layer 237 `messages.deleteSavedHistory` (0x4dc5085f) -> `messages.AffectedHistory`."""
         ...
     async def delete_scheduled_messages(self, *, peer: PeerLike, id: list[int]) -> TlObject:
-        """Layer 222 `messages.deleteScheduledMessages` (0x59ae2b16) -> `Updates`."""
+        """Layer 237 `messages.deleteScheduledMessages` (0x59ae2b16) -> `Updates`."""
         ...
     async def delete_topic_history(self, *, peer: PeerLike, top_msg_id: int) -> TlObject:
-        """Layer 222 `messages.deleteTopicHistory` (0xd2816f10) -> `messages.AffectedHistory`."""
+        """Layer 237 `messages.deleteTopicHistory` (0xd2816f10) -> `messages.AffectedHistory`."""
         ...
     async def discard_encryption(self, *, chat_id: int, delete_history: bool = False) -> bool:
-        """Layer 222 `messages.discardEncryption` (0xf393aea0) -> `Bool`."""
+        """Layer 237 `messages.discardEncryption` (0xf393aea0) -> `Bool`."""
         ...
     async def edit_chat_about(self, *, peer: PeerLike, about: str) -> bool:
-        """Layer 222 `messages.editChatAbout` (0xdef60797) -> `Bool`."""
+        """Layer 237 `messages.editChatAbout` (0xdef60797) -> `Bool`."""
         ...
     async def edit_chat_admin(self, *, chat_id: int, user_id: PeerLike, is_admin: bool) -> bool:
-        """Layer 222 `messages.editChatAdmin` (0xa85bd1c2) -> `Bool`."""
+        """Layer 237 `messages.editChatAdmin` (0xa85bd1c2) -> `Bool`."""
+        ...
+    async def edit_chat_creator(self, *, peer: PeerLike, user_id: PeerLike, password: TlLike) -> TlObject:
+        """Layer 237 `messages.editChatCreator` (0xf743b857) -> `Updates`."""
         ...
     async def edit_chat_default_banned_rights(self, *, peer: PeerLike, banned_rights: TlLike) -> TlObject:
-        """Layer 222 `messages.editChatDefaultBannedRights` (0xa5866b41) -> `Updates`."""
+        """Layer 237 `messages.editChatDefaultBannedRights` (0xa5866b41) -> `Updates`."""
+        ...
+    async def edit_chat_participant_rank(self, *, peer: PeerLike, participant: PeerLike, rank: str) -> TlObject:
+        """Layer 237 `messages.editChatParticipantRank` (0xa00f32b0) -> `Updates`."""
         ...
     async def edit_chat_photo(self, *, chat_id: int, photo: TlLike) -> TlObject:
-        """Layer 222 `messages.editChatPhoto` (0x35ddd674) -> `Updates`."""
+        """Layer 237 `messages.editChatPhoto` (0x35ddd674) -> `Updates`."""
         ...
     async def edit_chat_title(self, *, chat_id: int, title: str) -> TlObject:
-        """Layer 222 `messages.editChatTitle` (0x73783ffd) -> `Updates`."""
+        """Layer 237 `messages.editChatTitle` (0x73783ffd) -> `Updates`."""
         ...
     async def edit_exported_chat_invite(self, *, peer: PeerLike, link: str, revoked: bool = False, expire_date: int | None = None, usage_limit: int | None = None, request_needed: bool | None = None, title: str | None = None) -> TlObject:
-        """Layer 222 `messages.editExportedChatInvite` (0xbdca2f75) -> `messages.ExportedChatInvite`."""
+        """Layer 237 `messages.editExportedChatInvite` (0xbdca2f75) -> `messages.ExportedChatInvite`."""
         ...
     async def edit_fact_check(self, *, peer: PeerLike, msg_id: int, text: TlLike) -> TlObject:
-        """Layer 222 `messages.editFactCheck` (0x0589ee75) -> `Updates`."""
+        """Layer 237 `messages.editFactCheck` (0x0589ee75) -> `Updates`."""
         ...
     async def edit_forum_topic(self, *, peer: PeerLike, topic_id: int, title: str | None = None, icon_emoji_id: int | None = None, closed: bool | None = None, hidden: bool | None = None) -> TlObject:
-        """Layer 222 `messages.editForumTopic` (0xcecc1134) -> `Updates`."""
+        """Layer 237 `messages.editForumTopic` (0xcecc1134) -> `Updates`."""
         ...
-    async def edit_inline_bot_message(self, *, id: TlLike, no_webpage: bool = False, invert_media: bool = False, message: str | None = None, media: TlLike | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None) -> bool:
-        """Layer 222 `messages.editInlineBotMessage` (0x83557dba) -> `Bool`."""
+    async def edit_inline_bot_message(self, *, id: TlLike, no_webpage: bool = False, invert_media: bool = False, message: str | None = None, media: TlLike | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None, rich_message: TlLike | None = None) -> bool:
+        """Layer 237 `messages.editInlineBotMessage` (0xa423bb51) -> `Bool`."""
         ...
-    async def edit_message(self, *, peer: PeerLike, id: int, no_webpage: bool = False, invert_media: bool = False, message: str | None = None, media: TlLike | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None, schedule_date: int | None = None, schedule_repeat_period: int | None = None, quick_reply_shortcut_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.editMessage` (0x51e842e1) -> `Updates`."""
+    async def edit_inline_bot_message_widget_data(self, *, id: TlLike, public_data: str | None = None, chat_data: str | None = None) -> bool:
+        """Layer 237 `messages.editInlineBotMessageWidgetData` (0x6396ce2b) -> `Bool`."""
+        ...
+    async def edit_message(self, *, peer: PeerLike, id: int, no_webpage: bool = False, invert_media: bool = False, message: str | None = None, media: TlLike | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None, schedule_date: int | None = None, schedule_repeat_period: int | None = None, quick_reply_shortcut_id: int | None = None, rich_message: TlLike | None = None) -> TlObject:
+        """Layer 237 `messages.editMessage` (0xb106e66c) -> `Updates`."""
+        ...
+    async def edit_message_widget_data(self, *, peer: PeerLike, id: int, public_data: str | None = None, chat_data: str | None = None) -> TlObject:
+        """Layer 237 `messages.editMessageWidgetData` (0xf624bc1e) -> `Updates`."""
         ...
     async def edit_quick_reply_shortcut(self, *, shortcut_id: int, shortcut: str) -> bool:
-        """Layer 222 `messages.editQuickReplyShortcut` (0x5c003cef) -> `Bool`."""
+        """Layer 237 `messages.editQuickReplyShortcut` (0x5c003cef) -> `Bool`."""
+        ...
+    async def edit_widget_data(self, *, widget_id: int, public_data: str, cache_time: int | None = None) -> bool:
+        """Layer 237 `messages.editWidgetData` (0xeac343c0) -> `Bool`."""
         ...
     async def export_chat_invite(self, *, peer: PeerLike, legacy_revoke_permanent: bool = False, request_needed: bool = False, expire_date: int | None = None, usage_limit: int | None = None, title: str | None = None, subscription_pricing: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.exportChatInvite` (0xa455de90) -> `ExportedChatInvite`."""
+        """Layer 237 `messages.exportChatInvite` (0xa455de90) -> `ExportedChatInvite`."""
         ...
     async def fave_sticker(self, *, id: TlLike, unfave: bool) -> bool:
-        """Layer 222 `messages.faveSticker` (0xb9ffc55b) -> `Bool`."""
+        """Layer 237 `messages.faveSticker` (0xb9ffc55b) -> `Bool`."""
         ...
-    async def forward_messages(self, *, from_peer: PeerLike, id: list[int], random_id: list[int], to_peer: PeerLike, silent: bool = False, background: bool = False, with_my_score: bool = False, drop_author: bool = False, drop_media_captions: bool = False, noforwards: bool = False, allow_paid_floodskip: bool = False, top_msg_id: int | None = None, reply_to: TlLike | None = None, schedule_date: int | None = None, schedule_repeat_period: int | None = None, send_as: PeerLike | None = None, quick_reply_shortcut: TlLike | None = None, effect: int | None = None, video_timestamp: int | None = None, allow_paid_stars: int | None = None, suggested_post: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.forwardMessages` (0x13704a7c) -> `Updates`."""
+    async def forward_messages(self, *, from_peer: PeerLike, id: list[int], random_id: list[int], to_peer: PeerLike, silent: bool = False, background: bool = False, with_my_score: bool = False, drop_author: bool = False, drop_media_captions: bool = False, noforwards: bool = False, allow_paid_floodskip: bool = False, from_ephemeral: bool = False, top_msg_id: int | None = None, reply_to: TlLike | None = None, schedule_date: int | None = None, schedule_repeat_period: int | None = None, send_as: PeerLike | None = None, quick_reply_shortcut: TlLike | None = None, effect: int | None = None, video_timestamp: int | None = None, allow_paid_stars: int | None = None, suggested_post: TlLike | None = None) -> TlObject:
+        """Layer 237 `messages.forwardMessages` (0x13704a7c) -> `Updates`."""
         ...
     async def get_admins_with_invites(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `messages.getAdminsWithInvites` (0x3920e6ef) -> `messages.ChatAdminsWithInvites`."""
+        """Layer 237 `messages.getAdminsWithInvites` (0x3920e6ef) -> `messages.ChatAdminsWithInvites`."""
         ...
     async def get_all_drafts(self) -> TlObject:
-        """Layer 222 `messages.getAllDrafts` (0x6a3f8d65) -> `Updates`."""
+        """Layer 237 `messages.getAllDrafts` (0x6a3f8d65) -> `Updates`."""
         ...
     async def get_all_stickers(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getAllStickers` (0xb8a0a1a8) -> `messages.AllStickers`."""
+        """Layer 237 `messages.getAllStickers` (0xb8a0a1a8) -> `messages.AllStickers`."""
         ...
     async def get_archived_stickers(self, *, offset_id: int, limit: int, masks: bool = False, emojis: bool = False) -> TlObject:
-        """Layer 222 `messages.getArchivedStickers` (0x57f17692) -> `messages.ArchivedStickers`."""
+        """Layer 237 `messages.getArchivedStickers` (0x57f17692) -> `messages.ArchivedStickers`."""
         ...
     async def get_attach_menu_bot(self, *, bot: PeerLike) -> TlObject:
-        """Layer 222 `messages.getAttachMenuBot` (0x77216192) -> `AttachMenuBotsBot`."""
+        """Layer 237 `messages.getAttachMenuBot` (0x77216192) -> `AttachMenuBotsBot`."""
         ...
     async def get_attach_menu_bots(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getAttachMenuBots` (0x16fcc2cb) -> `AttachMenuBots`."""
+        """Layer 237 `messages.getAttachMenuBots` (0x16fcc2cb) -> `AttachMenuBots`."""
         ...
     async def get_attached_stickers(self, *, media: TlLike) -> list[TlObject]:
-        """Layer 222 `messages.getAttachedStickers` (0xcc5b67cc) -> `Vector<StickerSetCovered>`."""
+        """Layer 237 `messages.getAttachedStickers` (0xcc5b67cc) -> `Vector<StickerSetCovered>`."""
         ...
     async def get_available_effects(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getAvailableEffects` (0xdea20a39) -> `messages.AvailableEffects`."""
+        """Layer 237 `messages.getAvailableEffects` (0xdea20a39) -> `messages.AvailableEffects`."""
         ...
     async def get_available_reactions(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getAvailableReactions` (0x18dea0ac) -> `messages.AvailableReactions`."""
+        """Layer 237 `messages.getAvailableReactions` (0x18dea0ac) -> `messages.AvailableReactions`."""
         ...
     async def get_bot_app(self, *, app: TlLike, hash: int) -> TlObject:
-        """Layer 222 `messages.getBotApp` (0x34fdc5c3) -> `messages.BotApp`."""
+        """Layer 237 `messages.getBotApp` (0x34fdc5c3) -> `messages.BotApp`."""
         ...
     async def get_bot_callback_answer(self, *, peer: PeerLike, msg_id: int, game: bool = False, data: bytes | None = None, password: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.getBotCallbackAnswer` (0x9342ca07) -> `messages.BotCallbackAnswer`."""
+        """Layer 237 `messages.getBotCallbackAnswer` (0x9342ca07) -> `messages.BotCallbackAnswer`."""
+        ...
+    async def get_bot_widget_query_answer(self, *, peer: PeerLike, msg_id: int, query_type: TlLike, data: bytes) -> TlObject:
+        """Layer 237 `messages.getBotWidgetQueryAnswer` (0x5c550579) -> `messages.BotWidgetQueryAnswer`."""
         ...
     async def get_chat_invite_importers(self, *, peer: PeerLike, offset_date: int, offset_user: PeerLike, limit: int, requested: bool = False, subscription_expired: bool = False, link: str | None = None, q: str | None = None) -> TlObject:
-        """Layer 222 `messages.getChatInviteImporters` (0xdf04dd4e) -> `messages.ChatInviteImporters`."""
+        """Layer 237 `messages.getChatInviteImporters` (0xdf04dd4e) -> `messages.ChatInviteImporters`."""
         ...
     async def get_chats(self, *, id: list[int]) -> TlObject:
-        """Layer 222 `messages.getChats` (0x49e9528f) -> `messages.Chats`."""
+        """Layer 237 `messages.getChats` (0x49e9528f) -> `messages.Chats`."""
         ...
     async def get_common_chats(self, *, user_id: PeerLike, max_id: int, limit: int) -> TlObject:
-        """Layer 222 `messages.getCommonChats` (0xe40ca104) -> `messages.Chats`."""
+        """Layer 237 `messages.getCommonChats` (0xe40ca104) -> `messages.Chats`."""
         ...
     async def get_custom_emoji_documents(self, *, document_id: list[int]) -> list[TlObject]:
-        """Layer 222 `messages.getCustomEmojiDocuments` (0xd9ab0f54) -> `Vector<Document>`."""
+        """Layer 237 `messages.getCustomEmojiDocuments` (0xd9ab0f54) -> `Vector<Document>`."""
         ...
     async def get_default_history_ttl(self) -> TlObject:
-        """Layer 222 `messages.getDefaultHistoryTTL` (0x658b7188) -> `DefaultHistoryTTL`."""
+        """Layer 237 `messages.getDefaultHistoryTTL` (0x658b7188) -> `DefaultHistoryTTL`."""
         ...
     async def get_default_tag_reactions(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getDefaultTagReactions` (0xbdf93428) -> `messages.Reactions`."""
+        """Layer 237 `messages.getDefaultTagReactions` (0xbdf93428) -> `messages.Reactions`."""
         ...
     async def get_dh_config(self, *, version: int, random_length: int) -> TlObject:
-        """Layer 222 `messages.getDhConfig` (0x26cf8950) -> `messages.DhConfig`."""
+        """Layer 237 `messages.getDhConfig` (0x26cf8950) -> `messages.DhConfig`."""
         ...
     async def get_dialog_filters(self) -> TlObject:
-        """Layer 222 `messages.getDialogFilters` (0xefd48c89) -> `messages.DialogFilters`."""
+        """Layer 237 `messages.getDialogFilters` (0xefd48c89) -> `messages.DialogFilters`."""
         ...
     async def get_dialog_unread_marks(self, *, parent_peer: PeerLike | None = None) -> list[TlObject]:
-        """Layer 222 `messages.getDialogUnreadMarks` (0x21202222) -> `Vector<DialogPeer>`."""
+        """Layer 237 `messages.getDialogUnreadMarks` (0x21202222) -> `Vector<DialogPeer>`."""
         ...
     async def get_dialogs(self, *, offset_date: int, offset_id: int, offset_peer: PeerLike, limit: int, hash: int, exclude_pinned: bool = False, folder_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.getDialogs` (0xa0f4cb4f) -> `messages.Dialogs`."""
+        """Layer 237 `messages.getDialogs` (0xa0f4cb4f) -> `messages.Dialogs`."""
         ...
     async def get_discussion_message(self, *, peer: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `messages.getDiscussionMessage` (0x446972fd) -> `messages.DiscussionMessage`."""
+        """Layer 237 `messages.getDiscussionMessage` (0x446972fd) -> `messages.DiscussionMessage`."""
         ...
     async def get_document_by_hash(self, *, sha256: bytes, size: int, mime_type: str) -> TlObject:
-        """Layer 222 `messages.getDocumentByHash` (0xb1f2061f) -> `Document`."""
+        """Layer 237 `messages.getDocumentByHash` (0xb1f2061f) -> `Document`."""
         ...
     async def get_emoji_game_info(self) -> TlObject:
-        """Layer 222 `messages.getEmojiGameInfo` (0xfb7e8ca7) -> `messages.EmojiGameInfo`."""
+        """Layer 237 `messages.getEmojiGameInfo` (0xfb7e8ca7) -> `messages.EmojiGameInfo`."""
         ...
     async def get_emoji_groups(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getEmojiGroups` (0x7488ce5b) -> `messages.EmojiGroups`."""
+        """Layer 237 `messages.getEmojiGroups` (0x7488ce5b) -> `messages.EmojiGroups`."""
         ...
     async def get_emoji_keywords(self, *, lang_code: str) -> TlObject:
-        """Layer 222 `messages.getEmojiKeywords` (0x35a0e062) -> `EmojiKeywordsDifference`."""
+        """Layer 237 `messages.getEmojiKeywords` (0x35a0e062) -> `EmojiKeywordsDifference`."""
         ...
     async def get_emoji_keywords_difference(self, *, lang_code: str, from_version: int) -> TlObject:
-        """Layer 222 `messages.getEmojiKeywordsDifference` (0x1508b6af) -> `EmojiKeywordsDifference`."""
+        """Layer 237 `messages.getEmojiKeywordsDifference` (0x1508b6af) -> `EmojiKeywordsDifference`."""
         ...
     async def get_emoji_keywords_languages(self, *, lang_codes: list[str]) -> list[TlObject]:
-        """Layer 222 `messages.getEmojiKeywordsLanguages` (0x4e9963b2) -> `Vector<EmojiLanguage>`."""
+        """Layer 237 `messages.getEmojiKeywordsLanguages` (0x4e9963b2) -> `Vector<EmojiLanguage>`."""
         ...
     async def get_emoji_profile_photo_groups(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getEmojiProfilePhotoGroups` (0x21a548f3) -> `messages.EmojiGroups`."""
+        """Layer 237 `messages.getEmojiProfilePhotoGroups` (0x21a548f3) -> `messages.EmojiGroups`."""
         ...
     async def get_emoji_status_groups(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getEmojiStatusGroups` (0x2ecd56cd) -> `messages.EmojiGroups`."""
+        """Layer 237 `messages.getEmojiStatusGroups` (0x2ecd56cd) -> `messages.EmojiGroups`."""
         ...
     async def get_emoji_sticker_groups(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getEmojiStickerGroups` (0x1dd840f5) -> `messages.EmojiGroups`."""
+        """Layer 237 `messages.getEmojiStickerGroups` (0x1dd840f5) -> `messages.EmojiGroups`."""
         ...
     async def get_emoji_stickers(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getEmojiStickers` (0xfbfca18f) -> `messages.AllStickers`."""
+        """Layer 237 `messages.getEmojiStickers` (0xfbfca18f) -> `messages.AllStickers`."""
         ...
     async def get_emoji_url(self, *, lang_code: str) -> TlObject:
-        """Layer 222 `messages.getEmojiURL` (0xd5b10c26) -> `EmojiURL`."""
+        """Layer 237 `messages.getEmojiURL` (0xd5b10c26) -> `EmojiURL`."""
         ...
     async def get_exported_chat_invite(self, *, peer: PeerLike, link: str) -> TlObject:
-        """Layer 222 `messages.getExportedChatInvite` (0x73746f5c) -> `messages.ExportedChatInvite`."""
+        """Layer 237 `messages.getExportedChatInvite` (0x73746f5c) -> `messages.ExportedChatInvite`."""
         ...
     async def get_exported_chat_invites(self, *, peer: PeerLike, admin_id: PeerLike, limit: int, revoked: bool = False, offset_date: int | None = None, offset_link: str | None = None) -> TlObject:
-        """Layer 222 `messages.getExportedChatInvites` (0xa2b5a3f6) -> `messages.ExportedChatInvites`."""
+        """Layer 237 `messages.getExportedChatInvites` (0xa2b5a3f6) -> `messages.ExportedChatInvites`."""
         ...
     async def get_extended_media(self, *, peer: PeerLike, id: list[int]) -> TlObject:
-        """Layer 222 `messages.getExtendedMedia` (0x84f80814) -> `Updates`."""
+        """Layer 237 `messages.getExtendedMedia` (0x84f80814) -> `Updates`."""
         ...
     async def get_fact_check(self, *, peer: PeerLike, msg_id: list[int]) -> list[TlObject]:
-        """Layer 222 `messages.getFactCheck` (0xb9cdc5ee) -> `Vector<FactCheck>`."""
+        """Layer 237 `messages.getFactCheck` (0xb9cdc5ee) -> `Vector<FactCheck>`."""
         ...
     async def get_faved_stickers(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getFavedStickers` (0x04f1aaa9) -> `messages.FavedStickers`."""
+        """Layer 237 `messages.getFavedStickers` (0x04f1aaa9) -> `messages.FavedStickers`."""
         ...
     async def get_featured_emoji_stickers(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getFeaturedEmojiStickers` (0x0ecf6736) -> `messages.FeaturedStickers`."""
+        """Layer 237 `messages.getFeaturedEmojiStickers` (0x0ecf6736) -> `messages.FeaturedStickers`."""
         ...
     async def get_featured_stickers(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getFeaturedStickers` (0x64780b14) -> `messages.FeaturedStickers`."""
+        """Layer 237 `messages.getFeaturedStickers` (0x64780b14) -> `messages.FeaturedStickers`."""
         ...
-    async def get_forum_topics(self, *, peer: PeerLike, offset_date: int, offset_id: int, offset_topic: int, limit: int, q: str | None = None) -> TlObject:
-        """Layer 222 `messages.getForumTopics` (0x3ba47bff) -> `messages.ForumTopics`."""
+    async def get_forum_topics(self, *, peer: PeerLike, offset_date: int, offset_id: int, offset_topic: int, limit: int, q: str | None = None, icon_emoji_id: int | None = None, closed: bool | None = None) -> TlObject:
+        """Layer 237 `messages.getForumTopics` (0xc68c219a) -> `messages.ForumTopics`."""
         ...
     async def get_forum_topics_by_id(self, *, peer: PeerLike, topics: list[int]) -> TlObject:
-        """Layer 222 `messages.getForumTopicsByID` (0xaf0a4a08) -> `messages.ForumTopics`."""
+        """Layer 237 `messages.getForumTopicsByID` (0xaf0a4a08) -> `messages.ForumTopics`."""
         ...
     async def get_full_chat(self, *, chat_id: int) -> TlObject:
-        """Layer 222 `messages.getFullChat` (0xaeb00b34) -> `messages.ChatFull`."""
+        """Layer 237 `messages.getFullChat` (0xaeb00b34) -> `messages.ChatFull`."""
+        ...
+    async def get_future_chat_creator_after_leave(self, *, peer: PeerLike) -> TlObject:
+        """Layer 237 `messages.getFutureChatCreatorAfterLeave` (0x3b7d0ea6) -> `User`."""
         ...
     async def get_game_high_scores(self, *, peer: PeerLike, id: int, user_id: PeerLike) -> TlObject:
-        """Layer 222 `messages.getGameHighScores` (0xe822649d) -> `messages.HighScores`."""
+        """Layer 237 `messages.getGameHighScores` (0xe822649d) -> `messages.HighScores`."""
         ...
     async def get_history(self, *, peer: PeerLike, offset_id: int, offset_date: int, add_offset: int, limit: int, max_id: int, min_id: int, hash: int) -> TlObject:
-        """Layer 222 `messages.getHistory` (0x4423e6c5) -> `messages.Messages`."""
+        """Layer 237 `messages.getHistory` (0x4423e6c5) -> `messages.Messages`."""
         ...
     async def get_inline_bot_results(self, *, bot: PeerLike, peer: PeerLike, query: str, offset: str, geo_point: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.getInlineBotResults` (0x514e999d) -> `messages.BotResults`."""
+        """Layer 237 `messages.getInlineBotResults` (0x514e999d) -> `messages.BotResults`."""
         ...
     async def get_inline_game_high_scores(self, *, id: TlLike, user_id: PeerLike) -> TlObject:
-        """Layer 222 `messages.getInlineGameHighScores` (0x0f635e1b) -> `messages.HighScores`."""
+        """Layer 237 `messages.getInlineGameHighScores` (0x0f635e1b) -> `messages.HighScores`."""
         ...
     async def get_mask_stickers(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getMaskStickers` (0x640f82b8) -> `messages.AllStickers`."""
+        """Layer 237 `messages.getMaskStickers` (0x640f82b8) -> `messages.AllStickers`."""
         ...
     async def get_message_edit_data(self, *, peer: PeerLike, id: int) -> TlObject:
-        """Layer 222 `messages.getMessageEditData` (0xfda68d36) -> `messages.MessageEditData`."""
+        """Layer 237 `messages.getMessageEditData` (0xfda68d36) -> `messages.MessageEditData`."""
         ...
     async def get_message_reactions_list(self, *, peer: PeerLike, id: int, limit: int, reaction: TlLike | None = None, offset: str | None = None) -> TlObject:
-        """Layer 222 `messages.getMessageReactionsList` (0x461b3f48) -> `messages.MessageReactionsList`."""
+        """Layer 237 `messages.getMessageReactionsList` (0x461b3f48) -> `messages.MessageReactionsList`."""
         ...
     async def get_message_read_participants(self, *, peer: PeerLike, msg_id: int) -> list[TlObject]:
-        """Layer 222 `messages.getMessageReadParticipants` (0x31c1c44f) -> `Vector<ReadParticipantDate>`."""
+        """Layer 237 `messages.getMessageReadParticipants` (0x31c1c44f) -> `Vector<ReadParticipantDate>`."""
         ...
     async def get_messages(self, *, id: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.getMessages` (0x63c66506) -> `messages.Messages`."""
+        """Layer 237 `messages.getMessages` (0x63c66506) -> `messages.Messages`."""
         ...
     async def get_messages_reactions(self, *, peer: PeerLike, id: list[int]) -> TlObject:
-        """Layer 222 `messages.getMessagesReactions` (0x8bba90e6) -> `Updates`."""
+        """Layer 237 `messages.getMessagesReactions` (0x8bba90e6) -> `Updates`."""
         ...
     async def get_messages_views(self, *, peer: PeerLike, id: list[int], increment: bool) -> TlObject:
-        """Layer 222 `messages.getMessagesViews` (0x5784d3e1) -> `messages.MessageViews`."""
+        """Layer 237 `messages.getMessagesViews` (0x5784d3e1) -> `messages.MessageViews`."""
         ...
     async def get_my_stickers(self, *, offset_id: int, limit: int) -> TlObject:
-        """Layer 222 `messages.getMyStickers` (0xd0b5e1fc) -> `messages.MyStickers`."""
+        """Layer 237 `messages.getMyStickers` (0xd0b5e1fc) -> `messages.MyStickers`."""
         ...
     async def get_old_featured_stickers(self, *, offset: int, limit: int, hash: int) -> TlObject:
-        """Layer 222 `messages.getOldFeaturedStickers` (0x7ed094a1) -> `messages.FeaturedStickers`."""
+        """Layer 237 `messages.getOldFeaturedStickers` (0x7ed094a1) -> `messages.FeaturedStickers`."""
         ...
     async def get_onlines(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `messages.getOnlines` (0x6e2be050) -> `ChatOnlines`."""
+        """Layer 237 `messages.getOnlines` (0x6e2be050) -> `ChatOnlines`."""
         ...
     async def get_outbox_read_date(self, *, peer: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `messages.getOutboxReadDate` (0x8c4bfe5d) -> `OutboxReadDate`."""
+        """Layer 237 `messages.getOutboxReadDate` (0x8c4bfe5d) -> `OutboxReadDate`."""
         ...
     async def get_paid_reaction_privacy(self) -> TlObject:
-        """Layer 222 `messages.getPaidReactionPrivacy` (0x472455aa) -> `Updates`."""
+        """Layer 237 `messages.getPaidReactionPrivacy` (0x472455aa) -> `Updates`."""
         ...
     async def get_peer_dialogs(self, *, peers: list[TlLike]) -> TlObject:
-        """Layer 222 `messages.getPeerDialogs` (0xe470bcfd) -> `messages.PeerDialogs`."""
+        """Layer 237 `messages.getPeerDialogs` (0xe470bcfd) -> `messages.PeerDialogs`."""
         ...
     async def get_peer_settings(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `messages.getPeerSettings` (0xefd9a6a2) -> `messages.PeerSettings`."""
+        """Layer 237 `messages.getPeerSettings` (0xefd9a6a2) -> `messages.PeerSettings`."""
+        ...
+    async def get_personal_channel_history(self, *, user_id: PeerLike, limit: int, max_id: int, min_id: int, hash: int) -> TlObject:
+        """Layer 237 `messages.getPersonalChannelHistory` (0x55fb0996) -> `messages.Messages`."""
         ...
     async def get_pinned_dialogs(self, *, folder_id: int) -> TlObject:
-        """Layer 222 `messages.getPinnedDialogs` (0xd6b94df2) -> `messages.PeerDialogs`."""
+        """Layer 237 `messages.getPinnedDialogs` (0xd6b94df2) -> `messages.PeerDialogs`."""
         ...
     async def get_pinned_saved_dialogs(self) -> TlObject:
-        """Layer 222 `messages.getPinnedSavedDialogs` (0xd63d94e0) -> `messages.SavedDialogs`."""
+        """Layer 237 `messages.getPinnedSavedDialogs` (0xd63d94e0) -> `messages.SavedDialogs`."""
         ...
-    async def get_poll_results(self, *, peer: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `messages.getPollResults` (0x73bb643b) -> `Updates`."""
+    async def get_poll_results(self, *, peer: PeerLike, msg_id: int, poll_hash: int) -> TlObject:
+        """Layer 237 `messages.getPollResults` (0xeda3e33b) -> `Updates`."""
         ...
     async def get_poll_votes(self, *, peer: PeerLike, id: int, limit: int, option: bytes | None = None, offset: str | None = None) -> TlObject:
-        """Layer 222 `messages.getPollVotes` (0xb86e380e) -> `messages.VotesList`."""
+        """Layer 237 `messages.getPollVotes` (0xb86e380e) -> `messages.VotesList`."""
         ...
     async def get_prepared_inline_message(self, *, bot: PeerLike, id: str) -> TlObject:
-        """Layer 222 `messages.getPreparedInlineMessage` (0x857ebdb8) -> `messages.PreparedInlineMessage`."""
+        """Layer 237 `messages.getPreparedInlineMessage` (0x857ebdb8) -> `messages.PreparedInlineMessage`."""
         ...
     async def get_quick_replies(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getQuickReplies` (0xd483f2a8) -> `messages.QuickReplies`."""
+        """Layer 237 `messages.getQuickReplies` (0xd483f2a8) -> `messages.QuickReplies`."""
         ...
     async def get_quick_reply_messages(self, *, shortcut_id: int, hash: int, id: list[int] | None = None) -> TlObject:
-        """Layer 222 `messages.getQuickReplyMessages` (0x94a495c3) -> `messages.Messages`."""
+        """Layer 237 `messages.getQuickReplyMessages` (0x94a495c3) -> `messages.Messages`."""
         ...
     async def get_recent_locations(self, *, peer: PeerLike, limit: int, hash: int) -> TlObject:
-        """Layer 222 `messages.getRecentLocations` (0x702a40e0) -> `messages.Messages`."""
+        """Layer 237 `messages.getRecentLocations` (0x702a40e0) -> `messages.Messages`."""
         ...
     async def get_recent_reactions(self, *, limit: int, hash: int) -> TlObject:
-        """Layer 222 `messages.getRecentReactions` (0x39461db2) -> `messages.Reactions`."""
+        """Layer 237 `messages.getRecentReactions` (0x39461db2) -> `messages.Reactions`."""
         ...
     async def get_recent_stickers(self, *, hash: int, attached: bool = False) -> TlObject:
-        """Layer 222 `messages.getRecentStickers` (0x9da9403b) -> `messages.RecentStickers`."""
+        """Layer 237 `messages.getRecentStickers` (0x9da9403b) -> `messages.RecentStickers`."""
         ...
     async def get_replies(self, *, peer: PeerLike, msg_id: int, offset_id: int, offset_date: int, add_offset: int, limit: int, max_id: int, min_id: int, hash: int) -> TlObject:
-        """Layer 222 `messages.getReplies` (0x22ddd30c) -> `messages.Messages`."""
+        """Layer 237 `messages.getReplies` (0x22ddd30c) -> `messages.Messages`."""
+        ...
+    async def get_rich_message(self, *, peer: PeerLike, id: int) -> TlObject:
+        """Layer 237 `messages.getRichMessage` (0x501569cf) -> `messages.Messages`."""
         ...
     async def get_saved_dialogs(self, *, offset_date: int, offset_id: int, offset_peer: PeerLike, limit: int, hash: int, exclude_pinned: bool = False, parent_peer: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.getSavedDialogs` (0x1e91fc99) -> `messages.SavedDialogs`."""
+        """Layer 237 `messages.getSavedDialogs` (0x1e91fc99) -> `messages.SavedDialogs`."""
         ...
     async def get_saved_dialogs_by_id(self, *, ids: list[PeerLike], parent_peer: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.getSavedDialogsByID` (0x6f6f9c96) -> `messages.SavedDialogs`."""
+        """Layer 237 `messages.getSavedDialogsByID` (0x6f6f9c96) -> `messages.SavedDialogs`."""
         ...
     async def get_saved_gifs(self, *, hash: int) -> TlObject:
-        """Layer 222 `messages.getSavedGifs` (0x5cf09635) -> `messages.SavedGifs`."""
+        """Layer 237 `messages.getSavedGifs` (0x5cf09635) -> `messages.SavedGifs`."""
         ...
     async def get_saved_history(self, *, peer: PeerLike, offset_id: int, offset_date: int, add_offset: int, limit: int, max_id: int, min_id: int, hash: int, parent_peer: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.getSavedHistory` (0x998ab009) -> `messages.Messages`."""
+        """Layer 237 `messages.getSavedHistory` (0x998ab009) -> `messages.Messages`."""
         ...
     async def get_saved_reaction_tags(self, *, hash: int, peer: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.getSavedReactionTags` (0x3637e05b) -> `messages.SavedReactionTags`."""
+        """Layer 237 `messages.getSavedReactionTags` (0x3637e05b) -> `messages.SavedReactionTags`."""
         ...
     async def get_scheduled_history(self, *, peer: PeerLike, hash: int) -> TlObject:
-        """Layer 222 `messages.getScheduledHistory` (0xf516760b) -> `messages.Messages`."""
+        """Layer 237 `messages.getScheduledHistory` (0xf516760b) -> `messages.Messages`."""
         ...
     async def get_scheduled_messages(self, *, peer: PeerLike, id: list[int]) -> TlObject:
-        """Layer 222 `messages.getScheduledMessages` (0xbdbb0464) -> `messages.Messages`."""
+        """Layer 237 `messages.getScheduledMessages` (0xbdbb0464) -> `messages.Messages`."""
         ...
     async def get_search_counters(self, *, peer: PeerLike, filters: list[TlLike], saved_peer_id: PeerLike | None = None, top_msg_id: int | None = None) -> list[TlObject]:
-        """Layer 222 `messages.getSearchCounters` (0x1bbcf300) -> `Vector<messages.SearchCounter>`."""
+        """Layer 237 `messages.getSearchCounters` (0x1bbcf300) -> `Vector<messages.SearchCounter>`."""
         ...
     async def get_search_results_calendar(self, *, peer: PeerLike, filter: TlLike, offset_id: int, offset_date: int, saved_peer_id: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.getSearchResultsCalendar` (0x6aa3f6bd) -> `messages.SearchResultsCalendar`."""
+        """Layer 237 `messages.getSearchResultsCalendar` (0x6aa3f6bd) -> `messages.SearchResultsCalendar`."""
         ...
     async def get_search_results_positions(self, *, peer: PeerLike, filter: TlLike, offset_id: int, limit: int, saved_peer_id: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.getSearchResultsPositions` (0x9c7f2f10) -> `messages.SearchResultsPositions`."""
+        """Layer 237 `messages.getSearchResultsPositions` (0x9c7f2f10) -> `messages.SearchResultsPositions`."""
+        ...
+    async def get_share_theme_backdrops(self, *, hash: int) -> TlObject:
+        """Layer 237 `messages.getShareThemeBackdrops` (0xf4599ef2) -> `ShareThemeBackdrops`."""
         ...
     async def get_split_ranges(self) -> list[TlObject]:
-        """Layer 222 `messages.getSplitRanges` (0x1cff7e08) -> `Vector<MessageRange>`."""
+        """Layer 237 `messages.getSplitRanges` (0x1cff7e08) -> `Vector<MessageRange>`."""
         ...
     async def get_sponsored_messages(self, *, peer: PeerLike, msg_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.getSponsoredMessages` (0x3d6ce850) -> `messages.SponsoredMessages`."""
+        """Layer 237 `messages.getSponsoredMessages` (0x3d6ce850) -> `messages.SponsoredMessages`."""
         ...
     async def get_sticker_set(self, *, stickerset: TlLike, hash: int) -> TlObject:
-        """Layer 222 `messages.getStickerSet` (0xc8a0ec74) -> `messages.StickerSet`."""
+        """Layer 237 `messages.getStickerSet` (0xc8a0ec74) -> `messages.StickerSet`."""
         ...
     async def get_stickers(self, *, emoticon: str, hash: int) -> TlObject:
-        """Layer 222 `messages.getStickers` (0xd5a5d3a1) -> `messages.Stickers`."""
+        """Layer 237 `messages.getStickers` (0xd5a5d3a1) -> `messages.Stickers`."""
         ...
     async def get_suggested_dialog_filters(self) -> list[TlObject]:
-        """Layer 222 `messages.getSuggestedDialogFilters` (0xa29cd42c) -> `Vector<DialogFilterSuggested>`."""
+        """Layer 237 `messages.getSuggestedDialogFilters` (0xa29cd42c) -> `Vector<DialogFilterSuggested>`."""
         ...
     async def get_top_reactions(self, *, limit: int, hash: int) -> TlObject:
-        """Layer 222 `messages.getTopReactions` (0xbb8125ba) -> `messages.Reactions`."""
+        """Layer 237 `messages.getTopReactions` (0xbb8125ba) -> `messages.Reactions`."""
+        ...
+    async def get_transcription_langs(self, *, peer: PeerLike | None = None) -> list[str]:
+        """Layer 237 `messages.getTranscriptionLangs` (0xba6cd9aa) -> `Vector<string>`."""
+        ...
+    async def get_transcription_models(self, *, version: int) -> list[TlObject]:
+        """Layer 237 `messages.getTranscriptionModels` (0x081f6321) -> `Vector<TranscriptionModel>`."""
         ...
     async def get_unread_mentions(self, *, peer: PeerLike, offset_id: int, add_offset: int, limit: int, max_id: int, min_id: int, top_msg_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.getUnreadMentions` (0xf107e790) -> `messages.Messages`."""
+        """Layer 237 `messages.getUnreadMentions` (0xf107e790) -> `messages.Messages`."""
+        ...
+    async def get_unread_poll_votes(self, *, peer: PeerLike, offset_id: int, add_offset: int, limit: int, max_id: int, min_id: int, top_msg_id: int | None = None) -> TlObject:
+        """Layer 237 `messages.getUnreadPollVotes` (0x43286cf2) -> `messages.Messages`."""
         ...
     async def get_unread_reactions(self, *, peer: PeerLike, offset_id: int, add_offset: int, limit: int, max_id: int, min_id: int, top_msg_id: int | None = None, saved_peer_id: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.getUnreadReactions` (0xbd7f90ac) -> `messages.Messages`."""
+        """Layer 237 `messages.getUnreadReactions` (0xbd7f90ac) -> `messages.Messages`."""
+        ...
+    async def get_voip_models(self, *, version: int) -> list[TlObject]:
+        """Layer 237 `messages.getVoipModels` (0x208de40b) -> `Vector<VoipModel>`."""
         ...
     async def get_web_page(self, *, url: str, hash: int) -> TlObject:
-        """Layer 222 `messages.getWebPage` (0x8d9692a3) -> `messages.WebPage`."""
+        """Layer 237 `messages.getWebPage` (0x8d9692a3) -> `messages.WebPage`."""
         ...
     async def get_web_page_preview(self, *, message: str, entities: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `messages.getWebPagePreview` (0x570d6f6f) -> `messages.WebPagePreview`."""
+        """Layer 237 `messages.getWebPagePreview` (0x570d6f6f) -> `messages.WebPagePreview`."""
+        ...
+    async def get_widget_public_data(self, *, peer: PeerLike, msg_id: int, hash: int) -> TlObject:
+        """Layer 237 `messages.getWidgetPublicData` (0x6fc53181) -> `messages.WidgetPublicData`."""
         ...
     async def hide_all_chat_join_requests(self, *, peer: PeerLike, approved: bool = False, link: str | None = None) -> TlObject:
-        """Layer 222 `messages.hideAllChatJoinRequests` (0xe085f4ea) -> `Updates`."""
+        """Layer 237 `messages.hideAllChatJoinRequests` (0xe085f4ea) -> `Updates`."""
         ...
     async def hide_chat_join_request(self, *, peer: PeerLike, user_id: PeerLike, approved: bool = False) -> TlObject:
-        """Layer 222 `messages.hideChatJoinRequest` (0x7fe7e815) -> `Updates`."""
+        """Layer 237 `messages.hideChatJoinRequest` (0x7fe7e815) -> `Updates`."""
         ...
     async def hide_peer_settings_bar(self, *, peer: PeerLike) -> bool:
-        """Layer 222 `messages.hidePeerSettingsBar` (0x4facb138) -> `Bool`."""
+        """Layer 237 `messages.hidePeerSettingsBar` (0x4facb138) -> `Bool`."""
         ...
     async def import_chat_invite(self, *, hash: str) -> TlObject:
-        """Layer 222 `messages.importChatInvite` (0x6c50051c) -> `Updates`."""
+        """Layer 237 `messages.importChatInvite` (0xde91436e) -> `messages.ChatInviteJoinResult`."""
         ...
     async def init_history_import(self, *, peer: PeerLike, file: TlLike, media_count: int) -> TlObject:
-        """Layer 222 `messages.initHistoryImport` (0x34090c3b) -> `messages.HistoryImport`."""
+        """Layer 237 `messages.initHistoryImport` (0x34090c3b) -> `messages.HistoryImport`."""
         ...
     async def install_sticker_set(self, *, stickerset: TlLike, archived: bool) -> TlObject:
-        """Layer 222 `messages.installStickerSet` (0xc78fe460) -> `messages.StickerSetInstallResult`."""
+        """Layer 237 `messages.installStickerSet` (0xc78fe460) -> `messages.StickerSetInstallResult`."""
+        ...
+    async def invite_users_to_bot(self, *, bot: PeerLike, users: list[PeerLike]) -> bool:
+        """Layer 237 `messages.inviteUsersToBot` (0x1db7effb) -> `Bool`."""
         ...
     async def mark_dialog_unread(self, *, peer: TlLike, unread: bool = False, parent_peer: PeerLike | None = None) -> bool:
-        """Layer 222 `messages.markDialogUnread` (0x8c5006f8) -> `Bool`."""
+        """Layer 237 `messages.markDialogUnread` (0x8c5006f8) -> `Bool`."""
         ...
     async def migrate_chat(self, *, chat_id: int) -> TlObject:
-        """Layer 222 `messages.migrateChat` (0xa2875319) -> `Updates`."""
+        """Layer 237 `messages.migrateChat` (0xa2875319) -> `Updates`."""
         ...
     async def prolong_web_view(self, *, peer: PeerLike, bot: PeerLike, query_id: int, silent: bool = False, reply_to: TlLike | None = None, send_as: PeerLike | None = None) -> bool:
-        """Layer 222 `messages.prolongWebView` (0xb0d81a83) -> `Bool`."""
+        """Layer 237 `messages.prolongWebView` (0xb0d81a83) -> `Bool`."""
         ...
     async def rate_transcribed_audio(self, *, peer: PeerLike, msg_id: int, transcription_id: int, good: bool) -> bool:
-        """Layer 222 `messages.rateTranscribedAudio` (0x7f1d072f) -> `Bool`."""
+        """Layer 237 `messages.rateTranscribedAudio` (0x7f1d072f) -> `Bool`."""
         ...
     async def read_discussion(self, *, peer: PeerLike, msg_id: int, read_max_id: int) -> bool:
-        """Layer 222 `messages.readDiscussion` (0xf731a9f4) -> `Bool`."""
+        """Layer 237 `messages.readDiscussion` (0xf731a9f4) -> `Bool`."""
         ...
     async def read_encrypted_history(self, *, peer: TlLike, max_date: int) -> bool:
-        """Layer 222 `messages.readEncryptedHistory` (0x7f4b690a) -> `Bool`."""
+        """Layer 237 `messages.readEncryptedHistory` (0x7f4b690a) -> `Bool`."""
         ...
     async def read_featured_stickers(self, *, id: list[int]) -> bool:
-        """Layer 222 `messages.readFeaturedStickers` (0x5b118126) -> `Bool`."""
+        """Layer 237 `messages.readFeaturedStickers` (0x5b118126) -> `Bool`."""
         ...
     async def read_history(self, *, peer: PeerLike, max_id: int) -> TlObject:
-        """Layer 222 `messages.readHistory` (0x0e306d3a) -> `messages.AffectedMessages`."""
+        """Layer 237 `messages.readHistory` (0x0e306d3a) -> `messages.AffectedMessages`."""
         ...
     async def read_mentions(self, *, peer: PeerLike, top_msg_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.readMentions` (0x36e5bf4d) -> `messages.AffectedHistory`."""
+        """Layer 237 `messages.readMentions` (0x36e5bf4d) -> `messages.AffectedHistory`."""
         ...
     async def read_message_contents(self, *, id: list[int]) -> TlObject:
-        """Layer 222 `messages.readMessageContents` (0x36a73f77) -> `messages.AffectedMessages`."""
+        """Layer 237 `messages.readMessageContents` (0x36a73f77) -> `messages.AffectedMessages`."""
+        ...
+    async def read_poll_votes(self, *, peer: PeerLike, top_msg_id: int | None = None) -> TlObject:
+        """Layer 237 `messages.readPollVotes` (0x1720b4d8) -> `messages.AffectedHistory`."""
         ...
     async def read_reactions(self, *, peer: PeerLike, top_msg_id: int | None = None, saved_peer_id: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.readReactions` (0x9ec44f93) -> `messages.AffectedHistory`."""
+        """Layer 237 `messages.readReactions` (0x9ec44f93) -> `messages.AffectedHistory`."""
         ...
     async def read_saved_history(self, *, parent_peer: PeerLike, peer: PeerLike, max_id: int) -> bool:
-        """Layer 222 `messages.readSavedHistory` (0xba4a3b5b) -> `Bool`."""
+        """Layer 237 `messages.readSavedHistory` (0xba4a3b5b) -> `Bool`."""
         ...
     async def received_messages(self, *, max_id: int) -> list[TlObject]:
-        """Layer 222 `messages.receivedMessages` (0x05a954c0) -> `Vector<ReceivedNotifyMessage>`."""
+        """Layer 237 `messages.receivedMessages` (0x05a954c0) -> `Vector<ReceivedNotifyMessage>`."""
         ...
     async def received_queue(self, *, max_qts: int) -> list[int]:
-        """Layer 222 `messages.receivedQueue` (0x55a5bb66) -> `Vector<long>`."""
+        """Layer 237 `messages.receivedQueue` (0x55a5bb66) -> `Vector<long>`."""
         ...
     async def reorder_pinned_dialogs(self, *, folder_id: int, order: list[TlLike], force: bool = False) -> bool:
-        """Layer 222 `messages.reorderPinnedDialogs` (0x3b1adf37) -> `Bool`."""
+        """Layer 237 `messages.reorderPinnedDialogs` (0x3b1adf37) -> `Bool`."""
         ...
     async def reorder_pinned_forum_topics(self, *, peer: PeerLike, order: list[int], force: bool = False) -> TlObject:
-        """Layer 222 `messages.reorderPinnedForumTopics` (0x0e7841f0) -> `Updates`."""
+        """Layer 237 `messages.reorderPinnedForumTopics` (0x0e7841f0) -> `Updates`."""
         ...
     async def reorder_pinned_saved_dialogs(self, *, order: list[TlLike], force: bool = False) -> bool:
-        """Layer 222 `messages.reorderPinnedSavedDialogs` (0x8b716587) -> `Bool`."""
+        """Layer 237 `messages.reorderPinnedSavedDialogs` (0x8b716587) -> `Bool`."""
         ...
     async def reorder_quick_replies(self, *, order: list[int]) -> bool:
-        """Layer 222 `messages.reorderQuickReplies` (0x60331907) -> `Bool`."""
+        """Layer 237 `messages.reorderQuickReplies` (0x60331907) -> `Bool`."""
         ...
     async def reorder_sticker_sets(self, *, order: list[int], masks: bool = False, emojis: bool = False) -> bool:
-        """Layer 222 `messages.reorderStickerSets` (0x78337739) -> `Bool`."""
+        """Layer 237 `messages.reorderStickerSets` (0x78337739) -> `Bool`."""
         ...
     async def report(self, *, peer: PeerLike, id: list[int], option: bytes, message: str) -> TlObject:
-        """Layer 222 `messages.report` (0xfc78af9b) -> `ReportResult`."""
+        """Layer 237 `messages.report` (0xfc78af9b) -> `ReportResult`."""
         ...
     async def report_encrypted_spam(self, *, peer: TlLike) -> bool:
-        """Layer 222 `messages.reportEncryptedSpam` (0x4b0c8c0f) -> `Bool`."""
+        """Layer 237 `messages.reportEncryptedSpam` (0x4b0c8c0f) -> `Bool`."""
+        ...
+    async def report_feed_events(self, *, events: list[TlLike]) -> bool:
+        """Layer 237 `messages.reportFeedEvents` (0xe4a2d5d0) -> `Bool`."""
         ...
     async def report_messages_delivery(self, *, peer: PeerLike, id: list[int], push: bool = False) -> bool:
-        """Layer 222 `messages.reportMessagesDelivery` (0x5a6d7395) -> `Bool`."""
+        """Layer 237 `messages.reportMessagesDelivery` (0x5a6d7395) -> `Bool`."""
+        ...
+    async def report_music_listen(self, *, id: TlLike, listened_duration: int) -> bool:
+        """Layer 237 `messages.reportMusicListen` (0xddbcd819) -> `Bool`."""
+        ...
+    async def report_not_spam(self, *, peer: PeerLike) -> bool:
+        """Layer 237 `messages.reportNotSpam` (0xcbc097bb) -> `Bool`."""
         ...
     async def report_reaction(self, *, peer: PeerLike, id: int, reaction_peer: PeerLike) -> bool:
-        """Layer 222 `messages.reportReaction` (0x3f64c076) -> `Bool`."""
+        """Layer 237 `messages.reportReaction` (0x3f64c076) -> `Bool`."""
+        ...
+    async def report_read_metrics(self, *, peer: PeerLike, metrics: list[TlLike]) -> bool:
+        """Layer 237 `messages.reportReadMetrics` (0x4067c5e6) -> `Bool`."""
         ...
     async def report_spam(self, *, peer: PeerLike) -> bool:
-        """Layer 222 `messages.reportSpam` (0xcf1592db) -> `Bool`."""
+        """Layer 237 `messages.reportSpam` (0xcf1592db) -> `Bool`."""
         ...
     async def report_sponsored_message(self, *, random_id: bytes, option: bytes) -> TlObject:
-        """Layer 222 `messages.reportSponsoredMessage` (0x12cbf0c4) -> `channels.SponsoredMessageReportResult`."""
+        """Layer 237 `messages.reportSponsoredMessage` (0x12cbf0c4) -> `channels.SponsoredMessageReportResult`."""
         ...
     async def request_app_web_view(self, *, peer: PeerLike, app: TlLike, platform: str, write_allowed: bool = False, compact: bool = False, fullscreen: bool = False, start_param: str | None = None, theme_params: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.requestAppWebView` (0x53618bce) -> `WebViewResult`."""
+        """Layer 237 `messages.requestAppWebView` (0x53618bce) -> `WebViewResult`."""
+        ...
+    async def request_chat_join_web_view(self, *, query_id: int, platform: str, theme_params: TlLike | None = None) -> TlObject:
+        """Layer 237 `messages.requestChatJoinWebView` (0xba9ee679) -> `WebViewResult`."""
         ...
     async def request_encryption(self, *, user_id: PeerLike, random_id: int, g_a: bytes) -> TlObject:
-        """Layer 222 `messages.requestEncryption` (0xf64daf43) -> `EncryptedChat`."""
+        """Layer 237 `messages.requestEncryption` (0xf64daf43) -> `EncryptedChat`."""
         ...
     async def request_main_web_view(self, *, peer: PeerLike, bot: PeerLike, platform: str, compact: bool = False, fullscreen: bool = False, start_param: str | None = None, theme_params: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.requestMainWebView` (0xc9e01e7b) -> `WebViewResult`."""
+        """Layer 237 `messages.requestMainWebView` (0xc9e01e7b) -> `WebViewResult`."""
         ...
     async def request_simple_web_view(self, *, bot: PeerLike, platform: str, from_switch_webview: bool = False, from_side_menu: bool = False, compact: bool = False, fullscreen: bool = False, url: str | None = None, start_param: str | None = None, theme_params: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.requestSimpleWebView` (0x413a3e73) -> `WebViewResult`."""
+        """Layer 237 `messages.requestSimpleWebView` (0x413a3e73) -> `WebViewResult`."""
         ...
-    async def request_url_auth(self, *, peer: PeerLike | None = None, msg_id: int | None = None, button_id: int | None = None, url: str | None = None) -> TlObject:
-        """Layer 222 `messages.requestUrlAuth` (0x198fb446) -> `UrlAuthResult`."""
+    async def request_url_auth(self, *, peer: PeerLike | None = None, msg_id: int | None = None, button_id: int | None = None, url: str | None = None, in_app_origin: str | None = None) -> TlObject:
+        """Layer 237 `messages.requestUrlAuth` (0x894cc99c) -> `UrlAuthResult`."""
         ...
     async def request_web_view(self, *, peer: PeerLike, bot: PeerLike, platform: str, from_bot_menu: bool = False, silent: bool = False, compact: bool = False, fullscreen: bool = False, url: str | None = None, start_param: str | None = None, theme_params: TlLike | None = None, reply_to: TlLike | None = None, send_as: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.requestWebView` (0x269dc2c1) -> `WebViewResult`."""
+        """Layer 237 `messages.requestWebView` (0x269dc2c1) -> `WebViewResult`."""
         ...
     async def save_default_send_as(self, *, peer: PeerLike, send_as: PeerLike) -> bool:
-        """Layer 222 `messages.saveDefaultSendAs` (0xccfddf96) -> `Bool`."""
+        """Layer 237 `messages.saveDefaultSendAs` (0xccfddf96) -> `Bool`."""
         ...
-    async def save_draft(self, *, peer: PeerLike, message: str, no_webpage: bool = False, invert_media: bool = False, reply_to: TlLike | None = None, entities: list[TlLike] | None = None, media: TlLike | None = None, effect: int | None = None, suggested_post: TlLike | None = None) -> bool:
-        """Layer 222 `messages.saveDraft` (0x54ae308e) -> `Bool`."""
+    async def save_draft(self, *, peer: PeerLike, message: str, no_webpage: bool = False, invert_media: bool = False, reply_to: TlLike | None = None, entities: list[TlLike] | None = None, media: TlLike | None = None, effect: int | None = None, suggested_post: TlLike | None = None, rich_message: TlLike | None = None) -> bool:
+        """Layer 237 `messages.saveDraft` (0xad0fa15c) -> `Bool`."""
         ...
     async def save_gif(self, *, id: TlLike, unsave: bool) -> bool:
-        """Layer 222 `messages.saveGif` (0x327a30cb) -> `Bool`."""
+        """Layer 237 `messages.saveGif` (0x327a30cb) -> `Bool`."""
         ...
     async def save_prepared_inline_message(self, *, result: TlLike, user_id: PeerLike, peer_types: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `messages.savePreparedInlineMessage` (0xf21f7f2f) -> `messages.BotPreparedInlineMessage`."""
+        """Layer 237 `messages.savePreparedInlineMessage` (0xf21f7f2f) -> `messages.BotPreparedInlineMessage`."""
         ...
     async def save_recent_sticker(self, *, id: TlLike, unsave: bool, attached: bool = False) -> bool:
-        """Layer 222 `messages.saveRecentSticker` (0x392718f8) -> `Bool`."""
+        """Layer 237 `messages.saveRecentSticker` (0x392718f8) -> `Bool`."""
         ...
     async def search(self, *, peer: PeerLike, q: str, filter: TlLike, min_date: int, max_date: int, offset_id: int, add_offset: int, limit: int, max_id: int, min_id: int, hash: int, from_id: PeerLike | None = None, saved_peer_id: PeerLike | None = None, saved_reaction: list[TlLike] | None = None, top_msg_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.search` (0x29ee847a) -> `messages.Messages`."""
+        """Layer 237 `messages.search` (0x29ee847a) -> `messages.Messages`."""
         ...
     async def search_custom_emoji(self, *, emoticon: str, hash: int) -> TlObject:
-        """Layer 222 `messages.searchCustomEmoji` (0x2c11c0d7) -> `EmojiList`."""
+        """Layer 237 `messages.searchCustomEmoji` (0x2c11c0d7) -> `EmojiList`."""
         ...
     async def search_emoji_sticker_sets(self, *, q: str, hash: int, exclude_featured: bool = False) -> TlObject:
-        """Layer 222 `messages.searchEmojiStickerSets` (0x92b4494c) -> `messages.FoundStickerSets`."""
+        """Layer 237 `messages.searchEmojiStickerSets` (0x92b4494c) -> `messages.FoundStickerSets`."""
         ...
-    async def search_global(self, *, q: str, filter: TlLike, min_date: int, max_date: int, offset_rate: int, offset_peer: PeerLike, offset_id: int, limit: int, broadcasts_only: bool = False, groups_only: bool = False, users_only: bool = False, folder_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.searchGlobal` (0x4bc6589a) -> `messages.Messages`."""
+    async def search_global(self, *, q: str, filter: TlLike, min_date: int, max_date: int, offset_rate: int, offset_peer: PeerLike, offset_id: int, limit: int, broadcasts_only: bool = False, groups_only: bool = False, users_only: bool = False, folder_id: int | None = None, community: PeerLike | None = None) -> TlObject:
+        """Layer 237 `messages.searchGlobal` (0x6126a43c) -> `messages.Messages`."""
         ...
     async def search_sent_media(self, *, q: str, filter: TlLike, limit: int) -> TlObject:
-        """Layer 222 `messages.searchSentMedia` (0x107e31a0) -> `messages.Messages`."""
+        """Layer 237 `messages.searchSentMedia` (0x107e31a0) -> `messages.Messages`."""
         ...
     async def search_sticker_sets(self, *, q: str, hash: int, exclude_featured: bool = False) -> TlObject:
-        """Layer 222 `messages.searchStickerSets` (0x35705b8a) -> `messages.FoundStickerSets`."""
+        """Layer 237 `messages.searchStickerSets` (0x35705b8a) -> `messages.FoundStickerSets`."""
         ...
     async def search_stickers(self, *, q: str, emoticon: str, lang_code: list[str], offset: int, limit: int, hash: int, emojis: bool = False) -> TlObject:
-        """Layer 222 `messages.searchStickers` (0x29b1c66a) -> `messages.FoundStickers`."""
+        """Layer 237 `messages.searchStickers` (0x29b1c66a) -> `messages.FoundStickers`."""
         ...
-    async def send_bot_requested_peer(self, *, peer: PeerLike, msg_id: int, button_id: int, requested_peers: list[PeerLike]) -> TlObject:
-        """Layer 222 `messages.sendBotRequestedPeer` (0x91b2d060) -> `Updates`."""
+    async def send_bot_requested_peer(self, *, peer: PeerLike, button_id: int, requested_peers: list[PeerLike], msg_id: int | None = None, webapp_req_id: str | None = None) -> TlObject:
+        """Layer 237 `messages.sendBotRequestedPeer` (0x6c5cf2a7) -> `Updates`."""
         ...
     async def send_encrypted(self, *, peer: TlLike, data: bytes, silent: bool = False, random_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.sendEncrypted` (0x44fa7a15) -> `messages.SentEncryptedMessage`."""
+        """Layer 237 `messages.sendEncrypted` (0x44fa7a15) -> `messages.SentEncryptedMessage`."""
         ...
     async def send_encrypted_file(self, *, peer: TlLike, data: bytes, file: TlLike, silent: bool = False, random_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.sendEncryptedFile` (0x5559481d) -> `messages.SentEncryptedMessage`."""
+        """Layer 237 `messages.sendEncryptedFile` (0x5559481d) -> `messages.SentEncryptedMessage`."""
         ...
     async def send_encrypted_service(self, *, peer: TlLike, data: bytes, random_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.sendEncryptedService` (0x32d439a4) -> `messages.SentEncryptedMessage`."""
+        """Layer 237 `messages.sendEncryptedService` (0x32d439a4) -> `messages.SentEncryptedMessage`."""
         ...
     async def send_inline_bot_result(self, *, peer: PeerLike, query_id: int, id: str, silent: bool = False, background: bool = False, clear_draft: bool = False, hide_via: bool = False, reply_to: TlLike | None = None, random_id: int | None = None, schedule_date: int | None = None, send_as: PeerLike | None = None, quick_reply_shortcut: TlLike | None = None, allow_paid_stars: int | None = None) -> TlObject:
-        """Layer 222 `messages.sendInlineBotResult` (0xc0cf7646) -> `Updates`."""
+        """Layer 237 `messages.sendInlineBotResult` (0xc0cf7646) -> `Updates`."""
         ...
     async def send_media(self, *, peer: PeerLike, media: TlLike, message: str, silent: bool = False, background: bool = False, clear_draft: bool = False, noforwards: bool = False, update_stickersets_order: bool = False, invert_media: bool = False, allow_paid_floodskip: bool = False, reply_to: TlLike | None = None, random_id: int | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None, schedule_date: int | None = None, schedule_repeat_period: int | None = None, send_as: PeerLike | None = None, quick_reply_shortcut: TlLike | None = None, effect: int | None = None, allow_paid_stars: int | None = None, suggested_post: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.sendMedia` (0x0330e77f) -> `Updates`."""
+        """Layer 237 `messages.sendMedia` (0x0330e77f) -> `Updates`."""
         ...
-    async def send_message(self, *, peer: PeerLike, message: str, no_webpage: bool = False, silent: bool = False, background: bool = False, clear_draft: bool = False, noforwards: bool = False, update_stickersets_order: bool = False, invert_media: bool = False, allow_paid_floodskip: bool = False, reply_to: TlLike | None = None, random_id: int | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None, schedule_date: int | None = None, schedule_repeat_period: int | None = None, send_as: PeerLike | None = None, quick_reply_shortcut: TlLike | None = None, effect: int | None = None, allow_paid_stars: int | None = None, suggested_post: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.sendMessage` (0x545cd15a) -> `Updates`."""
+    async def send_message(self, *, peer: PeerLike, message: str, no_webpage: bool = False, silent: bool = False, background: bool = False, clear_draft: bool = False, noforwards: bool = False, update_stickersets_order: bool = False, invert_media: bool = False, allow_paid_floodskip: bool = False, reply_to: TlLike | None = None, random_id: int | None = None, reply_markup: TlLike | None = None, entities: list[TlLike] | None = None, schedule_date: int | None = None, schedule_repeat_period: int | None = None, send_as: PeerLike | None = None, quick_reply_shortcut: TlLike | None = None, effect: int | None = None, allow_paid_stars: int | None = None, suggested_post: TlLike | None = None, rich_message: TlLike | None = None) -> TlObject:
+        """Layer 237 `messages.sendMessage` (0xfef48f62) -> `Updates`."""
         ...
     async def send_multi_media(self, *, peer: PeerLike, multi_media: list[TlLike], silent: bool = False, background: bool = False, clear_draft: bool = False, noforwards: bool = False, update_stickersets_order: bool = False, invert_media: bool = False, allow_paid_floodskip: bool = False, reply_to: TlLike | None = None, schedule_date: int | None = None, send_as: PeerLike | None = None, quick_reply_shortcut: TlLike | None = None, effect: int | None = None, allow_paid_stars: int | None = None) -> TlObject:
-        """Layer 222 `messages.sendMultiMedia` (0x1bf89d74) -> `Updates`."""
+        """Layer 237 `messages.sendMultiMedia` (0x1bf89d74) -> `Updates`."""
         ...
     async def send_paid_reaction(self, *, peer: PeerLike, msg_id: int, count: int, random_id: int | None = None, private: TlLike | None = None) -> TlObject:
-        """Layer 222 `messages.sendPaidReaction` (0x58bbcb50) -> `Updates`."""
+        """Layer 237 `messages.sendPaidReaction` (0x58bbcb50) -> `Updates`."""
         ...
     async def send_quick_reply_messages(self, *, peer: PeerLike, shortcut_id: int, id: list[int], random_id: list[int]) -> TlObject:
-        """Layer 222 `messages.sendQuickReplyMessages` (0x6c750de1) -> `Updates`."""
+        """Layer 237 `messages.sendQuickReplyMessages` (0x6c750de1) -> `Updates`."""
         ...
     async def send_reaction(self, *, peer: PeerLike, msg_id: int, big: bool = False, add_to_recent: bool = False, reaction: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `messages.sendReaction` (0xd30d78d4) -> `Updates`."""
+        """Layer 237 `messages.sendReaction` (0xd30d78d4) -> `Updates`."""
         ...
     async def send_scheduled_messages(self, *, peer: PeerLike, id: list[int]) -> TlObject:
-        """Layer 222 `messages.sendScheduledMessages` (0xbd38850a) -> `Updates`."""
+        """Layer 237 `messages.sendScheduledMessages` (0xbd38850a) -> `Updates`."""
         ...
     async def send_screenshot_notification(self, *, peer: PeerLike, reply_to: TlLike, random_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.sendScreenshotNotification` (0xa1405817) -> `Updates`."""
+        """Layer 237 `messages.sendScreenshotNotification` (0xa1405817) -> `Updates`."""
         ...
     async def send_vote(self, *, peer: PeerLike, msg_id: int, options: list[bytes]) -> TlObject:
-        """Layer 222 `messages.sendVote` (0x10ea6184) -> `Updates`."""
+        """Layer 237 `messages.sendVote` (0x10ea6184) -> `Updates`."""
         ...
     async def send_web_view_data(self, *, bot: PeerLike, button_text: str, data: str, random_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.sendWebViewData` (0xdc0242c8) -> `Updates`."""
+        """Layer 237 `messages.sendWebViewData` (0xdc0242c8) -> `Updates`."""
         ...
     async def send_web_view_result_message(self, *, bot_query_id: str, result: TlLike) -> TlObject:
-        """Layer 222 `messages.sendWebViewResultMessage` (0x0a4314f5) -> `WebViewMessageSent`."""
+        """Layer 237 `messages.sendWebViewResultMessage` (0x0a4314f5) -> `WebViewMessageSent`."""
         ...
     async def set_bot_callback_answer(self, *, query_id: int, cache_time: int, alert: bool = False, message: str | None = None, url: str | None = None) -> bool:
-        """Layer 222 `messages.setBotCallbackAnswer` (0xd58f130a) -> `Bool`."""
+        """Layer 237 `messages.setBotCallbackAnswer` (0xd58f130a) -> `Bool`."""
+        ...
+    async def set_bot_guest_chat_result(self, *, query_id: int, result: TlLike) -> TlObject:
+        """Layer 237 `messages.setBotGuestChatResult` (0xb8f106e3) -> `InputBotInlineMessageID`."""
         ...
     async def set_bot_precheckout_results(self, *, query_id: int, success: bool = False, error: str | None = None) -> bool:
-        """Layer 222 `messages.setBotPrecheckoutResults` (0x09c2dd95) -> `Bool`."""
+        """Layer 237 `messages.setBotPrecheckoutResults` (0x09c2dd95) -> `Bool`."""
         ...
     async def set_bot_shipping_results(self, *, query_id: int, error: str | None = None, shipping_options: list[TlLike] | None = None) -> bool:
-        """Layer 222 `messages.setBotShippingResults` (0xe5f672fa) -> `Bool`."""
+        """Layer 237 `messages.setBotShippingResults` (0xe5f672fa) -> `Bool`."""
+        ...
+    async def set_bot_widget_query_answer(self, *, query_id: int, result: str | None = None) -> bool:
+        """Layer 237 `messages.setBotWidgetQueryAnswer` (0xf8cdec6a) -> `Bool`."""
         ...
     async def set_chat_available_reactions(self, *, peer: PeerLike, available_reactions: TlLike, reactions_limit: int | None = None, paid_enabled: bool | None = None) -> TlObject:
-        """Layer 222 `messages.setChatAvailableReactions` (0x864b2581) -> `Updates`."""
+        """Layer 237 `messages.setChatAvailableReactions` (0x864b2581) -> `Updates`."""
         ...
     async def set_chat_theme(self, *, peer: PeerLike, theme: TlLike) -> TlObject:
-        """Layer 222 `messages.setChatTheme` (0x081202c9) -> `Updates`."""
+        """Layer 237 `messages.setChatTheme` (0x081202c9) -> `Updates`."""
         ...
     async def set_chat_wall_paper(self, *, peer: PeerLike, for_both: bool = False, revert: bool = False, wallpaper: TlLike | None = None, settings: TlLike | None = None, id: int | None = None) -> TlObject:
-        """Layer 222 `messages.setChatWallPaper` (0x8ffacae1) -> `Updates`."""
+        """Layer 237 `messages.setChatWallPaper` (0x8ffacae1) -> `Updates`."""
         ...
     async def set_default_history_ttl(self, *, period: int) -> bool:
-        """Layer 222 `messages.setDefaultHistoryTTL` (0x9eb51445) -> `Bool`."""
+        """Layer 237 `messages.setDefaultHistoryTTL` (0x9eb51445) -> `Bool`."""
         ...
     async def set_default_reaction(self, *, reaction: TlLike) -> bool:
-        """Layer 222 `messages.setDefaultReaction` (0x4f47a016) -> `Bool`."""
+        """Layer 237 `messages.setDefaultReaction` (0x4f47a016) -> `Bool`."""
         ...
     async def set_encrypted_typing(self, *, peer: TlLike, typing: bool) -> bool:
-        """Layer 222 `messages.setEncryptedTyping` (0x791451ed) -> `Bool`."""
+        """Layer 237 `messages.setEncryptedTyping` (0x791451ed) -> `Bool`."""
         ...
     async def set_game_score(self, *, peer: PeerLike, id: int, user_id: PeerLike, score: int, edit_message: bool = False, force: bool = False) -> TlObject:
-        """Layer 222 `messages.setGameScore` (0x8ef8ecc0) -> `Updates`."""
+        """Layer 237 `messages.setGameScore` (0x8ef8ecc0) -> `Updates`."""
         ...
     async def set_history_ttl(self, *, peer: PeerLike, period: int) -> TlObject:
-        """Layer 222 `messages.setHistoryTTL` (0xb80e5fe4) -> `Updates`."""
+        """Layer 237 `messages.setHistoryTTL` (0xb80e5fe4) -> `Updates`."""
         ...
     async def set_inline_bot_results(self, *, query_id: int, results: list[TlLike], cache_time: int, gallery: bool = False, private: bool = False, next_offset: str | None = None, switch_pm: TlLike | None = None, switch_webview: TlLike | None = None) -> bool:
-        """Layer 222 `messages.setInlineBotResults` (0xbb12a419) -> `Bool`."""
+        """Layer 237 `messages.setInlineBotResults` (0xbb12a419) -> `Bool`."""
         ...
     async def set_inline_game_score(self, *, id: TlLike, user_id: PeerLike, score: int, edit_message: bool = False, force: bool = False) -> bool:
-        """Layer 222 `messages.setInlineGameScore` (0x15ad9f64) -> `Bool`."""
+        """Layer 237 `messages.setInlineGameScore` (0x15ad9f64) -> `Bool`."""
+        ...
+    async def set_share_theme(self, *, peer: PeerLike, theme: TlLike) -> bool:
+        """Layer 237 `messages.setShareTheme` (0x698a9b1a) -> `Bool`."""
         ...
     async def set_typing(self, *, peer: PeerLike, action: TlLike, top_msg_id: int | None = None) -> bool:
-        """Layer 222 `messages.setTyping` (0x58943ee2) -> `Bool`."""
+        """Layer 237 `messages.setTyping` (0x58943ee2) -> `Bool`."""
         ...
     async def start_bot(self, *, bot: PeerLike, peer: PeerLike, start_param: str, random_id: int | None = None) -> TlObject:
-        """Layer 222 `messages.startBot` (0xe6df7378) -> `Updates`."""
+        """Layer 237 `messages.startBot` (0xe6df7378) -> `Updates`."""
         ...
     async def start_history_import(self, *, peer: PeerLike, import_id: int) -> bool:
-        """Layer 222 `messages.startHistoryImport` (0xb43df344) -> `Bool`."""
+        """Layer 237 `messages.startHistoryImport` (0xb43df344) -> `Bool`."""
         ...
-    async def summarize_text(self, *, peer: PeerLike, id: int, to_lang: str | None = None) -> TlObject:
-        """Layer 222 `messages.summarizeText` (0x9d4104e2) -> `TextWithEntities`."""
+    async def summarize_text(self, *, peer: PeerLike, id: int, to_lang: str | None = None, tone: str | None = None) -> TlObject:
+        """Layer 237 `messages.summarizeText` (0xabbbd346) -> `TextWithEntities`."""
         ...
     async def toggle_bot_in_attach_menu(self, *, bot: PeerLike, enabled: bool, write_allowed: bool = False) -> bool:
-        """Layer 222 `messages.toggleBotInAttachMenu` (0x69f59d69) -> `Bool`."""
+        """Layer 237 `messages.toggleBotInAttachMenu` (0x69f59d69) -> `Bool`."""
         ...
     async def toggle_dialog_filter_tags(self, *, enabled: bool) -> bool:
-        """Layer 222 `messages.toggleDialogFilterTags` (0xfd2dda49) -> `Bool`."""
+        """Layer 237 `messages.toggleDialogFilterTags` (0xfd2dda49) -> `Bool`."""
         ...
     async def toggle_dialog_pin(self, *, peer: TlLike, pinned: bool = False) -> bool:
-        """Layer 222 `messages.toggleDialogPin` (0xa731e257) -> `Bool`."""
+        """Layer 237 `messages.toggleDialogPin` (0xa731e257) -> `Bool`."""
         ...
-    async def toggle_no_forwards(self, *, peer: PeerLike, enabled: bool) -> TlObject:
-        """Layer 222 `messages.toggleNoForwards` (0xb11eafa2) -> `Updates`."""
+    async def toggle_no_forwards(self, *, peer: PeerLike, enabled: bool, request_msg_id: int | None = None) -> TlObject:
+        """Layer 237 `messages.toggleNoForwards` (0xb2081a35) -> `Updates`."""
         ...
     async def toggle_paid_reaction_privacy(self, *, peer: PeerLike, msg_id: int, private: TlLike) -> bool:
-        """Layer 222 `messages.togglePaidReactionPrivacy` (0x435885b5) -> `Bool`."""
+        """Layer 237 `messages.togglePaidReactionPrivacy` (0x435885b5) -> `Bool`."""
         ...
     async def toggle_peer_translations(self, *, peer: PeerLike, disabled: bool = False) -> bool:
-        """Layer 222 `messages.togglePeerTranslations` (0xe47cb579) -> `Bool`."""
+        """Layer 237 `messages.togglePeerTranslations` (0xe47cb579) -> `Bool`."""
         ...
     async def toggle_saved_dialog_pin(self, *, peer: TlLike, pinned: bool = False) -> bool:
-        """Layer 222 `messages.toggleSavedDialogPin` (0xac81bbde) -> `Bool`."""
+        """Layer 237 `messages.toggleSavedDialogPin` (0xac81bbde) -> `Bool`."""
         ...
     async def toggle_sticker_sets(self, *, stickersets: list[TlLike], uninstall: bool = False, archive: bool = False, unarchive: bool = False) -> bool:
-        """Layer 222 `messages.toggleStickerSets` (0xb5052fea) -> `Bool`."""
+        """Layer 237 `messages.toggleStickerSets` (0xb5052fea) -> `Bool`."""
         ...
     async def toggle_suggested_post_approval(self, *, peer: PeerLike, msg_id: int, reject: bool = False, schedule_date: int | None = None, reject_comment: str | None = None) -> TlObject:
-        """Layer 222 `messages.toggleSuggestedPostApproval` (0x8107455c) -> `Updates`."""
+        """Layer 237 `messages.toggleSuggestedPostApproval` (0x8107455c) -> `Updates`."""
         ...
     async def toggle_todo_completed(self, *, peer: PeerLike, msg_id: int, completed: list[int], incompleted: list[int]) -> TlObject:
-        """Layer 222 `messages.toggleTodoCompleted` (0xd3e03124) -> `Updates`."""
+        """Layer 237 `messages.toggleTodoCompleted` (0xd3e03124) -> `Updates`."""
         ...
     async def transcribe_audio(self, *, peer: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `messages.transcribeAudio` (0x269e9a49) -> `messages.TranscribedAudio`."""
+        """Layer 237 `messages.transcribeAudio` (0x269e9a49) -> `messages.TranscribedAudio`."""
         ...
-    async def translate_text(self, *, to_lang: str, peer: PeerLike | None = None, id: list[int] | None = None, text: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `messages.translateText` (0x63183030) -> `messages.TranslatedText`."""
+    async def transcribe_audio_file(self, *, file: TlLike) -> TlObject:
+        """Layer 237 `messages.transcribeAudioFile` (0x072d2ef7) -> `messages.TranscribedAudio`."""
+        ...
+    async def translate_rich_message(self, *, to_lang: str, peer: PeerLike | None = None, id: list[int] | None = None, text: list[TlLike] | None = None, tone: str | None = None) -> TlObject:
+        """Layer 237 `messages.translateRichMessage` (0x1a542004) -> `messages.TranslatedRichMessage`."""
+        ...
+    async def translate_text(self, *, to_lang: str, peer: PeerLike | None = None, id: list[int] | None = None, text: list[TlLike] | None = None, tone: str | None = None) -> TlObject:
+        """Layer 237 `messages.translateText` (0xa5eec345) -> `messages.TranslatedText`."""
         ...
     async def uninstall_sticker_set(self, *, stickerset: TlLike) -> bool:
-        """Layer 222 `messages.uninstallStickerSet` (0xf96e55de) -> `Bool`."""
+        """Layer 237 `messages.uninstallStickerSet` (0xf96e55de) -> `Bool`."""
         ...
     async def unpin_all_messages(self, *, peer: PeerLike, top_msg_id: int | None = None, saved_peer_id: PeerLike | None = None) -> TlObject:
-        """Layer 222 `messages.unpinAllMessages` (0x062dd747) -> `messages.AffectedHistory`."""
+        """Layer 237 `messages.unpinAllMessages` (0x062dd747) -> `messages.AffectedHistory`."""
         ...
     async def update_dialog_filter(self, *, id: int, filter: TlLike | None = None) -> bool:
-        """Layer 222 `messages.updateDialogFilter` (0x1ad4a04a) -> `Bool`."""
+        """Layer 237 `messages.updateDialogFilter` (0x1ad4a04a) -> `Bool`."""
         ...
     async def update_dialog_filters_order(self, *, order: list[int]) -> bool:
-        """Layer 222 `messages.updateDialogFiltersOrder` (0xc563c1e4) -> `Bool`."""
+        """Layer 237 `messages.updateDialogFiltersOrder` (0xc563c1e4) -> `Bool`."""
         ...
     async def update_pinned_forum_topic(self, *, peer: PeerLike, topic_id: int, pinned: bool) -> TlObject:
-        """Layer 222 `messages.updatePinnedForumTopic` (0x175df251) -> `Updates`."""
+        """Layer 237 `messages.updatePinnedForumTopic` (0x175df251) -> `Updates`."""
         ...
     async def update_pinned_message(self, *, peer: PeerLike, id: int, silent: bool = False, unpin: bool = False, pm_oneside: bool = False) -> TlObject:
-        """Layer 222 `messages.updatePinnedMessage` (0xd2aaf7ec) -> `Updates`."""
+        """Layer 237 `messages.updatePinnedMessage` (0xd2aaf7ec) -> `Updates`."""
         ...
     async def update_saved_reaction_tag(self, *, reaction: TlLike, title: str | None = None) -> bool:
-        """Layer 222 `messages.updateSavedReactionTag` (0x60297dec) -> `Bool`."""
+        """Layer 237 `messages.updateSavedReactionTag` (0x60297dec) -> `Bool`."""
         ...
     async def upload_encrypted_file(self, *, peer: TlLike, file: TlLike) -> TlObject:
-        """Layer 222 `messages.uploadEncryptedFile` (0x5057c497) -> `EncryptedFile`."""
+        """Layer 237 `messages.uploadEncryptedFile` (0x5057c497) -> `EncryptedFile`."""
         ...
     async def upload_imported_media(self, *, peer: PeerLike, import_id: int, file_name: str, media: TlLike) -> TlObject:
-        """Layer 222 `messages.uploadImportedMedia` (0x2a862092) -> `MessageMedia`."""
+        """Layer 237 `messages.uploadImportedMedia` (0x2a862092) -> `MessageMedia`."""
         ...
     async def upload_media(self, *, peer: PeerLike, media: TlLike, business_connection_id: str | None = None) -> TlObject:
-        """Layer 222 `messages.uploadMedia` (0x14967978) -> `MessageMedia`."""
+        """Layer 237 `messages.uploadMedia` (0x14967978) -> `MessageMedia`."""
         ...
     async def view_sponsored_message(self, *, random_id: bytes) -> bool:
-        """Layer 222 `messages.viewSponsoredMessage` (0x269e3643) -> `Bool`."""
+        """Layer 237 `messages.viewSponsoredMessage` (0x269e3643) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class PaymentsApi:
-    """Layer 222 `payments.*` RPC methods (65 methods)."""
+    """Layer 237 `payments.*` RPC methods (85 methods)."""
+    async def accept_star_gift_onchain_offer(self, *, offer_msg_id: int) -> TlObject:
+        """Layer 237 `payments.acceptStarGiftOnchainOffer` (0xfbba9ede) -> `payments.StarGiftOnchainOfferTx`."""
+        ...
     async def apply_gift_code(self, *, slug: str) -> TlObject:
-        """Layer 222 `payments.applyGiftCode` (0xf6e26854) -> `Updates`."""
+        """Layer 237 `payments.applyGiftCode` (0xf6e26854) -> `Updates`."""
         ...
     async def assign_app_store_transaction(self, *, receipt: bytes, purpose: TlLike) -> TlObject:
-        """Layer 222 `payments.assignAppStoreTransaction` (0x80ed747d) -> `Updates`."""
+        """Layer 237 `payments.assignAppStoreTransaction` (0x80ed747d) -> `Updates`."""
         ...
     async def assign_play_market_transaction(self, *, receipt: TlLike, purpose: TlLike) -> TlObject:
-        """Layer 222 `payments.assignPlayMarketTransaction` (0xdffd50d3) -> `Updates`."""
+        """Layer 237 `payments.assignPlayMarketTransaction` (0xdffd50d3) -> `Updates`."""
         ...
     async def bot_cancel_stars_subscription(self, *, user_id: PeerLike, charge_id: str, restore: bool = False) -> bool:
-        """Layer 222 `payments.botCancelStarsSubscription` (0x6dfa0622) -> `Bool`."""
+        """Layer 237 `payments.botCancelStarsSubscription` (0x6dfa0622) -> `Bool`."""
+        ...
+    async def buy_star_gift_onchain(self, *, slug: str, expected_amount: int, show_name: bool = False, peer: PeerLike | None = None, message: TlLike | None = None) -> TlObject:
+        """Layer 237 `payments.buyStarGiftOnchain` (0x5c76a369) -> `payments.StarGiftOnchainSalePayload`."""
         ...
     async def can_purchase_store(self, *, purpose: TlLike) -> bool:
-        """Layer 222 `payments.canPurchaseStore` (0x4fdc5ea7) -> `Bool`."""
+        """Layer 237 `payments.canPurchaseStore` (0x4fdc5ea7) -> `Bool`."""
+        ...
+    async def cancel_star_gift_onchain_offer(self, *, offer_msg_id: int) -> TlObject:
+        """Layer 237 `payments.cancelStarGiftOnchainOffer` (0x1c12babc) -> `payments.StarGiftOnchainOfferTx`."""
+        ...
+    async def cancel_star_gift_onchain_sale(self, *, slug: str) -> TlObject:
+        """Layer 237 `payments.cancelStarGiftOnchainSale` (0xa24f493a) -> `payments.StarGiftOnchainSalePayload`."""
         ...
     async def change_stars_subscription(self, *, peer: PeerLike, subscription_id: str, canceled: bool | None = None) -> bool:
-        """Layer 222 `payments.changeStarsSubscription` (0xc7770878) -> `Bool`."""
+        """Layer 237 `payments.changeStarsSubscription` (0xc7770878) -> `Bool`."""
         ...
     async def check_can_send_gift(self, *, gift_id: int) -> TlObject:
-        """Layer 222 `payments.checkCanSendGift` (0xc0c4edc9) -> `payments.CheckCanSendGiftResult`."""
+        """Layer 237 `payments.checkCanSendGift` (0xc0c4edc9) -> `payments.CheckCanSendGiftResult`."""
         ...
     async def check_gift_code(self, *, slug: str) -> TlObject:
-        """Layer 222 `payments.checkGiftCode` (0x8e51b4c1) -> `payments.CheckedGiftCode`."""
+        """Layer 237 `payments.checkGiftCode` (0x8e51b4c1) -> `payments.CheckedGiftCode`."""
         ...
     async def clear_saved_info(self, *, credentials: bool = False, info: bool = False) -> bool:
-        """Layer 222 `payments.clearSavedInfo` (0xd83d70c1) -> `Bool`."""
+        """Layer 237 `payments.clearSavedInfo` (0xd83d70c1) -> `Bool`."""
         ...
     async def connect_star_ref_bot(self, *, peer: PeerLike, bot: PeerLike) -> TlObject:
-        """Layer 222 `payments.connectStarRefBot` (0x7ed5348a) -> `payments.ConnectedStarRefBots`."""
+        """Layer 237 `payments.connectStarRefBot` (0x7ed5348a) -> `payments.ConnectedStarRefBots`."""
         ...
     async def convert_star_gift(self, *, stargift: TlLike) -> bool:
-        """Layer 222 `payments.convertStarGift` (0x74bf076b) -> `Bool`."""
+        """Layer 237 `payments.convertStarGift` (0x74bf076b) -> `Bool`."""
         ...
     async def craft_star_gift(self, *, stargift: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.craftStarGift` (0xb0f9684f) -> `Updates`."""
+        """Layer 237 `payments.craftStarGift` (0xb0f9684f) -> `Updates`."""
+        ...
+    async def create_onramp_session(self, *, provider: str, crypto_currency: str, address: str, payment_method: str | None = None, base_currency: str | None = None, base_amount: str | None = None, memo: str | None = None, theme: str | None = None, success_return_url: str | None = None, fail_return_url: str | None = None, crypto_amount: str | None = None) -> TlObject:
+        """Layer 237 `payments.createOnrampSession` (0xa2197cf6) -> `OnrampSession`."""
         ...
     async def create_star_gift_collection(self, *, peer: PeerLike, title: str, stargift: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.createStarGiftCollection` (0x1f4a0e87) -> `StarGiftCollection`."""
+        """Layer 237 `payments.createStarGiftCollection` (0x1f4a0e87) -> `StarGiftCollection`."""
+        ...
+    async def decline_star_gift_onchain_offer(self, *, offer_msg_id: int) -> TlObject:
+        """Layer 237 `payments.declineStarGiftOnchainOffer` (0x5a1186a6) -> `Updates`."""
+        ...
+    async def delete_star_gift(self, *, stargift: TlLike) -> bool:
+        """Layer 237 `payments.deleteStarGift` (0x3cdaf8aa) -> `Bool`."""
         ...
     async def delete_star_gift_collection(self, *, peer: PeerLike, collection_id: int) -> bool:
-        """Layer 222 `payments.deleteStarGiftCollection` (0xad5648e8) -> `Bool`."""
+        """Layer 237 `payments.deleteStarGiftCollection` (0xad5648e8) -> `Bool`."""
+        ...
+    async def deposit_star_gift(self, *, peer: PeerLike, slug: str, hide_sender: bool = False) -> TlObject:
+        """Layer 237 `payments.depositStarGift` (0xc0a2ea9f) -> `payments.StarGiftDepositPayload`."""
+        ...
+    async def display_star_gift(self, *, slug: str, peer: PeerLike | None = None) -> bool:
+        """Layer 237 `payments.displayStarGift` (0x4aa5f0fe) -> `Bool`."""
         ...
     async def edit_connected_star_ref_bot(self, *, peer: PeerLike, link: str, revoked: bool = False) -> TlObject:
-        """Layer 222 `payments.editConnectedStarRefBot` (0xe4fca4a3) -> `payments.ConnectedStarRefBots`."""
+        """Layer 237 `payments.editConnectedStarRefBot` (0xe4fca4a3) -> `payments.ConnectedStarRefBots`."""
         ...
     async def export_invoice(self, *, invoice_media: TlLike) -> TlObject:
-        """Layer 222 `payments.exportInvoice` (0x0f91b065) -> `payments.ExportedInvoice`."""
+        """Layer 237 `payments.exportInvoice` (0x0f91b065) -> `payments.ExportedInvoice`."""
         ...
     async def fulfill_stars_subscription(self, *, peer: PeerLike, subscription_id: str) -> bool:
-        """Layer 222 `payments.fulfillStarsSubscription` (0xcc5bebb3) -> `Bool`."""
+        """Layer 237 `payments.fulfillStarsSubscription` (0xcc5bebb3) -> `Bool`."""
         ...
     async def get_bank_card_data(self, *, number: str) -> TlObject:
-        """Layer 222 `payments.getBankCardData` (0x2e79d779) -> `payments.BankCardData`."""
+        """Layer 237 `payments.getBankCardData` (0x2e79d779) -> `payments.BankCardData`."""
         ...
     async def get_connected_star_ref_bot(self, *, peer: PeerLike, bot: PeerLike) -> TlObject:
-        """Layer 222 `payments.getConnectedStarRefBot` (0xb7d998f0) -> `payments.ConnectedStarRefBots`."""
+        """Layer 237 `payments.getConnectedStarRefBot` (0xb7d998f0) -> `payments.ConnectedStarRefBots`."""
         ...
     async def get_connected_star_ref_bots(self, *, peer: PeerLike, limit: int, offset_date: int | None = None, offset_link: str | None = None) -> TlObject:
-        """Layer 222 `payments.getConnectedStarRefBots` (0x5869a553) -> `payments.ConnectedStarRefBots`."""
+        """Layer 237 `payments.getConnectedStarRefBots` (0x5869a553) -> `payments.ConnectedStarRefBots`."""
         ...
     async def get_craft_star_gifts(self, *, gift_id: int, offset: str, limit: int) -> TlObject:
-        """Layer 222 `payments.getCraftStarGifts` (0xfd05dd00) -> `payments.SavedStarGifts`."""
+        """Layer 237 `payments.getCraftStarGifts` (0xfd05dd00) -> `payments.SavedStarGifts`."""
+        ...
+    async def get_currency_rates(self) -> TlObject:
+        """Layer 237 `payments.getCurrencyRates` (0xd35983e8) -> `payments.CurrencyRates`."""
         ...
     async def get_giveaway_info(self, *, peer: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `payments.getGiveawayInfo` (0xf4239425) -> `payments.GiveawayInfo`."""
+        """Layer 237 `payments.getGiveawayInfo` (0xf4239425) -> `payments.GiveawayInfo`."""
+        ...
+    async def get_onramp_availability(self, *, provider: str, crypto_currency: str, base_currency: str | None = None) -> TlObject:
+        """Layer 237 `payments.getOnrampAvailability` (0x2ec29951) -> `OnrampAvailability`."""
+        ...
+    async def get_onramp_base_currencies(self, *, provider: str, crypto_currency: str) -> list[str]:
+        """Layer 237 `payments.getOnrampBaseCurrencies` (0x1c8bedf3) -> `Vector<string>`."""
+        ...
+    async def get_onramp_limits(self, *, provider: str, crypto_currency: str, base_currency: str, payment_method: str | None = None) -> TlObject:
+        """Layer 237 `payments.getOnrampLimits` (0x80e851fd) -> `OnrampLimits`."""
+        ...
+    async def get_onramp_providers(self, *, crypto_currency: str | None = None) -> list[TlObject]:
+        """Layer 237 `payments.getOnrampProviders` (0x3f3e00dc) -> `Vector<OnrampProviderInfo>`."""
+        ...
+    async def get_onramp_quote(self, *, provider: str, crypto_currency: str, base_currency: str, base_amount: str | None = None, crypto_amount: str | None = None, payment_method: str | None = None) -> TlObject:
+        """Layer 237 `payments.getOnrampQuote` (0xe06645fa) -> `OnrampQuote`."""
         ...
     async def get_payment_form(self, *, invoice: TlLike, theme_params: TlLike | None = None) -> TlObject:
-        """Layer 222 `payments.getPaymentForm` (0x37148dbb) -> `payments.PaymentForm`."""
+        """Layer 237 `payments.getPaymentForm` (0x37148dbb) -> `payments.PaymentForm`."""
         ...
     async def get_payment_receipt(self, *, peer: PeerLike, msg_id: int) -> TlObject:
-        """Layer 222 `payments.getPaymentReceipt` (0x2478d1cc) -> `payments.PaymentReceipt`."""
+        """Layer 237 `payments.getPaymentReceipt` (0x2478d1cc) -> `payments.PaymentReceipt`."""
         ...
     async def get_premium_gift_code_options(self, *, boost_peer: PeerLike | None = None) -> list[TlObject]:
-        """Layer 222 `payments.getPremiumGiftCodeOptions` (0x2757ba54) -> `Vector<PremiumGiftCodeOption>`."""
+        """Layer 237 `payments.getPremiumGiftCodeOptions` (0x2757ba54) -> `Vector<PremiumGiftCodeOption>`."""
         ...
-    async def get_resale_star_gifts(self, *, gift_id: int, offset: str, limit: int, sort_by_price: bool = False, sort_by_num: bool = False, for_craft: bool = False, attributes_hash: int | None = None, attributes: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `payments.getResaleStarGifts` (0x7a5fa236) -> `payments.ResaleStarGifts`."""
+    async def get_resale_star_gifts(self, *, gift_id: int, offset: str, limit: int, sort_by_price: bool = False, sort_by_num: bool = False, for_craft: bool = False, stars_only: bool = False, ton_only: bool = False, fragment_only: bool = False, attributes_hash: int | None = None, attributes: list[TlLike] | None = None) -> TlObject:
+        """Layer 237 `payments.getResaleStarGifts` (0x7a5fa236) -> `payments.ResaleStarGifts`."""
+        ...
+    async def get_resale_star_gifts_merged(self, *, gift_ids: list[int], offset: str, limit: int, sort_by_price: bool = False, sort_by_num: bool = False, sort_desc: bool = False, stars_only: bool = False, ton_only: bool = False, attributes_hash: int | None = None, attributes: list[TlLike] | None = None, query: str | None = None) -> TlObject:
+        """Layer 237 `payments.getResaleStarGiftsMerged` (0x6d2df2ad) -> `payments.ResaleStarGifts`."""
         ...
     async def get_saved_info(self) -> TlObject:
-        """Layer 222 `payments.getSavedInfo` (0x227d824b) -> `payments.SavedInfo`."""
+        """Layer 237 `payments.getSavedInfo` (0x227d824b) -> `payments.SavedInfo`."""
         ...
     async def get_saved_star_gift(self, *, stargift: list[TlLike]) -> TlObject:
-        """Layer 222 `payments.getSavedStarGift` (0xb455a106) -> `payments.SavedStarGifts`."""
+        """Layer 237 `payments.getSavedStarGift` (0xb455a106) -> `payments.SavedStarGifts`."""
         ...
     async def get_saved_star_gifts(self, *, peer: PeerLike, offset: str, limit: int, exclude_unsaved: bool = False, exclude_saved: bool = False, exclude_unlimited: bool = False, exclude_unique: bool = False, sort_by_value: bool = False, exclude_upgradable: bool = False, exclude_unupgradable: bool = False, peer_color_available: bool = False, exclude_hosted: bool = False, collection_id: int | None = None) -> TlObject:
-        """Layer 222 `payments.getSavedStarGifts` (0xa319e569) -> `payments.SavedStarGifts`."""
+        """Layer 237 `payments.getSavedStarGifts` (0xa319e569) -> `payments.SavedStarGifts`."""
         ...
     async def get_star_gift_active_auctions(self, *, hash: int) -> TlObject:
-        """Layer 222 `payments.getStarGiftActiveAuctions` (0xa5d0514d) -> `payments.StarGiftActiveAuctions`."""
+        """Layer 237 `payments.getStarGiftActiveAuctions` (0xa5d0514d) -> `payments.StarGiftActiveAuctions`."""
         ...
     async def get_star_gift_auction_acquired_gifts(self, *, gift_id: int) -> TlObject:
-        """Layer 222 `payments.getStarGiftAuctionAcquiredGifts` (0x6ba2cbec) -> `payments.StarGiftAuctionAcquiredGifts`."""
+        """Layer 237 `payments.getStarGiftAuctionAcquiredGifts` (0x6ba2cbec) -> `payments.StarGiftAuctionAcquiredGifts`."""
         ...
     async def get_star_gift_auction_state(self, *, auction: TlLike, version: int) -> TlObject:
-        """Layer 222 `payments.getStarGiftAuctionState` (0x5c9ff4d6) -> `payments.StarGiftAuctionState`."""
+        """Layer 237 `payments.getStarGiftAuctionState` (0x5c9ff4d6) -> `payments.StarGiftAuctionState`."""
         ...
     async def get_star_gift_collections(self, *, peer: PeerLike, hash: int) -> TlObject:
-        """Layer 222 `payments.getStarGiftCollections` (0x981b91dd) -> `payments.StarGiftCollections`."""
+        """Layer 237 `payments.getStarGiftCollections` (0x981b91dd) -> `payments.StarGiftCollections`."""
         ...
     async def get_star_gift_upgrade_attributes(self, *, gift_id: int) -> TlObject:
-        """Layer 222 `payments.getStarGiftUpgradeAttributes` (0x6d038b58) -> `payments.StarGiftUpgradeAttributes`."""
+        """Layer 237 `payments.getStarGiftUpgradeAttributes` (0x6d038b58) -> `payments.StarGiftUpgradeAttributes`."""
         ...
     async def get_star_gift_upgrade_preview(self, *, gift_id: int) -> TlObject:
-        """Layer 222 `payments.getStarGiftUpgradePreview` (0x9c9abcb1) -> `payments.StarGiftUpgradePreview`."""
+        """Layer 237 `payments.getStarGiftUpgradePreview` (0x9c9abcb1) -> `payments.StarGiftUpgradePreview`."""
         ...
-    async def get_star_gift_withdrawal_url(self, *, stargift: TlLike, password: TlLike) -> TlObject:
-        """Layer 222 `payments.getStarGiftWithdrawalUrl` (0xd06e93a8) -> `payments.StarGiftWithdrawalUrl`."""
+    async def get_star_gift_withdrawal_url(self, *, stargift: TlLike, tmp_password: bytes) -> TlObject:
+        """Layer 237 `payments.getStarGiftWithdrawalUrl` (0xc8ca817b) -> `payments.StarGiftWithdrawalUrl`."""
         ...
     async def get_star_gifts(self, *, hash: int) -> TlObject:
-        """Layer 222 `payments.getStarGifts` (0xc4563590) -> `payments.StarGifts`."""
+        """Layer 237 `payments.getStarGifts` (0xc4563590) -> `payments.StarGifts`."""
         ...
     async def get_stars_gift_options(self, *, user_id: PeerLike | None = None) -> list[TlObject]:
-        """Layer 222 `payments.getStarsGiftOptions` (0xd3c96bc8) -> `Vector<StarsGiftOption>`."""
+        """Layer 237 `payments.getStarsGiftOptions` (0xd3c96bc8) -> `Vector<StarsGiftOption>`."""
         ...
     async def get_stars_giveaway_options(self) -> list[TlObject]:
-        """Layer 222 `payments.getStarsGiveawayOptions` (0xbd1efd3e) -> `Vector<StarsGiveawayOption>`."""
+        """Layer 237 `payments.getStarsGiveawayOptions` (0xbd1efd3e) -> `Vector<StarsGiveawayOption>`."""
         ...
     async def get_stars_revenue_ads_account_url(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `payments.getStarsRevenueAdsAccountUrl` (0xd1d7efc5) -> `payments.StarsRevenueAdsAccountUrl`."""
+        """Layer 237 `payments.getStarsRevenueAdsAccountUrl` (0xd1d7efc5) -> `payments.StarsRevenueAdsAccountUrl`."""
         ...
     async def get_stars_revenue_stats(self, *, peer: PeerLike, dark: bool = False, ton: bool = False) -> TlObject:
-        """Layer 222 `payments.getStarsRevenueStats` (0xd91ffad6) -> `payments.StarsRevenueStats`."""
+        """Layer 237 `payments.getStarsRevenueStats` (0xd91ffad6) -> `payments.StarsRevenueStats`."""
         ...
     async def get_stars_revenue_withdrawal_url(self, *, peer: PeerLike, password: TlLike, ton: bool = False, amount: int | None = None) -> TlObject:
-        """Layer 222 `payments.getStarsRevenueWithdrawalUrl` (0x2433dc92) -> `payments.StarsRevenueWithdrawalUrl`."""
+        """Layer 237 `payments.getStarsRevenueWithdrawalUrl` (0x2433dc92) -> `payments.StarsRevenueWithdrawalUrl`."""
         ...
     async def get_stars_status(self, *, peer: PeerLike, ton: bool = False) -> TlObject:
-        """Layer 222 `payments.getStarsStatus` (0x4ea9b3bf) -> `payments.StarsStatus`."""
+        """Layer 237 `payments.getStarsStatus` (0x4ea9b3bf) -> `payments.StarsStatus`."""
         ...
     async def get_stars_subscriptions(self, *, peer: PeerLike, offset: str, missing_balance: bool = False) -> TlObject:
-        """Layer 222 `payments.getStarsSubscriptions` (0x032512c5) -> `payments.StarsStatus`."""
+        """Layer 237 `payments.getStarsSubscriptions` (0x032512c5) -> `payments.StarsStatus`."""
         ...
     async def get_stars_topup_options(self) -> list[TlObject]:
-        """Layer 222 `payments.getStarsTopupOptions` (0xc00ec7d3) -> `Vector<StarsTopupOption>`."""
+        """Layer 237 `payments.getStarsTopupOptions` (0xc00ec7d3) -> `Vector<StarsTopupOption>`."""
         ...
     async def get_stars_transactions(self, *, peer: PeerLike, offset: str, limit: int, inbound: bool = False, outbound: bool = False, ascending: bool = False, ton: bool = False, subscription_id: str | None = None) -> TlObject:
-        """Layer 222 `payments.getStarsTransactions` (0x69da4557) -> `payments.StarsStatus`."""
+        """Layer 237 `payments.getStarsTransactions` (0x69da4557) -> `payments.StarsStatus`."""
         ...
     async def get_stars_transactions_by_id(self, *, peer: PeerLike, id: list[TlLike], ton: bool = False) -> TlObject:
-        """Layer 222 `payments.getStarsTransactionsByID` (0x2dca16b8) -> `payments.StarsStatus`."""
+        """Layer 237 `payments.getStarsTransactionsByID` (0x2dca16b8) -> `payments.StarsStatus`."""
         ...
     async def get_suggested_star_ref_bots(self, *, peer: PeerLike, offset: str, limit: int, order_by_revenue: bool = False, order_by_date: bool = False) -> TlObject:
-        """Layer 222 `payments.getSuggestedStarRefBots` (0x0d6b48f7) -> `payments.SuggestedStarRefBots`."""
+        """Layer 237 `payments.getSuggestedStarRefBots` (0x0d6b48f7) -> `payments.SuggestedStarRefBots`."""
         ...
     async def get_unique_star_gift(self, *, slug: str) -> TlObject:
-        """Layer 222 `payments.getUniqueStarGift` (0xa1974d72) -> `payments.UniqueStarGift`."""
+        """Layer 237 `payments.getUniqueStarGift` (0xa1974d72) -> `payments.UniqueStarGift`."""
         ...
     async def get_unique_star_gift_value_info(self, *, slug: str) -> TlObject:
-        """Layer 222 `payments.getUniqueStarGiftValueInfo` (0x4365af6b) -> `payments.UniqueStarGiftValueInfo`."""
+        """Layer 237 `payments.getUniqueStarGiftValueInfo` (0x4365af6b) -> `payments.UniqueStarGiftValueInfo`."""
         ...
     async def launch_prepaid_giveaway(self, *, peer: PeerLike, giveaway_id: int, purpose: TlLike) -> TlObject:
-        """Layer 222 `payments.launchPrepaidGiveaway` (0x5ff58f20) -> `Updates`."""
+        """Layer 237 `payments.launchPrepaidGiveaway` (0x5ff58f20) -> `Updates`."""
         ...
     async def refund_stars_charge(self, *, user_id: PeerLike, charge_id: str) -> TlObject:
-        """Layer 222 `payments.refundStarsCharge` (0x25ae8f4a) -> `Updates`."""
+        """Layer 237 `payments.refundStarsCharge` (0x25ae8f4a) -> `Updates`."""
         ...
     async def reorder_star_gift_collections(self, *, peer: PeerLike, order: list[int]) -> bool:
-        """Layer 222 `payments.reorderStarGiftCollections` (0xc32af4cc) -> `Bool`."""
+        """Layer 237 `payments.reorderStarGiftCollections` (0xc32af4cc) -> `Bool`."""
         ...
     async def resolve_star_gift_offer(self, *, offer_msg_id: int, decline: bool = False) -> TlObject:
-        """Layer 222 `payments.resolveStarGiftOffer` (0xe9ce781c) -> `Updates`."""
+        """Layer 237 `payments.resolveStarGiftOffer` (0xe9ce781c) -> `Updates`."""
         ...
     async def save_star_gift(self, *, stargift: TlLike, unsave: bool = False) -> bool:
-        """Layer 222 `payments.saveStarGift` (0x2a2a697c) -> `Bool`."""
+        """Layer 237 `payments.saveStarGift` (0x2a2a697c) -> `Bool`."""
         ...
     async def send_payment_form(self, *, form_id: int, invoice: TlLike, credentials: TlLike, requested_info_id: str | None = None, shipping_option_id: str | None = None, tip_amount: int | None = None) -> TlObject:
-        """Layer 222 `payments.sendPaymentForm` (0x2d03522f) -> `payments.PaymentResult`."""
+        """Layer 237 `payments.sendPaymentForm` (0x2d03522f) -> `payments.PaymentResult`."""
         ...
     async def send_star_gift_offer(self, *, peer: PeerLike, slug: str, price: TlLike, duration: int, random_id: int | None = None, allow_paid_stars: int | None = None) -> TlObject:
-        """Layer 222 `payments.sendStarGiftOffer` (0x8fb86b41) -> `Updates`."""
+        """Layer 237 `payments.sendStarGiftOffer` (0x8fb86b41) -> `Updates`."""
+        ...
+    async def send_star_gift_onchain_offer(self, *, slug: str, amount: int, duration: int, random_id: int | None = None) -> TlObject:
+        """Layer 237 `payments.sendStarGiftOnchainOffer` (0xb57d903e) -> `payments.StarGiftOnchainOfferTx`."""
         ...
     async def send_stars_form(self, *, form_id: int, invoice: TlLike) -> TlObject:
-        """Layer 222 `payments.sendStarsForm` (0x7998c914) -> `payments.PaymentResult`."""
+        """Layer 237 `payments.sendStarsForm` (0x7998c914) -> `payments.PaymentResult`."""
         ...
     async def toggle_chat_star_gift_notifications(self, *, peer: PeerLike, enabled: bool = False) -> bool:
-        """Layer 222 `payments.toggleChatStarGiftNotifications` (0x60eaefa1) -> `Bool`."""
+        """Layer 237 `payments.toggleChatStarGiftNotifications` (0x60eaefa1) -> `Bool`."""
         ...
     async def toggle_star_gifts_pinned_to_top(self, *, peer: PeerLike, stargift: list[TlLike]) -> bool:
-        """Layer 222 `payments.toggleStarGiftsPinnedToTop` (0x1513e7b0) -> `Bool`."""
+        """Layer 237 `payments.toggleStarGiftsPinnedToTop` (0x1513e7b0) -> `Bool`."""
         ...
     async def transfer_star_gift(self, *, stargift: TlLike, to_id: PeerLike) -> TlObject:
-        """Layer 222 `payments.transferStarGift` (0x7f18176a) -> `Updates`."""
+        """Layer 237 `payments.transferStarGift` (0x7f18176a) -> `Updates`."""
         ...
     async def update_star_gift_collection(self, *, peer: PeerLike, collection_id: int, title: str | None = None, delete_stargift: list[TlLike] | None = None, add_stargift: list[TlLike] | None = None, order: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `payments.updateStarGiftCollection` (0x4fddbee7) -> `StarGiftCollection`."""
+        """Layer 237 `payments.updateStarGiftCollection` (0x4fddbee7) -> `StarGiftCollection`."""
+        ...
+    async def update_star_gift_onchain_price(self, *, slug: str, amount: int) -> TlObject:
+        """Layer 237 `payments.updateStarGiftOnchainPrice` (0xc240e3cf) -> `payments.StarGiftOnchainSalePayload`."""
         ...
     async def update_star_gift_price(self, *, stargift: TlLike, resell_amount: TlLike) -> TlObject:
-        """Layer 222 `payments.updateStarGiftPrice` (0xedbe6ccb) -> `Updates`."""
+        """Layer 237 `payments.updateStarGiftPrice` (0xedbe6ccb) -> `Updates`."""
         ...
     async def upgrade_star_gift(self, *, stargift: TlLike, keep_original_details: bool = False) -> TlObject:
-        """Layer 222 `payments.upgradeStarGift` (0xaed6e4f5) -> `Updates`."""
+        """Layer 237 `payments.upgradeStarGift` (0xaed6e4f5) -> `Updates`."""
         ...
     async def validate_requested_info(self, *, invoice: TlLike, info: TlLike, save: bool = False) -> TlObject:
-        """Layer 222 `payments.validateRequestedInfo` (0xb6c8f12b) -> `payments.ValidatedRequestedInfo`."""
+        """Layer 237 `payments.validateRequestedInfo` (0xb6c8f12b) -> `payments.ValidatedRequestedInfo`."""
+        ...
+    async def withdraw_star_gift(self, *, stargift: TlLike, tmp_password: bytes, keep_on_profile: bool = False) -> bool:
+        """Layer 237 `payments.withdrawStarGift` (0xec2030ae) -> `Bool`."""
+        ...
+    async def withdraw_stars_revenue_to_wallet(self, *, peer: PeerLike, tmp_password: bytes, ton: bool = False, amount: int | None = None) -> bool:
+        """Layer 237 `payments.withdrawStarsRevenueToWallet` (0x5717e709) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class PhoneApi:
-    """Layer 222 `phone.*` RPC methods (43 methods)."""
+    """Layer 237 `phone.*` RPC methods (43 methods)."""
     async def accept_call(self, *, peer: TlLike, g_b: bytes, protocol: TlLike) -> TlObject:
-        """Layer 222 `phone.acceptCall` (0x3bd2b4a0) -> `phone.PhoneCall`."""
+        """Layer 237 `phone.acceptCall` (0x3bd2b4a0) -> `phone.PhoneCall`."""
         ...
     async def check_group_call(self, *, call: TlLike, sources: list[int]) -> list[int]:
-        """Layer 222 `phone.checkGroupCall` (0xb59cf977) -> `Vector<int>`."""
+        """Layer 237 `phone.checkGroupCall` (0xb59cf977) -> `Vector<int>`."""
         ...
     async def confirm_call(self, *, peer: TlLike, g_a: bytes, key_fingerprint: int, protocol: TlLike) -> TlObject:
-        """Layer 222 `phone.confirmCall` (0x2efe1722) -> `phone.PhoneCall`."""
+        """Layer 237 `phone.confirmCall` (0x2efe1722) -> `phone.PhoneCall`."""
         ...
     async def create_conference_call(self, *, random_id: int, muted: bool = False, video_stopped: bool = False, join: bool = False, public_key: bytes | None = None, block: bytes | None = None, params: TlLike | None = None) -> TlObject:
-        """Layer 222 `phone.createConferenceCall` (0x7d0444bb) -> `Updates`."""
+        """Layer 237 `phone.createConferenceCall` (0x7d0444bb) -> `Updates`."""
         ...
     async def create_group_call(self, *, peer: PeerLike, random_id: int, rtmp_stream: bool = False, title: str | None = None, schedule_date: int | None = None) -> TlObject:
-        """Layer 222 `phone.createGroupCall` (0x48cdc6d8) -> `Updates`."""
+        """Layer 237 `phone.createGroupCall` (0x48cdc6d8) -> `Updates`."""
         ...
     async def decline_conference_call_invite(self, *, msg_id: int) -> TlObject:
-        """Layer 222 `phone.declineConferenceCallInvite` (0x3c479971) -> `Updates`."""
+        """Layer 237 `phone.declineConferenceCallInvite` (0x3c479971) -> `Updates`."""
         ...
     async def delete_conference_call_participants(self, *, call: TlLike, ids: list[int], block: bytes, only_left: bool = False, kick: bool = False) -> TlObject:
-        """Layer 222 `phone.deleteConferenceCallParticipants` (0x8ca60525) -> `Updates`."""
+        """Layer 237 `phone.deleteConferenceCallParticipants` (0x8ca60525) -> `Updates`."""
         ...
     async def delete_group_call_messages(self, *, call: TlLike, messages: list[int], report_spam: bool = False) -> TlObject:
-        """Layer 222 `phone.deleteGroupCallMessages` (0xf64f54f7) -> `Updates`."""
+        """Layer 237 `phone.deleteGroupCallMessages` (0xf64f54f7) -> `Updates`."""
         ...
     async def delete_group_call_participant_messages(self, *, call: TlLike, participant: PeerLike, report_spam: bool = False) -> TlObject:
-        """Layer 222 `phone.deleteGroupCallParticipantMessages` (0x1dbfeca0) -> `Updates`."""
+        """Layer 237 `phone.deleteGroupCallParticipantMessages` (0x1dbfeca0) -> `Updates`."""
         ...
     async def discard_call(self, *, peer: TlLike, duration: int, reason: TlLike, connection_id: int, video: bool = False) -> TlObject:
-        """Layer 222 `phone.discardCall` (0xb2cbc1c0) -> `Updates`."""
+        """Layer 237 `phone.discardCall` (0xb2cbc1c0) -> `Updates`."""
         ...
     async def discard_group_call(self, *, call: TlLike) -> TlObject:
-        """Layer 222 `phone.discardGroupCall` (0x7a777135) -> `Updates`."""
+        """Layer 237 `phone.discardGroupCall` (0x7a777135) -> `Updates`."""
         ...
     async def edit_group_call_participant(self, *, call: TlLike, participant: PeerLike, muted: bool | None = None, volume: int | None = None, raise_hand: bool | None = None, video_stopped: bool | None = None, video_paused: bool | None = None, presentation_paused: bool | None = None) -> TlObject:
-        """Layer 222 `phone.editGroupCallParticipant` (0xa5273abf) -> `Updates`."""
+        """Layer 237 `phone.editGroupCallParticipant` (0xa5273abf) -> `Updates`."""
         ...
     async def edit_group_call_title(self, *, call: TlLike, title: str) -> TlObject:
-        """Layer 222 `phone.editGroupCallTitle` (0x1ca6ac0a) -> `Updates`."""
+        """Layer 237 `phone.editGroupCallTitle` (0x1ca6ac0a) -> `Updates`."""
         ...
     async def export_group_call_invite(self, *, call: TlLike, can_self_unmute: bool = False) -> TlObject:
-        """Layer 222 `phone.exportGroupCallInvite` (0xe6aa647f) -> `phone.ExportedGroupCallInvite`."""
+        """Layer 237 `phone.exportGroupCallInvite` (0xe6aa647f) -> `phone.ExportedGroupCallInvite`."""
         ...
     async def get_call_config(self) -> TlObject:
-        """Layer 222 `phone.getCallConfig` (0x55451fa9) -> `DataJSON`."""
+        """Layer 237 `phone.getCallConfig` (0x55451fa9) -> `DataJSON`."""
         ...
     async def get_group_call(self, *, call: TlLike, limit: int) -> TlObject:
-        """Layer 222 `phone.getGroupCall` (0x041845db) -> `phone.GroupCall`."""
+        """Layer 237 `phone.getGroupCall` (0x041845db) -> `phone.GroupCall`."""
         ...
     async def get_group_call_chain_blocks(self, *, call: TlLike, sub_chain_id: int, offset: int, limit: int) -> TlObject:
-        """Layer 222 `phone.getGroupCallChainBlocks` (0xee9f88a6) -> `Updates`."""
+        """Layer 237 `phone.getGroupCallChainBlocks` (0xee9f88a6) -> `Updates`."""
         ...
     async def get_group_call_join_as(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `phone.getGroupCallJoinAs` (0xef7c213a) -> `phone.JoinAsPeers`."""
+        """Layer 237 `phone.getGroupCallJoinAs` (0xef7c213a) -> `phone.JoinAsPeers`."""
         ...
     async def get_group_call_stars(self, *, call: TlLike) -> TlObject:
-        """Layer 222 `phone.getGroupCallStars` (0x6f636302) -> `phone.GroupCallStars`."""
+        """Layer 237 `phone.getGroupCallStars` (0x6f636302) -> `phone.GroupCallStars`."""
         ...
     async def get_group_call_stream_channels(self, *, call: TlLike) -> TlObject:
-        """Layer 222 `phone.getGroupCallStreamChannels` (0x1ab21940) -> `phone.GroupCallStreamChannels`."""
+        """Layer 237 `phone.getGroupCallStreamChannels` (0x1ab21940) -> `phone.GroupCallStreamChannels`."""
         ...
     async def get_group_call_stream_rtmp_url(self, *, peer: PeerLike, revoke: bool, live_story: bool = False) -> TlObject:
-        """Layer 222 `phone.getGroupCallStreamRtmpUrl` (0x5af4c73a) -> `phone.GroupCallStreamRtmpUrl`."""
+        """Layer 237 `phone.getGroupCallStreamRtmpUrl` (0x5af4c73a) -> `phone.GroupCallStreamRtmpUrl`."""
         ...
     async def get_group_participants(self, *, call: TlLike, ids: list[PeerLike], sources: list[int], offset: str, limit: int) -> TlObject:
-        """Layer 222 `phone.getGroupParticipants` (0xc558d8ab) -> `phone.GroupParticipants`."""
+        """Layer 237 `phone.getGroupParticipants` (0xc558d8ab) -> `phone.GroupParticipants`."""
         ...
     async def invite_conference_call_participant(self, *, call: TlLike, user_id: PeerLike, video: bool = False) -> TlObject:
-        """Layer 222 `phone.inviteConferenceCallParticipant` (0xbcf22685) -> `Updates`."""
+        """Layer 237 `phone.inviteConferenceCallParticipant` (0xbcf22685) -> `Updates`."""
         ...
     async def invite_to_group_call(self, *, call: TlLike, users: list[PeerLike]) -> TlObject:
-        """Layer 222 `phone.inviteToGroupCall` (0x7b393160) -> `Updates`."""
+        """Layer 237 `phone.inviteToGroupCall` (0x7b393160) -> `Updates`."""
         ...
     async def join_group_call(self, *, call: TlLike, join_as: PeerLike, params: TlLike, muted: bool = False, video_stopped: bool = False, invite_hash: str | None = None, public_key: bytes | None = None, block: bytes | None = None) -> TlObject:
-        """Layer 222 `phone.joinGroupCall` (0x8fb53057) -> `Updates`."""
+        """Layer 237 `phone.joinGroupCall` (0x8fb53057) -> `Updates`."""
         ...
     async def join_group_call_presentation(self, *, call: TlLike, params: TlLike) -> TlObject:
-        """Layer 222 `phone.joinGroupCallPresentation` (0xcbea6bc4) -> `Updates`."""
+        """Layer 237 `phone.joinGroupCallPresentation` (0xcbea6bc4) -> `Updates`."""
         ...
     async def leave_group_call(self, *, call: TlLike, source: int) -> TlObject:
-        """Layer 222 `phone.leaveGroupCall` (0x500377f9) -> `Updates`."""
+        """Layer 237 `phone.leaveGroupCall` (0x500377f9) -> `Updates`."""
         ...
     async def leave_group_call_presentation(self, *, call: TlLike) -> TlObject:
-        """Layer 222 `phone.leaveGroupCallPresentation` (0x1c50d144) -> `Updates`."""
+        """Layer 237 `phone.leaveGroupCallPresentation` (0x1c50d144) -> `Updates`."""
         ...
     async def received_call(self, *, peer: TlLike) -> bool:
-        """Layer 222 `phone.receivedCall` (0x17d54f61) -> `Bool`."""
+        """Layer 237 `phone.receivedCall` (0x17d54f61) -> `Bool`."""
         ...
     async def request_call(self, *, user_id: PeerLike, random_id: int, g_a_hash: bytes, protocol: TlLike, video: bool = False) -> TlObject:
-        """Layer 222 `phone.requestCall` (0x42ff96ed) -> `phone.PhoneCall`."""
+        """Layer 237 `phone.requestCall` (0x42ff96ed) -> `phone.PhoneCall`."""
         ...
     async def save_call_debug(self, *, peer: TlLike, debug: TlLike) -> bool:
-        """Layer 222 `phone.saveCallDebug` (0x277add7e) -> `Bool`."""
+        """Layer 237 `phone.saveCallDebug` (0x277add7e) -> `Bool`."""
         ...
     async def save_call_log(self, *, peer: TlLike, file: TlLike) -> bool:
-        """Layer 222 `phone.saveCallLog` (0x41248786) -> `Bool`."""
+        """Layer 237 `phone.saveCallLog` (0x41248786) -> `Bool`."""
         ...
     async def save_default_group_call_join_as(self, *, peer: PeerLike, join_as: PeerLike) -> bool:
-        """Layer 222 `phone.saveDefaultGroupCallJoinAs` (0x575e1f8c) -> `Bool`."""
+        """Layer 237 `phone.saveDefaultGroupCallJoinAs` (0x575e1f8c) -> `Bool`."""
         ...
     async def save_default_send_as(self, *, call: TlLike, send_as: PeerLike) -> bool:
-        """Layer 222 `phone.saveDefaultSendAs` (0x4167add1) -> `Bool`."""
+        """Layer 237 `phone.saveDefaultSendAs` (0x4167add1) -> `Bool`."""
         ...
     async def send_conference_call_broadcast(self, *, call: TlLike, block: bytes) -> TlObject:
-        """Layer 222 `phone.sendConferenceCallBroadcast` (0xc6701900) -> `Updates`."""
+        """Layer 237 `phone.sendConferenceCallBroadcast` (0xc6701900) -> `Updates`."""
         ...
     async def send_group_call_encrypted_message(self, *, call: TlLike, encrypted_message: bytes) -> bool:
-        """Layer 222 `phone.sendGroupCallEncryptedMessage` (0xe5afa56d) -> `Bool`."""
+        """Layer 237 `phone.sendGroupCallEncryptedMessage` (0xe5afa56d) -> `Bool`."""
         ...
     async def send_group_call_message(self, *, call: TlLike, message: TlLike, random_id: int | None = None, allow_paid_stars: int | None = None, send_as: PeerLike | None = None) -> TlObject:
-        """Layer 222 `phone.sendGroupCallMessage` (0xb1d11410) -> `Updates`."""
+        """Layer 237 `phone.sendGroupCallMessage` (0xb1d11410) -> `Updates`."""
         ...
     async def send_signaling_data(self, *, peer: TlLike, data: bytes) -> bool:
-        """Layer 222 `phone.sendSignalingData` (0xff7a9383) -> `Bool`."""
+        """Layer 237 `phone.sendSignalingData` (0xff7a9383) -> `Bool`."""
         ...
     async def set_call_rating(self, *, peer: TlLike, rating: int, comment: str, user_initiative: bool = False) -> TlObject:
-        """Layer 222 `phone.setCallRating` (0x59ead627) -> `Updates`."""
+        """Layer 237 `phone.setCallRating` (0x59ead627) -> `Updates`."""
         ...
     async def start_scheduled_group_call(self, *, call: TlLike) -> TlObject:
-        """Layer 222 `phone.startScheduledGroupCall` (0x5680e342) -> `Updates`."""
+        """Layer 237 `phone.startScheduledGroupCall` (0x5680e342) -> `Updates`."""
         ...
     async def toggle_group_call_record(self, *, call: TlLike, start: bool = False, video: bool = False, title: str | None = None, video_portrait: bool | None = None) -> TlObject:
-        """Layer 222 `phone.toggleGroupCallRecord` (0xf128c708) -> `Updates`."""
+        """Layer 237 `phone.toggleGroupCallRecord` (0xf128c708) -> `Updates`."""
         ...
     async def toggle_group_call_settings(self, *, call: TlLike, reset_invite_hash: bool = False, join_muted: bool | None = None, messages_enabled: bool | None = None, send_paid_messages_stars: int | None = None) -> TlObject:
-        """Layer 222 `phone.toggleGroupCallSettings` (0x974392f2) -> `Updates`."""
+        """Layer 237 `phone.toggleGroupCallSettings` (0x974392f2) -> `Updates`."""
         ...
     async def toggle_group_call_start_subscription(self, *, call: TlLike, subscribed: bool) -> TlObject:
-        """Layer 222 `phone.toggleGroupCallStartSubscription` (0x219c34e6) -> `Updates`."""
+        """Layer 237 `phone.toggleGroupCallStartSubscription` (0x219c34e6) -> `Updates`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class PhotosApi:
-    """Layer 222 `photos.*` RPC methods (5 methods)."""
+    """Layer 237 `photos.*` RPC methods (5 methods)."""
     async def delete_photos(self, *, id: list[TlLike]) -> list[int]:
-        """Layer 222 `photos.deletePhotos` (0x87cf7f2f) -> `Vector<long>`."""
+        """Layer 237 `photos.deletePhotos` (0x87cf7f2f) -> `Vector<long>`."""
         ...
     async def get_user_photos(self, *, user_id: PeerLike, offset: int, max_id: int, limit: int) -> TlObject:
-        """Layer 222 `photos.getUserPhotos` (0x91cd32a8) -> `photos.Photos`."""
+        """Layer 237 `photos.getUserPhotos` (0x91cd32a8) -> `photos.Photos`."""
         ...
     async def update_profile_photo(self, *, id: TlLike, fallback: bool = False, bot: PeerLike | None = None) -> TlObject:
-        """Layer 222 `photos.updateProfilePhoto` (0x09e82039) -> `photos.Photo`."""
+        """Layer 237 `photos.updateProfilePhoto` (0x09e82039) -> `photos.Photo`."""
         ...
     async def upload_contact_profile_photo(self, *, user_id: PeerLike, suggest: bool = False, save: bool = False, file: TlLike | None = None, video: TlLike | None = None, video_start_ts: float | None = None, video_emoji_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `photos.uploadContactProfilePhoto` (0xe14c4a71) -> `photos.Photo`."""
+        """Layer 237 `photos.uploadContactProfilePhoto` (0xe14c4a71) -> `photos.Photo`."""
         ...
     async def upload_profile_photo(self, *, fallback: bool = False, bot: PeerLike | None = None, file: TlLike | None = None, video: TlLike | None = None, video_start_ts: float | None = None, video_emoji_markup: TlLike | None = None) -> TlObject:
-        """Layer 222 `photos.uploadProfilePhoto` (0x0388a3b5) -> `photos.Photo`."""
+        """Layer 237 `photos.uploadProfilePhoto` (0x0388a3b5) -> `photos.Photo`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class PremiumApi:
-    """Layer 222 `premium.*` RPC methods (5 methods)."""
+    """Layer 237 `premium.*` RPC methods (5 methods)."""
     async def apply_boost(self, *, peer: PeerLike, slots: list[int] | None = None) -> TlObject:
-        """Layer 222 `premium.applyBoost` (0x6b7da746) -> `premium.MyBoosts`."""
+        """Layer 237 `premium.applyBoost` (0x6b7da746) -> `premium.MyBoosts`."""
         ...
     async def get_boosts_list(self, *, peer: PeerLike, offset: str, limit: int, gifts: bool = False) -> TlObject:
-        """Layer 222 `premium.getBoostsList` (0x60f67660) -> `premium.BoostsList`."""
+        """Layer 237 `premium.getBoostsList` (0x60f67660) -> `premium.BoostsList`."""
         ...
     async def get_boosts_status(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `premium.getBoostsStatus` (0x042f1f61) -> `premium.BoostsStatus`."""
+        """Layer 237 `premium.getBoostsStatus` (0x042f1f61) -> `premium.BoostsStatus`."""
         ...
     async def get_my_boosts(self) -> TlObject:
-        """Layer 222 `premium.getMyBoosts` (0x0be77b4a) -> `premium.MyBoosts`."""
+        """Layer 237 `premium.getMyBoosts` (0x0be77b4a) -> `premium.MyBoosts`."""
         ...
     async def get_user_boosts(self, *, peer: PeerLike, user_id: PeerLike) -> TlObject:
-        """Layer 222 `premium.getUserBoosts` (0x39854d1f) -> `premium.BoostsList`."""
+        """Layer 237 `premium.getUserBoosts` (0x39854d1f) -> `premium.BoostsList`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class SmsjobsApi:
-    """Layer 222 `smsjobs.*` RPC methods (7 methods)."""
+    """Layer 237 `smsjobs.*` RPC methods (7 methods)."""
     async def finish_job(self, *, job_id: str, error: str | None = None) -> bool:
-        """Layer 222 `smsjobs.finishJob` (0x4f1ebf24) -> `Bool`."""
+        """Layer 237 `smsjobs.finishJob` (0x4f1ebf24) -> `Bool`."""
         ...
     async def get_sms_job(self, *, job_id: str) -> TlObject:
-        """Layer 222 `smsjobs.getSmsJob` (0x778d902f) -> `SmsJob`."""
+        """Layer 237 `smsjobs.getSmsJob` (0x778d902f) -> `SmsJob`."""
         ...
     async def get_status(self) -> TlObject:
-        """Layer 222 `smsjobs.getStatus` (0x10a698e8) -> `smsjobs.Status`."""
+        """Layer 237 `smsjobs.getStatus` (0x10a698e8) -> `smsjobs.Status`."""
         ...
     async def is_eligible_to_join(self) -> TlObject:
-        """Layer 222 `smsjobs.isEligibleToJoin` (0x0edc39d0) -> `smsjobs.EligibilityToJoin`."""
+        """Layer 237 `smsjobs.isEligibleToJoin` (0x0edc39d0) -> `smsjobs.EligibilityToJoin`."""
         ...
     async def join(self) -> bool:
-        """Layer 222 `smsjobs.join` (0xa74ece2d) -> `Bool`."""
+        """Layer 237 `smsjobs.join` (0xa74ece2d) -> `Bool`."""
         ...
     async def leave(self) -> bool:
-        """Layer 222 `smsjobs.leave` (0x9898ad73) -> `Bool`."""
+        """Layer 237 `smsjobs.leave` (0x9898ad73) -> `Bool`."""
         ...
     async def update_settings(self, *, allow_international: bool = False) -> bool:
-        """Layer 222 `smsjobs.updateSettings` (0x093fa0bf) -> `Bool`."""
+        """Layer 237 `smsjobs.updateSettings` (0x093fa0bf) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class StatsApi:
-    """Layer 222 `stats.*` RPC methods (7 methods)."""
+    """Layer 237 `stats.*` RPC methods (8 methods)."""
     async def get_broadcast_stats(self, *, channel: PeerLike, dark: bool = False) -> TlObject:
-        """Layer 222 `stats.getBroadcastStats` (0xab42441a) -> `stats.BroadcastStats`."""
+        """Layer 237 `stats.getBroadcastStats` (0xab42441a) -> `stats.BroadcastStats`."""
         ...
     async def get_megagroup_stats(self, *, channel: PeerLike, dark: bool = False) -> TlObject:
-        """Layer 222 `stats.getMegagroupStats` (0xdcdf8607) -> `stats.MegagroupStats`."""
+        """Layer 237 `stats.getMegagroupStats` (0xdcdf8607) -> `stats.MegagroupStats`."""
         ...
     async def get_message_public_forwards(self, *, channel: PeerLike, msg_id: int, offset: str, limit: int) -> TlObject:
-        """Layer 222 `stats.getMessagePublicForwards` (0x5f150144) -> `stats.PublicForwards`."""
+        """Layer 237 `stats.getMessagePublicForwards` (0x5f150144) -> `stats.PublicForwards`."""
         ...
     async def get_message_stats(self, *, channel: PeerLike, msg_id: int, dark: bool = False) -> TlObject:
-        """Layer 222 `stats.getMessageStats` (0xb6e0a3f5) -> `stats.MessageStats`."""
+        """Layer 237 `stats.getMessageStats` (0xb6e0a3f5) -> `stats.MessageStats`."""
+        ...
+    async def get_poll_stats(self, *, peer: PeerLike, msg_id: int, dark: bool = False) -> TlObject:
+        """Layer 237 `stats.getPollStats` (0xc27dfa68) -> `stats.PollStats`."""
         ...
     async def get_story_public_forwards(self, *, peer: PeerLike, id: int, offset: str, limit: int) -> TlObject:
-        """Layer 222 `stats.getStoryPublicForwards` (0xa6437ef6) -> `stats.PublicForwards`."""
+        """Layer 237 `stats.getStoryPublicForwards` (0xa6437ef6) -> `stats.PublicForwards`."""
         ...
     async def get_story_stats(self, *, peer: PeerLike, id: int, dark: bool = False) -> TlObject:
-        """Layer 222 `stats.getStoryStats` (0x374fef40) -> `stats.StoryStats`."""
+        """Layer 237 `stats.getStoryStats` (0x374fef40) -> `stats.StoryStats`."""
         ...
     async def load_async_graph(self, *, token: str, x: int | None = None) -> TlObject:
-        """Layer 222 `stats.loadAsyncGraph` (0x621d5fa0) -> `StatsGraph`."""
+        """Layer 237 `stats.loadAsyncGraph` (0x621d5fa0) -> `StatsGraph`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class StickersApi:
-    """Layer 222 `stickers.*` RPC methods (11 methods)."""
+    """Layer 237 `stickers.*` RPC methods (11 methods)."""
     async def add_sticker_to_set(self, *, stickerset: TlLike, sticker: TlLike) -> TlObject:
-        """Layer 222 `stickers.addStickerToSet` (0x8653febe) -> `messages.StickerSet`."""
+        """Layer 237 `stickers.addStickerToSet` (0x8653febe) -> `messages.StickerSet`."""
         ...
     async def change_sticker(self, *, sticker: TlLike, emoji: str | None = None, mask_coords: TlLike | None = None, keywords: str | None = None) -> TlObject:
-        """Layer 222 `stickers.changeSticker` (0xf5537ebc) -> `messages.StickerSet`."""
+        """Layer 237 `stickers.changeSticker` (0xf5537ebc) -> `messages.StickerSet`."""
         ...
     async def change_sticker_position(self, *, sticker: TlLike, position: int) -> TlObject:
-        """Layer 222 `stickers.changeStickerPosition` (0xffb6d4ca) -> `messages.StickerSet`."""
+        """Layer 237 `stickers.changeStickerPosition` (0xffb6d4ca) -> `messages.StickerSet`."""
         ...
     async def check_short_name(self, *, short_name: str) -> bool:
-        """Layer 222 `stickers.checkShortName` (0x284b3639) -> `Bool`."""
+        """Layer 237 `stickers.checkShortName` (0x284b3639) -> `Bool`."""
         ...
     async def create_sticker_set(self, *, user_id: PeerLike, title: str, short_name: str, stickers: list[TlLike], masks: bool = False, emojis: bool = False, text_color: bool = False, thumb: TlLike | None = None, software: str | None = None) -> TlObject:
-        """Layer 222 `stickers.createStickerSet` (0x9021ab67) -> `messages.StickerSet`."""
+        """Layer 237 `stickers.createStickerSet` (0x9021ab67) -> `messages.StickerSet`."""
         ...
     async def delete_sticker_set(self, *, stickerset: TlLike) -> bool:
-        """Layer 222 `stickers.deleteStickerSet` (0x87704394) -> `Bool`."""
+        """Layer 237 `stickers.deleteStickerSet` (0x87704394) -> `Bool`."""
         ...
     async def remove_sticker_from_set(self, *, sticker: TlLike) -> TlObject:
-        """Layer 222 `stickers.removeStickerFromSet` (0xf7760f51) -> `messages.StickerSet`."""
+        """Layer 237 `stickers.removeStickerFromSet` (0xf7760f51) -> `messages.StickerSet`."""
         ...
     async def rename_sticker_set(self, *, stickerset: TlLike, title: str) -> TlObject:
-        """Layer 222 `stickers.renameStickerSet` (0x124b1c00) -> `messages.StickerSet`."""
+        """Layer 237 `stickers.renameStickerSet` (0x124b1c00) -> `messages.StickerSet`."""
         ...
     async def replace_sticker(self, *, sticker: TlLike, new_sticker: TlLike) -> TlObject:
-        """Layer 222 `stickers.replaceSticker` (0x4696459a) -> `messages.StickerSet`."""
+        """Layer 237 `stickers.replaceSticker` (0x4696459a) -> `messages.StickerSet`."""
         ...
     async def set_sticker_set_thumb(self, *, stickerset: TlLike, thumb: TlLike | None = None, thumb_document_id: int | None = None) -> TlObject:
-        """Layer 222 `stickers.setStickerSetThumb` (0xa76a5392) -> `messages.StickerSet`."""
+        """Layer 237 `stickers.setStickerSetThumb` (0xa76a5392) -> `messages.StickerSet`."""
         ...
     async def suggest_short_name(self, *, title: str) -> TlObject:
-        """Layer 222 `stickers.suggestShortName` (0x4dafc503) -> `stickers.SuggestedShortName`."""
+        """Layer 237 `stickers.suggestShortName` (0x4dafc503) -> `stickers.SuggestedShortName`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class StoriesApi:
-    """Layer 222 `stories.*` RPC methods (33 methods)."""
+    """Layer 237 `stories.*` RPC methods (33 methods)."""
     async def activate_stealth_mode(self, *, past: bool = False, future: bool = False) -> TlObject:
-        """Layer 222 `stories.activateStealthMode` (0x57bbd166) -> `Updates`."""
+        """Layer 237 `stories.activateStealthMode` (0x57bbd166) -> `Updates`."""
         ...
     async def can_send_story(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `stories.canSendStory` (0x30eb63f0) -> `stories.CanSendStoryCount`."""
+        """Layer 237 `stories.canSendStory` (0x30eb63f0) -> `stories.CanSendStoryCount`."""
         ...
     async def create_album(self, *, peer: PeerLike, title: str, stories: list[int]) -> TlObject:
-        """Layer 222 `stories.createAlbum` (0xa36396e5) -> `StoryAlbum`."""
+        """Layer 237 `stories.createAlbum` (0xa36396e5) -> `StoryAlbum`."""
         ...
     async def delete_album(self, *, peer: PeerLike, album_id: int) -> bool:
-        """Layer 222 `stories.deleteAlbum` (0x8d3456d0) -> `Bool`."""
+        """Layer 237 `stories.deleteAlbum` (0x8d3456d0) -> `Bool`."""
         ...
     async def delete_stories(self, *, peer: PeerLike, id: list[int]) -> list[int]:
-        """Layer 222 `stories.deleteStories` (0xae59db5f) -> `Vector<int>`."""
+        """Layer 237 `stories.deleteStories` (0xae59db5f) -> `Vector<int>`."""
         ...
-    async def edit_story(self, *, peer: PeerLike, id: int, media: TlLike | None = None, media_areas: list[TlLike] | None = None, caption: str | None = None, entities: list[TlLike] | None = None, privacy_rules: list[TlLike] | None = None) -> TlObject:
-        """Layer 222 `stories.editStory` (0xb583ba46) -> `Updates`."""
+    async def edit_story(self, *, peer: PeerLike, id: int, media: TlLike | None = None, media_areas: list[TlLike] | None = None, caption: str | None = None, entities: list[TlLike] | None = None, privacy_rules: list[TlLike] | None = None, music: TlLike | None = None) -> TlObject:
+        """Layer 237 `stories.editStory` (0x2c63a72b) -> `Updates`."""
         ...
     async def export_story_link(self, *, peer: PeerLike, id: int) -> TlObject:
-        """Layer 222 `stories.exportStoryLink` (0x7b8def20) -> `ExportedStoryLink`."""
+        """Layer 237 `stories.exportStoryLink` (0x7b8def20) -> `ExportedStoryLink`."""
         ...
     async def get_album_stories(self, *, peer: PeerLike, album_id: int, offset: int, limit: int) -> TlObject:
-        """Layer 222 `stories.getAlbumStories` (0xac806d61) -> `stories.Stories`."""
+        """Layer 237 `stories.getAlbumStories` (0xac806d61) -> `stories.Stories`."""
         ...
     async def get_albums(self, *, peer: PeerLike, hash: int) -> TlObject:
-        """Layer 222 `stories.getAlbums` (0x25b3eac7) -> `stories.Albums`."""
+        """Layer 237 `stories.getAlbums` (0x25b3eac7) -> `stories.Albums`."""
         ...
     async def get_all_read_peer_stories(self) -> TlObject:
-        """Layer 222 `stories.getAllReadPeerStories` (0x9b5ae7f9) -> `Updates`."""
+        """Layer 237 `stories.getAllReadPeerStories` (0x9b5ae7f9) -> `Updates`."""
         ...
     async def get_all_stories(self, *, next: bool = False, hidden: bool = False, state: str | None = None) -> TlObject:
-        """Layer 222 `stories.getAllStories` (0xeeb0d625) -> `stories.AllStories`."""
+        """Layer 237 `stories.getAllStories` (0xeeb0d625) -> `stories.AllStories`."""
         ...
     async def get_chats_to_send(self) -> TlObject:
-        """Layer 222 `stories.getChatsToSend` (0xa56a8b60) -> `messages.Chats`."""
+        """Layer 237 `stories.getChatsToSend` (0xa56a8b60) -> `messages.Chats`."""
         ...
     async def get_peer_max_i_ds(self, *, id: list[PeerLike]) -> list[TlObject]:
-        """Layer 222 `stories.getPeerMaxIDs` (0x78499170) -> `Vector<RecentStory>`."""
+        """Layer 237 `stories.getPeerMaxIDs` (0x78499170) -> `Vector<RecentStory>`."""
         ...
     async def get_peer_stories(self, *, peer: PeerLike) -> TlObject:
-        """Layer 222 `stories.getPeerStories` (0x2c4ada50) -> `stories.PeerStories`."""
+        """Layer 237 `stories.getPeerStories` (0x2c4ada50) -> `stories.PeerStories`."""
         ...
     async def get_pinned_stories(self, *, peer: PeerLike, offset_id: int, limit: int) -> TlObject:
-        """Layer 222 `stories.getPinnedStories` (0x5821a5dc) -> `stories.Stories`."""
+        """Layer 237 `stories.getPinnedStories` (0x5821a5dc) -> `stories.Stories`."""
         ...
     async def get_stories_archive(self, *, peer: PeerLike, offset_id: int, limit: int) -> TlObject:
-        """Layer 222 `stories.getStoriesArchive` (0xb4352016) -> `stories.Stories`."""
+        """Layer 237 `stories.getStoriesArchive` (0xb4352016) -> `stories.Stories`."""
         ...
     async def get_stories_by_id(self, *, peer: PeerLike, id: list[int]) -> TlObject:
-        """Layer 222 `stories.getStoriesByID` (0x5774ca74) -> `stories.Stories`."""
+        """Layer 237 `stories.getStoriesByID` (0x5774ca74) -> `stories.Stories`."""
         ...
     async def get_stories_views(self, *, peer: PeerLike, id: list[int]) -> TlObject:
-        """Layer 222 `stories.getStoriesViews` (0x28e16cc8) -> `stories.StoryViews`."""
+        """Layer 237 `stories.getStoriesViews` (0x28e16cc8) -> `stories.StoryViews`."""
         ...
     async def get_story_reactions_list(self, *, peer: PeerLike, id: int, limit: int, forwards_first: bool = False, reaction: TlLike | None = None, offset: str | None = None) -> TlObject:
-        """Layer 222 `stories.getStoryReactionsList` (0xb9b2881f) -> `stories.StoryReactionsList`."""
+        """Layer 237 `stories.getStoryReactionsList` (0xb9b2881f) -> `stories.StoryReactionsList`."""
         ...
     async def get_story_views_list(self, *, peer: PeerLike, id: int, offset: str, limit: int, just_contacts: bool = False, reactions_first: bool = False, forwards_first: bool = False, q: str | None = None) -> TlObject:
-        """Layer 222 `stories.getStoryViewsList` (0x7ed23c57) -> `stories.StoryViewsList`."""
+        """Layer 237 `stories.getStoryViewsList` (0x7ed23c57) -> `stories.StoryViewsList`."""
         ...
     async def increment_story_views(self, *, peer: PeerLike, id: list[int]) -> bool:
-        """Layer 222 `stories.incrementStoryViews` (0xb2028afb) -> `Bool`."""
+        """Layer 237 `stories.incrementStoryViews` (0xb2028afb) -> `Bool`."""
         ...
     async def read_stories(self, *, peer: PeerLike, max_id: int) -> list[int]:
-        """Layer 222 `stories.readStories` (0xa556dac8) -> `Vector<int>`."""
+        """Layer 237 `stories.readStories` (0xa556dac8) -> `Vector<int>`."""
         ...
     async def reorder_albums(self, *, peer: PeerLike, order: list[int]) -> bool:
-        """Layer 222 `stories.reorderAlbums` (0x8535fbd9) -> `Bool`."""
+        """Layer 237 `stories.reorderAlbums` (0x8535fbd9) -> `Bool`."""
         ...
     async def report(self, *, peer: PeerLike, id: list[int], option: bytes, message: str) -> TlObject:
-        """Layer 222 `stories.report` (0x19d8eb45) -> `ReportResult`."""
+        """Layer 237 `stories.report` (0x19d8eb45) -> `ReportResult`."""
         ...
     async def search_posts(self, *, offset: str, limit: int, hashtag: str | None = None, area: TlLike | None = None, peer: PeerLike | None = None) -> TlObject:
-        """Layer 222 `stories.searchPosts` (0xd1810907) -> `stories.FoundStories`."""
+        """Layer 237 `stories.searchPosts` (0xd1810907) -> `stories.FoundStories`."""
         ...
     async def send_reaction(self, *, peer: PeerLike, story_id: int, reaction: TlLike, add_to_recent: bool = False) -> TlObject:
-        """Layer 222 `stories.sendReaction` (0x7fd736b2) -> `Updates`."""
+        """Layer 237 `stories.sendReaction` (0x7fd736b2) -> `Updates`."""
         ...
-    async def send_story(self, *, peer: PeerLike, media: TlLike, privacy_rules: list[TlLike], pinned: bool = False, noforwards: bool = False, fwd_modified: bool = False, media_areas: list[TlLike] | None = None, caption: str | None = None, entities: list[TlLike] | None = None, random_id: int | None = None, period: int | None = None, fwd_from_id: PeerLike | None = None, fwd_from_story: int | None = None, albums: list[int] | None = None) -> TlObject:
-        """Layer 222 `stories.sendStory` (0x737fc2ec) -> `Updates`."""
+    async def send_story(self, *, peer: PeerLike, media: TlLike, privacy_rules: list[TlLike], pinned: bool = False, noforwards: bool = False, fwd_modified: bool = False, media_areas: list[TlLike] | None = None, caption: str | None = None, entities: list[TlLike] | None = None, random_id: int | None = None, period: int | None = None, fwd_from_id: PeerLike | None = None, fwd_from_story: int | None = None, albums: list[int] | None = None, music: TlLike | None = None) -> TlObject:
+        """Layer 237 `stories.sendStory` (0x8f9e6898) -> `Updates`."""
         ...
     async def start_live(self, *, peer: PeerLike, privacy_rules: list[TlLike], pinned: bool = False, noforwards: bool = False, rtmp_stream: bool = False, caption: str | None = None, entities: list[TlLike] | None = None, random_id: int | None = None, messages_enabled: bool | None = None, send_paid_messages_stars: int | None = None) -> TlObject:
-        """Layer 222 `stories.startLive` (0xd069ccde) -> `Updates`."""
+        """Layer 237 `stories.startLive` (0xd069ccde) -> `Updates`."""
         ...
     async def toggle_all_stories_hidden(self, *, hidden: bool) -> bool:
-        """Layer 222 `stories.toggleAllStoriesHidden` (0x7c2557c4) -> `Bool`."""
+        """Layer 237 `stories.toggleAllStoriesHidden` (0x7c2557c4) -> `Bool`."""
         ...
     async def toggle_peer_stories_hidden(self, *, peer: PeerLike, hidden: bool) -> bool:
-        """Layer 222 `stories.togglePeerStoriesHidden` (0xbd0415c4) -> `Bool`."""
+        """Layer 237 `stories.togglePeerStoriesHidden` (0xbd0415c4) -> `Bool`."""
         ...
     async def toggle_pinned(self, *, peer: PeerLike, id: list[int], pinned: bool) -> list[int]:
-        """Layer 222 `stories.togglePinned` (0x9a75a1ef) -> `Vector<int>`."""
+        """Layer 237 `stories.togglePinned` (0x9a75a1ef) -> `Vector<int>`."""
         ...
     async def toggle_pinned_to_top(self, *, peer: PeerLike, id: list[int]) -> bool:
-        """Layer 222 `stories.togglePinnedToTop` (0x0b297e9b) -> `Bool`."""
+        """Layer 237 `stories.togglePinnedToTop` (0x0b297e9b) -> `Bool`."""
         ...
     async def update_album(self, *, peer: PeerLike, album_id: int, title: str | None = None, delete_stories: list[int] | None = None, add_stories: list[int] | None = None, order: list[int] | None = None) -> TlObject:
-        """Layer 222 `stories.updateAlbum` (0x5e5259b6) -> `StoryAlbum`."""
+        """Layer 237 `stories.updateAlbum` (0x5e5259b6) -> `StoryAlbum`."""
+        ...
+    def __getattr__(self, name: str) -> Any: ...
+
+class ToncenterApi:
+    """Layer 237 `toncenter.*` RPC methods (2 methods)."""
+    async def get_streaming_url(self) -> TlObject:
+        """Layer 237 `toncenter.getStreamingUrl` (0xcdaf63c7) -> `toncenter.StreamingUrl`."""
+        ...
+    async def perform_api_request(self, *, endpoint: str, post: bool = False, query: str | None = None, payload: str | None = None) -> TlObject:
+        """Layer 237 `toncenter.performApiRequest` (0x8d7bdd61) -> `toncenter.ApiResponse`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class UpdatesApi:
-    """Layer 222 `updates.*` RPC methods (3 methods)."""
+    """Layer 237 `updates.*` RPC methods (3 methods)."""
     async def get_channel_difference(self, *, channel: PeerLike, filter: TlLike, pts: int, limit: int, force: bool = False) -> TlObject:
-        """Layer 222 `updates.getChannelDifference` (0x03173d78) -> `updates.ChannelDifference`."""
+        """Layer 237 `updates.getChannelDifference` (0x03173d78) -> `updates.ChannelDifference`."""
         ...
     async def get_difference(self, *, pts: int, date: int, qts: int, pts_limit: int | None = None, pts_total_limit: int | None = None, qts_limit: int | None = None) -> TlObject:
-        """Layer 222 `updates.getDifference` (0x19c2f763) -> `updates.Difference`."""
+        """Layer 237 `updates.getDifference` (0x19c2f763) -> `updates.Difference`."""
         ...
     async def get_state(self) -> TlObject:
-        """Layer 222 `updates.getState` (0xedd4882a) -> `updates.State`."""
+        """Layer 237 `updates.getState` (0xedd4882a) -> `updates.State`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class UploadApi:
-    """Layer 222 `upload.*` RPC methods (8 methods)."""
+    """Layer 237 `upload.*` RPC methods (8 methods)."""
     async def get_cdn_file(self, *, file_token: bytes, offset: int, limit: int) -> TlObject:
-        """Layer 222 `upload.getCdnFile` (0x395f69da) -> `upload.CdnFile`."""
+        """Layer 237 `upload.getCdnFile` (0x395f69da) -> `upload.CdnFile`."""
         ...
     async def get_cdn_file_hashes(self, *, file_token: bytes, offset: int) -> list[TlObject]:
-        """Layer 222 `upload.getCdnFileHashes` (0x91dc3f31) -> `Vector<FileHash>`."""
+        """Layer 237 `upload.getCdnFileHashes` (0x91dc3f31) -> `Vector<FileHash>`."""
         ...
     async def get_file(self, *, location: TlLike, offset: int, limit: int, precise: bool = False, cdn_supported: bool = False) -> TlObject:
-        """Layer 222 `upload.getFile` (0xbe5335be) -> `upload.File`."""
+        """Layer 237 `upload.getFile` (0xbe5335be) -> `upload.File`."""
         ...
     async def get_file_hashes(self, *, location: TlLike, offset: int) -> list[TlObject]:
-        """Layer 222 `upload.getFileHashes` (0x9156982a) -> `Vector<FileHash>`."""
+        """Layer 237 `upload.getFileHashes` (0x9156982a) -> `Vector<FileHash>`."""
         ...
     async def get_web_file(self, *, location: TlLike, offset: int, limit: int) -> TlObject:
-        """Layer 222 `upload.getWebFile` (0x24e6818d) -> `upload.WebFile`."""
+        """Layer 237 `upload.getWebFile` (0x24e6818d) -> `upload.WebFile`."""
         ...
     async def reupload_cdn_file(self, *, file_token: bytes, request_token: bytes) -> list[TlObject]:
-        """Layer 222 `upload.reuploadCdnFile` (0x9b2754a8) -> `Vector<FileHash>`."""
+        """Layer 237 `upload.reuploadCdnFile` (0x9b2754a8) -> `Vector<FileHash>`."""
         ...
     async def save_big_file_part(self, *, file_id: int, file_part: int, file_total_parts: int, bytes: bytes) -> bool:
-        """Layer 222 `upload.saveBigFilePart` (0xde7b673d) -> `Bool`."""
+        """Layer 237 `upload.saveBigFilePart` (0xde7b673d) -> `Bool`."""
         ...
     async def save_file_part(self, *, file_id: int, file_part: int, bytes: bytes) -> bool:
-        """Layer 222 `upload.saveFilePart` (0xb304a621) -> `Bool`."""
+        """Layer 237 `upload.saveFilePart` (0xb304a621) -> `Bool`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class UsersApi:
-    """Layer 222 `users.*` RPC methods (7 methods)."""
+    """Layer 237 `users.*` RPC methods (7 methods)."""
     async def get_full_user(self, *, id: PeerLike) -> TlObject:
-        """Layer 222 `users.getFullUser` (0xb60f5918) -> `users.UserFull`."""
+        """Layer 237 `users.getFullUser` (0xb60f5918) -> `users.UserFull`."""
         ...
     async def get_requirements_to_contact(self, *, id: list[PeerLike]) -> list[TlObject]:
-        """Layer 222 `users.getRequirementsToContact` (0xd89a83a3) -> `Vector<RequirementToContact>`."""
+        """Layer 237 `users.getRequirementsToContact` (0xd89a83a3) -> `Vector<RequirementToContact>`."""
         ...
     async def get_saved_music(self, *, id: PeerLike, offset: int, limit: int, hash: int) -> TlObject:
-        """Layer 222 `users.getSavedMusic` (0x788d7fe3) -> `users.SavedMusic`."""
+        """Layer 237 `users.getSavedMusic` (0x788d7fe3) -> `users.SavedMusic`."""
         ...
     async def get_saved_music_by_id(self, *, id: PeerLike, documents: list[TlLike]) -> TlObject:
-        """Layer 222 `users.getSavedMusicByID` (0x7573a4e9) -> `users.SavedMusic`."""
+        """Layer 237 `users.getSavedMusicByID` (0x7573a4e9) -> `users.SavedMusic`."""
         ...
     async def get_users(self, *, id: list[PeerLike]) -> list[TlObject]:
-        """Layer 222 `users.getUsers` (0x0d91a548) -> `Vector<User>`."""
+        """Layer 237 `users.getUsers` (0x0d91a548) -> `Vector<User>`."""
         ...
     async def set_secure_value_errors(self, *, id: PeerLike, errors: list[TlLike]) -> bool:
-        """Layer 222 `users.setSecureValueErrors` (0x90c894b5) -> `Bool`."""
+        """Layer 237 `users.setSecureValueErrors` (0x90c894b5) -> `Bool`."""
         ...
     async def suggest_birthday(self, *, id: PeerLike, birthday: TlLike) -> TlObject:
-        """Layer 222 `users.suggestBirthday` (0xfc533372) -> `Updates`."""
+        """Layer 237 `users.suggestBirthday` (0xfc533372) -> `Updates`."""
+        ...
+    def __getattr__(self, name: str) -> Any: ...
+
+class WalletApi:
+    """Layer 237 `wallet.*` RPC methods (29 methods)."""
+    async def disable_backup(self, *, password: TlLike | None = None, new_public_key: bytes | None = None, proof: TlLike | None = None) -> TlObject:
+        """Layer 237 `wallet.disableBackup` (0x0b0bf0da) -> `WalletState`."""
+        ...
+    async def enable_backup(self, *, parts: list[bytes], new_public_key: bytes | None = None, proof: TlLike | None = None) -> TlObject:
+        """Layer 237 `wallet.enableBackup` (0x4500c525) -> `WalletState`."""
+        ...
+    async def export_secret_phrase(self, *, password: TlLike | None = None) -> TlObject:
+        """Layer 237 `wallet.exportSecretPhrase` (0x9077c9ac) -> `wallet.SecretPhraseParts`."""
+        ...
+    async def fetch_encrypted_secret_phrase_part(self, *, token: str, public_key: bytes) -> TlObject:
+        """Layer 237 `wallet.fetchEncryptedSecretPhrasePart` (0xf53925cf) -> `wallet.EncryptedSecretPhrasePart`."""
+        ...
+    async def get_backup_holder_dcs(self) -> list[TlObject]:
+        """Layer 237 `wallet.getBackupHolderDcs` (0xd179d494) -> `Vector<wallet.HolderDc>`."""
+        ...
+    async def get_existing_walt_balance(self) -> TlObject:
+        """Layer 237 `wallet.getExistingWaltBalance` (0x691f4360) -> `wallet.ExistingBalance`."""
+        ...
+    async def get_gasless_info(self) -> TlObject:
+        """Layer 237 `wallet.getGaslessInfo` (0x742df0a1) -> `Updates`."""
+        ...
+    async def get_nfts(self, *, offset: str, limit: int) -> TlObject:
+        """Layer 237 `wallet.getNfts` (0x8c12f3a4) -> `wallet.NftItems`."""
+        ...
+    async def get_proof_challenge(self) -> TlObject:
+        """Layer 237 `wallet.getProofChallenge` (0x2025e697) -> `wallet.ProofChallenge`."""
+        ...
+    async def get_staking_info(self) -> TlObject:
+        """Layer 237 `wallet.getStakingInfo` (0xa75d90fb) -> `wallet.StakingInfo`."""
+        ...
+    async def get_state(self) -> TlObject:
+        """Layer 237 `wallet.getState` (0xab83b33a) -> `WalletState`."""
+        ...
+    async def get_transactions(self, *, offset: str, limit: int, inbound: bool = False, outbound: bool = False) -> TlObject:
+        """Layer 237 `wallet.getTransactions` (0xa8830a83) -> `wallet.Transactions`."""
+        ...
+    async def get_transactions_by_i_ds(self, *, id: list[str]) -> TlObject:
+        """Layer 237 `wallet.getTransactionsByIDs` (0x811ceab6) -> `wallet.Transactions`."""
+        ...
+    async def get_transactions_by_msg_hash(self, *, msg_hash: list[str]) -> TlObject:
+        """Layer 237 `wallet.getTransactionsByMsgHash` (0xa6bb795d) -> `wallet.Transactions`."""
+        ...
+    async def get_user_addresses(self, *, id: list[PeerLike], addresses: list[str], force: bool = False) -> TlObject:
+        """Layer 237 `wallet.getUserAddresses` (0x5275dfdd) -> `wallet.UserAddresses`."""
+        ...
+    async def replace_wallet(self, *, wallet: TlLike, password: TlLike | None = None) -> TlObject:
+        """Layer 237 `wallet.replaceWallet` (0xd8c72eec) -> `WalletState`."""
+        ...
+    async def send_transfer(self, *, data_normal: bytes, user_id: PeerLike, data_gasless: bytes | None = None, random_id: int | None = None) -> TlObject:
+        """Layer 237 `wallet.sendTransfer` (0xd9e5d9e2) -> `Updates`."""
+        ...
+    async def set_card_stickers(self, *, stickers: list[TlLike], bg_nft_address: str | None = None) -> TlObject:
+        """Layer 237 `wallet.setCardStickers` (0x068509ac) -> `wallet.Card`."""
+        ...
+    async def stake(self, *, amount: int, stake_all: bool = False) -> TlObject:
+        """Layer 237 `wallet.stake` (0x321d6b4f) -> `wallet.StakingPrepared`."""
+        ...
+    async def ton_connect_claim_request(self, *, session_id: int, msg_id: int, app_request_id: str, declined: bool = False, challenge_answer: bytes | None = None) -> bool:
+        """Layer 237 `wallet.tonConnectClaimRequest` (0x66b57b41) -> `Bool`."""
+        ...
+    async def ton_connect_close_session(self, *, session_id: int, body: bytes | None = None) -> bool:
+        """Layer 237 `wallet.tonConnectCloseSession` (0xd63f61ce) -> `Bool`."""
+        ...
+    async def ton_connect_create_session(self, *, dapp_client_id: str, manifest_url: str) -> TlObject:
+        """Layer 237 `wallet.tonConnectCreateSession` (0xcc931046) -> `TonConnectSession`."""
+        ...
+    async def ton_connect_get_pending(self, *, dapp_client_id: str | None = None, session_id: int | None = None) -> TlObject:
+        """Layer 237 `wallet.tonConnectGetPending` (0x11aee065) -> `wallet.TonConnectPending`."""
+        ...
+    async def ton_connect_get_sessions(self) -> TlObject:
+        """Layer 237 `wallet.tonConnectGetSessions` (0xa7ffb56e) -> `wallet.TonConnectSessions`."""
+        ...
+    async def ton_connect_next_event_id(self, *, session_id: int) -> TlObject:
+        """Layer 237 `wallet.tonConnectNextEventId` (0x775d7244) -> `TonConnectNextEventId`."""
+        ...
+    async def ton_connect_register_key(self, *, session_id: int, client_id: str) -> TlObject:
+        """Layer 237 `wallet.tonConnectRegisterKey` (0x338bcf1c) -> `wallet.TonConnectChallenge`."""
+        ...
+    async def ton_connect_submit_connect_result(self, *, session_id: int, challenge_answer: bytes, body: bytes, error: bool = False, trace_id: str | None = None) -> bool:
+        """Layer 237 `wallet.tonConnectSubmitConnectResult` (0xc2c00779) -> `Bool`."""
+        ...
+    async def ton_connect_submit_response(self, *, session_id: int, msg_id: int, body: bytes, trace_id: str | None = None) -> bool:
+        """Layer 237 `wallet.tonConnectSubmitResponse` (0xfac67d3c) -> `Bool`."""
+        ...
+    async def unstake(self, *, amount: int, withdraw_all: bool = False) -> TlObject:
+        """Layer 237 `wallet.unstake` (0xf46f432c) -> `wallet.StakingPrepared`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
 
 class ApiRoot:
-    """Full Layer 222 Rust-native API root (754 RPC functions, 1537 constructors)."""
+    """Full Layer 237 Rust-native API root (913 RPC functions, 1789 constructors)."""
     @property
     def layer(self) -> int: ...
     @property
     def types(self) -> TlTypes: ...
     account: AccountApi
+    aicompose: AicomposeApi
     auth: AuthApi
     bots: BotsApi
     channels: ChannelsApi
     chatlists: ChatlistsApi
+    communities: CommunitiesApi
     contacts: ContactsApi
     core: CoreApi
+    ephemeral: EphemeralApi
+    feed: FeedApi
     folders: FoldersApi
     fragment: FragmentApi
     help: HelpApi
@@ -7097,40 +8382,42 @@ class ApiRoot:
     stats: StatsApi
     stickers: StickersApi
     stories: StoriesApi
+    toncenter: ToncenterApi
     updates: UpdatesApi
     upload: UploadApi
     users: UsersApi
+    wallet: WalletApi
     async def init_connection(self, *, api_id: int, device_model: str, system_version: str, app_version: str, system_lang_code: str, lang_pack: str, lang_code: str, query: TlObject | bytes, proxy: TlLike | None = None, params: TlLike | None = None) -> Any:
-        """Layer 222 `initConnection` (0xc1cd5ea9) -> `X`."""
+        """Layer 237 `initConnection` (0xc1cd5ea9) -> `X`."""
         ...
     async def invoke_after_msg(self, *, msg_id: int, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeAfterMsg` (0xcb9f372d) -> `X`."""
+        """Layer 237 `invokeAfterMsg` (0xcb9f372d) -> `X`."""
         ...
     async def invoke_after_msgs(self, *, msg_ids: list[int], query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeAfterMsgs` (0x3dc4b4f0) -> `X`."""
+        """Layer 237 `invokeAfterMsgs` (0x3dc4b4f0) -> `X`."""
         ...
     async def invoke_with_apns_secret(self, *, nonce: str, secret: str, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithApnsSecret` (0x0dae54f8) -> `X`."""
+        """Layer 237 `invokeWithApnsSecret` (0x0dae54f8) -> `X`."""
         ...
     async def invoke_with_business_connection(self, *, connection_id: str, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithBusinessConnection` (0xdd289f8e) -> `X`."""
+        """Layer 237 `invokeWithBusinessConnection` (0xdd289f8e) -> `X`."""
         ...
     async def invoke_with_google_play_integrity(self, *, nonce: str, token: str, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithGooglePlayIntegrity` (0x1df92984) -> `X`."""
+        """Layer 237 `invokeWithGooglePlayIntegrity` (0x1df92984) -> `X`."""
         ...
     async def invoke_with_layer(self, *, layer: int, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithLayer` (0xda9b0d0d) -> `X`."""
+        """Layer 237 `invokeWithLayer` (0xda9b0d0d) -> `X`."""
         ...
     async def invoke_with_messages_range(self, *, range: TlLike, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithMessagesRange` (0x365275f2) -> `X`."""
+        """Layer 237 `invokeWithMessagesRange` (0x365275f2) -> `X`."""
         ...
     async def invoke_with_re_captcha(self, *, token: str, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithReCaptcha` (0xadbb0f94) -> `X`."""
+        """Layer 237 `invokeWithReCaptcha` (0xadbb0f94) -> `X`."""
         ...
     async def invoke_with_takeout(self, *, takeout_id: int, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithTakeout` (0xaca9fd2e) -> `X`."""
+        """Layer 237 `invokeWithTakeout` (0xaca9fd2e) -> `X`."""
         ...
     async def invoke_without_updates(self, *, query: TlObject | bytes) -> Any:
-        """Layer 222 `invokeWithoutUpdates` (0xbf9459b7) -> `X`."""
+        """Layer 237 `invokeWithoutUpdates` (0xbf9459b7) -> `X`."""
         ...
     def __getattr__(self, name: str) -> Any: ...
