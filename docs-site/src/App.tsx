@@ -57,6 +57,7 @@ type ViewState =
   | { kind: 'functions' }
   | { kind: 'db' }
   | { kind: 'http' }
+  | { kind: 'crypto' }
   | { kind: 'tl-functions'; ns: string }
   | { kind: 'tl-constructors'; ns: string; filterType?: string }
   | { kind: 'tl-detail'; section: 'fn' | 'type'; name: string }
@@ -82,6 +83,7 @@ function parseHash(): ViewState {
   if (section === 'functions') return { kind: 'functions' };
   if (section === 'db') return { kind: 'db' };
   if (section === 'http') return { kind: 'http' };
+  if (section === 'crypto') return { kind: 'crypto' };
   if (section === 'tl-functions') return { kind: 'tl-functions', ns: param || 'All' };
   if (section === 'tl-constructors') return { kind: 'tl-constructors', ns: param || 'All' };
   if (section === 'tl-boxed' && param) {
@@ -353,6 +355,69 @@ export default function App() {
     return m;
   }, []);
 
+  // Python API type/enum lookup sets & bidirectional cross-reference maps
+  const pyTypeSet = useMemo(() => new Set(docs.types.map((t) => t.name)), []);
+  const pyEnumSet = useMemo(() => new Set(docs.enums.map((e) => e.name)), []);
+
+  const extractPyTypeNames = (rawType: string): string[] => {
+    const found: string[] = [];
+    const seen = new Set<string>();
+    const matches = rawType.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
+    for (const tok of matches) {
+      if (pyTypeSet.has(tok) && !seen.has(tok)) {
+        seen.add(tok);
+        found.push(tok);
+      }
+    }
+    return found;
+  };
+
+  const pyMethodsByRet = useMemo(() => {
+    const m = new Map<string, MethodDoc[]>();
+    for (const fn of docs.methods) {
+      for (const t of extractPyTypeNames(fn.returns)) {
+        const list = m.get(t) || [];
+        list.push(fn);
+        m.set(t, list);
+      }
+    }
+    return m;
+  }, [pyTypeSet]);
+
+  const pyMethodsByParam = useMemo(() => {
+    const m = new Map<string, MethodDoc[]>();
+    for (const fn of docs.methods) {
+      const seen = new Set<string>();
+      for (const p of fn.params) {
+        for (const t of extractPyTypeNames(p.type)) {
+          if (seen.has(t)) continue;
+          seen.add(t);
+          const list = m.get(t) || [];
+          list.push(fn);
+          m.set(t, list);
+        }
+      }
+    }
+    return m;
+  }, [pyTypeSet]);
+
+  const pyTypesByField = useMemo(() => {
+    const m = new Map<string, TypeDoc[]>();
+    for (const td of docs.types) {
+      const seen = new Set<string>();
+      for (const f of td.fields) {
+        for (const t of extractPyTypeNames(f.type)) {
+          if (t === td.name || seen.has(t)) continue;
+          seen.add(t);
+          const list = m.get(t) || [];
+          list.push(td);
+          m.set(t, list);
+        }
+      }
+    }
+    return m;
+  }, [pyTypeSet]);
+
   // Build unified global search index across ALL 2,787+ items
   const globalIndex = useMemo<SearchEntry[]>(() => {
     const list: SearchEntry[] = [];
@@ -475,6 +540,41 @@ export default function App() {
           subtitle: m.doc || m.signature,
           searchBlob: `http reqwest rustls ${cls.name} ${m.name} ${m.signature} ${m.doc}`.toLowerCase(),
           target: { kind: 'http' },
+        });
+      }
+    }
+
+    for (const fn of docs.crypto?.functions ?? []) {
+      list.push({
+        scope: 'method',
+        badge: 'Crypto',
+        badgeClass: 'sync',
+        title: `gramrs.crypto.${fn.name}`,
+        subtitle: fn.doc || fn.signature,
+        searchBlob: `crypto aes rsa jwt fernet ed25519 x25519 argon2 blake3 x509 webapp ${fn.name} ${fn.signature} ${fn.doc}`.toLowerCase(),
+        target: { kind: 'crypto' },
+      });
+    }
+
+    for (const cls of docs.crypto?.classes ?? []) {
+      list.push({
+        scope: 'type',
+        badge: 'Crypto Class',
+        badgeClass: 'tl-type',
+        title: `crypto.${cls.name}`,
+        subtitle: cls.doc || `${cls.methods.length} methods`,
+        searchBlob: `crypto aes rsa jwt fernet ed25519 x25519 p256 secp256k1 ${cls.name} ${cls.doc}`.toLowerCase(),
+        target: { kind: 'crypto' },
+      });
+      for (const m of cls.methods) {
+        list.push({
+          scope: 'method',
+          badge: `crypto.${cls.name}`,
+          badgeClass: 'sync',
+          title: `${cls.name}.${m.name}`,
+          subtitle: m.doc || m.signature,
+          searchBlob: `crypto ${cls.name} ${m.name} ${m.signature} ${m.doc}`.toLowerCase(),
+          target: { kind: 'crypto' },
         });
       }
     }
@@ -622,6 +722,43 @@ export default function App() {
       >
         {rawType}
       </button>
+    );
+  };
+
+  const renderPyTypeLink = (rawType: string) => {
+    const parts = rawType.split(/([A-Za-z_][A-Za-z0-9_]*)/g);
+    return (
+      <span className="type-plain">
+        {parts.map((part, idx) => {
+          if (pyTypeSet.has(part)) {
+            return (
+              <button
+                key={`${part}-${idx}`}
+                type="button"
+                className="type-link"
+                onClick={() => navigate({ kind: 'type-detail', name: part })}
+                title={`View Python type ${part}`}
+              >
+                {part}
+              </button>
+            );
+          }
+          if (pyEnumSet.has(part)) {
+            return (
+              <button
+                key={`${part}-${idx}`}
+                type="button"
+                className="type-link"
+                onClick={() => navigate({ kind: 'enums' })}
+                title={`View enum ${part}`}
+              >
+                {part}
+              </button>
+            );
+          }
+          return <span key={idx}>{part}</span>;
+        })}
+      </span>
     );
   };
 
@@ -896,6 +1033,14 @@ export default function App() {
                   >
                     <span>HTTP Client (rustls)</span>
                     <span className="nav-count">{(docs.http?.classes.length ?? 0) + (docs.http?.functions.length ?? 0)}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`nav-item${view.kind === 'crypto' ? ' active' : ''}`}
+                    onClick={() => navigate({ kind: 'crypto' })}
+                  >
+                    <span>Crypto (Pure Rust)</span>
+                    <span className="nav-count">{(docs.crypto?.classes.length ?? 0) + (docs.crypto?.functions.length ?? 0)}</span>
                   </button>
                   <button
                     type="button"
@@ -1259,7 +1404,7 @@ app.run()`}
                                 <span className="mono-strong">{p.name}</span>{' '}
                                 {p.required && <span className="pill tl-fn">required</span>}
                               </td>
-                              <td className="type-plain">{p.type}</td>
+                              <td>{renderPyTypeLink(p.type)}</td>
                               <td className="type-plain">{p.default ?? '—'}</td>
                             </tr>
                           ))}
@@ -1270,8 +1415,32 @@ app.run()`}
 
                   <section className="detail-section">
                     <h2>Return Type</h2>
-                    <div className="type-plain" style={{ fontSize: 14 }}>
-                      {method.returns}
+                    <div className="tl-returns-card">
+                      <div className="tl-returns-type">{renderPyTypeLink(method.returns)}</div>
+                      {(() => {
+                        const retTypes = extractPyTypeNames(method.returns);
+                        if (retTypes.length === 0) return null;
+                        return (
+                          <>
+                            <p className="tl-returns-sub">
+                              Referenced Python {retTypes.length === 1 ? 'type' : 'types'}:
+                            </p>
+                            <div className="tl-instance-grid">
+                              {retTypes.map((rt) => (
+                                <button
+                                  key={rt}
+                                  type="button"
+                                  className="tl-instance-chip"
+                                  onClick={() => navigate({ kind: 'type-detail', name: rt })}
+                                >
+                                  <span className="tl-instance-name">{rt}</span>
+                                  <span className="pill tl-type">type</span>
+                                </button>
+                              ))}
+                            </div>
+                          </>
+                        );
+                      })()}
                     </div>
                   </section>
 
@@ -1279,6 +1448,46 @@ app.run()`}
                     <h2>Example</h2>
                     <CodeCard code={method.example} lang="python" title="Python Usage" />
                   </section>
+
+                  {(() => {
+                    const retTypes = extractPyTypeNames(method.returns);
+                    if (retTypes.length === 0) return null;
+                    const primaryRet = retTypes[0];
+                    const otherMethods = (pyMethodsByRet.get(primaryRet) || []).filter(
+                      (m) => m.name !== method.name
+                    );
+                    if (otherMethods.length === 0) return null;
+                    const cap = showAllRefs ? 500 : 12;
+                    return (
+                      <section className="detail-section">
+                        <h2>
+                          Other Methods Returning {primaryRet} ({otherMethods.length})
+                        </h2>
+                        <div className="tl-instance-grid">
+                          {otherMethods.slice(0, cap).map((om) => (
+                            <button
+                              key={om.name}
+                              type="button"
+                              className="tl-instance-chip"
+                              onClick={() => navigate({ kind: 'method-detail', name: om.name })}
+                            >
+                              <span className="tl-instance-name">Client.{om.name}</span>
+                              <span className="pill muted">{om.category}</span>
+                            </button>
+                          ))}
+                        </div>
+                        {otherMethods.length > 12 && (
+                          <button
+                            type="button"
+                            className="tl-ref-more-btn"
+                            onClick={() => setShowAllRefs((v) => !v)}
+                          >
+                            {showAllRefs ? 'Show fewer' : `Show all ${otherMethods.length} methods`}
+                          </button>
+                        )}
+                      </section>
+                    );
+                  })()}
                 </>
               );
             })()}
@@ -1368,7 +1577,7 @@ app.run()`}
                           {item.fields.map((f) => (
                             <tr key={f.name}>
                               <td className="mono-strong">{f.name}</td>
-                              <td className="type-plain">{f.type}</td>
+                              <td>{renderPyTypeLink(f.type)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1384,6 +1593,100 @@ app.run()`}
                       ))}
                     </section>
                   )}
+
+                  {(() => {
+                    const retBy = pyMethodsByRet.get(item.name) || [];
+                    const usedInParams = pyMethodsByParam.get(item.name) || [];
+                    const usedInTypes = pyTypesByField.get(item.name) || [];
+                    const cap = showAllRefs ? 500 : 12;
+                    return (
+                      <>
+                        {retBy.length > 0 && (
+                          <section className="detail-section">
+                            <h2>Returned By Methods ({retBy.length})</h2>
+                            <div className="tl-instance-grid">
+                              {retBy.slice(0, cap).map((m) => (
+                                <button
+                                  key={m.name}
+                                  type="button"
+                                  className="tl-instance-chip"
+                                  onClick={() => navigate({ kind: 'method-detail', name: m.name })}
+                                >
+                                  <span className="tl-instance-name">Client.{m.name}</span>
+                                  <span className="pill muted">{m.category}</span>
+                                </button>
+                              ))}
+                            </div>
+                            {retBy.length > 12 && (
+                              <button
+                                type="button"
+                                className="tl-ref-more-btn"
+                                onClick={() => setShowAllRefs((v) => !v)}
+                              >
+                                {showAllRefs ? 'Show fewer' : `Show all ${retBy.length} methods`}
+                              </button>
+                            )}
+                          </section>
+                        )}
+
+                        {usedInParams.length > 0 && (
+                          <section className="detail-section">
+                            <h2>Used As Parameter In Methods ({usedInParams.length})</h2>
+                            <div className="tl-instance-grid">
+                              {usedInParams.slice(0, cap).map((m) => (
+                                <button
+                                  key={m.name}
+                                  type="button"
+                                  className="tl-instance-chip"
+                                  onClick={() => navigate({ kind: 'method-detail', name: m.name })}
+                                >
+                                  <span className="tl-instance-name">Client.{m.name}</span>
+                                  <span className="pill muted">{m.category}</span>
+                                </button>
+                              ))}
+                            </div>
+                            {usedInParams.length > 12 && (
+                              <button
+                                type="button"
+                                className="tl-ref-more-btn"
+                                onClick={() => setShowAllRefs((v) => !v)}
+                              >
+                                {showAllRefs ? 'Show fewer' : `Show all ${usedInParams.length} methods`}
+                              </button>
+                            )}
+                          </section>
+                        )}
+
+                        {usedInTypes.length > 0 && (
+                          <section className="detail-section">
+                            <h2>Used As Attribute In Types ({usedInTypes.length})</h2>
+                            <div className="tl-instance-grid">
+                              {usedInTypes.slice(0, cap).map((td) => (
+                                <button
+                                  key={td.name}
+                                  type="button"
+                                  className="tl-instance-chip"
+                                  onClick={() => navigate({ kind: 'type-detail', name: td.name })}
+                                >
+                                  <span className="tl-instance-name">{td.name}</span>
+                                  <span className="pill tl-type">{td.fields.length} fields</span>
+                                </button>
+                              ))}
+                            </div>
+                            {usedInTypes.length > 12 && (
+                              <button
+                                type="button"
+                                className="tl-ref-more-btn"
+                                onClick={() => setShowAllRefs((v) => !v)}
+                              >
+                                {showAllRefs ? 'Show fewer' : `Show all ${usedInTypes.length} types`}
+                              </button>
+                            )}
+                          </section>
+                        )}
+                      </>
+                    );
+                  })()}
                 </>
               );
             })()}
@@ -2063,6 +2366,61 @@ app.run()`}
                     ))}
                   </section>
                 ))}
+              </>
+            )}
+
+            {view.kind === 'crypto' && (
+              <>
+                <header className="page-header">
+                  <h1>Cryptography Suite (Pure Rust)</h1>
+                  <p>
+                    Full-featured, zero-OpenSSL cryptography module exposed as{' '}
+                    <code>from gramrs import crypto</code> — covering AEAD (AES-GCM, ChaCha20, XChaCha20, SecretBox),
+                    wire-compatible Fernet, AES-CBC/CTR, RSA, Ed25519, X25519, P-256, secp256k1, X.509, Argon2id,
+                    bcrypt, scrypt, PBKDF2, HKDF, Streaming Hasher, BLAKE3, JWT, and Telegram WebApp / Login Widget verification.
+                  </p>
+                </header>
+                {(docs.crypto?.classes ?? []).map((cls) => (
+                  <section key={cls.name} className="detail-section">
+                    <h2>{cls.name}{cls.base ? `(${cls.base})` : ''}</h2>
+                    {cls.doc && <p className="guide-p">{cls.doc}</p>}
+                    {cls.properties.length > 0 && (
+                      <table className="ref-table">
+                        <thead>
+                          <tr>
+                            <th>Property</th>
+                            <th>Type</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {cls.properties.map((pr) => (
+                            <tr key={pr.name}>
+                              <td className="mono">{pr.name}</td>
+                              <td className="type-plain">{pr.type}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                    {cls.methods.map((m) => (
+                      <div key={m.name} style={{ marginTop: '0.85rem' }}>
+                        {m.doc && <p className="guide-p">{m.doc}</p>}
+                        <CodeCard code={m.signature} lang="python" title={`${cls.name}.${m.name}`} />
+                      </div>
+                    ))}
+                  </section>
+                ))}
+                {(docs.crypto?.functions ?? []).length > 0 && (
+                  <section className="detail-section">
+                    <h2>Module Functions ({docs.crypto.functions.length})</h2>
+                    {docs.crypto.functions.map((fn) => (
+                      <div key={fn.name} style={{ marginBottom: '1rem' }}>
+                        <p className="guide-p"><strong>{fn.name}</strong>{fn.doc ? ` — ${fn.doc}` : ''}</p>
+                        <CodeCard code={fn.signature} lang="python" title={`crypto.${fn.name}`} />
+                      </div>
+                    ))}
+                  </section>
+                )}
               </>
             )}
 

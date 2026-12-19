@@ -13,10 +13,11 @@
       "enums": 9,
       "errors": 34,
       "functions": 8,
-      "tl_functions": 913,
-      "tl_constructors": 1793,
+      "tl_functions": 754,
+      "tl_constructors": 1541,
       "db": 114,
-      "http": 39
+      "http": 39,
+      "crypto": 61
     }
   },
   "categories": [
@@ -14511,6 +14512,1249 @@
         "params": [],
         "returns": "Awaitable[DownloadResult]",
         "doc": ""
+      }
+    ]
+  },
+  "crypto": {
+    "classes": [
+      {
+        "name": "CryptoError",
+        "base": "ValueError",
+        "doc": "Base exception raised on authentication, verification, key-format, or parameter-bound failures.",
+        "properties": [],
+        "methods": []
+      },
+      {
+        "name": "AesGcm",
+        "base": "",
+        "doc": "Authenticated AES-128-GCM and AES-256-GCM cipher with pre-initialized key schedule and zero-copy PyBytes output.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, key: bytes) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "generate_key",
+            "signature": "@staticmethod\ndef generate_key(bits: int=256) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "encrypt",
+            "signature": "def encrypt(self, plaintext: bytes, nonce: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "decrypt",
+            "signature": "def decrypt(self, ciphertext: bytes, nonce: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "seal",
+            "signature": "def seal(self, plaintext: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "open",
+            "signature": "def open(self, sealed: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "AesCbc",
+        "base": "",
+        "doc": "Classic AES-128 / AES-192 / AES-256 in CBC mode with PKCS#7 padding. Pair with an HMAC or prefer AesGcm / Fernet for authenticated encryption.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, key: bytes) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "generate_key",
+            "signature": "@staticmethod\ndef generate_key(bits: int=256) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "encrypt",
+            "signature": "def encrypt(self, plaintext: bytes, iv: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "decrypt",
+            "signature": "def decrypt(self, ciphertext: bytes, iv: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "AesCtr",
+        "base": "",
+        "doc": "AES-128 / AES-192 / AES-256 in CTR stream mode (16-byte nonce/IV). Never reuse a nonce with the same key.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, key: bytes) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "generate_key",
+            "signature": "@staticmethod\ndef generate_key(bits: int=256) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "encrypt",
+            "signature": "def encrypt(self, data: bytes, nonce: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "decrypt",
+            "signature": "def decrypt(self, data: bytes, nonce: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Fernet",
+        "base": "",
+        "doc": "Symmetric authenticated encryption 100% wire-compatible with cryptography.fernet.Fernet (AES-128-CBC + HMAC-SHA256, Encrypt-then-MAC, 60s future clock-skew protection).",
+        "properties": [],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, key: BytesLike) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "generate_key",
+            "signature": "@staticmethod\ndef generate_key() -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "encrypt",
+            "signature": "def encrypt(self, data: BytesLike) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "decrypt",
+            "signature": "def decrypt(self, token: BytesLike, ttl: int | None=None) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "ChaCha20Poly1305",
+        "base": "",
+        "doc": "IETF ChaCha20-Poly1305 AEAD cipher (32-byte key, 12-byte nonce) with pre-initialized cipher state.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, key: bytes) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "generate_key",
+            "signature": "@staticmethod\ndef generate_key() -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "encrypt",
+            "signature": "def encrypt(self, plaintext: bytes, nonce: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "decrypt",
+            "signature": "def decrypt(self, ciphertext: bytes, nonce: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "seal",
+            "signature": "def seal(self, plaintext: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "open",
+            "signature": "def open(self, sealed: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "XChaCha20Poly1305",
+        "base": "",
+        "doc": "Extended-nonce XChaCha20-Poly1305 AEAD cipher (32-byte key, 24-byte random-safe nonce).",
+        "properties": [],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, key: bytes) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "generate_key",
+            "signature": "@staticmethod\ndef generate_key() -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "encrypt",
+            "signature": "def encrypt(self, plaintext: bytes, nonce: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "decrypt",
+            "signature": "def decrypt(self, ciphertext: bytes, nonce: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "seal",
+            "signature": "def seal(self, plaintext: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "open",
+            "signature": "def open(self, sealed: bytes, aad: bytes=b'') -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "SecretBox",
+        "base": "",
+        "doc": "High-level URL-safe authenticated token cipher backed by XChaCha20-Poly1305 with embedded timestamp, TTL verification after AEAD auth, and 60s future skew guard.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, key: bytes | str) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "generate_key",
+            "signature": "@staticmethod\ndef generate_key() -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "encrypt",
+            "signature": "def encrypt(self, data: BytesLike) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "decrypt",
+            "signature": "def decrypt(self, token: str, ttl: int | None=None) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "RsaPublicKey",
+        "base": "",
+        "doc": "RSA public key (2048+ bits) supporting PEM/DER import & export, OAEP-SHA256 encryption, and PSS / PKCS#1 v1.5 signature verification.",
+        "properties": [
+          {
+            "name": "bits",
+            "type": "int"
+          }
+        ],
+        "methods": [
+          {
+            "name": "from_pem",
+            "signature": "@staticmethod\ndef from_pem(pem: str) -> RsaPublicKey",
+            "returns": "RsaPublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_der",
+            "signature": "@staticmethod\ndef from_der(der: bytes) -> RsaPublicKey",
+            "returns": "RsaPublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "to_pem",
+            "signature": "def to_pem(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_der",
+            "signature": "def to_der(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "encrypt_oaep",
+            "signature": "def encrypt_oaep(self, plaintext: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "verify_pss",
+            "signature": "def verify_pss(self, message: bytes, signature: bytes) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "verify_pkcs1v15",
+            "signature": "def verify_pkcs1v15(self, message: bytes, signature: bytes) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "RsaPrivateKey",
+        "base": "",
+        "doc": "RSA private key (2048 / 3072 / 4096 bits) supporting PEM/DER import & export, OAEP-SHA256 decryption, and PSS / PKCS#1 v1.5 signing.",
+        "properties": [
+          {
+            "name": "bits",
+            "type": "int"
+          }
+        ],
+        "methods": [
+          {
+            "name": "generate",
+            "signature": "@staticmethod\ndef generate(bits: int=2048) -> RsaPrivateKey",
+            "returns": "RsaPrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_pem",
+            "signature": "@staticmethod\ndef from_pem(pem: str) -> RsaPrivateKey",
+            "returns": "RsaPrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_der",
+            "signature": "@staticmethod\ndef from_der(der: bytes) -> RsaPrivateKey",
+            "returns": "RsaPrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "public_key",
+            "signature": "def public_key(self) -> RsaPublicKey",
+            "returns": "RsaPublicKey",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_pem",
+            "signature": "def to_pem(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_der",
+            "signature": "def to_der(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "decrypt_oaep",
+            "signature": "def decrypt_oaep(self, ciphertext: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "sign_pss",
+            "signature": "def sign_pss(self, message: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "sign_pkcs1v15",
+            "signature": "def sign_pkcs1v15(self, message: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "P256PublicKey",
+        "base": "",
+        "doc": "NIST P-256 (secp256r1) public key supporting SEC1 bytes, PEM, and ECDSA verification.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "from_bytes",
+            "signature": "@staticmethod\ndef from_bytes(sec1: bytes) -> P256PublicKey",
+            "returns": "P256PublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_pem",
+            "signature": "@staticmethod\ndef from_pem(pem: str) -> P256PublicKey",
+            "returns": "P256PublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "to_bytes",
+            "signature": "def to_bytes(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_pem",
+            "signature": "def to_pem(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "verify",
+            "signature": "def verify(self, message: bytes, signature: bytes) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "P256PrivateKey",
+        "base": "",
+        "doc": "NIST P-256 (secp256r1) private key supporting ECDSA signing (raw 64B & ASN.1 DER), ECDH key exchange, and PKCS#8 PEM.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "generate",
+            "signature": "@staticmethod\ndef generate() -> P256PrivateKey",
+            "returns": "P256PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_bytes",
+            "signature": "@staticmethod\ndef from_bytes(bytes: bytes) -> P256PrivateKey",
+            "returns": "P256PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_pem",
+            "signature": "@staticmethod\ndef from_pem(pem: str) -> P256PrivateKey",
+            "returns": "P256PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "public_key",
+            "signature": "def public_key(self) -> P256PublicKey",
+            "returns": "P256PublicKey",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_bytes",
+            "signature": "def to_bytes(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_pem",
+            "signature": "def to_pem(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "sign",
+            "signature": "def sign(self, message: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "sign_der",
+            "signature": "def sign_der(self, message: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "diffie_hellman",
+            "signature": "def diffie_hellman(self, peer_public_key: P256PublicKey) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Secp256k1PublicKey",
+        "base": "",
+        "doc": "secp256k1 public key (Bitcoin / Ethereum / Web3 curve) supporting SEC1 bytes, PEM, and ECDSA verification.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "from_bytes",
+            "signature": "@staticmethod\ndef from_bytes(sec1: bytes) -> Secp256k1PublicKey",
+            "returns": "Secp256k1PublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_pem",
+            "signature": "@staticmethod\ndef from_pem(pem: str) -> Secp256k1PublicKey",
+            "returns": "Secp256k1PublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "to_bytes",
+            "signature": "def to_bytes(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_pem",
+            "signature": "def to_pem(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "verify",
+            "signature": "def verify(self, message: bytes, signature: bytes) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Secp256k1PrivateKey",
+        "base": "",
+        "doc": "secp256k1 private key supporting ECDSA signing, ECDH key exchange, and PKCS#8 PEM.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "generate",
+            "signature": "@staticmethod\ndef generate() -> Secp256k1PrivateKey",
+            "returns": "Secp256k1PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_bytes",
+            "signature": "@staticmethod\ndef from_bytes(bytes: bytes) -> Secp256k1PrivateKey",
+            "returns": "Secp256k1PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_pem",
+            "signature": "@staticmethod\ndef from_pem(pem: str) -> Secp256k1PrivateKey",
+            "returns": "Secp256k1PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "public_key",
+            "signature": "def public_key(self) -> Secp256k1PublicKey",
+            "returns": "Secp256k1PublicKey",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_bytes",
+            "signature": "def to_bytes(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_pem",
+            "signature": "def to_pem(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "sign",
+            "signature": "def sign(self, message: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "diffie_hellman",
+            "signature": "def diffie_hellman(self, peer_public_key: Secp256k1PublicKey) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Ed25519PublicKey",
+        "base": "",
+        "doc": "Ed25519 verifying key using strict signature verification (verify_strict) to reject malleable and small-order signatures.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "from_bytes",
+            "signature": "@staticmethod\ndef from_bytes(data: bytes) -> Ed25519PublicKey",
+            "returns": "Ed25519PublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_hex",
+            "signature": "@staticmethod\ndef from_hex(hex_str: str) -> Ed25519PublicKey",
+            "returns": "Ed25519PublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "to_bytes",
+            "signature": "def to_bytes(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_hex",
+            "signature": "def to_hex(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "verify",
+            "signature": "def verify(self, message: bytes, signature: bytes) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Ed25519PrivateKey",
+        "base": "",
+        "doc": "Ed25519 signing key powered by ed25519-dalek (32-byte seed, 64-byte deterministic signatures).",
+        "properties": [],
+        "methods": [
+          {
+            "name": "generate",
+            "signature": "@staticmethod\ndef generate() -> Ed25519PrivateKey",
+            "returns": "Ed25519PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_bytes",
+            "signature": "@staticmethod\ndef from_bytes(seed: bytes) -> Ed25519PrivateKey",
+            "returns": "Ed25519PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_hex",
+            "signature": "@staticmethod\ndef from_hex(hex_str: str) -> Ed25519PrivateKey",
+            "returns": "Ed25519PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "public_key",
+            "signature": "def public_key(self) -> Ed25519PublicKey",
+            "returns": "Ed25519PublicKey",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "sign",
+            "signature": "def sign(self, message: bytes) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_bytes",
+            "signature": "def to_bytes(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_hex",
+            "signature": "def to_hex(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "X25519PublicKey",
+        "base": "",
+        "doc": "X25519 Diffie-Hellman public key (32 bytes).",
+        "properties": [],
+        "methods": [
+          {
+            "name": "from_bytes",
+            "signature": "@staticmethod\ndef from_bytes(data: bytes) -> X25519PublicKey",
+            "returns": "X25519PublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_hex",
+            "signature": "@staticmethod\ndef from_hex(hex_str: str) -> X25519PublicKey",
+            "returns": "X25519PublicKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "to_bytes",
+            "signature": "def to_bytes(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_hex",
+            "signature": "def to_hex(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "X25519PrivateKey",
+        "base": "",
+        "doc": "X25519 Diffie-Hellman static secret key with RFC 7748 contributory check rejecting all-zero low-order shared secrets.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "generate",
+            "signature": "@staticmethod\ndef generate() -> X25519PrivateKey",
+            "returns": "X25519PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_bytes",
+            "signature": "@staticmethod\ndef from_bytes(data: bytes) -> X25519PrivateKey",
+            "returns": "X25519PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "from_hex",
+            "signature": "@staticmethod\ndef from_hex(hex_str: str) -> X25519PrivateKey",
+            "returns": "X25519PrivateKey",
+            "doc": "",
+            "is_static": true
+          },
+          {
+            "name": "public_key",
+            "signature": "def public_key(self) -> X25519PublicKey",
+            "returns": "X25519PublicKey",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "diffie_hellman",
+            "signature": "def diffie_hellman(self, peer_public_key: X25519PublicKey) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_bytes",
+            "signature": "def to_bytes(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "to_hex",
+            "signature": "def to_hex(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Hasher",
+        "base": "",
+        "doc": "Incremental streaming hasher supporting chunked .update() across sha256, sha384, sha512, sha3_256, sha3_512, blake2b, blake2s, blake3, sha1, and md5.",
+        "properties": [
+          {
+            "name": "name",
+            "type": "str"
+          }
+        ],
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "def __init__(self, algorithm: str='sha256') -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "update",
+            "signature": "def update(self, data: BytesLike) -> None",
+            "returns": "None",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "digest",
+            "signature": "def digest(self) -> bytes",
+            "returns": "bytes",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "hexdigest",
+            "signature": "def hexdigest(self) -> str",
+            "returns": "str",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "copy",
+            "signature": "def copy(self) -> Hasher",
+            "returns": "Hasher",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "generate_self_signed_cert",
+        "is_async": false,
+        "signature": "def generate_self_signed_cert(common_name: str='localhost', san_dns: list[str] | None=None, valid_days: int=365) -> dict[str, Any]",
+        "params": [],
+        "returns": "dict[str, Any]",
+        "doc": "Generate a Pure-Rust self-signed X.509 v3 Ed25519 certificate and PKCS#8 private key (PEM + DER, SAN DNS support, UTCTime/GeneralizedTime)."
+      },
+      {
+        "name": "parse_x509_cert",
+        "is_async": false,
+        "signature": "def parse_x509_cert(cert_pem_or_der: BytesLike) -> dict[str, Any]",
+        "params": [],
+        "returns": "dict[str, Any]",
+        "doc": "Parse any PEM or DER X.509 certificate and return subject, issuer, serial_hex, validity dates, SAN DNS names, is_ca, and SHA-256 fingerprint."
+      },
+      {
+        "name": "argon2_hash",
+        "is_async": false,
+        "signature": "def argon2_hash(password: BytesLike) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Hash a password with Argon2id (OWASP recommended defaults) and return a standard PHC string."
+      },
+      {
+        "name": "argon2_verify",
+        "is_async": false,
+        "signature": "def argon2_verify(password: BytesLike, phc_hash: str) -> bool",
+        "params": [],
+        "returns": "bool",
+        "doc": "Verify a password against an Argon2 PHC string with DoS bounds on m_cost, t_cost, and p_cost."
+      },
+      {
+        "name": "bcrypt_hash",
+        "is_async": false,
+        "signature": "def bcrypt_hash(password: BytesLike, cost: int=12) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Hash a password using bcrypt (default cost=12)."
+      },
+      {
+        "name": "bcrypt_verify",
+        "is_async": false,
+        "signature": "def bcrypt_verify(password: BytesLike, hash_str: str) -> bool",
+        "params": [],
+        "returns": "bool",
+        "doc": "Verify a password against a bcrypt hash string (with ASCII safety guard)."
+      },
+      {
+        "name": "scrypt_kdf",
+        "is_async": false,
+        "signature": "def scrypt_kdf(password: BytesLike, salt: bytes, log_n: int=15, r: int=8, p: int=1, dklen: int=32) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Derive a key using scrypt with safe parameter bounds (log_n<=20, r<=32, p<=16, dklen<=4096)."
+      },
+      {
+        "name": "pbkdf2_sha256",
+        "is_async": false,
+        "signature": "def pbkdf2_sha256(password: BytesLike, salt: bytes, iterations: int=600000, dklen: int=32) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Derive a key using PBKDF2-HMAC-SHA256 (default 600,000 iterations)."
+      },
+      {
+        "name": "pbkdf2_sha512",
+        "is_async": false,
+        "signature": "def pbkdf2_sha512(password: BytesLike, salt: bytes, iterations: int=600000, dklen: int=32) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Derive a key using PBKDF2-HMAC-SHA512 (default 600,000 iterations)."
+      },
+      {
+        "name": "hkdf_sha256",
+        "is_async": false,
+        "signature": "def hkdf_sha256(ikm: bytes, salt: bytes=b'', info: bytes=b'', length: int=32) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Derive key material using RFC 5869 HKDF-SHA256 (1..8160 bytes)."
+      },
+      {
+        "name": "hkdf_sha512",
+        "is_async": false,
+        "signature": "def hkdf_sha512(ikm: bytes, salt: bytes=b'', info: bytes=b'', length: int=32) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Derive key material using RFC 5869 HKDF-SHA512 (1..16320 bytes)."
+      },
+      {
+        "name": "sha256",
+        "is_async": false,
+        "signature": "def sha256(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot SHA-256 digest (32 bytes) with zero-copy PyBytes fast path."
+      },
+      {
+        "name": "sha384",
+        "is_async": false,
+        "signature": "def sha384(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot SHA-384 digest (48 bytes)."
+      },
+      {
+        "name": "sha512",
+        "is_async": false,
+        "signature": "def sha512(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot SHA-512 digest (64 bytes)."
+      },
+      {
+        "name": "sha3_256",
+        "is_async": false,
+        "signature": "def sha3_256(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot SHA3-256 (Keccak) digest (32 bytes)."
+      },
+      {
+        "name": "sha3_512",
+        "is_async": false,
+        "signature": "def sha3_512(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot SHA3-512 (Keccak) digest (64 bytes)."
+      },
+      {
+        "name": "blake2b",
+        "is_async": false,
+        "signature": "def blake2b(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot BLAKE2b-512 digest (64 bytes)."
+      },
+      {
+        "name": "blake2s",
+        "is_async": false,
+        "signature": "def blake2s(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot BLAKE2s-256 digest (32 bytes)."
+      },
+      {
+        "name": "sha1",
+        "is_async": false,
+        "signature": "def sha1(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot SHA-1 digest (20 bytes, legacy compatibility only)."
+      },
+      {
+        "name": "md5",
+        "is_async": false,
+        "signature": "def md5(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot MD5 digest (16 bytes, legacy checksums only)."
+      },
+      {
+        "name": "blake3",
+        "is_async": false,
+        "signature": "def blake3(data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute one-shot SIMD-accelerated BLAKE3 digest (32 bytes)."
+      },
+      {
+        "name": "blake3_keyed",
+        "is_async": false,
+        "signature": "def blake3_keyed(key: bytes, data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute a keyed BLAKE3 MAC (32-byte key)."
+      },
+      {
+        "name": "blake3_derive_key",
+        "is_async": false,
+        "signature": "def blake3_derive_key(context: str, key_material: bytes) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Derive a 32-byte key using BLAKE3 key derivation mode with a domain-separation context string."
+      },
+      {
+        "name": "hexdigest",
+        "is_async": false,
+        "signature": "def hexdigest(algorithm: str, data: BytesLike) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Compute a lowercase hexadecimal digest for any supported hash algorithm name."
+      },
+      {
+        "name": "hmac_sha256",
+        "is_async": false,
+        "signature": "def hmac_sha256(key: BytesLike, data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute an HMAC-SHA256 tag (32 bytes)."
+      },
+      {
+        "name": "hmac_sha512",
+        "is_async": false,
+        "signature": "def hmac_sha512(key: BytesLike, data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute an HMAC-SHA512 tag (64 bytes)."
+      },
+      {
+        "name": "hmac_sha1",
+        "is_async": false,
+        "signature": "def hmac_sha1(key: BytesLike, data: BytesLike) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Compute an HMAC-SHA1 tag (20 bytes)."
+      },
+      {
+        "name": "hmac_verify",
+        "is_async": false,
+        "signature": "def hmac_verify(key: BytesLike, data: BytesLike, signature: bytes | str, algo: str='sha256') -> bool",
+        "params": [],
+        "returns": "bool",
+        "doc": "Verify an HMAC tag (bytes or hex string) in constant time."
+      },
+      {
+        "name": "constant_time_eq",
+        "is_async": false,
+        "signature": "def constant_time_eq(a: BytesLike, b: BytesLike) -> bool",
+        "params": [],
+        "returns": "bool",
+        "doc": "Compare two byte sequences or strings in constant time (immune to timing attacks)."
+      },
+      {
+        "name": "jwt_encode",
+        "is_async": false,
+        "signature": "def jwt_encode(payload: dict[str, Any], key: BytesLike | Ed25519PrivateKey | RsaPrivateKey | P256PrivateKey, alg: str='HS256', exp_seconds: int | None=None) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Encode and sign a JWT using HS256, HS512, EdDSA, RS256, or canonical low-S ES256."
+      },
+      {
+        "name": "jwt_decode",
+        "is_async": false,
+        "signature": "def jwt_decode(token: str, key: BytesLike | Ed25519PublicKey | RsaPublicKey | P256PublicKey, alg: str='HS256', verify_exp: bool=True) -> dict[str, Any]",
+        "params": [],
+        "returns": "dict[str, Any]",
+        "doc": "Verify and decode a JWT with strict algorithm pinning, strict ES256 raw 64B low-S checks, and strict exp/nbf validation."
+      },
+      {
+        "name": "verify_webapp_init_data",
+        "is_async": false,
+        "signature": "def verify_webapp_init_data(init_data: str, bot_token: str, max_age: int | None=86400) -> dict[str, Any]",
+        "params": [],
+        "returns": "dict[str, Any]",
+        "doc": "Verify Telegram Mini App (WebApp) initData HMAC-SHA256 signature, reject duplicate keys and expired/future auth_date, and return parsed fields."
+      },
+      {
+        "name": "verify_login_widget",
+        "is_async": false,
+        "signature": "def verify_login_widget(auth_data: dict[str, Any], bot_token: str, max_age: int | None=86400) -> bool",
+        "params": [],
+        "returns": "bool",
+        "doc": "Verify Telegram Login Widget payload HMAC-SHA256 signature and auth_date freshness."
+      },
+      {
+        "name": "random_bytes",
+        "is_async": false,
+        "signature": "def random_bytes(length: int) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Generate cryptographically secure random bytes from the OS CSPRNG (capped at 64 MiB)."
+      },
+      {
+        "name": "token_hex",
+        "is_async": false,
+        "signature": "def token_hex(nbytes: int=32) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Generate a cryptographically secure lowercase hex token."
+      },
+      {
+        "name": "token_urlsafe",
+        "is_async": false,
+        "signature": "def token_urlsafe(nbytes: int=32) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Generate a cryptographically secure URL-safe Base64 token."
+      },
+      {
+        "name": "b64encode",
+        "is_async": false,
+        "signature": "def b64encode(data: BytesLike) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Encode bytes or string as standard Base64."
+      },
+      {
+        "name": "b64decode",
+        "is_async": false,
+        "signature": "def b64decode(encoded: str) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Decode standard Base64 into bytes."
+      },
+      {
+        "name": "b64url_encode",
+        "is_async": false,
+        "signature": "def b64url_encode(data: BytesLike) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Encode bytes or string as URL-safe Base64 (unpadded)."
+      },
+      {
+        "name": "b64url_decode",
+        "is_async": false,
+        "signature": "def b64url_decode(encoded: str) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Decode URL-safe Base64 (padded or unpadded) into bytes."
+      },
+      {
+        "name": "hex_encode",
+        "is_async": false,
+        "signature": "def hex_encode(data: BytesLike) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Encode bytes or string as lowercase hexadecimal."
+      },
+      {
+        "name": "hex_decode",
+        "is_async": false,
+        "signature": "def hex_decode(encoded: str) -> bytes",
+        "params": [],
+        "returns": "bytes",
+        "doc": "Decode hexadecimal string into bytes."
       }
     ]
   }

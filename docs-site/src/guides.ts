@@ -671,4 +671,127 @@ async def fetch_file(client, message):
       },
     ],
   },
+  {
+    id: 'crypto',
+    title: 'Cryptography (Pure Rust)',
+    summary: 'Full AEAD, Fernet, RSA, ECC, X.509, JWT, Passwords & Telegram Auth — zero OpenSSL.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'GramRs ships a complete, audited Pure-Rust cryptography suite exposed as `from gramrs import crypto`. It replaces heavy C/OpenSSL dependencies with native RustCrypto, dalek-cryptography, BLAKE3, and x509-parser wheels that install cleanly across all 10 platforms (including Android Termux and Windows ARM64) and release the Python GIL automatically on large payloads.',
+      },
+      {
+        type: 'callout',
+        tone: 'tip',
+        title: '100% Wire-Compatible Fernet & Hardened Defaults',
+        text: 'gramrs.crypto.Fernet is bidirectionally wire-compatible with cryptography.fernet.Fernet (Encrypt-then-MAC with 60s future clock-skew protection). Ed25519 uses strict verification (verify_strict), X25519 rejects low-order all-zero shared secrets, and JWT enforces strict algorithm pinning and canonical low-S ES256.',
+      },
+      {
+        type: 'heading',
+        text: 'Authenticated Encryption (AES-GCM, ChaCha20, Fernet, SecretBox)',
+      },
+      {
+        type: 'code',
+        title: 'symmetric_aead.py',
+        lang: 'python',
+        code: `from gramrs import crypto
+
+# 1. AES-256-GCM (auto-nonce seal/open or explicit nonce + AAD)
+aes = crypto.AesGcm(crypto.AesGcm.generate_key(256))
+sealed = aes.seal(b"session payload", aad=b"user:42")
+assert aes.open(sealed, aad=b"user:42") == b"session payload"
+
+# 2. XChaCha20-Poly1305 & high-level SecretBox (TTL checked after AEAD verify)
+box = crypto.SecretBox(crypto.SecretBox.generate_key())
+token = box.encrypt(b"api-secret")
+assert box.decrypt(token, ttl=300) == b"api-secret"
+
+# 3. Standard Fernet (100% compatible with cryptography.fernet.Fernet)
+fernet = crypto.Fernet(crypto.Fernet.generate_key())
+ftok = fernet.encrypt(b"portable encrypted token")
+assert fernet.decrypt(ftok, ttl=60) == b"portable encrypted token"`,
+      },
+      {
+        type: 'heading',
+        text: 'Asymmetric Keys (RSA, Ed25519, X25519, P-256, secp256k1)',
+      },
+      {
+        type: 'code',
+        title: 'asymmetric_keys.py',
+        lang: 'python',
+        code: `from gramrs import crypto
+
+# RSA-2048 OAEP encryption + PSS signing + PEM/DER export
+rsa_sk = crypto.RsaPrivateKey.generate(2048)
+rsa_pk = crypto.RsaPublicKey.from_pem(rsa_sk.public_key().to_pem())
+ct = rsa_pk.encrypt_oaep(b"secret key")
+assert rsa_sk.decrypt_oaep(ct) == b"secret key"
+sig = rsa_sk.sign_pss(b"payload")
+assert rsa_pk.verify_pss(b"payload", sig)
+
+# Ed25519 fast signing (strict verification) & X25519 ECDH
+ed_sk = crypto.Ed25519PrivateKey.generate()
+assert ed_sk.public_key().verify(b"msg", ed_sk.sign(b"msg"))
+
+alice = crypto.X25519PrivateKey.generate()
+bob = crypto.X25519PrivateKey.generate()
+assert alice.diffie_hellman(bob.public_key()) == bob.diffie_hellman(alice.public_key())
+
+# NIST P-256 & secp256k1 (ECDSA + ECDH + PKCS#8 PEM)
+p256_sk = crypto.P256PrivateKey.generate()
+assert p256_sk.public_key().verify(b"tx", p256_sk.sign(b"tx"))`,
+      },
+      {
+        type: 'heading',
+        text: 'Passwords, KDFs & Streaming Multi-GB Hashing',
+      },
+      {
+        type: 'code',
+        title: 'kdf_and_hashing.py',
+        lang: 'python',
+        code: `from gramrs import crypto
+
+# Argon2id & bcrypt password hashing
+phc = crypto.argon2_hash("correct-horse-battery-staple")
+assert crypto.argon2_verify("correct-horse-battery-staple", phc)
+
+bc = crypto.bcrypt_hash("legacy-password", cost=12)
+assert crypto.bcrypt_verify("legacy-password", bc)
+
+# Key derivation (HKDF, PBKDF2, scrypt)
+subkey = crypto.hkdf_sha256(b"master-key", salt=b"salt", info=b"session-v1", length=32)
+
+# Streaming Hasher (sha256, sha3_256, blake2b, blake3, etc.)
+h = crypto.Hasher("blake3")
+with open("large_file.bin", "rb") as f:
+    for chunk in iter(lambda: f.read(65536), b""):
+        h.update(chunk)
+print("BLAKE3:", h.hexdigest())`,
+      },
+      {
+        type: 'heading',
+        text: 'JWT (HS256/HS512/EdDSA/RS256/ES256), X.509 & Telegram Auth',
+      },
+      {
+        type: 'code',
+        title: 'jwt_x509_telegram.py',
+        lang: 'python',
+        code: `from gramrs import crypto
+
+# JWT with EdDSA (also supports HS256, HS512, RS256, ES256)
+ed_sk = crypto.Ed25519PrivateKey.generate()
+jwt_token = crypto.jwt_encode({"sub": "user_42", "role": "admin"}, ed_sk, alg="EdDSA", exp_seconds=3600)
+claims = crypto.jwt_decode(jwt_token, ed_sk.public_key(), alg="EdDSA")
+
+# Self-signed X.509 v3 Ed25519 cert + PEM/DER parser
+cert = crypto.generate_self_signed_cert("api.example.com", san_dns=["api.example.com"], valid_days=365)
+info = crypto.parse_x509_cert(cert["cert_pem"])
+print(info["subject"], info["sha256_fingerprint"])
+
+# Verify Telegram Mini App initData (constant-time HMAC + auth_date freshness)
+verified = crypto.verify_webapp_init_data(init_data_str, bot_token="123456:ABC...", max_age=86400)
+print("Telegram user:", verified["user"])`,
+      },
+    ],
+  },
 ];

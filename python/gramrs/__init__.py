@@ -55,7 +55,7 @@ def _ensure_android_libpython() -> None:
 
 _ensure_android_libpython()
 
-from . import db, enums, errors, filters, handlers, http, types
+from . import crypto, db, enums, errors, filters, handlers, http, types
 from .gramrs import (
     BotCommand,
     Button,
@@ -532,6 +532,7 @@ __all__ = [
     "User",
     "aes_ige_decrypt",
     "aes_ige_encrypt",
+    "crypto",
     "db",
     "enums",
     "errors",

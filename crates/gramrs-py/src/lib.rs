@@ -1,4 +1,5 @@
 pub mod calls;
+pub mod crypto;
 pub mod client;
 pub mod db;
 pub mod dispatcher;
@@ -93,6 +94,7 @@ fn gramrs(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     db::register_db_submodule(py, m)?;
     http::register_http_submodule(py, m)?;
     calls::register_calls_submodule(py, m)?;
+    crypto::register_crypto_submodule(py, m)?;
 
     // Core client & decorator
     m.add_class::<client::Client>()?;
