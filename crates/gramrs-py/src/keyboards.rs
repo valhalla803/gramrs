@@ -251,32 +251,32 @@ impl Button {
     #[staticmethod]
     pub fn inline(text: String, data: Option<String>) -> InlineKeyboardButton {
         let cb = data.unwrap_or_else(|| text.clone());
-        InlineKeyboardButton::new(text, Some(cb), None, None, None, None, None)
+        InlineKeyboardButton::new(text, Some(cb), None, None, None, None, None, None, None)
     }
 
     #[staticmethod]
     pub fn url(text: String, url: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, Some(url), None, None, None, None)
+        InlineKeyboardButton::new(text, None, Some(url), None, None, None, None, None, None)
     }
 
     #[staticmethod]
     #[pyo3(signature = (text, query="".to_string(), same_peer=false))]
     pub fn switch_inline(text: String, query: String, same_peer: bool) -> InlineKeyboardButton {
         if same_peer {
-            InlineKeyboardButton::new(text, None, None, None, Some(query), None, None)
+            InlineKeyboardButton::new(text, None, None, None, Some(query), None, None, None, None)
         } else {
-            InlineKeyboardButton::new(text, None, None, Some(query), None, None, None)
+            InlineKeyboardButton::new(text, None, None, Some(query), None, None, None, None, None)
         }
     }
 
     #[staticmethod]
     pub fn web_app(text: String, url: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, None, None, None, Some(url), None)
+        InlineKeyboardButton::new(text, None, None, None, None, Some(url), None, None, None)
     }
 
     #[staticmethod]
     pub fn copy(text: String, copy_text: String) -> InlineKeyboardButton {
-        InlineKeyboardButton::new(text, None, None, None, None, None, Some(copy_text))
+        InlineKeyboardButton::new(text, None, None, None, None, None, Some(copy_text), None, None)
     }
 
     #[staticmethod]
@@ -335,6 +335,8 @@ impl InlineKeyboard {
                     None,
                     None,
                     None,
+                    None,
+                    None,
                 ));
             } else {
                 return Err(PyTypeError::new_err(
@@ -348,7 +350,7 @@ impl InlineKeyboard {
 
     pub fn url(mut slf: PyRefMut<'_, Self>, text: String, url: String) -> PyRefMut<'_, Self> {
         slf.rows
-            .push(vec![InlineKeyboardButton::new(text, None, Some(url), None, None, None, None)]);
+            .push(vec![InlineKeyboardButton::new(text, None, Some(url), None, None, None, None, None, None)]);
         slf
     }
 

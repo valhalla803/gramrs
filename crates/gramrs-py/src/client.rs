@@ -4,7 +4,7 @@ use std::time::Duration;
 
 use gramrs_mtproto::{
     BirthdayInfo, FilterExpr, PeerRef, ProxyConfig, ReactionInput, SendMediaOptions,
-    RichMessageInput, SendMessageOptions, ShippingOptionInput, TelegramClient, WaiterKind,
+    SendMessageOptions, ShippingOptionInput, TelegramClient, WaiterKind,
     WaiterSpec,
 };
 use pyo3::exceptions::PyTypeError;

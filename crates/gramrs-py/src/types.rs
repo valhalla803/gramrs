@@ -8,7 +8,7 @@ use gramrs_mtproto::{
     ForumTopicInfo, IncomingCallbackQuery, IncomingChatJoinRequest, IncomingChatMemberUpdated,
     IncomingEvent, IncomingInlineQuery, IncomingMessage, IncomingMessageReaction, InviteLinkInfo,
     MediaInfo, PeerRef, PollInfo, PollOptionInfo, ProgressCallback, QrLoginToken, ReactionInput,
-    RichMessageInput, SendMediaOptions, SendMessageOptions, SentCodeInfo, TelegramClient, UserInfo,
+    SendMediaOptions, SendMessageOptions, SentCodeInfo, TelegramClient, UserInfo,
 };
 use pyo3::exceptions::PyTypeError;
 use pyo3::prelude::*;
