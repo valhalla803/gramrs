@@ -13,11 +13,11 @@
       "enums": 9,
       "errors": 34,
       "functions": 8,
-      "tl_functions": 754,
-      "tl_constructors": 1541,
+      "tl_functions": 913,
+      "tl_constructors": 1793,
       "db": 114,
       "http": 39,
-      "crypto": 61
+      "crypto": 169
     }
   },
   "categories": [
@@ -28,7 +28,7 @@
     "Chats, Channels & Forums",
     "Users & Account",
     "Bots, Inline & Payments",
-    "Layer 237 & Rich Messages",
+    "Layer 222 & Modern Features",
     "Utilities & Misc"
   ],
   "methods": [
@@ -741,6 +741,24 @@
       "returns": "HandlerDecorator",
       "doc": "Decorator to register a handler for shipping query events.",
       "example": "@app.on_shipping_query() async def handler(client, update): print(update)",
+      "source": "rust"
+    },
+    {
+      "name": "on_stopped_message_generation",
+      "category": "Handlers & Lifecycle",
+      "is_async": false,
+      "signature": "def on_stopped_message_generation(group: int = 0) -> HandlerDecorator",
+      "params": [
+        {
+          "name": "group",
+          "type": "int",
+          "default": "0",
+          "required": false
+        }
+      ],
+      "returns": "HandlerDecorator",
+      "doc": "Registers a handler called when a user clicks Stop on a streaming draft (`send_rich_message_draft(can_stop=True)`).",
+      "example": "@app.on_stopped_message_generation() async def handler(client, update): print(update)",
       "source": "rust"
     },
     {
@@ -5201,6 +5219,96 @@
       "source": "rust"
     },
     {
+      "name": "edit_ephemeral_message",
+      "category": "Users & Account",
+      "is_async": true,
+      "signature": "async def edit_ephemeral_message(chat_id: int | str, user_id: int | str, message_id: int, text: str | None = None, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, parse_mode: str | None = None, reply_markup: Any | None = None, buttons: Any | None = None) -> Message",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "message_id",
+          "type": "int",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "dict[str, str] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "rtl",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "noautolink",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "parse_mode",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "reply_markup",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "buttons",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "Message",
+      "doc": "Edit ephemeral message.",
+      "example": "result = await app.edit_ephemeral_message(\"me\", 123456789, 1)",
+      "source": "rust"
+    },
+    {
       "name": "edit_message_caption",
       "category": "Users & Account",
       "is_async": true,
@@ -5336,6 +5444,78 @@
       "returns": "Any",
       "doc": "Edit message text.",
       "example": "result = await app.edit_message_text(\"me\", \"...\", \"Hello from GramRs!\")",
+      "source": "rust"
+    },
+    {
+      "name": "edit_rich_message",
+      "category": "Users & Account",
+      "is_async": true,
+      "signature": "async def edit_rich_message(chat_id: int | str, message_id: int, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any | None = None, buttons: Any | None = None) -> Message",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "message_id",
+          "type": "int",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "dict[str, str] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "rtl",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "noautolink",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "reply_markup",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "buttons",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "Message",
+      "doc": "Edit rich message.",
+      "example": "result = await app.edit_rich_message(\"me\", 1)",
       "source": "rust"
     },
     {
@@ -5672,6 +5852,108 @@
       "source": "python"
     },
     {
+      "name": "send_ephemeral_message",
+      "category": "Users & Account",
+      "is_async": true,
+      "signature": "async def send_ephemeral_message(chat_id: int | str, user_id: int | str, text: str | None = None, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, parse_mode: str | None = None, reply_to_message_id: int | None = None, reply_markup: Any | None = None, buttons: Any | None = None, protect_content: bool = False, invert_media: bool = False) -> Message",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "dict[str, str] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "rtl",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "noautolink",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "parse_mode",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "reply_to_message_id",
+          "type": "int | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "reply_markup",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "buttons",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "protect_content",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "invert_media",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        }
+      ],
+      "returns": "Message",
+      "doc": "Send ephemeral message to a chat or user.",
+      "example": "result = await app.send_ephemeral_message(\"me\", 123456789)",
+      "source": "rust"
+    },
+    {
       "name": "send_message",
       "category": "Users & Account",
       "is_async": true,
@@ -5771,6 +6053,210 @@
       "returns": "Any",
       "doc": "Send message to a chat or user.",
       "example": "result = await app.send_message(\"me\", \"Hello from GramRs!\")",
+      "source": "rust"
+    },
+    {
+      "name": "send_rich_message",
+      "category": "Users & Account",
+      "is_async": true,
+      "signature": "async def send_rich_message(chat_id: int | str, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_to_message_id: int | None = None, message_thread_id: int | None = None, quote_text: str | None = None, reply_markup: Any | None = None, buttons: Any | None = None, disable_web_page_preview: bool = False, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, invert_media: bool = False, schedule_date: int | None = None, effect_id: int | None = None) -> Message",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "dict[str, str] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "rtl",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "noautolink",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "reply_to_message_id",
+          "type": "int | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "message_thread_id",
+          "type": "int | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "quote_text",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "reply_markup",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "buttons",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "disable_web_page_preview",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "disable_notification",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "silent",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "protect_content",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "invert_media",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "schedule_date",
+          "type": "int | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "effect_id",
+          "type": "int | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "Message",
+      "doc": "Send rich message to a chat or user.",
+      "example": "result = await app.send_rich_message(\"me\", markdown=\"...\")",
+      "source": "rust"
+    },
+    {
+      "name": "send_rich_message_draft",
+      "category": "Users & Account",
+      "is_async": true,
+      "signature": "async def send_rich_message_draft(chat_id: int | str, random_id: int, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, can_stop: bool = False, keep_on_stop: bool = True, message_thread_id: int | None = None) -> bool",
+      "params": [
+        {
+          "name": "chat_id",
+          "type": "int | str",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "random_id",
+          "type": "int",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "dict[str, str] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "rtl",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "noautolink",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "can_stop",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "keep_on_stop",
+          "type": "bool",
+          "default": "True",
+          "required": false
+        },
+        {
+          "name": "message_thread_id",
+          "type": "int | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "bool",
+      "doc": "Send rich message draft to a chat or user.",
+      "example": "result = await app.send_rich_message_draft(\"me\", 1)",
       "source": "rust"
     },
     {
@@ -6374,6 +6860,72 @@
       "source": "rust"
     },
     {
+      "name": "edit_inline_rich_message",
+      "category": "Bots, Inline & Payments",
+      "is_async": true,
+      "signature": "async def edit_inline_rich_message(inline_message_id: bytes, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any | None = None, buttons: Any | None = None) -> bool",
+      "params": [
+        {
+          "name": "inline_message_id",
+          "type": "bytes",
+          "default": null,
+          "required": true
+        },
+        {
+          "name": "markdown",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "str | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "blocks",
+          "type": "list[dict[str, Any]] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "dict[str, str] | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "rtl",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "noautolink",
+          "type": "bool",
+          "default": "False",
+          "required": false
+        },
+        {
+          "name": "reply_markup",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        },
+        {
+          "name": "buttons",
+          "type": "Any | None",
+          "default": "None",
+          "required": false
+        }
+      ],
+      "returns": "bool",
+      "doc": "Edit inline rich message.",
+      "example": "result = await app.edit_inline_rich_message(b\"payload\", markdown=\"...\")",
+      "source": "rust"
+    },
+    {
       "name": "edit_inline_text",
       "category": "Bots, Inline & Payments",
       "is_async": true,
@@ -6771,7 +7323,7 @@
     },
     {
       "name": "add_checklist_tasks",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def add_checklist_tasks(chat_id, essage_id: int, asks: list[tuple[int, str]]) -> Any",
       "params": [
@@ -6801,7 +7353,7 @@
     },
     {
       "name": "apply_boost",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def apply_boost(chat_id, slots: list[int] | None = None) -> Any",
       "params": [
@@ -6825,7 +7377,7 @@
     },
     {
       "name": "apply_gift_code",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def apply_gift_code(slug: str) -> Any",
       "params": [
@@ -6843,7 +7395,7 @@
     },
     {
       "name": "can_post_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def can_post_stories(chat_id: Any | None = None) -> Any",
       "params": [
@@ -6861,7 +7413,7 @@
     },
     {
       "name": "check_gift_code",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def check_gift_code(slug: str) -> Any",
       "params": [
@@ -6879,7 +7431,7 @@
     },
     {
       "name": "convert_gift_to_stars",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def convert_gift_to_stars(msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -6915,7 +7467,7 @@
     },
     {
       "name": "copy_story",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def copy_story(chat_id, from_chat_id, story_id: int, caption: str | None = None, parse_mode: str | None = None, disable_notification: bool = False) -> Any",
       "params": [
@@ -6963,7 +7515,7 @@
     },
     {
       "name": "create_business_chat_link",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def create_business_chat_link(message, title = None, parse_mode: str | None = None) -> Any",
       "params": [
@@ -6993,7 +7545,7 @@
     },
     {
       "name": "create_gift_collection",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def create_gift_collection(peer_id, title, msg_ids = None) -> Any",
       "params": [
@@ -7023,7 +7575,7 @@
     },
     {
       "name": "create_story_album",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def create_story_album(chat_id, itle: str, story_ids: list[int]) -> Any",
       "params": [
@@ -7053,7 +7605,7 @@
     },
     {
       "name": "delete_business_chat_link",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def delete_business_chat_link(slug: str) -> Any",
       "params": [
@@ -7071,7 +7623,7 @@
     },
     {
       "name": "delete_chat_history",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def delete_chat_history(chat_id, just_clear: bool = False, revoke: bool = False, max_id = 0) -> Any",
       "params": [
@@ -7107,7 +7659,7 @@
     },
     {
       "name": "delete_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def delete_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -7131,7 +7683,7 @@
     },
     {
       "name": "delete_story_album",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def delete_story_album(chat_id, album_id: int) -> Any",
       "params": [
@@ -7155,7 +7707,7 @@
     },
     {
       "name": "delete_user_history",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def delete_user_history(chat, ser) -> Any",
       "params": [
@@ -7179,7 +7731,7 @@
     },
     {
       "name": "edit_story_caption",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def edit_story_caption(chat_id, story_id: int, caption: str, parse_mode: str | None = None) -> Any",
       "params": [
@@ -7215,7 +7767,7 @@
     },
     {
       "name": "edit_story_media",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def edit_story_media(chat_id, story_id: int, edia: str) -> Any",
       "params": [
@@ -7245,7 +7797,7 @@
     },
     {
       "name": "edit_story_privacy",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def edit_story_privacy(chat_id, story_id: int, privacy: str) -> Any",
       "params": [
@@ -7275,7 +7827,7 @@
     },
     {
       "name": "export_story_link",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def export_story_link(chat_id, story_id: int) -> Any",
       "params": [
@@ -7299,7 +7851,7 @@
     },
     {
       "name": "forward_story",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def forward_story(chat_id, from_chat_id, story_id: int, caption: str | None = None, parse_mode: str | None = None, disable_notification: bool = False) -> Any",
       "params": [
@@ -7347,7 +7899,7 @@
     },
     {
       "name": "get_all_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_all_stories(hidden: bool = False) -> Any",
       "params": [
@@ -7365,7 +7917,7 @@
     },
     {
       "name": "get_archived_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_archived_stories(chat_id, offset_id: int = 0, limit: int = 50) -> Any",
       "params": [
@@ -7395,7 +7947,7 @@
     },
     {
       "name": "get_available_effects",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_available_effects() -> Any",
       "params": [],
@@ -7406,7 +7958,7 @@
     },
     {
       "name": "get_available_gifts",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_available_gifts() -> Any",
       "params": [],
@@ -7417,7 +7969,7 @@
     },
     {
       "name": "get_boosts",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_boosts(chat_id, gifts_only: bool = False, offset: str = '', limit: int = 50) -> Any",
       "params": [
@@ -7453,7 +8005,7 @@
     },
     {
       "name": "get_boosts_status",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_boosts_status(chat_id) -> Any",
       "params": [
@@ -7471,7 +8023,7 @@
     },
     {
       "name": "get_business_chat_links",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_business_chat_links() -> Any",
       "params": [],
@@ -7482,7 +8034,7 @@
     },
     {
       "name": "get_business_connection",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_business_connection(connection_id: str) -> Any",
       "params": [
@@ -7500,7 +8052,7 @@
     },
     {
       "name": "get_chat_gifts",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_chat_gifts(chat_id, offset: str = '', limit: int = 50) -> Any",
       "params": [
@@ -7530,7 +8082,7 @@
     },
     {
       "name": "get_chat_history",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": false,
       "signature": "def get_chat_history(chat_id, limit: int = 20, offset_id: int = 0, offset_date: int = 0, max_id: int = 0, min_id: int = 0) -> _AsyncList",
       "params": [
@@ -7578,7 +8130,7 @@
     },
     {
       "name": "get_chat_history_count",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_chat_history_count(chat_id) -> Any",
       "params": [
@@ -7596,7 +8148,7 @@
     },
     {
       "name": "get_chat_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_chat_stories(chat_id) -> Any",
       "params": [
@@ -7614,7 +8166,7 @@
     },
     {
       "name": "get_default_emoji_statuses",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_default_emoji_statuses() -> Any",
       "params": [],
@@ -7625,7 +8177,7 @@
     },
     {
       "name": "get_gift_collections",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_gift_collections(peer_id) -> Any",
       "params": [
@@ -7643,7 +8195,7 @@
     },
     {
       "name": "get_my_boosts",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_my_boosts() -> Any",
       "params": [],
@@ -7654,7 +8206,7 @@
     },
     {
       "name": "get_pinned_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_pinned_stories(chat_id, offset_id: int = 0, limit: int = 50) -> Any",
       "params": [
@@ -7684,7 +8236,7 @@
     },
     {
       "name": "get_quick_replies",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_quick_replies() -> Any",
       "params": [],
@@ -7695,7 +8247,7 @@
     },
     {
       "name": "get_stars_balance",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_stars_balance(chat_id: Any | None = None, ton = False) -> Any",
       "params": [
@@ -7719,7 +8271,7 @@
     },
     {
       "name": "get_stars_transactions",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_stars_transactions(chat_id: Any | None = None, inbound: bool = False, outbound: bool = False, ascending: bool = False, ton = False, offset: str = '', limit: int = 50) -> Any",
       "params": [
@@ -7773,7 +8325,7 @@
     },
     {
       "name": "get_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -7797,7 +8349,7 @@
     },
     {
       "name": "get_story_albums",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_story_albums(chat_id) -> Any",
       "params": [
@@ -7815,7 +8367,7 @@
     },
     {
       "name": "get_story_views",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def get_story_views(chat_id, story_id: int, query: str | None = None, offset: str = '', limit: int = 100) -> Any",
       "params": [
@@ -7857,7 +8409,7 @@
     },
     {
       "name": "hide_chat_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def hide_chat_stories(chat_id) -> Any",
       "params": [
@@ -7875,7 +8427,7 @@
     },
     {
       "name": "hide_gift",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def hide_gift(msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -7911,7 +8463,7 @@
     },
     {
       "name": "mark_checklist_tasks_as_done",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def mark_checklist_tasks_as_done(chat_id, message_id, marked_as_done = None, marked_as_not_done = None) -> Any",
       "params": [
@@ -7947,7 +8499,7 @@
     },
     {
       "name": "pin_chat_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def pin_chat_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -7971,7 +8523,7 @@
     },
     {
       "name": "qr_login_start",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def qr_login_start(except_ids: list[int] | None = None) -> Any",
       "params": [
@@ -7989,7 +8541,7 @@
     },
     {
       "name": "read_chat_history",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def read_chat_history(chat, max_id = 0) -> Any",
       "params": [
@@ -8013,7 +8565,7 @@
     },
     {
       "name": "read_chat_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def read_chat_stories(chat_id, ax_id: int) -> Any",
       "params": [
@@ -8037,7 +8589,7 @@
     },
     {
       "name": "refund_star_payment",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def refund_star_payment(ser_id, elegram_payment_charge_id: str) -> Any",
       "params": [
@@ -8061,7 +8613,7 @@
     },
     {
       "name": "save_gift",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def save_gift(msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -8097,7 +8649,7 @@
     },
     {
       "name": "send_checklist",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def send_checklist(chat_id, title, tasks, others_can_add_tasks: bool = False, others_can_mark_tasks_as_done: bool = True, reply_to_message_id: int | None = None, disable_notification: bool = False) -> Any",
       "params": [
@@ -8151,7 +8703,7 @@
     },
     {
       "name": "send_gift",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def send_gift(chat_id, gift_id: int, text = None, hide_my_name: bool = False, pay_for_upgrade: bool = False) -> Any",
       "params": [
@@ -8193,7 +8745,7 @@
     },
     {
       "name": "send_paid_media",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def send_paid_media(chat_id, stars_amount: int, media, caption: str | None = None, parse_mode: str | None = None, payload: str | None = None, reply_to_message_id: int | None = None, disable_notification: bool = False) -> Any",
       "params": [
@@ -8253,7 +8805,7 @@
     },
     {
       "name": "send_story",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def send_story(chat_id, media, caption: str | None = None, parse_mode: str | None = None, privacy: str = 'public', period: int | None = None, pinned: bool = False, protect_content: bool = False, albums: list[int] | None = None) -> Any",
       "params": [
@@ -8319,7 +8871,7 @@
     },
     {
       "name": "send_story_reaction",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def send_story_reaction(chat_id, story_id: int, emoji: Any | None = None, add_to_recent: bool = True) -> Any",
       "params": [
@@ -8355,7 +8907,7 @@
     },
     {
       "name": "set_emoji_status",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def set_emoji_status(emoji_status: Any | None = None, until_date = None) -> Any",
       "params": [
@@ -8379,7 +8931,7 @@
     },
     {
       "name": "set_personal_channel",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def set_personal_channel(chat_id: Any | None = None) -> Any",
       "params": [
@@ -8397,7 +8949,7 @@
     },
     {
       "name": "show_chat_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def show_chat_stories(chat_id) -> Any",
       "params": [
@@ -8415,7 +8967,7 @@
     },
     {
       "name": "transcribe_audio",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def transcribe_audio(chat_id, essage_id: int) -> Any",
       "params": [
@@ -8439,7 +8991,7 @@
     },
     {
       "name": "transfer_gift",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def transfer_gift(to_chat_id, msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -8481,7 +9033,7 @@
     },
     {
       "name": "unpin_chat_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def unpin_chat_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -8505,7 +9057,7 @@
     },
     {
       "name": "update_birthday",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def update_birthday(day: int | None = None, month = None, year: int | None = None, birthday: Any | None = None) -> Any",
       "params": [
@@ -8541,7 +9093,7 @@
     },
     {
       "name": "update_personal_channel",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def update_personal_channel(channel: Any | None = None) -> Any",
       "params": [
@@ -8559,7 +9111,7 @@
     },
     {
       "name": "upgrade_gift",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def upgrade_gift(keep_original_details: bool = False, msg_id = None, chat_id: Any | None = None, saved_id: int | None = None, slug: str | None = None) -> Any",
       "params": [
@@ -8601,7 +9153,7 @@
     },
     {
       "name": "view_stories",
-      "category": "Layer 237 & Rich Messages",
+      "category": "Layer 222 & Modern Features",
       "is_async": true,
       "signature": "async def view_stories(chat_id, story_ids: list[int]) -> Any",
       "params": [
@@ -9118,336 +9670,6 @@
       "returns": "Any",
       "doc": "Update status (Utilities & Misc).",
       "example": "result = await app.update_status(True)",
-      "source": "rust"
-    },
-    {
-      "name": "send_rich_message",
-      "category": "Layer 237 & Rich Messages",
-      "is_async": true,
-      "signature": "async def send_rich_message(chat_id: int | str, markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_to_message_id: int | None = None, message_thread_id: int | None = None, quote_text: str | None = None, reply_markup: Any = None, buttons: Any = None, disable_web_page_preview: bool = False, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, invert_media: bool = False, schedule_date: int | None = None, effect_id: int | None = None) -> Message",
-      "params": [
-        {
-          "name": "chat_id",
-          "type": "int | str",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "markdown",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "html",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "blocks",
-          "type": "list[dict[str, Any]] | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "files",
-          "type": "dict[str, str] | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "rtl",
-          "type": "bool",
-          "default": "False",
-          "required": false
-        },
-        {
-          "name": "noautolink",
-          "type": "bool",
-          "default": "False",
-          "required": false
-        },
-        {
-          "name": "buttons",
-          "type": "InlineKeyboardMarkup | None",
-          "default": "None",
-          "required": false
-        }
-      ],
-      "returns": "Message",
-      "doc": "Sends a Telegram Layer 237 Rich Message (up to 32,768 chars) using Markdown, HTML, or programmatic blocks. Supports file_id and automatic local file uploads in files={...}.",
-      "example": "await app.send_rich_message(chat_id, markdown=\"# Report\\n| A | B |\\n|---|---|\\n| 1 | 2 |\")",
-      "source": "rust"
-    },
-    {
-      "name": "edit_rich_message",
-      "category": "Layer 237 & Rich Messages",
-      "is_async": true,
-      "signature": "async def edit_rich_message(chat_id: int | str, message_id: int, markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any = None, buttons: Any = None) -> Message",
-      "params": [
-        {
-          "name": "chat_id",
-          "type": "int | str",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "message_id",
-          "type": "int",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "markdown",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "html",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "blocks",
-          "type": "list[dict[str, Any]] | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "files",
-          "type": "dict[str, str] | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "rtl",
-          "type": "bool",
-          "default": "False",
-          "required": false
-        },
-        {
-          "name": "noautolink",
-          "type": "bool",
-          "default": "False",
-          "required": false
-        }
-      ],
-      "returns": "Message",
-      "doc": "Edits an existing message with new Rich Message content (Markdown, HTML, or programmatic blocks).",
-      "example": "await app.edit_rich_message(chat_id, msg.id, markdown=\"## Updated Report\")",
-      "source": "rust"
-    },
-    {
-      "name": "send_rich_message_draft",
-      "category": "Layer 237 & Rich Messages",
-      "is_async": true,
-      "signature": "async def send_rich_message_draft(chat_id: int | str, random_id: int, markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, can_stop: bool = False, keep_on_stop: bool = True, message_thread_id: int | None = None) -> bool",
-      "params": [
-        {
-          "name": "chat_id",
-          "type": "int | str",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "random_id",
-          "type": "int",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "markdown",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "html",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "blocks",
-          "type": "list[dict[str, Any]] | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "can_stop",
-          "type": "bool",
-          "default": "False",
-          "required": false
-        },
-        {
-          "name": "keep_on_stop",
-          "type": "bool",
-          "default": "True",
-          "required": false
-        }
-      ],
-      "returns": "bool",
-      "doc": "Streams a live animated Rich Message draft in private chats (supports <tg-thinking> and Telegram's Stop button).",
-      "example": "await app.send_rich_message_draft(chat_id, draft_id, html=\"<tg-thinking>Thinking...</tg-thinking>\", can_stop=True)",
-      "source": "rust"
-    },
-    {
-      "name": "send_ephemeral_message",
-      "category": "Layer 237 & Rich Messages",
-      "is_async": true,
-      "signature": "async def send_ephemeral_message(chat_id: int | str, user_id: int | str, text: str | None = None, *, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, parse_mode: str | None = None, reply_to_message_id: int | None = None, reply_markup: Any = None, buttons: Any = None, protect_content: bool = False, invert_media: bool = False) -> Message",
-      "params": [
-        {
-          "name": "chat_id",
-          "type": "int | str",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "user_id",
-          "type": "int | str",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "text",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "markdown",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "html",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "blocks",
-          "type": "list[dict[str, Any]] | None",
-          "default": "None",
-          "required": false
-        }
-      ],
-      "returns": "Message",
-      "doc": "Sends an ephemeral message visible only to user_id inside chat_id (supports plain text or Rich Messages).",
-      "example": "await app.send_ephemeral_message(group_id, user_id, markdown=\"**Only you can see this**\")",
-      "source": "rust"
-    },
-    {
-      "name": "edit_ephemeral_message",
-      "category": "Layer 237 & Rich Messages",
-      "is_async": true,
-      "signature": "async def edit_ephemeral_message(chat_id: int | str, user_id: int | str, message_id: int, text: str | None = None, *, markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, parse_mode: str | None = None, reply_markup: Any = None, buttons: Any = None) -> Message",
-      "params": [
-        {
-          "name": "chat_id",
-          "type": "int | str",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "user_id",
-          "type": "int | str",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "message_id",
-          "type": "int",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "text",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "markdown",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "html",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "blocks",
-          "type": "list[dict[str, Any]] | None",
-          "default": "None",
-          "required": false
-        }
-      ],
-      "returns": "Message",
-      "doc": "Edits an ephemeral message visible only to user_id inside chat_id (plain text or Rich Message).",
-      "example": "await app.edit_ephemeral_message(group_id, user_id, msg.id, markdown=\"Updated ephemeral note\")",
-      "source": "rust"
-    },
-    {
-      "name": "edit_inline_rich_message",
-      "category": "Layer 237 & Rich Messages",
-      "is_async": true,
-      "signature": "async def edit_inline_rich_message(inline_message_id: bytes, markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any = None, buttons: Any = None) -> bool",
-      "params": [
-        {
-          "name": "inline_message_id",
-          "type": "bytes",
-          "default": null,
-          "required": true
-        },
-        {
-          "name": "markdown",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "html",
-          "type": "str | None",
-          "default": "None",
-          "required": false
-        },
-        {
-          "name": "blocks",
-          "type": "list[dict[str, Any]] | None",
-          "default": "None",
-          "required": false
-        }
-      ],
-      "returns": "bool",
-      "doc": "Edits an inline bot message with Rich Message content (Markdown, HTML, or programmatic blocks).",
-      "example": "await app.edit_inline_rich_message(inline_msg_id, markdown=\"## Live Inline Update\")",
-      "source": "rust"
-    },
-    {
-      "name": "on_stopped_message_generation",
-      "category": "Handlers & Lifecycle",
-      "is_async": false,
-      "signature": "def on_stopped_message_generation(group: int = 0) -> HandlerDecorator",
-      "params": [
-        {
-          "name": "group",
-          "type": "int",
-          "default": "0",
-          "required": false
-        }
-      ],
-      "returns": "HandlerDecorator",
-      "doc": "Decorator registering a handler invoked with StoppedMessageGeneration when a user clicks Stop on a live streaming draft.",
-      "example": "@app.on_stopped_message_generation()\nasync def on_stop(client, ev):\n    print(ev.user_id, ev.draft_id)",
       "source": "rust"
     }
   ],
@@ -11071,16 +11293,7 @@
     {
       "name": "Message",
       "doc": "Telegram Message object.",
-      "fields": [
-        {
-          "name": "has_rich_message",
-          "type": "bool"
-        },
-        {
-          "name": "rich_message",
-          "type": "dict[str, Any] | None"
-        }
-      ],
+      "fields": [],
       "methods": [
         {
           "name": "id",
@@ -11176,6 +11389,18 @@
           "name": "has_spoiler",
           "is_async": false,
           "signature": "def has_spoiler() -> bool",
+          "doc": ""
+        },
+        {
+          "name": "has_rich_message",
+          "is_async": false,
+          "signature": "def has_rich_message() -> bool",
+          "doc": ""
+        },
+        {
+          "name": "rich_message",
+          "is_async": false,
+          "signature": "def rich_message() -> dict[str, Any] | None",
           "doc": ""
         },
         {
@@ -11353,6 +11578,12 @@
           "doc": ""
         },
         {
+          "name": "reply_rich",
+          "is_async": true,
+          "signature": "async def reply_rich(markdown: str | None = None, html: str | None = None, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any | None = None, buttons: Any | None = None, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, quote: bool = True) -> Message",
+          "doc": ""
+        },
+        {
           "name": "reply_text",
           "is_async": false,
           "signature": "def reply_text(text, reply_markup: Any | None = None, buttons: Any | None = None, parse_mode: str | None = None, disable_web_page_preview: bool = False, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, quote: bool = True) -> Any",
@@ -11501,11 +11732,6 @@
           "is_async": true,
           "signature": "async def reply_media_group(media, silent: bool = False) -> Any",
           "doc": ""
-        },
-        {
-          "name": "reply_rich",
-          "signature": "async def reply_rich(markdown: str | None = None, html: str | None = None, *, blocks: list[dict[str, Any]] | None = None, files: dict[str, str] | None = None, rtl: bool = False, noautolink: bool = False, reply_markup: Any = None, buttons: Any = None, disable_notification: bool = False, silent: bool = False, protect_content: bool = False, quote: bool = True) -> Message",
-          "doc": "Replies to this message with a Telegram Layer 237 Rich Message."
         }
       ]
     },
@@ -12214,6 +12440,29 @@
       "methods": []
     },
     {
+      "name": "StoppedMessageGeneration",
+      "doc": "Emitted when a user presses the Stop button on a streaming draft (`send_rich_message_draft(can_stop=True)`).",
+      "fields": [
+        {
+          "name": "user_id",
+          "type": "int"
+        },
+        {
+          "name": "chat_id",
+          "type": "int"
+        },
+        {
+          "name": "draft_id",
+          "type": "int"
+        },
+        {
+          "name": "top_msg_id",
+          "type": "int | None"
+        }
+      ],
+      "methods": []
+    },
+    {
       "name": "Story",
       "doc": "Telegram Story object.",
       "fields": [
@@ -12534,29 +12783,6 @@
           "doc": "Creates a new database file or opens an existing one."
         }
       ]
-    },
-    {
-      "name": "StoppedMessageGeneration",
-      "doc": "Emitted when a user clicks Stop on a live streaming draft sent with send_rich_message_draft(can_stop=True).",
-      "fields": [
-        {
-          "name": "user_id",
-          "type": "int"
-        },
-        {
-          "name": "chat_id",
-          "type": "int"
-        },
-        {
-          "name": "draft_id",
-          "type": "int"
-        },
-        {
-          "name": "top_msg_id",
-          "type": "int | None"
-        }
-      ],
-      "methods": []
     }
   ],
   "functions": [
@@ -14520,14 +14746,14 @@
       {
         "name": "CryptoError",
         "base": "ValueError",
-        "doc": "Base exception raised on authentication, verification, key-format, or parameter-bound failures.",
+        "doc": "",
         "properties": [],
         "methods": []
       },
       {
         "name": "AesGcm",
         "base": "",
-        "doc": "Authenticated AES-128-GCM and AES-256-GCM cipher with pre-initialized key schedule and zero-copy PyBytes output.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
@@ -14539,7 +14765,7 @@
           },
           {
             "name": "generate_key",
-            "signature": "@staticmethod\ndef generate_key(bits: int=256) -> bytes",
+            "signature": "@staticmethod def generate_key(bits: int=256) -> bytes",
             "returns": "bytes",
             "doc": "",
             "is_static": true
@@ -14577,7 +14803,7 @@
       {
         "name": "AesCbc",
         "base": "",
-        "doc": "Classic AES-128 / AES-192 / AES-256 in CBC mode with PKCS#7 padding. Pair with an HMAC or prefer AesGcm / Fernet for authenticated encryption.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
@@ -14589,7 +14815,7 @@
           },
           {
             "name": "generate_key",
-            "signature": "@staticmethod\ndef generate_key(bits: int=256) -> bytes",
+            "signature": "@staticmethod def generate_key(bits: int=256) -> bytes",
             "returns": "bytes",
             "doc": "",
             "is_static": true
@@ -14613,7 +14839,7 @@
       {
         "name": "AesCtr",
         "base": "",
-        "doc": "AES-128 / AES-192 / AES-256 in CTR stream mode (16-byte nonce/IV). Never reuse a nonce with the same key.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
@@ -14625,7 +14851,7 @@
           },
           {
             "name": "generate_key",
-            "signature": "@staticmethod\ndef generate_key(bits: int=256) -> bytes",
+            "signature": "@staticmethod def generate_key(bits: int=256) -> bytes",
             "returns": "bytes",
             "doc": "",
             "is_static": true
@@ -14649,7 +14875,7 @@
       {
         "name": "Fernet",
         "base": "",
-        "doc": "Symmetric authenticated encryption 100% wire-compatible with cryptography.fernet.Fernet (AES-128-CBC + HMAC-SHA256, Encrypt-then-MAC, 60s future clock-skew protection).",
+        "doc": "100% wire-compatible with `cryptography.fernet.Fernet`.",
         "properties": [],
         "methods": [
           {
@@ -14661,7 +14887,7 @@
           },
           {
             "name": "generate_key",
-            "signature": "@staticmethod\ndef generate_key() -> str",
+            "signature": "@staticmethod def generate_key() -> str",
             "returns": "str",
             "doc": "",
             "is_static": true
@@ -14685,7 +14911,7 @@
       {
         "name": "ChaCha20Poly1305",
         "base": "",
-        "doc": "IETF ChaCha20-Poly1305 AEAD cipher (32-byte key, 12-byte nonce) with pre-initialized cipher state.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
@@ -14697,7 +14923,7 @@
           },
           {
             "name": "generate_key",
-            "signature": "@staticmethod\ndef generate_key() -> bytes",
+            "signature": "@staticmethod def generate_key() -> bytes",
             "returns": "bytes",
             "doc": "",
             "is_static": true
@@ -14735,7 +14961,7 @@
       {
         "name": "XChaCha20Poly1305",
         "base": "",
-        "doc": "Extended-nonce XChaCha20-Poly1305 AEAD cipher (32-byte key, 24-byte random-safe nonce).",
+        "doc": "",
         "properties": [],
         "methods": [
           {
@@ -14747,7 +14973,7 @@
           },
           {
             "name": "generate_key",
-            "signature": "@staticmethod\ndef generate_key() -> bytes",
+            "signature": "@staticmethod def generate_key() -> bytes",
             "returns": "bytes",
             "doc": "",
             "is_static": true
@@ -14785,7 +15011,7 @@
       {
         "name": "SecretBox",
         "base": "",
-        "doc": "High-level URL-safe authenticated token cipher backed by XChaCha20-Poly1305 with embedded timestamp, TTL verification after AEAD auth, and 60s future skew guard.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
@@ -14797,7 +15023,7 @@
           },
           {
             "name": "generate_key",
-            "signature": "@staticmethod\ndef generate_key() -> str",
+            "signature": "@staticmethod def generate_key() -> str",
             "returns": "str",
             "doc": "",
             "is_static": true
@@ -14821,7 +15047,7 @@
       {
         "name": "RsaPublicKey",
         "base": "",
-        "doc": "RSA public key (2048+ bits) supporting PEM/DER import & export, OAEP-SHA256 encryption, and PSS / PKCS#1 v1.5 signature verification.",
+        "doc": "",
         "properties": [
           {
             "name": "bits",
@@ -14831,14 +15057,14 @@
         "methods": [
           {
             "name": "from_pem",
-            "signature": "@staticmethod\ndef from_pem(pem: str) -> RsaPublicKey",
+            "signature": "@staticmethod def from_pem(pem: str) -> RsaPublicKey",
             "returns": "RsaPublicKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_der",
-            "signature": "@staticmethod\ndef from_der(der: bytes) -> RsaPublicKey",
+            "signature": "@staticmethod def from_der(der: bytes) -> RsaPublicKey",
             "returns": "RsaPublicKey",
             "doc": "",
             "is_static": true
@@ -14883,7 +15109,7 @@
       {
         "name": "RsaPrivateKey",
         "base": "",
-        "doc": "RSA private key (2048 / 3072 / 4096 bits) supporting PEM/DER import & export, OAEP-SHA256 decryption, and PSS / PKCS#1 v1.5 signing.",
+        "doc": "",
         "properties": [
           {
             "name": "bits",
@@ -14893,21 +15119,21 @@
         "methods": [
           {
             "name": "generate",
-            "signature": "@staticmethod\ndef generate(bits: int=2048) -> RsaPrivateKey",
+            "signature": "@staticmethod def generate(bits: int=2048) -> RsaPrivateKey",
             "returns": "RsaPrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_pem",
-            "signature": "@staticmethod\ndef from_pem(pem: str) -> RsaPrivateKey",
+            "signature": "@staticmethod def from_pem(pem: str) -> RsaPrivateKey",
             "returns": "RsaPrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_der",
-            "signature": "@staticmethod\ndef from_der(der: bytes) -> RsaPrivateKey",
+            "signature": "@staticmethod def from_der(der: bytes) -> RsaPrivateKey",
             "returns": "RsaPrivateKey",
             "doc": "",
             "is_static": true
@@ -14959,19 +15185,19 @@
       {
         "name": "P256PublicKey",
         "base": "",
-        "doc": "NIST P-256 (secp256r1) public key supporting SEC1 bytes, PEM, and ECDSA verification.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
             "name": "from_bytes",
-            "signature": "@staticmethod\ndef from_bytes(sec1: bytes) -> P256PublicKey",
+            "signature": "@staticmethod def from_bytes(sec1: bytes) -> P256PublicKey",
             "returns": "P256PublicKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_pem",
-            "signature": "@staticmethod\ndef from_pem(pem: str) -> P256PublicKey",
+            "signature": "@staticmethod def from_pem(pem: str) -> P256PublicKey",
             "returns": "P256PublicKey",
             "doc": "",
             "is_static": true
@@ -15002,26 +15228,26 @@
       {
         "name": "P256PrivateKey",
         "base": "",
-        "doc": "NIST P-256 (secp256r1) private key supporting ECDSA signing (raw 64B & ASN.1 DER), ECDH key exchange, and PKCS#8 PEM.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
             "name": "generate",
-            "signature": "@staticmethod\ndef generate() -> P256PrivateKey",
+            "signature": "@staticmethod def generate() -> P256PrivateKey",
             "returns": "P256PrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_bytes",
-            "signature": "@staticmethod\ndef from_bytes(bytes: bytes) -> P256PrivateKey",
+            "signature": "@staticmethod def from_bytes(bytes: bytes) -> P256PrivateKey",
             "returns": "P256PrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_pem",
-            "signature": "@staticmethod\ndef from_pem(pem: str) -> P256PrivateKey",
+            "signature": "@staticmethod def from_pem(pem: str) -> P256PrivateKey",
             "returns": "P256PrivateKey",
             "doc": "",
             "is_static": true
@@ -15073,19 +15299,19 @@
       {
         "name": "Secp256k1PublicKey",
         "base": "",
-        "doc": "secp256k1 public key (Bitcoin / Ethereum / Web3 curve) supporting SEC1 bytes, PEM, and ECDSA verification.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
             "name": "from_bytes",
-            "signature": "@staticmethod\ndef from_bytes(sec1: bytes) -> Secp256k1PublicKey",
+            "signature": "@staticmethod def from_bytes(sec1: bytes) -> Secp256k1PublicKey",
             "returns": "Secp256k1PublicKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_pem",
-            "signature": "@staticmethod\ndef from_pem(pem: str) -> Secp256k1PublicKey",
+            "signature": "@staticmethod def from_pem(pem: str) -> Secp256k1PublicKey",
             "returns": "Secp256k1PublicKey",
             "doc": "",
             "is_static": true
@@ -15116,26 +15342,26 @@
       {
         "name": "Secp256k1PrivateKey",
         "base": "",
-        "doc": "secp256k1 private key supporting ECDSA signing, ECDH key exchange, and PKCS#8 PEM.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
             "name": "generate",
-            "signature": "@staticmethod\ndef generate() -> Secp256k1PrivateKey",
+            "signature": "@staticmethod def generate() -> Secp256k1PrivateKey",
             "returns": "Secp256k1PrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_bytes",
-            "signature": "@staticmethod\ndef from_bytes(bytes: bytes) -> Secp256k1PrivateKey",
+            "signature": "@staticmethod def from_bytes(bytes: bytes) -> Secp256k1PrivateKey",
             "returns": "Secp256k1PrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_pem",
-            "signature": "@staticmethod\ndef from_pem(pem: str) -> Secp256k1PrivateKey",
+            "signature": "@staticmethod def from_pem(pem: str) -> Secp256k1PrivateKey",
             "returns": "Secp256k1PrivateKey",
             "doc": "",
             "is_static": true
@@ -15180,19 +15406,19 @@
       {
         "name": "Ed25519PublicKey",
         "base": "",
-        "doc": "Ed25519 verifying key using strict signature verification (verify_strict) to reject malleable and small-order signatures.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
             "name": "from_bytes",
-            "signature": "@staticmethod\ndef from_bytes(data: bytes) -> Ed25519PublicKey",
+            "signature": "@staticmethod def from_bytes(data: bytes) -> Ed25519PublicKey",
             "returns": "Ed25519PublicKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_hex",
-            "signature": "@staticmethod\ndef from_hex(hex_str: str) -> Ed25519PublicKey",
+            "signature": "@staticmethod def from_hex(hex_str: str) -> Ed25519PublicKey",
             "returns": "Ed25519PublicKey",
             "doc": "",
             "is_static": true
@@ -15223,26 +15449,26 @@
       {
         "name": "Ed25519PrivateKey",
         "base": "",
-        "doc": "Ed25519 signing key powered by ed25519-dalek (32-byte seed, 64-byte deterministic signatures).",
+        "doc": "",
         "properties": [],
         "methods": [
           {
             "name": "generate",
-            "signature": "@staticmethod\ndef generate() -> Ed25519PrivateKey",
+            "signature": "@staticmethod def generate() -> Ed25519PrivateKey",
             "returns": "Ed25519PrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_bytes",
-            "signature": "@staticmethod\ndef from_bytes(seed: bytes) -> Ed25519PrivateKey",
+            "signature": "@staticmethod def from_bytes(seed: bytes) -> Ed25519PrivateKey",
             "returns": "Ed25519PrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_hex",
-            "signature": "@staticmethod\ndef from_hex(hex_str: str) -> Ed25519PrivateKey",
+            "signature": "@staticmethod def from_hex(hex_str: str) -> Ed25519PrivateKey",
             "returns": "Ed25519PrivateKey",
             "doc": "",
             "is_static": true
@@ -15280,19 +15506,19 @@
       {
         "name": "X25519PublicKey",
         "base": "",
-        "doc": "X25519 Diffie-Hellman public key (32 bytes).",
+        "doc": "",
         "properties": [],
         "methods": [
           {
             "name": "from_bytes",
-            "signature": "@staticmethod\ndef from_bytes(data: bytes) -> X25519PublicKey",
+            "signature": "@staticmethod def from_bytes(data: bytes) -> X25519PublicKey",
             "returns": "X25519PublicKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_hex",
-            "signature": "@staticmethod\ndef from_hex(hex_str: str) -> X25519PublicKey",
+            "signature": "@staticmethod def from_hex(hex_str: str) -> X25519PublicKey",
             "returns": "X25519PublicKey",
             "doc": "",
             "is_static": true
@@ -15316,26 +15542,26 @@
       {
         "name": "X25519PrivateKey",
         "base": "",
-        "doc": "X25519 Diffie-Hellman static secret key with RFC 7748 contributory check rejecting all-zero low-order shared secrets.",
+        "doc": "",
         "properties": [],
         "methods": [
           {
             "name": "generate",
-            "signature": "@staticmethod\ndef generate() -> X25519PrivateKey",
+            "signature": "@staticmethod def generate() -> X25519PrivateKey",
             "returns": "X25519PrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_bytes",
-            "signature": "@staticmethod\ndef from_bytes(data: bytes) -> X25519PrivateKey",
+            "signature": "@staticmethod def from_bytes(data: bytes) -> X25519PrivateKey",
             "returns": "X25519PrivateKey",
             "doc": "",
             "is_static": true
           },
           {
             "name": "from_hex",
-            "signature": "@staticmethod\ndef from_hex(hex_str: str) -> X25519PrivateKey",
+            "signature": "@staticmethod def from_hex(hex_str: str) -> X25519PrivateKey",
             "returns": "X25519PrivateKey",
             "doc": "",
             "is_static": true
@@ -15373,7 +15599,7 @@
       {
         "name": "Hasher",
         "base": "",
-        "doc": "Incremental streaming hasher supporting chunked .update() across sha256, sha384, sha512, sha3_256, sha3_512, blake2b, blake2s, blake3, sha1, and md5.",
+        "doc": "",
         "properties": [
           {
             "name": "name",
@@ -15426,7 +15652,7 @@
         "signature": "def generate_self_signed_cert(common_name: str='localhost', san_dns: list[str] | None=None, valid_days: int=365) -> dict[str, Any]",
         "params": [],
         "returns": "dict[str, Any]",
-        "doc": "Generate a Pure-Rust self-signed X.509 v3 Ed25519 certificate and PKCS#8 private key (PEM + DER, SAN DNS support, UTCTime/GeneralizedTime)."
+        "doc": ""
       },
       {
         "name": "parse_x509_cert",
@@ -15434,7 +15660,7 @@
         "signature": "def parse_x509_cert(cert_pem_or_der: BytesLike) -> dict[str, Any]",
         "params": [],
         "returns": "dict[str, Any]",
-        "doc": "Parse any PEM or DER X.509 certificate and return subject, issuer, serial_hex, validity dates, SAN DNS names, is_ca, and SHA-256 fingerprint."
+        "doc": ""
       },
       {
         "name": "argon2_hash",
@@ -15442,7 +15668,7 @@
         "signature": "def argon2_hash(password: BytesLike) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Hash a password with Argon2id (OWASP recommended defaults) and return a standard PHC string."
+        "doc": ""
       },
       {
         "name": "argon2_verify",
@@ -15450,7 +15676,7 @@
         "signature": "def argon2_verify(password: BytesLike, phc_hash: str) -> bool",
         "params": [],
         "returns": "bool",
-        "doc": "Verify a password against an Argon2 PHC string with DoS bounds on m_cost, t_cost, and p_cost."
+        "doc": ""
       },
       {
         "name": "bcrypt_hash",
@@ -15458,7 +15684,7 @@
         "signature": "def bcrypt_hash(password: BytesLike, cost: int=12) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Hash a password using bcrypt (default cost=12)."
+        "doc": ""
       },
       {
         "name": "bcrypt_verify",
@@ -15466,7 +15692,7 @@
         "signature": "def bcrypt_verify(password: BytesLike, hash_str: str) -> bool",
         "params": [],
         "returns": "bool",
-        "doc": "Verify a password against a bcrypt hash string (with ASCII safety guard)."
+        "doc": ""
       },
       {
         "name": "scrypt_kdf",
@@ -15474,7 +15700,7 @@
         "signature": "def scrypt_kdf(password: BytesLike, salt: bytes, log_n: int=15, r: int=8, p: int=1, dklen: int=32) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Derive a key using scrypt with safe parameter bounds (log_n<=20, r<=32, p<=16, dklen<=4096)."
+        "doc": ""
       },
       {
         "name": "pbkdf2_sha256",
@@ -15482,7 +15708,7 @@
         "signature": "def pbkdf2_sha256(password: BytesLike, salt: bytes, iterations: int=600000, dklen: int=32) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Derive a key using PBKDF2-HMAC-SHA256 (default 600,000 iterations)."
+        "doc": ""
       },
       {
         "name": "pbkdf2_sha512",
@@ -15490,7 +15716,7 @@
         "signature": "def pbkdf2_sha512(password: BytesLike, salt: bytes, iterations: int=600000, dklen: int=32) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Derive a key using PBKDF2-HMAC-SHA512 (default 600,000 iterations)."
+        "doc": ""
       },
       {
         "name": "hkdf_sha256",
@@ -15498,7 +15724,7 @@
         "signature": "def hkdf_sha256(ikm: bytes, salt: bytes=b'', info: bytes=b'', length: int=32) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Derive key material using RFC 5869 HKDF-SHA256 (1..8160 bytes)."
+        "doc": ""
       },
       {
         "name": "hkdf_sha512",
@@ -15506,7 +15732,7 @@
         "signature": "def hkdf_sha512(ikm: bytes, salt: bytes=b'', info: bytes=b'', length: int=32) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Derive key material using RFC 5869 HKDF-SHA512 (1..16320 bytes)."
+        "doc": ""
       },
       {
         "name": "sha256",
@@ -15514,7 +15740,7 @@
         "signature": "def sha256(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot SHA-256 digest (32 bytes) with zero-copy PyBytes fast path."
+        "doc": ""
       },
       {
         "name": "sha384",
@@ -15522,7 +15748,7 @@
         "signature": "def sha384(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot SHA-384 digest (48 bytes)."
+        "doc": ""
       },
       {
         "name": "sha512",
@@ -15530,7 +15756,7 @@
         "signature": "def sha512(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot SHA-512 digest (64 bytes)."
+        "doc": ""
       },
       {
         "name": "sha3_256",
@@ -15538,7 +15764,7 @@
         "signature": "def sha3_256(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot SHA3-256 (Keccak) digest (32 bytes)."
+        "doc": ""
       },
       {
         "name": "sha3_512",
@@ -15546,7 +15772,7 @@
         "signature": "def sha3_512(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot SHA3-512 (Keccak) digest (64 bytes)."
+        "doc": ""
       },
       {
         "name": "blake2b",
@@ -15554,7 +15780,7 @@
         "signature": "def blake2b(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot BLAKE2b-512 digest (64 bytes)."
+        "doc": ""
       },
       {
         "name": "blake2s",
@@ -15562,7 +15788,7 @@
         "signature": "def blake2s(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot BLAKE2s-256 digest (32 bytes)."
+        "doc": ""
       },
       {
         "name": "sha1",
@@ -15570,7 +15796,7 @@
         "signature": "def sha1(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot SHA-1 digest (20 bytes, legacy compatibility only)."
+        "doc": ""
       },
       {
         "name": "md5",
@@ -15578,7 +15804,7 @@
         "signature": "def md5(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot MD5 digest (16 bytes, legacy checksums only)."
+        "doc": ""
       },
       {
         "name": "blake3",
@@ -15586,7 +15812,7 @@
         "signature": "def blake3(data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute one-shot SIMD-accelerated BLAKE3 digest (32 bytes)."
+        "doc": ""
       },
       {
         "name": "blake3_keyed",
@@ -15594,7 +15820,7 @@
         "signature": "def blake3_keyed(key: bytes, data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute a keyed BLAKE3 MAC (32-byte key)."
+        "doc": ""
       },
       {
         "name": "blake3_derive_key",
@@ -15602,7 +15828,7 @@
         "signature": "def blake3_derive_key(context: str, key_material: bytes) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Derive a 32-byte key using BLAKE3 key derivation mode with a domain-separation context string."
+        "doc": ""
       },
       {
         "name": "hexdigest",
@@ -15610,7 +15836,7 @@
         "signature": "def hexdigest(algorithm: str, data: BytesLike) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Compute a lowercase hexadecimal digest for any supported hash algorithm name."
+        "doc": ""
       },
       {
         "name": "hmac_sha256",
@@ -15618,7 +15844,7 @@
         "signature": "def hmac_sha256(key: BytesLike, data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute an HMAC-SHA256 tag (32 bytes)."
+        "doc": ""
       },
       {
         "name": "hmac_sha512",
@@ -15626,7 +15852,7 @@
         "signature": "def hmac_sha512(key: BytesLike, data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute an HMAC-SHA512 tag (64 bytes)."
+        "doc": ""
       },
       {
         "name": "hmac_sha1",
@@ -15634,7 +15860,7 @@
         "signature": "def hmac_sha1(key: BytesLike, data: BytesLike) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Compute an HMAC-SHA1 tag (20 bytes)."
+        "doc": ""
       },
       {
         "name": "hmac_verify",
@@ -15642,7 +15868,7 @@
         "signature": "def hmac_verify(key: BytesLike, data: BytesLike, signature: bytes | str, algo: str='sha256') -> bool",
         "params": [],
         "returns": "bool",
-        "doc": "Verify an HMAC tag (bytes or hex string) in constant time."
+        "doc": ""
       },
       {
         "name": "constant_time_eq",
@@ -15650,7 +15876,7 @@
         "signature": "def constant_time_eq(a: BytesLike, b: BytesLike) -> bool",
         "params": [],
         "returns": "bool",
-        "doc": "Compare two byte sequences or strings in constant time (immune to timing attacks)."
+        "doc": ""
       },
       {
         "name": "jwt_encode",
@@ -15658,7 +15884,7 @@
         "signature": "def jwt_encode(payload: dict[str, Any], key: BytesLike | Ed25519PrivateKey | RsaPrivateKey | P256PrivateKey, alg: str='HS256', exp_seconds: int | None=None) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Encode and sign a JWT using HS256, HS512, EdDSA, RS256, or canonical low-S ES256."
+        "doc": ""
       },
       {
         "name": "jwt_decode",
@@ -15666,7 +15892,7 @@
         "signature": "def jwt_decode(token: str, key: BytesLike | Ed25519PublicKey | RsaPublicKey | P256PublicKey, alg: str='HS256', verify_exp: bool=True) -> dict[str, Any]",
         "params": [],
         "returns": "dict[str, Any]",
-        "doc": "Verify and decode a JWT with strict algorithm pinning, strict ES256 raw 64B low-S checks, and strict exp/nbf validation."
+        "doc": ""
       },
       {
         "name": "verify_webapp_init_data",
@@ -15674,7 +15900,7 @@
         "signature": "def verify_webapp_init_data(init_data: str, bot_token: str, max_age: int | None=86400) -> dict[str, Any]",
         "params": [],
         "returns": "dict[str, Any]",
-        "doc": "Verify Telegram Mini App (WebApp) initData HMAC-SHA256 signature, reject duplicate keys and expired/future auth_date, and return parsed fields."
+        "doc": ""
       },
       {
         "name": "verify_login_widget",
@@ -15682,7 +15908,7 @@
         "signature": "def verify_login_widget(auth_data: dict[str, Any], bot_token: str, max_age: int | None=86400) -> bool",
         "params": [],
         "returns": "bool",
-        "doc": "Verify Telegram Login Widget payload HMAC-SHA256 signature and auth_date freshness."
+        "doc": ""
       },
       {
         "name": "random_bytes",
@@ -15690,7 +15916,7 @@
         "signature": "def random_bytes(length: int) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Generate cryptographically secure random bytes from the OS CSPRNG (capped at 64 MiB)."
+        "doc": ""
       },
       {
         "name": "token_hex",
@@ -15698,7 +15924,7 @@
         "signature": "def token_hex(nbytes: int=32) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Generate a cryptographically secure lowercase hex token."
+        "doc": ""
       },
       {
         "name": "token_urlsafe",
@@ -15706,7 +15932,7 @@
         "signature": "def token_urlsafe(nbytes: int=32) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Generate a cryptographically secure URL-safe Base64 token."
+        "doc": ""
       },
       {
         "name": "b64encode",
@@ -15714,7 +15940,7 @@
         "signature": "def b64encode(data: BytesLike) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Encode bytes or string as standard Base64."
+        "doc": ""
       },
       {
         "name": "b64decode",
@@ -15722,7 +15948,7 @@
         "signature": "def b64decode(encoded: str) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Decode standard Base64 into bytes."
+        "doc": ""
       },
       {
         "name": "b64url_encode",
@@ -15730,7 +15956,7 @@
         "signature": "def b64url_encode(data: BytesLike) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Encode bytes or string as URL-safe Base64 (unpadded)."
+        "doc": ""
       },
       {
         "name": "b64url_decode",
@@ -15738,7 +15964,7 @@
         "signature": "def b64url_decode(encoded: str) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Decode URL-safe Base64 (padded or unpadded) into bytes."
+        "doc": ""
       },
       {
         "name": "hex_encode",
@@ -15746,7 +15972,7 @@
         "signature": "def hex_encode(data: BytesLike) -> str",
         "params": [],
         "returns": "str",
-        "doc": "Encode bytes or string as lowercase hexadecimal."
+        "doc": ""
       },
       {
         "name": "hex_decode",
@@ -15754,7 +15980,7 @@
         "signature": "def hex_decode(encoded: str) -> bytes",
         "params": [],
         "returns": "bytes",
-        "doc": "Decode hexadecimal string into bytes."
+        "doc": ""
       }
     ]
   }

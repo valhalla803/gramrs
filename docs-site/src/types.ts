@@ -114,7 +114,7 @@ export interface ApiDocsData {
       tl_constructors: number;
       db: number;
       http: number;
-      crypto: number;
+      crypto?: number;
     };
   };
   categories: string[];
@@ -127,7 +127,7 @@ export interface ApiDocsData {
   errors: ErrorDoc[];
   db: DbSectionDoc;
   http: DbSectionDoc;
-  crypto: DbSectionDoc;
+  crypto?: DbSectionDoc;
 }
 
 export interface TlParam {

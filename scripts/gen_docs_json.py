@@ -543,6 +543,7 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
 
     db_data = parse_submodule_pyi("db.pyi")
     http_data = parse_submodule_pyi("http.pyi")
+    crypto_data = parse_submodule_pyi("crypto.pyi")
     return {
         "meta": {
             "name": "GramRs",
@@ -562,6 +563,7 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
                 "tl_constructors": len(tl_data["constructors"]),
                 "db": sum(len(c["methods"]) + len(c["properties"]) + 1 for c in db_data["classes"]) + len(db_data["functions"]),
                 "http": sum(len(c["methods"]) + len(c["properties"]) + 1 for c in http_data["classes"]) + len(http_data["functions"]),
+                "crypto": sum(len(c["methods"]) + len(c["properties"]) + 1 for c in crypto_data["classes"]) + len(crypto_data["functions"]),
             },
         },
         "categories": category_order,
@@ -574,6 +576,7 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
         "errors": errors_list,
         "db": db_data,
         "http": http_data,
+        "crypto": crypto_data,
     }
 
 

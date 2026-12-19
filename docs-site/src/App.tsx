@@ -2412,8 +2412,8 @@ app.run()`}
                 ))}
                 {(docs.crypto?.functions ?? []).length > 0 && (
                   <section className="detail-section">
-                    <h2>Module Functions ({docs.crypto.functions.length})</h2>
-                    {docs.crypto.functions.map((fn) => (
+                    <h2>Module Functions ({docs.crypto?.functions.length ?? 0})</h2>
+                    {(docs.crypto?.functions ?? []).map((fn) => (
                       <div key={fn.name} style={{ marginBottom: '1rem' }}>
                         <p className="guide-p"><strong>{fn.name}</strong>{fn.doc ? ` — ${fn.doc}` : ''}</p>
                         <CodeCard code={fn.signature} lang="python" title={`crypto.${fn.name}`} />
