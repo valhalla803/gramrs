@@ -1,3 +1,4 @@
+pub mod browser;
 pub mod calls;
 pub mod crypto;
 pub mod client;
@@ -95,6 +96,7 @@ fn gramrs(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     http::register_http_submodule(py, m)?;
     calls::register_calls_submodule(py, m)?;
     crypto::register_crypto_submodule(py, m)?;
+    browser::register_browser_submodule(py, m)?;
 
     // Core client & decorator
     m.add_class::<client::Client>()?;

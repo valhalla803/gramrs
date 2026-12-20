@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "GramRs",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "layer": 237,
     "repo": "https://github.com/valhalla803/gramrs",
     "pypi": "https://pypi.org/project/gramrs/",
@@ -15981,6 +15981,517 @@
         "params": [],
         "returns": "bytes",
         "doc": ""
+      }
+    ]
+  },
+  "browser": {
+    "classes": [
+      {
+        "name": "BrowserError",
+        "base": "RuntimeError",
+        "doc": "Raised when a browser launch, CDP command, wait, or download fails.",
+        "properties": [],
+        "methods": []
+      },
+      {
+        "name": "Element",
+        "base": "",
+        "doc": "Lightweight handle to a DOM element inside a `Page`.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "text",
+            "signature": "async def text(self) -> str | None",
+            "returns": "str | None",
+            "doc": "Returns the element's `innerText`.",
+            "is_static": false
+          },
+          {
+            "name": "html",
+            "signature": "async def html(self) -> str | None",
+            "returns": "str | None",
+            "doc": "Returns the element's `innerHTML`.",
+            "is_static": false
+          },
+          {
+            "name": "outer_html",
+            "signature": "async def outer_html(self) -> str | None",
+            "returns": "str | None",
+            "doc": "Returns the element's `outerHTML`.",
+            "is_static": false
+          },
+          {
+            "name": "attr",
+            "signature": "async def attr(self, name: str) -> str | None",
+            "returns": "str | None",
+            "doc": "Returns the value of the given HTML attribute, or `None` if absent.",
+            "is_static": false
+          },
+          {
+            "name": "prop",
+            "signature": "async def prop(self, name: str) -> Any",
+            "returns": "Any",
+            "doc": "Returns a JavaScript property on the DOM element (e.g. `'value'`, `'checked'`).",
+            "is_static": false
+          },
+          {
+            "name": "click",
+            "signature": "async def click(self) -> Element",
+            "returns": "Element",
+            "doc": "Scrolls into view and clicks the element.",
+            "is_static": false
+          },
+          {
+            "name": "hover",
+            "signature": "async def hover(self) -> Element",
+            "returns": "Element",
+            "doc": "Scrolls into view and hovers the mouse over the element.",
+            "is_static": false
+          },
+          {
+            "name": "focus",
+            "signature": "async def focus(self) -> Element",
+            "returns": "Element",
+            "doc": "Focuses the element.",
+            "is_static": false
+          },
+          {
+            "name": "scroll_into_view",
+            "signature": "async def scroll_into_view(self) -> Element",
+            "returns": "Element",
+            "doc": "Scrolls the element into the visible viewport.",
+            "is_static": false
+          },
+          {
+            "name": "type_text",
+            "signature": "async def type_text(self, text: str) -> Element",
+            "returns": "Element",
+            "doc": "Types text keystroke-by-keystroke into the element.",
+            "is_static": false
+          },
+          {
+            "name": "press_key",
+            "signature": "async def press_key(self, key: str) -> Element",
+            "returns": "Element",
+            "doc": "Presses a keyboard key (e.g. `'Enter'`, `'Escape'`, `'Tab'`).",
+            "is_static": false
+          },
+          {
+            "name": "fill",
+            "signature": "async def fill(self, value: str) -> Element",
+            "returns": "Element",
+            "doc": "Sets an input/textarea value and dispatches `input` & `change` events (React/Vue/vanilla compatible).",
+            "is_static": false
+          },
+          {
+            "name": "query",
+            "signature": "async def query(self, selector: str) -> Element | None",
+            "returns": "Element | None",
+            "doc": "Finds the first descendant matching the CSS selector, or `None`.",
+            "is_static": false
+          },
+          {
+            "name": "query_all",
+            "signature": "async def query_all(self, selector: str) -> list[Element]",
+            "returns": "list[Element]",
+            "doc": "Finds all descendants matching the CSS selector.",
+            "is_static": false
+          },
+          {
+            "name": "screenshot",
+            "signature": "async def screenshot(self, *, format: str='png') -> bytes",
+            "returns": "bytes",
+            "doc": "Captures a screenshot of this element and returns raw image bytes.",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Page",
+        "base": "",
+        "doc": "A single browser tab/page controlled over Chrome DevTools Protocol (CDP).",
+        "properties": [],
+        "methods": [
+          {
+            "name": "goto",
+            "signature": "async def goto(self, url: str) -> Page",
+            "returns": "Page",
+            "doc": "Navigates to `url` and waits until the page load event completes.",
+            "is_static": false
+          },
+          {
+            "name": "reload",
+            "signature": "async def reload(self) -> Page",
+            "returns": "Page",
+            "doc": "Reloads the current page.",
+            "is_static": false
+          },
+          {
+            "name": "set_content",
+            "signature": "async def set_content(self, html: str) -> Page",
+            "returns": "Page",
+            "doc": "Replaces the page's HTML content directly.",
+            "is_static": false
+          },
+          {
+            "name": "content",
+            "signature": "async def content(self) -> str",
+            "returns": "str",
+            "doc": "Returns the full rendered HTML content of the page (after JS execution).",
+            "is_static": false
+          },
+          {
+            "name": "title",
+            "signature": "async def title(self) -> str | None",
+            "returns": "str | None",
+            "doc": "Returns the current document title, or `None`.",
+            "is_static": false
+          },
+          {
+            "name": "url",
+            "signature": "async def url(self) -> str | None",
+            "returns": "str | None",
+            "doc": "Returns the current page URL, or `None`.",
+            "is_static": false
+          },
+          {
+            "name": "user_agent",
+            "signature": "async def user_agent(self) -> str",
+            "returns": "str",
+            "doc": "Returns the active User-Agent string of this page.",
+            "is_static": false
+          },
+          {
+            "name": "set_user_agent",
+            "signature": "async def set_user_agent(self, user_agent: str) -> Page",
+            "returns": "Page",
+            "doc": "Overrides the User-Agent string for this page.",
+            "is_static": false
+          },
+          {
+            "name": "enable_stealth",
+            "signature": "async def enable_stealth(self, user_agent: str | None=None) -> Page",
+            "returns": "Page",
+            "doc": "Enables stealth patches (`navigator.webdriver`, plugins, permissions, `window.chrome`).",
+            "is_static": false
+          },
+          {
+            "name": "add_init_script",
+            "signature": "async def add_init_script(self, script: str) -> str",
+            "returns": "str",
+            "doc": "Injects a JS snippet to run on every new document before page scripts execute.",
+            "is_static": false
+          },
+          {
+            "name": "set_extra_headers",
+            "signature": "async def set_extra_headers(self, headers: dict[str, str]) -> Page",
+            "returns": "Page",
+            "doc": "Sets extra HTTP headers sent on every request from this page.",
+            "is_static": false
+          },
+          {
+            "name": "wait_for_navigation",
+            "signature": "async def wait_for_navigation(self) -> Page",
+            "returns": "Page",
+            "doc": "Waits for an in-flight navigation triggered by a click or script to finish.",
+            "is_static": false
+          },
+          {
+            "name": "wait_for_selector",
+            "signature": "async def wait_for_selector(self, selector: str, *, timeout: float=30.0, poll_interval: float=0.1) -> Element",
+            "returns": "Element",
+            "doc": "Polls until a DOM element matching `selector` appears or `timeout` seconds elapse.",
+            "is_static": false
+          },
+          {
+            "name": "wait_for_function",
+            "signature": "async def wait_for_function(self, expression: str, *, timeout: float=30.0, poll_interval: float=0.1) -> Any",
+            "returns": "Any",
+            "doc": "Polls until a JavaScript expression or function evaluates to a truthy value.",
+            "is_static": false
+          },
+          {
+            "name": "evaluate",
+            "signature": "async def evaluate(self, script: str) -> Any",
+            "returns": "Any",
+            "doc": "Evaluates a JavaScript expression or function (sync or async Promise) in the page context.",
+            "is_static": false
+          },
+          {
+            "name": "evaluate_function",
+            "signature": "async def evaluate_function(self, function_declaration: str, args: Sequence[Any] | None=None) -> Any",
+            "returns": "Any",
+            "doc": "Calls a JS function declaration with JSON-serialized Python arguments and awaits Promises.",
+            "is_static": false
+          },
+          {
+            "name": "query",
+            "signature": "async def query(self, selector: str) -> Element | None",
+            "returns": "Element | None",
+            "doc": "Returns the first DOM element matching `selector`, or `None`.",
+            "is_static": false
+          },
+          {
+            "name": "query_all",
+            "signature": "async def query_all(self, selector: str) -> list[Element]",
+            "returns": "list[Element]",
+            "doc": "Returns all DOM elements matching `selector`.",
+            "is_static": false
+          },
+          {
+            "name": "xpath",
+            "signature": "async def xpath(self, expression: str) -> Element | None",
+            "returns": "Element | None",
+            "doc": "Returns the first DOM element matching an XPath expression, or `None`.",
+            "is_static": false
+          },
+          {
+            "name": "xpath_all",
+            "signature": "async def xpath_all(self, expression: str) -> list[Element]",
+            "returns": "list[Element]",
+            "doc": "Returns all DOM elements matching an XPath expression.",
+            "is_static": false
+          },
+          {
+            "name": "click",
+            "signature": "async def click(self, selector: str) -> Page",
+            "returns": "Page",
+            "doc": "Finds `selector` and clicks it.",
+            "is_static": false
+          },
+          {
+            "name": "fill",
+            "signature": "async def fill(self, selector: str, value: str) -> Page",
+            "returns": "Page",
+            "doc": "Finds `selector` and fills its value (React/Vue/vanilla compatible).",
+            "is_static": false
+          },
+          {
+            "name": "type_text",
+            "signature": "async def type_text(self, selector: str, text: str) -> Page",
+            "returns": "Page",
+            "doc": "Finds `selector`, clicks it, and types `text`.",
+            "is_static": false
+          },
+          {
+            "name": "cookies",
+            "signature": "async def cookies(self) -> list[dict[str, Any]]",
+            "returns": "list[dict[str, Any]]",
+            "doc": "Returns all cookies matching the page's current URL as a list of dicts.",
+            "is_static": false
+          },
+          {
+            "name": "cookies_dict",
+            "signature": "async def cookies_dict(self) -> dict[str, str]",
+            "returns": "dict[str, str]",
+            "doc": "Returns cookies as a flat `{name: value}` dict.",
+            "is_static": false
+          },
+          {
+            "name": "cookie_header",
+            "signature": "async def cookie_header(self) -> str",
+            "returns": "str",
+            "doc": "Returns a formatted HTTP `Cookie` header string (`'k1=v1; k2=v2'`).",
+            "is_static": false
+          },
+          {
+            "name": "set_cookie",
+            "signature": "async def set_cookie(self, name: str, value: str, *, domain: str | None=None, path: str | None=None, url: str | None=None, secure: bool | None=None, http_only: bool | None=None) -> Page",
+            "returns": "Page",
+            "doc": "Sets a single cookie on the page.",
+            "is_static": false
+          },
+          {
+            "name": "set_cookies",
+            "signature": "async def set_cookies(self, cookies: list[dict[str, Any]]) -> Page",
+            "returns": "Page",
+            "doc": "Sets multiple cookies from a list of dicts.",
+            "is_static": false
+          },
+          {
+            "name": "clear_cookies",
+            "signature": "async def clear_cookies(self) -> Page",
+            "returns": "Page",
+            "doc": "Deletes all cookies matching the page's current URL.",
+            "is_static": false
+          },
+          {
+            "name": "local_storage",
+            "signature": "async def local_storage(self) -> dict[str, str]",
+            "returns": "dict[str, str]",
+            "doc": "Returns all entries in `window.localStorage` as a `{key: value}` dict.",
+            "is_static": false
+          },
+          {
+            "name": "set_local_storage",
+            "signature": "async def set_local_storage(self, key: str, value: str) -> Page",
+            "returns": "Page",
+            "doc": "Sets a key/value pair in `window.localStorage`.",
+            "is_static": false
+          },
+          {
+            "name": "session_storage",
+            "signature": "async def session_storage(self) -> dict[str, str]",
+            "returns": "dict[str, str]",
+            "doc": "Returns all entries in `window.sessionStorage` as a `{key: value}` dict.",
+            "is_static": false
+          },
+          {
+            "name": "screenshot",
+            "signature": "async def screenshot(self, *, full_page: bool=False, format: str='png', quality: int | None=None, omit_background: bool=False, path: str | None=None) -> bytes",
+            "returns": "bytes",
+            "doc": "Captures a screenshot of the page and returns image bytes (optionally saving to `path`).",
+            "is_static": false
+          },
+          {
+            "name": "pdf",
+            "signature": "async def pdf(self, *, landscape: bool=False, print_background: bool=True, scale: float=1.0, paper_width: float | None=None, paper_height: float | None=None, path: str | None=None) -> bytes",
+            "returns": "bytes",
+            "doc": "Prints the page to PDF (headless) and returns PDF bytes (optionally saving to `path`).",
+            "is_static": false
+          },
+          {
+            "name": "bring_to_front",
+            "signature": "async def bring_to_front(self) -> Page",
+            "returns": "Page",
+            "doc": "Brings this tab to the front.",
+            "is_static": false
+          },
+          {
+            "name": "close",
+            "signature": "async def close(self) -> None",
+            "returns": "None",
+            "doc": "Closes this page/tab.",
+            "is_static": false
+          },
+          {
+            "name": "__aenter__",
+            "signature": "async def __aenter__(self) -> Page",
+            "returns": "Page",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__aexit__",
+            "signature": "async def __aexit__(self, exc_type: Any=None, exc_val: Any=None, exc_tb: Any=None) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      },
+      {
+        "name": "Browser",
+        "base": "",
+        "doc": "High-level async Chrome / Chromium controller backed by Pure-Rust `chromiumoxide`.",
+        "properties": [],
+        "methods": [
+          {
+            "name": "launch",
+            "signature": "@staticmethod async def launch(*, headless: bool=True, new_headless: bool=True, executable_path: str | None=None, user_data_dir: str | None=None, proxy: str | None=None, user_agent: str | None=None, viewport: tuple[int, int] | None=(1280, 720), window_size: tuple[int, int] | None=None, no_sandbox: bool=False, incognito: bool=False, stealth: bool=False, args: list[str] | None=None, launch_timeout: float=20.0, request_timeout: float=30.0) -> Browser",
+            "returns": "Browser",
+            "doc": "Launches a local Chrome/Chromium/Brave/Edge process over CDP.",
+            "is_static": true
+          },
+          {
+            "name": "connect",
+            "signature": "@staticmethod async def connect(url: str) -> Browser",
+            "returns": "Browser",
+            "doc": "Connects to an already-running browser (`ws://...` or `http://127.0.0.1:9222`).",
+            "is_static": true
+          },
+          {
+            "name": "new_page",
+            "signature": "async def new_page(self, url: str='about:blank', *, stealth: bool=False, user_agent: str | None=None) -> Page",
+            "returns": "Page",
+            "doc": "Opens a new tab/page and optionally navigates to `url` and applies stealth/User-Agent.",
+            "is_static": false
+          },
+          {
+            "name": "pages",
+            "signature": "async def pages(self) -> list[Page]",
+            "returns": "list[Page]",
+            "doc": "Returns all currently open pages/tabs in this browser.",
+            "is_static": false
+          },
+          {
+            "name": "version",
+            "signature": "async def version(self) -> dict[str, str]",
+            "returns": "dict[str, str]",
+            "doc": "Returns browser version metadata (`product`, `protocol_version`, `js_version`, `user_agent`, `revision`).",
+            "is_static": false
+          },
+          {
+            "name": "user_agent",
+            "signature": "async def user_agent(self) -> str",
+            "returns": "str",
+            "doc": "Returns the browser's default User-Agent string.",
+            "is_static": false
+          },
+          {
+            "name": "close",
+            "signature": "async def close(self) -> None",
+            "returns": "None",
+            "doc": "Gracefully closes the browser and reaps the child process.",
+            "is_static": false
+          },
+          {
+            "name": "__aenter__",
+            "signature": "async def __aenter__(self) -> Browser",
+            "returns": "Browser",
+            "doc": "",
+            "is_static": false
+          },
+          {
+            "name": "__aexit__",
+            "signature": "async def __aexit__(self, exc_type: Any=None, exc_val: Any=None, exc_tb: Any=None) -> bool",
+            "returns": "bool",
+            "doc": "",
+            "is_static": false
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "find_browser",
+        "is_async": false,
+        "signature": "def find_browser(*, prefer_cached: bool=False) -> str | None",
+        "params": [],
+        "returns": "str | None",
+        "doc": "Auto-detects installed Chrome, Chromium, Brave, Edge, or cached GramRs browser binary."
+      },
+      {
+        "name": "install",
+        "is_async": true,
+        "signature": "async def install(*, kind: str='chrome-headless-shell', force: bool=False) -> str",
+        "params": [],
+        "returns": "str",
+        "doc": "Downloads and caches Chrome for Testing for the current OS using `gramrs.http`."
+      },
+      {
+        "name": "launch",
+        "is_async": true,
+        "signature": "async def launch(*, auto_install: bool=True, headless: bool=True, new_headless: bool=True, executable_path: str | None=None, user_data_dir: str | None=None, proxy: str | None=None, user_agent: str | None=None, viewport: tuple[int, int] | None=(1280, 720), window_size: tuple[int, int] | None=None, no_sandbox: bool=False, incognito: bool=False, stealth: bool=False, args: list[str] | None=None, launch_timeout: float=20.0, request_timeout: float=30.0) -> Browser",
+        "params": [],
+        "returns": "Browser",
+        "doc": "One-line browser launcher: auto-detects local browser or auto-downloads Chrome for Testing."
+      },
+      {
+        "name": "connect",
+        "is_async": true,
+        "signature": "async def connect(url: str) -> Browser",
+        "params": [],
+        "returns": "Browser",
+        "doc": "Connects to an already-running browser (`ws://...` or `http://127.0.0.1:9222`)."
+      },
+      {
+        "name": "to_http_session",
+        "is_async": true,
+        "signature": "async def to_http_session(page: Page, *, headers: dict[str, str] | None=None, **session_kwargs: Any) -> http.Session",
+        "params": [],
+        "returns": "http.Session",
+        "doc": "Creates a `gramrs.http.Session` pre-populated with the page's cookies and User-Agent."
       }
     ]
   }

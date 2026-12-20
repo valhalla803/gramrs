@@ -1,6 +1,6 @@
 [package]
 name = "gramrs-py"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2024"
 
 [lib]
@@ -48,3 +48,4 @@ subtle = "2"
 base64 = "0.22"
 hex = "0.4"
 rand = "0.8"
+chromiumoxide = "0.9"

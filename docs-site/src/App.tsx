@@ -58,6 +58,7 @@ type ViewState =
   | { kind: 'db' }
   | { kind: 'http' }
   | { kind: 'crypto' }
+  | { kind: 'browser' }
   | { kind: 'tl-functions'; ns: string }
   | { kind: 'tl-constructors'; ns: string; filterType?: string }
   | { kind: 'tl-detail'; section: 'fn' | 'type'; name: string }
@@ -84,6 +85,7 @@ function parseHash(): ViewState {
   if (section === 'db') return { kind: 'db' };
   if (section === 'http') return { kind: 'http' };
   if (section === 'crypto') return { kind: 'crypto' };
+  if (section === 'browser') return { kind: 'browser' };
   if (section === 'tl-functions') return { kind: 'tl-functions', ns: param || 'All' };
   if (section === 'tl-constructors') return { kind: 'tl-constructors', ns: param || 'All' };
   if (section === 'tl-boxed' && param) {
@@ -578,6 +580,39 @@ export default function App() {
         });
       }
     }
+    for (const fn of docs.browser?.functions ?? []) {
+      list.push({
+        scope: 'method',
+        badge: 'Browser',
+        badgeClass: fn.is_async ? 'async' : 'sync',
+        title: `gramrs.browser.${fn.name}`,
+        subtitle: fn.doc || fn.signature,
+        searchBlob: `browser cdp chrome chromium brave headless js spa screenshot pdf cookies ${fn.name} ${fn.signature} ${fn.doc}`.toLowerCase(),
+        target: { kind: 'browser' },
+      });
+    }
+    for (const cls of docs.browser?.classes ?? []) {
+      list.push({
+        scope: 'type',
+        badge: 'Browser Class',
+        badgeClass: 'tl-type',
+        title: `browser.${cls.name}`,
+        subtitle: cls.doc || `${cls.methods.length} methods`,
+        searchBlob: `browser cdp chrome chromium brave headless page element ${cls.name} ${cls.doc}`.toLowerCase(),
+        target: { kind: 'browser' },
+      });
+      for (const m of cls.methods) {
+        list.push({
+          scope: 'method',
+          badge: `browser.${cls.name}`,
+          badgeClass: 'async',
+          title: `${cls.name}.${m.name}`,
+          subtitle: m.doc || m.signature,
+          searchBlob: `browser ${cls.name} ${m.name} ${m.signature} ${m.doc}`.toLowerCase(),
+          target: { kind: 'browser' },
+        });
+      }
+    }
 
     for (const h of docs.handlers) {
       list.push({
@@ -1041,6 +1076,14 @@ export default function App() {
                   >
                     <span>Crypto (Pure Rust)</span>
                     <span className="nav-count">{(docs.crypto?.classes.length ?? 0) + (docs.crypto?.functions.length ?? 0)}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`nav-item${view.kind === 'browser' ? ' active' : ''}`}
+                    onClick={() => navigate({ kind: 'browser' })}
+                  >
+                    <span>Browser (Pure Rust)</span>
+                    <span className="nav-count">{(docs.browser?.classes.length ?? 0) + (docs.browser?.functions.length ?? 0)}</span>
                   </button>
                   <button
                     type="button"
@@ -2417,6 +2460,44 @@ app.run()`}
                       <div key={fn.name} style={{ marginBottom: '1rem' }}>
                         <p className="guide-p"><strong>{fn.name}</strong>{fn.doc ? ` — ${fn.doc}` : ''}</p>
                         <CodeCard code={fn.signature} lang="python" title={`crypto.${fn.name}`} />
+                      </div>
+                    ))}
+                  </section>
+                )}
+              </>
+            )}
+
+            {view.kind === 'browser' && (
+              <>
+                <header className="page-header">
+                  <h1>Headless Browser (Pure Rust CDP)</h1>
+                  <p>
+                    Focused Pure-Rust Chrome DevTools Protocol wrapper exposed as{' '}
+                    <code>from gramrs import browser</code> — featuring one-line launch with automatic
+                    Chrome/Chromium/Brave/Edge detection &amp; Chrome for Testing auto-download,
+                    stealth mode, dynamic JS waits, DOM interaction, screenshots/PDFs, and{' '}
+                    <code>gramrs.http</code> cookie handoff.
+                  </p>
+                </header>
+                {(docs.browser?.classes ?? []).map((cls) => (
+                  <section key={cls.name} className="detail-section">
+                    <h2>{cls.name}{cls.base ? `(${cls.base})` : ''}</h2>
+                    {cls.doc && <p className="guide-p">{cls.doc}</p>}
+                    {cls.methods.map((m) => (
+                      <div key={m.name} style={{ marginTop: '0.85rem' }}>
+                        {m.doc && <p className="guide-p">{m.doc}</p>}
+                        <CodeCard code={m.signature} lang="python" title={`${cls.name}.${m.name}`} />
+                      </div>
+                    ))}
+                  </section>
+                ))}
+                {(docs.browser?.functions ?? []).length > 0 && (
+                  <section className="detail-section">
+                    <h2>Module Functions ({docs.browser?.functions.length ?? 0})</h2>
+                    {(docs.browser?.functions ?? []).map((fn) => (
+                      <div key={fn.name} style={{ marginBottom: '1rem' }}>
+                        <p className="guide-p"><strong>{fn.name}</strong>{fn.doc ? ` — ${fn.doc}` : ''}</p>
+                        <CodeCard code={fn.signature} lang="python" title={`browser.${fn.name}`} />
                       </div>
                     ))}
                   </section>

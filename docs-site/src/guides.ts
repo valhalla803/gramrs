@@ -794,4 +794,84 @@ print("Telegram user:", verified["user"])`,
       },
     ],
   },
+  {
+    id: 'browser',
+    title: 'Headless Browser (Pure Rust)',
+    summary:
+      'Drive JavaScript-rendered pages, SPAs, DOM actions, stealth mode, cookies, screenshots, and PDFs over Chrome DevTools Protocol (`chromiumoxide`) with one-line auto-install and `gramrs.http` handoff.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'GramRs includes a focused, Pure-Rust CDP browser module exposed as `from gramrs import browser` — built for dynamic JavaScript sites where raw HTTP is not enough. Calling `await browser.launch()` automatically detects Chrome, Chromium, Brave, or Edge on your system, and if none is installed, downloads Chrome for Testing (`chrome-headless-shell`) for your OS using `gramrs.http`.',
+      },
+      {
+        type: 'heading',
+        text: 'One-Line Launch, JS Waits & DOM Interaction',
+      },
+      {
+        type: 'code',
+        title: 'browser_quickstart.py',
+        lang: 'python',
+        code: `import asyncio
+from gramrs import browser
+
+async def main():
+    # One-line launch: auto-detects Chrome/Chromium/Brave/Edge or downloads automatically
+    async with await browser.launch(headless=True, stealth=True) as b:
+        page = await b.new_page("https://example.com")
+
+        # Wait for dynamic JS / SPA state
+        await page.wait_for_selector("h1", timeout=10.0)
+        title = await page.title()
+
+        # Execute JS expressions or async functions with Python args
+        data = await page.evaluate_function(
+            "async (sel) => Array.from(document.querySelectorAll(sel), el => el.textContent)",
+            ["a"],
+        )
+        print(title, data)
+
+        # Capture PNG or PDF bytes (ready to send directly via Telegram!)
+        png_bytes = await page.screenshot(full_page=True)
+        pdf_bytes = await page.pdf(print_background=True)
+
+asyncio.run(main())`,
+      },
+      {
+        type: 'heading',
+        text: 'Pass JS Challenges & Hand Off to gramrs.http',
+      },
+      {
+        type: 'code',
+        title: 'browser_to_http.py',
+        lang: 'python',
+        code: `from gramrs import browser
+
+async def scrape_with_session(url: str, api_url: str):
+    async with await browser.launch(stealth=True) as b:
+        page = await b.new_page(url)
+        await page.wait_for_function("document.cookie.includes('session')", timeout=15.0)
+
+        # Transfer cookies + User-Agent directly into a Pure-Rust gramrs.http.Session
+        session = await browser.to_http_session(page)
+        resp = await session.get(api_url)
+        return resp.json()`,
+      },
+      {
+        type: 'heading',
+        text: 'Connect to an Existing Browser (Remote Debugging)',
+      },
+      {
+        type: 'code',
+        title: 'browser_connect.py',
+        lang: 'python',
+        code: `from gramrs import browser
+
+# Connect to Chrome/Brave started with --remote-debugging-port=9222
+async with await browser.connect("http://127.0.0.1:9222") as b:
+    page = await b.new_page("https://example.com")
+    print(await page.title())`,
+      },
+    ],
+  },
 ];

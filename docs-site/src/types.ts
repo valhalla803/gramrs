@@ -115,6 +115,7 @@ export interface ApiDocsData {
       db: number;
       http: number;
       crypto?: number;
+      browser?: number;
     };
   };
   categories: string[];
@@ -128,6 +129,7 @@ export interface ApiDocsData {
   db: DbSectionDoc;
   http: DbSectionDoc;
   crypto?: DbSectionDoc;
+  browser?: DbSectionDoc;
 }
 
 export interface TlParam {

@@ -544,6 +544,7 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
     db_data = parse_submodule_pyi("db.pyi")
     http_data = parse_submodule_pyi("http.pyi")
     crypto_data = parse_submodule_pyi("crypto.pyi")
+    browser_data = parse_submodule_pyi("browser.pyi")
     return {
         "meta": {
             "name": "GramRs",
@@ -577,6 +578,7 @@ def parse_pyi_and_init(rust_docs: dict[str, str], tl_data: dict[str, Any]) -> di
         "db": db_data,
         "http": http_data,
         "crypto": crypto_data,
+        "browser": browser_data,
     }
 
 
@@ -611,7 +613,8 @@ def parse_submodule_pyi(filename: str) -> dict:
                     else:
                         args_str = ast.unparse(item.args)
                         prefix = "@staticmethod " if is_static else ""
-                        sig = f"{prefix}def {item.name}({args_str}) -> {ret}"
+                        async_pfx = "async " if isinstance(item, ast.AsyncFunctionDef) else ""
+                        sig = f"{prefix}{async_pfx}def {item.name}({args_str}) -> {ret}"
                         methods.append({
                             "name": item.name,
                             "signature": sig,
@@ -626,13 +629,13 @@ def parse_submodule_pyi(filename: str) -> dict:
                 "properties": props,
                 "methods": methods,
             })
-        elif isinstance(node, ast.FunctionDef):
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             args_str = ast.unparse(node.args)
             ret = ast.unparse(node.returns) if node.returns else "Any"
             functions.append({
                 "name": node.name,
-                "is_async": ret.startswith("Awaitable["),
-                "signature": f"def {node.name}({args_str}) -> {ret}",
+                "is_async": isinstance(node, ast.AsyncFunctionDef) or ret.startswith("Awaitable["),
+                "signature": f"{'async ' if isinstance(node, ast.AsyncFunctionDef) else ''}def {node.name}({args_str}) -> {ret}",
                 "params": [],
                 "returns": ret,
                 "doc": clean_doc(ast.get_docstring(node) or ""),
