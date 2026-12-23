@@ -182,6 +182,12 @@ impl SessionData {
         let is_bot = read(&mut pos, 1)?[0] != 0;
 
         let peer_count = u32::from_le_bytes(read(&mut pos, 4)?.try_into().unwrap()) as usize;
+        let max_peers = data.len().saturating_sub(pos) / 19;
+        if peer_count > max_peers {
+            return Err(format!(
+                "corrupted v2 session file: peer_count ({peer_count}) exceeds remaining data"
+            ));
+        }
         let mut peers = HashMap::with_capacity(peer_count);
         for _ in 0..peer_count {
             let id = i64::from_le_bytes(read(&mut pos, 8)?.try_into().unwrap());
@@ -268,6 +274,12 @@ impl SessionData {
         let seq = i32::from_le_bytes(read(&mut pos, 4)?.try_into().unwrap());
 
         let ch_count = u32::from_le_bytes(read(&mut pos, 4)?.try_into().unwrap()) as usize;
+        let max_channels = body.len().saturating_sub(pos) / 12;
+        if ch_count > max_channels {
+            return Err(format!(
+                "corrupted v3 session: channel_count ({ch_count}) exceeds remaining data"
+            ));
+        }
         let mut channel_pts = HashMap::with_capacity(ch_count);
         for _ in 0..ch_count {
             let cid = i64::from_le_bytes(read(&mut pos, 8)?.try_into().unwrap());
@@ -276,6 +288,12 @@ impl SessionData {
         }
 
         let peer_count = u32::from_le_bytes(read(&mut pos, 4)?.try_into().unwrap()) as usize;
+        let max_peers = body.len().saturating_sub(pos) / 19;
+        if peer_count > max_peers {
+            return Err(format!(
+                "corrupted v3 session: peer_count ({peer_count}) exceeds remaining data"
+            ));
+        }
         let mut peers = HashMap::with_capacity(peer_count);
         for _ in 0..peer_count {
             let id = i64::from_le_bytes(read(&mut pos, 8)?.try_into().unwrap());

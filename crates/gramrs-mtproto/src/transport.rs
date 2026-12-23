@@ -71,6 +71,9 @@ pub struct TransportWriter {
     writer: OwnedWriteHalf,
 }
 
+/// Maximum allowed size of a single framed MTProto packet (32 MiB) to prevent OOM DoS.
+pub const MAX_PACKET_SIZE: usize = 32 * 1024 * 1024;
+
 impl IntermediateTransport {
     /// Connects directly to a Telegram DC and sends the Intermediate Transport header (0xeeeeeeee).
     pub async fn connect(addr: &str) -> std::io::Result<Self> {
@@ -105,6 +108,12 @@ impl IntermediateTransport {
         let mut len_buf = [0u8; 4];
         self.stream.read_exact(&mut len_buf).await?;
         let len = u32::from_le_bytes(len_buf) as usize;
+        if len > MAX_PACKET_SIZE {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                format!("MTProto packet length {len} exceeds maximum allowed size ({MAX_PACKET_SIZE} bytes)"),
+            ));
+        }
 
         let mut data = vec![0u8; len];
         self.stream.read_exact(&mut data).await?;
@@ -147,6 +156,12 @@ impl TransportReader {
         }
 
         let len = raw_len as usize;
+        if len > MAX_PACKET_SIZE {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                format!("MTProto packet length {len} exceeds maximum allowed size ({MAX_PACKET_SIZE} bytes)"),
+            ));
+        }
         let mut data = vec![0u8; len];
         self.reader.read_exact(&mut data).await?;
         Ok(data)
