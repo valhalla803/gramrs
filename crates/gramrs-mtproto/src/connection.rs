@@ -636,12 +636,22 @@ async fn reader_loop(reader: &mut TransportReader, state: &Arc<SharedState>) {
     }
 }
 
+const MAX_DECOMPRESSED_BYTES: usize = 32 * 1024 * 1024;
+const MAX_PAYLOAD_DEPTH: usize = 16;
+const MAX_INCOMING_CONTAINER_ITEMS: usize = 4096;
+
 fn gunzip(data: &[u8]) -> Result<Vec<u8>, String> {
-    let mut decoder = GzDecoder::new(data);
+    let decoder = GzDecoder::new(data);
+    let mut limited = decoder.take((MAX_DECOMPRESSED_BYTES as u64) + 1);
     let mut out = Vec::new();
-    decoder
+    limited
         .read_to_end(&mut out)
         .map_err(|e| format!("failed to decompress gzip_packed payload: {e}"))?;
+    if out.len() > MAX_DECOMPRESSED_BYTES {
+        return Err(format!(
+            "gzip_packed payload exceeds maximum decompressed size ({MAX_DECOMPRESSED_BYTES} bytes)"
+        ));
+    }
     Ok(out)
 }
 
@@ -666,9 +676,12 @@ async fn handle_payload(
     state: &Arc<SharedState>,
     ack_ids: &mut Vec<i64>,
 ) {
-    let mut stack: Vec<(Vec<u8>, i64)> = vec![(payload.to_vec(), outer_msg_id)];
+    let mut stack: Vec<(Vec<u8>, i64, usize)> = vec![(payload.to_vec(), outer_msg_id, 0)];
 
-    while let Some((buf, current_msg_id)) = stack.pop() {
+    while let Some((buf, current_msg_id, depth)) = stack.pop() {
+        if depth >= MAX_PAYLOAD_DEPTH {
+            continue;
+        }
         let mut r = TlReader::new(&buf);
         let Ok(cid) = r.read_u32() else {
             continue;
@@ -677,7 +690,15 @@ async fn handle_payload(
         match cid {
             MSG_CONTAINER => {
                 let Ok(count) = r.read_i32() else { continue };
-                let mut items = Vec::with_capacity(count.max(0) as usize);
+                if count < 0 {
+                    continue;
+                }
+                let count = count as usize;
+                let max_possible = r.remaining().len() / 16;
+                if count > MAX_INCOMING_CONTAINER_ITEMS || count > max_possible {
+                    continue;
+                }
+                let mut items = Vec::with_capacity(count);
                 for _ in 0..count {
                     let Ok(inner_msg_id) = r.read_i64() else { break };
                     let Ok(inner_seq_no) = r.read_i32() else { break };
@@ -691,7 +712,7 @@ async fn handle_payload(
                     if (inner_seq_no & 1) == 1 {
                         ack_ids.push(inner_msg_id);
                     }
-                    items.push((body.to_vec(), inner_msg_id));
+                    items.push((body.to_vec(), inner_msg_id, depth + 1));
                 }
                 for item in items.into_iter().rev() {
                     stack.push(item);
@@ -701,7 +722,7 @@ async fn handle_payload(
                 if let Ok(compressed) = r.read_bytes()
                     && let Ok(decompressed) = gunzip(&compressed)
                 {
-                    stack.push((decompressed, current_msg_id));
+                    stack.push((decompressed, current_msg_id, depth + 1));
                 }
             }
             NEW_SESSION_CREATED => {
